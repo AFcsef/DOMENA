@@ -15,30 +15,45 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Validate file extensions
+      - name: Validate file extensions and sensitive names
         shell: bash
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          BASE_REF: ${{ github.base_ref }}
+          BEFORE_SHA: ${{ github.event.before }}
+          AFTER_SHA: ${{ github.sha }}
         run: |
           set -euo pipefail
-          ALLOWED_REGEX='\.(md|txt|yml|yaml|json|html|css|js)$'
+          # Povolene su len kod a text (svg povoleny). Obrazky, pdf, archivy, exe a pod. nie.
+          ALLOWED_REGEX='\.(php|sql|html|htm|css|js|json|md|txt|yml|yaml|xml|svg|htaccess)$'
+          # Povolene mena bez pripony
+          ALLOWED_NAMES_REGEX='(^|/)(\.gitignore|\.gitattributes)$'
+          # Citlive subory (zakazane aj keby mali povolenu priponu)
+          SENSITIVE_REGEX='(^|/)\.env(\.|$)|\.(bak|key|pem)$|heslo|password|secret'
 
-          if [ "${{ github.event_name }}" = "pull_request" ]; then
-            FILES=$(git diff --name-only --diff-filter=AM "origin/${{ github.base_ref }}...HEAD")
+          ZERO="0000000000000000000000000000000000000000"
+          if [ "$EVENT_NAME" = "pull_request" ]; then
+            FILES=$(git diff --name-only --diff-filter=AMR "origin/${BASE_REF}...HEAD")
+          elif [ -n "${BEFORE_SHA:-}" ] && [ "$BEFORE_SHA" != "$ZERO" ] && git cat-file -e "$BEFORE_SHA^{commit}" 2>/dev/null; then
+            FILES=$(git diff --name-only --diff-filter=AMR "$BEFORE_SHA..$AFTER_SHA")
           else
-            if git rev-parse --verify HEAD~1 >/dev/null 2>&1; then
-              FILES=$(git diff --name-only --diff-filter=AM HEAD~1..HEAD)
-            else
-              FILES=$(git ls-files)
-            fi
+            FILES=$(git ls-files)
           fi
 
           BAD_FILES=""
-          for f in $FILES; do
-            if ! echo "$f" | grep -qiE "$ALLOWED_REGEX"; then
-              BAD_FILES="$BAD_FILES\n - $f"
+          while IFS= read -r f; do
+            [ -z "$f" ] && continue
+            if echo "$f" | grep -qiE "$SENSITIVE_REGEX"; then
+              BAD_FILES="$BAD_FILES\n - $f (citlivy subor)"
+            elif echo "$f" | grep -qE "$ALLOWED_NAMES_REGEX"; then
+              :
+            elif ! echo "$f" | grep -qiE "$ALLOWED_REGEX"; then
+              BAD_FILES="$BAD_FILES\n - $f (nepovolena pripona)"
             fi
-          done
+          done <<< "$FILES"
 
           if [ -n "$BAD_FILES" ]; then
-            echo -e "Nepovolene pripony suborov:$BAD_FILES"
+            echo -e "Zakazane subory:$BAD_FILES"
             exit 1
           fi
+          echo "OK: vsetky zmenene subory su povolene."

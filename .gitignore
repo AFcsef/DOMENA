@@ -1,0 +1,26 @@
+# Citlive subory
+.env
+.env.*
+*.bak
+*.key
+*.pem
+*heslo*
+*password*
+*secret*
+
+# Obrazky
+*.jpg
+*.jpeg
+*.jfif
+*.png
+*.gif
+*.webp
+*.bmp
+
+# Velke subory a archivy
+*.pdf
+*.zip
+*.rar
+*.7z
+*.mp4
+*.exe

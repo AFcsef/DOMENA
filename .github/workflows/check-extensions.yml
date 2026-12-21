@@ -1,0 +1,44 @@
+name: Check file extensions
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  check-extensions:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Validate file extensions
+        shell: bash
+        run: |
+          set -euo pipefail
+          ALLOWED_REGEX='\.(md|txt|yml|yaml|json|html|css|js)$'
+
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            FILES=$(git diff --name-only --diff-filter=AM "origin/${{ github.base_ref }}...HEAD")
+          else
+            if git rev-parse --verify HEAD~1 >/dev/null 2>&1; then
+              FILES=$(git diff --name-only --diff-filter=AM HEAD~1..HEAD)
+            else
+              FILES=$(git ls-files)
+            fi
+          fi
+
+          BAD_FILES=""
+          for f in $FILES; do
+            if ! echo "$f" | grep -qiE "$ALLOWED_REGEX"; then
+              BAD_FILES="$BAD_FILES\n - $f"
+            fi
+          done
+
+          if [ -n "$BAD_FILES" ]; then
+            echo -e "Nepovolene pripony suborov:$BAD_FILES"
+            exit 1
+          fi

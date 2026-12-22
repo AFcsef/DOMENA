@@ -1,17 +1,18 @@
 <?php
 declare(strict_types=1);
 use Hsh\Jadro\Sablona as S;
+use Hsh\Jadro\Texty as T;
 /** @var array<string,mixed> $d */
 ?>
-<h1>Zapnutie dvojfaktorového overenia</h1>
-<p>Dvojfaktorové overenie chráni účet aj vtedy, keď niekto zistí vaše heslo. Potrebujete overovaciu aplikáciu v telefóne (napríklad Google Authenticator, Microsoft Authenticator, Aegis alebo FreeOTP).</p>
+<h1><?= T::t('nastavenie_2fa.nadpis') ?></h1>
+<p><?= T::t('nastavenie_2fa.uvod') ?></p>
 <ol>
-  <li>V aplikácii pridajte nový účet a zvoľte ručné zadanie kľúča (QR kód pribudne neskôr).</li>
-  <li>Zadajte tento kľúč (typ: časový, 6 číslic, 30 sekúnd):
+  <li><?= T::t('nastavenie_2fa.krok1') ?></li>
+  <li><?= T::t('nastavenie_2fa.krok2') ?>
     <p class="kluc"><code><?= S::e($d['tajomstvo']['formatovane']) ?></code></p>
-    <p class="drobne">Kľúč nikomu nehovorte a nikam ho neposielajte. Ak aplikácia chce adresu, použite: <code><?= S::e($d['tajomstvo']['uri']) ?></code></p>
+    <p class="drobne"><?= T::t('nastavenie_2fa.kluc_upozornenie') ?> <code><?= S::e($d['tajomstvo']['uri']) ?></code></p>
   </li>
-  <li>Prepíšte sem šesťmiestny kód, ktorý aplikácia ukazuje. Dvojfaktor sa zapne až po správnom kóde.</li>
+  <li><?= T::t('nastavenie_2fa.krok3') ?></li>
 </ol>
 <?php if (!empty($d['chyba'])): ?>
 <p class="chyba" role="alert"><?= S::e($d['chyba']) ?></p>
@@ -19,8 +20,8 @@ use Hsh\Jadro\Sablona as S;
 <form method="post" action="/HRAME_STOLOVE_HRY/nastavenie_2fa.php" autocomplete="off">
   <?= $d['csrf_pole'] ?>
   <p>
-    <label for="kod">Kód z aplikácie</label>
+    <label for="kod"><?= T::t('nastavenie_2fa.pole_kod') ?></label>
     <input id="kod" name="kod" type="text" inputmode="numeric" pattern="[0-9 ]{6,7}" maxlength="7" required autocomplete="one-time-code">
   </p>
-  <p><button type="submit">Zapnúť dvojfaktorové overenie</button></p>
+  <p><button type="submit"><?= T::t('nastavenie_2fa.tlacidlo') ?></button></p>
 </form>

@@ -1,4 +1,4 @@
-<!-- Aktualizované: 22. 12. 2026, 17:25 · PC: AFCSEF-PC -->
+<!-- Aktualizované: 22. 12. 2026, 18:20 · PC: AFCSEF-PC -->
 # HRAME_STOLOVE_HRY – pravidlá pre programovanie
 
 Záväzné pravidlá, ktoré určil Martin (zdroje: jeho pokyny v projektovom vlákne, KODEX D:\.env\KODEX.md a schválený plán). Pri konflikte pravidla s funkciou platí bezpečnosť a Martinovi sa to oznámi. Čo tu nie je, sa nedomýšľa, ale sa ho spýtame.
@@ -22,6 +22,7 @@ Záväzné pravidlá, ktoré určil Martin (zdroje: jeho pokyny v projektovom vl
 ## 3. Texty a bubliny v tabuľke
 - Všetky texty webu (stránky, tlačidlá, hlášky, e-maily, bubliny) sú v tabuľke `texty`, nie v kóde; názvy modulov a práv ostávajú v `komponenty` a `prava`.
 - PHP číta texty cez triedu `Texty` (`Texty::text()` obyčajný, `Texty::t()` escapovaný); nový text vždy cez kľúč `modul.stranka.prvok`, nový kľúč vzniká migráciou.
+- **Zjednotenie textov (Martin 22. 12. 2026):** texty a frázy s rovnakým účelom sa zjednotia do jedného kľúča a jedného znenia; rovnaké znenie sa nevedie pod dvoma kľúčmi. Pred pridaním textu sa hľadá, či už taký účel existuje. Test kontroluje, že v tabuľke nie sú dva rôzne kľúče s rovnakým textom. **Platí aj do budúcna** (aj pre nové moduly a e-maily) a vedie k šetreniu miesta: nič sa neukladá dvakrát, ak to nie je nevyhnutné.
 - Hlášky o chybe prihlásenia ostávajú jedna, ktorá neprezradí dôvod.
 - Bubliny sa otvárajú ťuknutím alebo klávesom; dôležitá informácia nesmie byť len v bubline.
 - E-mailové texty a vzhľad správ sa upravujú len s čerstvým 2FA; texty sú obyčajný text bez HTML, zástupné symboly len z povolených (povinné sa nesmú odstrániť).
@@ -36,7 +37,7 @@ Záväzné pravidlá, ktoré určil Martin (zdroje: jeho pokyny v projektovom vl
 - Databáza sa zálohuje do `SQL_DB` (`Z:\Zálohy\DOMENA\SQL_DB\`) vždy pred zmenou DB.
 
 ## 6. Dokumentácia
-- Všetky .md sa ukladajú do `D:\CLAUDE\DOMENA\HRAME_STOLOVE_HRY\MD\` a kópia do `D:\CLAUDE\MD\`; v hlavičke je dátum, čas a PC (`<!-- Aktualizované: dátum, čas · PC: AFCSEF-PC -->`).
+- Všetky .md sa ukladajú do `D:\CLAUDE\DOMENA\HRAME_STOLOVE_HRY\MD\` a kópia do `D:\CLAUDE\MD\`; v hlavičke je dátum, čas a PC (`<!-- Aktualizované: 22. 12. 2026, 18:20 · PC: AFCSEF-PC -->`).
 - Prehľad objektov a závislostí (`HRAME_STOLOVE_HRY_objekty_zavislosti.md`) sa aktualizuje po každej zmene objektu (tabuľka, procedúra, trigger, funkcia, udalosť, PHP súbor či trieda, SQL skript).
 - Výstupy pre Martina idú do `D:\CLAUDE\DOWNLOAD\`.
 

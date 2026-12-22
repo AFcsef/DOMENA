@@ -67,3 +67,4 @@ SQL\testy\test_procedury_2026-12-22.php
 .gitignore
 PHP\.gitignore
 MD\HRAME_STOLOVE_HRY_pravidla_programovania.md
+SQL\015a_zjednotenie_textov.sql

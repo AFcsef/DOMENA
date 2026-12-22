@@ -12,7 +12,7 @@ $id = Relacia::vyzadujPrihlasenie();
 $prava = Prava::moje($id);
 $profil = \Hsh\Jadro\Db::vola('sp_pouzivatelia_vyber_podla_id', [$id, $id])[0] ?? [];
 Sablona::vykresli('uvod', [
-    'nadpis' => Texty::text('uvod.titulok'),
+    'nadpis' => Texty::text('jadro.menu.uvod'),
     'prava' => $prava,
     'dvojfaktor_zapnuty' => (int)($profil['dvojfaktor_zapnuty'] ?? 0) === 1,
     'predchadzajuce_prihlasenie' => \is_string($_SESSION['predchadzajuce_prihlasenie'] ?? null) ? $_SESSION['predchadzajuce_prihlasenie'] : null,

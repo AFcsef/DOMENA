@@ -1,6 +1,7 @@
 <?php
 declare(strict_types=1);
 use Hsh\Jadro\Sablona as S;
+use Hsh\Jadro\Texty as T;
 /** @var array<string,mixed> $d */
 $riadky = $d['riadky'];
 $celkom = $d['celkom'];
@@ -9,47 +10,47 @@ $naStranu = $d['na_stranu'];
 $poslednaStrana = \max(1, (int)\ceil($celkom / $naStranu));
 $dopyt = static fn(int $s): string => \http_build_query(['hladaj' => $d['hladaj'], 'aktivny' => $d['aktivny_text'], 'strana' => $s]);
 ?>
-<h1>Používatelia</h1>
+<h1><?= T::t('jadro.menu.pouzivatelia') ?></h1>
 <form method="get" action="/HRAME_STOLOVE_HRY/pouzivatelia/zoznam.php" class="filter">
   <p>
-    <label for="hladaj">Hľadať (meno, email)</label>
+    <label for="hladaj"><?= T::t('zoznam.hladat') ?></label>
     <input id="hladaj" name="hladaj" type="search" maxlength="100" value="<?= S::e($d['hladaj']) ?>">
   </p>
   <p>
-    <label for="aktivny">Stav</label>
+    <label for="aktivny"><?= T::t('zoznam.stav') ?></label>
     <select id="aktivny" name="aktivny">
-      <option value=""<?= $d['aktivny_text'] === '' ? ' selected' : '' ?>>Všetci</option>
-      <option value="1"<?= $d['aktivny_text'] === '1' ? ' selected' : '' ?>>Aktívni</option>
-      <option value="0"<?= $d['aktivny_text'] === '0' ? ' selected' : '' ?>>Neaktívni</option>
+      <option value=""<?= $d['aktivny_text'] === '' ? ' selected' : '' ?>><?= T::t('zoznam.stav_vsetci') ?></option>
+      <option value="1"<?= $d['aktivny_text'] === '1' ? ' selected' : '' ?>><?= T::t('zoznam.stav_aktivni') ?></option>
+      <option value="0"<?= $d['aktivny_text'] === '0' ? ' selected' : '' ?>><?= T::t('zoznam.stav_neaktivni') ?></option>
     </select>
   </p>
-  <p><button type="submit">Filtrovať</button></p>
+  <p><button type="submit"><?= T::t('zoznam.filtrovat') ?></button></p>
 </form>
-<p>Nájdených: <?= S::e($celkom) ?></p>
+<p><?= T::t('zoznam.najdenych', ['pocet' => $celkom]) ?></p>
 <?php if ($riadky === []): ?>
-<p>Žiadni používatelia.</p>
+<p><?= T::t('zoznam.ziadni') ?></p>
 <?php else: ?>
 <div class="tabulka">
 <table>
-  <caption class="skryte">Zoznam používateľov</caption>
-  <thead><tr><th scope="col">Meno</th><th scope="col">Email</th><th scope="col">Zobrazené meno</th><th scope="col">Aktívny</th><th scope="col">2FA</th><th scope="col">Posledné prihlásenie</th></tr></thead>
+  <caption class="skryte"><?= T::t('zoznam.popis_tabulky') ?></caption>
+  <thead><tr><th scope="col"><?= T::t('zoznam.stlpec_meno') ?></th><th scope="col"><?= T::t('zoznam.stlpec_email') ?></th><th scope="col"><?= T::t('zoznam.stlpec_zobrazene') ?></th><th scope="col"><?= T::t('zoznam.stlpec_aktivny') ?></th><th scope="col"><?= T::t('zoznam.stlpec_2fa') ?></th><th scope="col"><?= T::t('zoznam.stlpec_posledne') ?></th></tr></thead>
   <tbody>
 <?php foreach ($riadky as $r): ?>
     <tr>
       <td><?= S::e($r['prihlasovacie_meno']) ?></td>
       <td><?= S::e($r['email']) ?></td>
       <td><?= S::e($r['zobrazene_meno']) ?></td>
-      <td><?= (int)$r['aktivny'] === 1 ? 'áno' : 'nie' ?></td>
-      <td><?= (int)$r['dvojfaktor_zapnuty'] === 1 ? 'áno' : 'nie' ?></td>
+      <td><?= T::t((int)$r['aktivny'] === 1 ? 'jadro.hodnota.ano' : 'jadro.hodnota.nie') ?></td>
+      <td><?= T::t((int)$r['dvojfaktor_zapnuty'] === 1 ? 'jadro.hodnota.ano' : 'jadro.hodnota.nie') ?></td>
       <td><?= S::e($r['posledne_prihlasenie']) ?></td>
     </tr>
 <?php endforeach; ?>
   </tbody>
 </table>
 </div>
-<nav aria-label="Stránkovanie" class="strankovanie">
-<?php if ($strana > 1): ?><a href="?<?= S::e($dopyt($strana - 1)) ?>">Predchádzajúca</a><?php endif; ?>
-  <span>Strana <?= S::e($strana) ?> z <?= S::e($poslednaStrana) ?></span>
-<?php if ($strana < $poslednaStrana): ?><a href="?<?= S::e($dopyt($strana + 1)) ?>">Ďalšia</a><?php endif; ?>
+<nav aria-label="<?= T::t('zoznam.strankovanie') ?>" class="strankovanie">
+<?php if ($strana > 1): ?><a href="?<?= S::e($dopyt($strana - 1)) ?>"><?= T::t('zoznam.predchadzajuca') ?></a><?php endif; ?>
+  <span><?= T::t('zoznam.strana', ['strana' => $strana, 'spolu' => $poslednaStrana]) ?></span>
+<?php if ($strana < $poslednaStrana): ?><a href="?<?= S::e($dopyt($strana + 1)) ?>"><?= T::t('zoznam.dalsia') ?></a><?php endif; ?>
 </nav>
 <?php endif; ?>

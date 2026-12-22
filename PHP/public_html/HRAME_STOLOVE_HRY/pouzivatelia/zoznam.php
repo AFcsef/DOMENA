@@ -7,6 +7,7 @@ use Hsh\Jadro\Db;
 use Hsh\Jadro\DbChyba;
 use Hsh\Jadro\Relacia;
 use Hsh\Jadro\Sablona;
+use Hsh\Jadro\Texty;
 use Hsh\Pouzivatelia\Prava;
 
 $id = Relacia::vyzadujPrihlasenie();
@@ -19,11 +20,11 @@ $naStranu = 20;
 try {
     $riadky = Db::vola('sp_pouzivatelia_zoznam', [$id, $hladaj, $aktivnyText === '' ? null : (int)$aktivnyText, $strana, $naStranu]);
 } catch (DbChyba) {
-    Sablona::vykresli('chyba', ['nadpis' => 'Nemáte oprávnenie', 'sprava' => 'K tejto stránke nemáte prístup.'], 403);
+    Sablona::vykresli('chyba', ['nadpis' => Texty::text('jadro.chyba.bez_opravnenia_nadpis'), 'sprava' => Texty::text('jadro.chyba.bez_opravnenia_sprava')], 403);
     exit;
 }
 Sablona::vykresli('zoznam', [
-    'nadpis' => 'Používatelia',
+    'nadpis' => Texty::text('jadro.menu.pouzivatelia'),
     'riadky' => $riadky,
     'celkom' => $riadky === [] ? 0 : (int)$riadky[0]['celkom'],
     'strana' => $strana,

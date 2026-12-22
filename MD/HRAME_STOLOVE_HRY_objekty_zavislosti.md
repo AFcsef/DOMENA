@@ -180,3 +180,5 @@ Koreň: `PHP\` → na serveri `/public_html/HRAME_STOLOVE_HRY/` (verejné), `/da
 | PHP `Hsh\Jadro\Texty` (`src/jadro/Texty.php`) | – | čítanie textov z DB po skupinách, escapovanie, zálohy pre kritické texty | `Db` (`sp_texty_nacitaj`) |
 | Prepísané na texty z tabuľky: šablóny `prihlasenie`, `dvojfaktor`, `uvod`, `zaklad`; stránky `prihlasenie.php`, `dvojfaktor.php`, `index.php` | – | 28 kľúčov | `Texty` |
 | Testy | – | `SQL\testy\test_014_texty.php`, `test_015_texty_obsah.php`, `PHP\testy\test_texty.php` | – |
+
+- SQL 015a (22. 12. 2026): zjednotenie textov, tabuľka 	exty má 92 riadkov; kľúče uvod.titulok, zoznam.titulok, uvod.odkaz_2fa, email.novy_odkaz.predmet zrušené, email.registracia.predmet → email.overenie_emailu.predmet.

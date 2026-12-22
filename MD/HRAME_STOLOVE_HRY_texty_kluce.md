@@ -51,15 +51,12 @@ Stav: NÁVRH, nič nespustené. Stĺpce: kľúč · typ · text (predvolená hod
 | `zalozne_kody.dolezite` | text | Uložte si tieto záložné kódy na bezpečné miesto. |  |
 | `zalozne_kody.popis` | text | Každý sa dá použiť raz, keď nemáte telefón. Zobrazia sa len teraz a potom ich už nikto nevie zistiť (v databáze je len ich odtlačok). |  |
 | `zalozne_kody.pokracovat` | text | Pokračovať na úvod |  |
-| `uvod.titulok` | text | Úvod |  |
 | `uvod.nadpis` | text | Vitajte |  |
 | `uvod.text` | text | Ste prihlásený. Toto je úvodná stránka internej vývojovej verzie. |  |
 | `uvod.naposledy` | text | Naposledy ste sa prihlásili: {cas} (čas servera). Ak to nebolo vaše prihlásenie, ihneď zmeňte heslo a upovedomte správcu. | cas |
 | `uvod.prve_prihlasenie` | text | Toto je vaše prvé prihlásenie. |  |
 | `uvod.upozornenie_2fa` | text | Váš účet zatiaľ nemá zapnuté dvojfaktorové overenie. |  |
-| `uvod.odkaz_2fa` | text | Zapnúť dvojfaktorové overenie |  |
 | `uvod.prava_nadpis` | text | Vaše oprávnenia |  |
-| `zoznam.titulok` | text | Používatelia |  |
 | `zoznam.hladat` | text | Hľadať (meno, email) |  |
 | `zoznam.stav` | text | Stav |  |
 | `zoznam.stav_vsetci` | text | Všetci |  |
@@ -95,9 +92,8 @@ Stav: NÁVRH, nič nespustené. Stĺpce: kľúč · typ · text (predvolená hod
 | `heslo.chyba_nove_ine` | chyba | Nové heslo musí byť iné ako súčasné. |  |
 | `heslo.chyba_zmena_zlyhala` | chyba | Zmenu sa nepodarilo vykonať. |  |
 | `overenie.chyba_odkaz` | chyba | Odkaz je neplatný alebo už vypršal. |  |
-| `email.registracia.predmet` | email_predmet | Overte svoj e-mail |  |
+| `email.overenie_emailu.predmet` | email_predmet | Overte svoj e-mail |  |
 | `email.registracia.telo` | email_telo | Dobrý deň, ⏎  ⏎ vaša registrácia bola prijatá. Svoj e-mail overíte na tomto odkaze (platí 24 hodín): ⏎ {odkaz} ⏎  ⏎ Ak ste sa neregistrovali, tento e-mail ignorujte. | odkaz |
-| `email.novy_odkaz.predmet` | email_predmet | Overte svoj e-mail |  |
 | `email.novy_odkaz.telo` | email_telo | Dobrý deň, ⏎  ⏎ nový odkaz na overenie e-mailu (platí 24 hodín): ⏎ {odkaz} ⏎  ⏎ Ak ste o odkaz nežiadali, e-mail ignorujte. | odkaz |
 | `email.reset_hesla.predmet` | email_predmet | Obnovenie hesla |  |
 | `email.reset_hesla.telo` | email_telo | Dobrý deň, ⏎  ⏎ heslo obnovíte na tomto odkaze (platí 30 minút, použiť ho možno raz): ⏎ {odkaz} ⏎  ⏎ Ak ste o obnovenie nežiadali, e-mail ignorujte, vaše heslo sa nezmenilo. | odkaz |

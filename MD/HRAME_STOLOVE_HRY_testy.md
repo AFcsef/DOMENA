@@ -168,3 +168,8 @@
 - **Trvalý testovací účet `t_test_2fa` (id 190, e-mail t_test_2fa@test.invalid, rola bez práv, 2FA zapnuté)** vytvorený na Martinov pokyn („nemaž ho, používaj na testy, na konci projektu zmaž"). **NA KONCI PROJEKTU ZMAZAŤ** (pred tým záloha DB). Heslo a 2FA tajomstvo sú len v scratchpade, nie v súboroch projektu.
 - Záloha DB pred vytvorením: SQL_DB (`zaloha_..._pred_trvalym_testovacim_uctom.sql`).
 - 15/15 OK: texty prihlásenia z tabuľky, prihlásenie heslom, úvod (prvé prihlásenie, upozornenie 2FA, menu, päta, titulok), zapnutie 2FA (kľúč, 10 záložných kódov), odhlásenie, prihlásenie + stránka kódu s textami z tabuľky, zlý kód → chyba z tabuľky, správny kód → úvod (čas posledného prihlásenia, bez upozornenia), záložný kód funguje, ten istý druhýkrát odmietnutý, chýbajúci CSRF → HTTP 400 s textom z tabuľky. Server zastavený.
+
+## 22. 12. 2026, ~18:30 (AFCSEF-PC) – SQL 015a zjednotenie textov (Martin „Spust")
+- Záloha DB pred spustením (SQL_DB). Zmazané 4 duplicitné riadky (`uvod.titulok`, `zoznam.titulok`, `uvod.odkaz_2fa`, `email.novy_odkaz.predmet`), `email.registracia.predmet` premenovaný na `email.overenie_emailu.predmet`. Textov **92** (v predošlej správe som omylom uviedol 93, správne je 96 − 4 = 92). Znenie sa nezmenilo.
+- PHP použité kľúče: úvod → `jadro.menu.uvod`, zoznam → `jadro.menu.pouzivatelia`, odkaz 2FA → `nastavenie_2fa.tlacidlo`.
+- `test_texty.php` 28/28 (nová kontrola: žiadne dva kľúče s rovnakým textom), `test_015_texty_obsah.php` 22/22 po úprave očakávaní (92 textov, 5 e-mailových), `test_014_texty` 68/68, `test_prihlasenie_db` 49/49.

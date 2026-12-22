@@ -55,21 +55,27 @@ foreach ($it as $f) {
     $cesta = str_replace('\\', '/', $f->getPathname());
     if ($f->getExtension() !== 'php' || str_contains($cesta, '/testy/') || str_contains($cesta, '/conf/')) continue;
     preg_match_all('/(?:\bT::t|\bTexty::t|\bTexty::text)\(\s*\'([a-z0-9_.]+)\'/', (string)file_get_contents($cesta), $m);
+    preg_match_all('/\'((?:jadro|prihlasenie|dvojfaktor|nastavenie_2fa|zalozne_kody|uvod|zoznam)\.[a-z0-9_.]+)\'/', (string)file_get_contents($cesta), $m2);
+    $m[1] = array_merge($m[1], $m2[1]);
     foreach ($m[1] as $k) $pouzite[$k][] = basename($cesta);
 }
-t('kod pouziva presne 28 kluckov (prihlasenie, 2FA kod, uvod, zaklad)', count($pouzite) === 28);
+t('kod pouziva aspon 60 kluckov (prihlasenie, 2FA, uvod, zaklad, zoznam)', count($pouzite) >= 60);
 $chybaju = array_diff(array_keys($pouzite), $kluceDb);
 t('vsetky kluce pouzite v kode existuju v tabulke texty' . ($chybaju ? ' (chybaju: ' . implode(', ', $chybaju) . ')' : ''), $chybaju === []);
 
+// --- zjednotenie: ziadne dva kluce s rovnakym textom
+$dup = $pdo->query('SELECT COUNT(*) FROM (SELECT text FROM texty GROUP BY text HAVING COUNT(*) > 1) x')->fetchColumn();
+t('v tabulke nie su dva kluce s rovnakym textom (pravidlo zjednotenia)', (int)$dup === 0);
+
 // --- v prepisanych sablonach nezostal pevny text mimo PHP
-foreach (['prihlasenie', 'dvojfaktor', 'uvod', 'zaklad'] as $s) {
+foreach (['prihlasenie', 'dvojfaktor', 'uvod', 'zaklad', 'nastavenie_2fa', 'zalozne_kody', 'zoznam'] as $s) {
     $kod = (string)file_get_contents(HSH_DATA . "/sablony/$s.php");
     $bez = preg_replace('/<\?.*?\?>/s', '', $kod);           // bez PHP blokov
     $bez = preg_replace('/<[^>]*>/s', '', (string)$bez);      // bez znaciek a atributov
     $bez = trim(preg_replace('/\s+/', ' ', (string)$bez));
     t("sablona $s: bez pevneho textu (zostalo: '" . substr($bez, 0, 60) . "')", $bez === '' || !preg_match('/\pL{2,}/u', $bez));
 }
-foreach (['prihlasenie', 'dvojfaktor', 'index'] as $s) {
+foreach (['prihlasenie', 'dvojfaktor', 'index', 'nastavenie_2fa', 'pouzivatelia/zoznam'] as $s) {
     $kod = (string)file_get_contents(dirname(__DIR__) . "/public_html/HRAME_STOLOVE_HRY/$s.php");
     t("stranka $s.php: bez slovenskeho textu v retazcoch", !preg_match("/'[^'\n]*[áäčďéíĺľňóôŕšťúýž][^'\n]*'/u", $kod));
 }

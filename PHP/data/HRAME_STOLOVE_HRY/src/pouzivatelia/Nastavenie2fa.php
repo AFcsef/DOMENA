@@ -41,16 +41,16 @@ final class Nastavenie2fa
         $n = $_SESSION['nastavenie_2fa'] ?? null;
         if (!\is_array($n) || (int)($n['do'] ?? 0) < \time() || !\is_string($n['tajomstvo'] ?? null)) {
             unset($_SESSION['nastavenie_2fa']);
-            return ['chyba' => 'Nastavenie vypršalo. Začnite znova.', 'kody' => []];
+            return ['chyba' => 'nastavenie_2fa.chyba_vyprsalo', 'kody' => []];
         }
         if ((int)($n['pokusy'] ?? 0) >= self::MAX_POKUSOV) {
             unset($_SESSION['nastavenie_2fa']);
-            return ['chyba' => 'Príliš veľa nesprávnych kódov. Začnite znova (vygeneruje sa nové tajomstvo).', 'kody' => []];
+            return ['chyba' => 'nastavenie_2fa.chyba_limit', 'kody' => []];
         }
         $krok = Dvojfaktor::najdiKrok((string)$n['tajomstvo'], \trim($kod));
         if ($krok === null) {
             $_SESSION['nastavenie_2fa']['pokusy'] = (int)($n['pokusy'] ?? 0) + 1;
-            return ['chyba' => 'Kód nie je správny. Skontrolujte čas v telefóne a skúste nový kód.', 'kody' => []];
+            return ['chyba' => 'nastavenie_2fa.chyba_kod', 'kody' => []];
         }
         $kody = Dvojfaktor::zalozneKody(10);
         $hashe = [];
@@ -62,12 +62,12 @@ final class Nastavenie2fa
         } catch (DbChyba $e) {
             if ($e->kod() === 'DVOJFAKTOR_UZ_ZAPNUTY') {
                 unset($_SESSION['nastavenie_2fa']);
-                return ['chyba' => 'Dvojfaktorové overenie je už zapnuté.', 'kody' => []];
+                return ['chyba' => 'nastavenie_2fa.chyba_uz_zapnute', 'kody' => []];
             }
             if ($e->kod() === 'OVERENIE_2FA') {
-                return ['chyba' => 'Kód už nie je platný. Zadajte nový kód z aplikácie.', 'kody' => []];
+                return ['chyba' => 'nastavenie_2fa.chyba_kod_neplatny', 'kody' => []];
             }
-            return ['chyba' => 'Zapnutie sa nepodarilo. Skúste to znova.', 'kody' => []];
+            return ['chyba' => 'nastavenie_2fa.chyba_zlyhalo', 'kody' => []];
         }
         unset($_SESSION['nastavenie_2fa']);
         return ['chyba' => null, 'kody' => $kody];

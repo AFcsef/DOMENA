@@ -180,7 +180,7 @@ try {
 }
 $zostalo = (int)$val("SELECT COUNT(*) FROM pouzivatelia WHERE prihlasovacie_meno LIKE 't\\_prihl\\_%'");
 t('po ROLLBACK nezostali testovacie ucty', $zostalo === 0);
-t('po ROLLBACK je v DB prave 1 pouzivatel (sprava)', (int)$val('SELECT COUNT(*) FROM pouzivatelia') === 1);
+t('po ROLLBACK je v DB spravca a trvaly testovaci ucet t_test_2fa (2 pouzivatelia)', (int)$val('SELECT COUNT(*) FROM pouzivatelia') === 2 && (int)$val("SELECT COUNT(*) FROM pouzivatelia WHERE prihlasovacie_meno='t_test_2fa'") === 1);
 ob_end_clean();
 echo "OK: $ok, CHYB: $zle\n";
 exit($zle === 0 ? 0 : 1);

@@ -7,6 +7,7 @@ use Hsh\Jadro\Csrf;
 use Hsh\Jadro\Db;
 use Hsh\Jadro\Relacia;
 use Hsh\Jadro\Sablona;
+use Hsh\Jadro\Texty;
 use Hsh\Pouzivatelia\Nastavenie2fa;
 
 $id = Relacia::vyzadujPrihlasenie();
@@ -15,7 +16,7 @@ if (!\is_array($profil)) {
     Sablona::presmeruj('/HRAME_STOLOVE_HRY/prihlasenie.php');
 }
 if ((int)$profil['dvojfaktor_zapnuty'] === 1) {
-    Sablona::vykresli('chyba', ['nadpis' => 'Dvojfaktorové overenie', 'sprava' => 'Dvojfaktorové overenie je už zapnuté.']);
+    Sablona::vykresli('chyba', ['nadpis' => Texty::text('nastavenie_2fa.nadpis_uz_zapnute'), 'sprava' => Texty::text('nastavenie_2fa.chyba_uz_zapnute')]);
     exit;
 }
 
@@ -23,17 +24,17 @@ $chyba = null;
 $stav = 200;
 if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
     if (!Csrf::over()) {
-        $chyba = 'Požiadavku sa nepodarilo overiť. Skúste to znova.';
+        $chyba = Texty::text('jadro.chyba.csrf');
         $stav = 400;
     } else {
         $kod = \is_string($_POST['kod'] ?? null) ? $_POST['kod'] : '';
         $v = Nastavenie2fa::potvrd($id, $kod);
         if ($v['chyba'] === null) {
-            Sablona::vykresli('zalozne_kody', ['nadpis' => 'Záložné kódy', 'kody' => $v['kody']]);
+            Sablona::vykresli('zalozne_kody', ['nadpis' => Texty::text('zalozne_kody.titulok'), 'kody' => $v['kody']]);
             exit;
         }
-        $chyba = $v['chyba'];
+        $chyba = Texty::text($v['chyba']);
     }
 }
 $n = Nastavenie2fa::zacni((string)$profil['prihlasovacie_meno']);
-Sablona::vykresli('nastavenie_2fa', ['nadpis' => 'Zapnutie dvojfaktorového overenia', 'chyba' => $chyba, 'tajomstvo' => $n], $stav);
+Sablona::vykresli('nastavenie_2fa', ['nadpis' => Texty::text('nastavenie_2fa.nadpis'), 'chyba' => $chyba, 'tajomstvo' => $n], $stav);

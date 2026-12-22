@@ -138,3 +138,26 @@ Stav: NÁVRH, nič nespustené. Stĺpce: kľúč · typ · text (predvolená hod
 | `role.ulozene` | hlaska | Zmeny boli uložené. |  |
 | `role.ziadne` | text | Žiadne roly. |  |
 | `role.zmazana` | hlaska | Rola bola zmazaná. |  |
+| `detail.chyba_posledny_spravca` | chyba | Nemožno odobrať rolu poslednému správcovi. |  |
+| `detail.chyba_pouzivatel` | chyba | Používateľ neexistuje. |  |
+| `detail.chyba_priradenie` | chyba | Používateľ túto rolu nemá alebo už má vybranú novú rolu. |  |
+| `detail.chyba_rola_neaktivna` | chyba | Vybraná rola je neaktívna. |  |
+| `detail.chyba_vlastna` | chyba | Vlastnú rolu si zmeniť nemôžete. |  |
+| `detail.oznamenie_odoslane` | hlaska | Rola bola zmenená a oznámenie bolo odoslané. |  |
+| `detail.oznamenie_zlyhalo` | chyba | Rola bola zmenená, ale oznámenie sa nepodarilo odoslať. |  |
+| `detail.oznamit_ano` | text | Áno, poslať e-mail |  |
+| `detail.oznamit_nie` | text | Nie, neposielať |  |
+| `detail.oznamit_otazka` | text | Poslať používateľovi oznámenie o zmene e-mailom? |  |
+| `detail.rola_nova` | text | Nová rola |  |
+| `detail.rola_zmenena` | hlaska | Rola bola zmenená. |  |
+| `detail.roly_nadpis` | text | Roly používateľa |  |
+| `detail.vymenit` | text | Zmeniť rolu |  |
+| `email.zmena_roly.predmet` | email_predmet | Zmena vašej roly |  |
+| `email.zmena_roly.telo` | email_telo | Dobrý deň {meno},
+
+vaša rola sa zmenila. Nová rola: {rola}.
+
+Vaše platné oprávnenia:
+{opravnenia}
+
+Ak so zmenou nesúhlasíte, obráťte sa na správcu. | meno,rola,opravnenia |

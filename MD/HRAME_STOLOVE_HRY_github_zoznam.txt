@@ -73,3 +73,7 @@ SQL\016_role_matica.sql
 SQL\testy\test_016_roly.php
 SQL\017_navrh_texty_roly.sql
 SQL\017_texty_roly.sql
+SQL\017b_navrh_zmena_roly.sql
+SQL\017b_zmena_roly.sql
+SQL\017c_navrh_oprava_texty_detail.sql
+SQL\testy\test_017b_zmena_roly.php

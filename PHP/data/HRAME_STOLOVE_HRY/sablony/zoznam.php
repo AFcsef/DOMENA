@@ -37,7 +37,7 @@ $dopyt = static fn(int $s): string => \http_build_query(['hladaj' => $d['hladaj'
   <tbody>
 <?php foreach ($riadky as $r): ?>
     <tr>
-      <td><?= S::e($r['prihlasovacie_meno']) ?></td>
+      <td><a href="/HRAME_STOLOVE_HRY/pouzivatelia/detail.php?id=<?= (int)$r['id'] ?>"><?= S::e($r['prihlasovacie_meno']) ?></a></td>
       <td><?= S::e($r['email']) ?></td>
       <td><?= S::e($r['zobrazene_meno']) ?></td>
       <td><?= T::t((int)$r['aktivny'] === 1 ? 'jadro.hodnota.ano' : 'jadro.hodnota.nie') ?></td>

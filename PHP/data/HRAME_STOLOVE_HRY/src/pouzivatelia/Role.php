@@ -19,6 +19,12 @@ final class Role
         'DVOJFAKTOR_POTREBNY' => 'role.chyba_2fa_potrebne',
         'OVERENIE_2FA' => 'nastavenie_2fa.chyba_kod',
         'SEBA_ZAMKNUTIE' => 'role.chyba_seba_zamknutie',
+        'VLASTNA_ZMENA' => 'detail.chyba_vlastna',
+        'POSLEDNY_SPRAVCA' => 'detail.chyba_posledny_spravca',
+        'PRIRADENIE_NEEXISTUJE' => 'detail.chyba_priradenie',
+        'UZ_PRIRADENA' => 'detail.chyba_priradenie',
+        'ROLA_NEAKTIVNA' => 'detail.chyba_rola_neaktivna',
+        'POUZIVATEL_NEEXISTUJE' => 'detail.chyba_pouzivatel',
     ];
 
     /** Kľúč textu chyby pre kód z procedúry; neznámy kód = všeobecná chyba servera. */

@@ -187,3 +187,9 @@
 
 ## 22. 12. 2026, ~20:45 (AFCSEF-PC) – matica práv na mobile po moduloch (Martin „Ano")
 - Šablóna `matica.php` má pri bunkách `data-akcia` a triedu `prazdne`; CSS do 40 rem zobrazí každý modul ako kartu s nadpismi akcií, prázdne bunky skryté. Skúška: vykreslená stránka matice (testovací účet, dočasne pridané a po teste odobraté práva) – štruktúra OK, snímka `D:\CLAUDE\DOWNLOAD\HSH_roly_matica_admin_mobil.png`. `test_texty` 28/28. Poznámka: Edge headless má minimálnu šírku okna väčšiu ako 390 px, snímka je orientačná.
+
+## 22. 12. 2026, ~21:30 (AFCSEF-PC) – SQL 017b zmena roly používateľovi (Martin „spusti")
+- Záloha DB pred spustením (SQL_DB). Spustený `SQL\017b_zmena_roly.sql`: `sp_pouzivatelia_role_vymen`, `sp_pouzivatelia_role_zoznam`, rozšírený `sp_pouzivatelia_efektivne_prava` (nové stĺpce `komponent_nazov`, `nazov`, `akcia`), 16 textov (149 spolu).
+- Nový test `SQL\testy\test_017b_zmena_roly.php`: **26 OK, 0 chýb** (2FA, prístup, vlastná zmena, posledný správca, priradenia, neaktívna rola, kód 2FA sa spotrebuje len pri úspechu, zmena platí hneď, audit, ROLLBACK).
+- Test zjednotenia textov hlási **1 chybu** (`test_texty`): `detail.rola_nova` = `role.formular_nova` („Nová rola“). Oprava je navrhnutá v `SQL\017c_navrh_oprava_texty_detail.sql` a čaká na Martinovo schválenie; do tej doby ostáva test červený. `test_015_texty_obsah` upravený na 149 textov, e-mail `zmena_roly` je bez `{odkaz}`.
+- Nové PHP (zatiaľ netestované v prehliadači, čaká na 017c): `pouzivatelia/detail.php` + šablóna `detail`, trieda `OznamenieRoly`, odkaz z `zoznam` na detail.

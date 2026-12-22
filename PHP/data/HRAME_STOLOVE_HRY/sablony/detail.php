@@ -1,0 +1,79 @@
+<?php
+declare(strict_types=1);
+use Hsh\Jadro\Sablona as S;
+use Hsh\Jadro\Texty as T;
+/** @var array<string,mixed> $d */
+$p = $d['profil'];
+$akcia = '/HRAME_STOLOVE_HRY/pouzivatelia/detail.php?id=' . (int)$p['id'];
+$moduly = [];
+foreach ($d['prava'] as $r) {
+    $moduly[(string)$r['komponent_nazov']][] = (string)$r['nazov'];
+}
+?>
+<h1><?= S::e($p['prihlasovacie_meno']) ?></h1>
+<p><a href="/HRAME_STOLOVE_HRY/pouzivatelia/zoznam.php"><?= T::t('jadro.menu.pouzivatelia') ?></a></p>
+<?php if (!empty($d['hlaska'])): ?>
+<p class="hlaska" role="status"><?= S::e($d['hlaska']) ?></p>
+<?php endif; ?>
+<?php if (!empty($d['chyba'])): ?>
+<p class="chyba" role="alert"><?= S::e($d['chyba']) ?></p>
+<?php endif; ?>
+<dl class="udaje">
+  <dt><?= T::t('zoznam.stlpec_email') ?></dt><dd><?= S::e($p['email']) ?></dd>
+  <dt><?= T::t('zoznam.stlpec_zobrazene') ?></dt><dd><?= S::e($p['zobrazene_meno']) ?></dd>
+  <dt><?= T::t('zoznam.stlpec_aktivny') ?></dt><dd><?= T::t((int)$p['aktivny'] === 1 ? 'jadro.hodnota.ano' : 'jadro.hodnota.nie') ?></dd>
+  <dt><?= T::t('zoznam.stlpec_2fa') ?></dt><dd><?= T::t((int)$p['dvojfaktor_zapnuty'] === 1 ? 'jadro.hodnota.ano' : 'jadro.hodnota.nie') ?></dd>
+  <dt><?= T::t('zoznam.stlpec_posledne') ?></dt><dd><?= S::e($p['posledne_prihlasenie']) ?></dd>
+</dl>
+<h2><?= T::t('detail.roly_nadpis') ?></h2>
+<ul>
+<?php foreach ($d['role_pouzivatela'] as $r): ?>
+  <li><?= S::e($r['nazov']) ?> <code><?= S::e($r['kod']) ?></code></li>
+<?php endforeach; ?>
+</ul>
+<?php if ($d['potvrdenie'] !== null): ?>
+<form method="post" action="<?= S::e($akcia) ?>" autocomplete="off">
+  <?= $d['csrf_pole'] ?>
+  <input type="hidden" name="akcia" value="vymen">
+  <input type="hidden" name="stara" value="<?= S::e($d['potvrdenie']['stara']) ?>">
+  <input type="hidden" name="nova" value="<?= S::e($d['potvrdenie']['nova']) ?>">
+  <input type="hidden" name="kod2fa" value="<?= S::e($d['potvrdenie']['kod2fa']) ?>">
+  <p><strong><?= S::e($d['potvrdenie']['stara_nazov']) ?> &rarr; <?= S::e($d['potvrdenie']['nova_nazov']) ?></strong></p>
+  <p><?= T::t('detail.oznamit_otazka') ?></p>
+  <p>
+    <button type="submit" name="oznamit" value="ano"><?= T::t('detail.oznamit_ano') ?></button>
+    <button type="submit" name="oznamit" value="nie"><?= T::t('detail.oznamit_nie') ?></button>
+  </p>
+</form>
+<?php elseif (!empty($d['moze_spravovat'])): ?>
+<form method="post" action="<?= S::e($akcia) ?>" autocomplete="off">
+  <?= $d['csrf_pole'] ?>
+  <input type="hidden" name="akcia" value="vyber">
+  <p>
+    <label for="stara"><?= T::t('detail.rola_povodna') ?></label>
+    <select id="stara" name="stara" required>
+<?php foreach ($d['role_pouzivatela'] as $r): ?>
+      <option value="<?= S::e($r['id']) ?>"><?= S::e($r['nazov']) ?></option>
+<?php endforeach; ?>
+    </select>
+  </p>
+  <p>
+    <label for="nova"><?= T::t('role.formular_nova') ?></label>
+    <select id="nova" name="nova" required>
+<?php foreach ($d['volne_role'] as $r): ?>
+      <option value="<?= S::e($r['id']) ?>"><?= S::e($r['nazov']) ?></option>
+<?php endforeach; ?>
+    </select>
+  </p>
+  <p>
+    <label for="kod2fa"><?= T::t('nastavenie_2fa.pole_kod') ?></label>
+    <input id="kod2fa" name="kod2fa" type="text" inputmode="numeric" maxlength="7" required autocomplete="one-time-code">
+    <details class="bublina"><summary aria-label="?">?</summary><p><?= T::t('matica.2fa_napoveda') ?></p></details>
+  </p>
+  <p><button type="submit"><?= T::t('detail.vymenit') ?></button></p>
+</form>
+<?php endif; ?>
+<h2><?= T::t('detail.opravnenia_nadpis') ?></h2>
+<?php foreach ($moduly as $modul => $prava): ?>
+<p><strong><?= S::e($modul) ?></strong>: <?= S::e(\implode(', ', $prava)) ?></p>
+<?php endforeach; ?>

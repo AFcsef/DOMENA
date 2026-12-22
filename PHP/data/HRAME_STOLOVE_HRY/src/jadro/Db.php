@@ -35,6 +35,8 @@ final class Db
         'sp_role_nastav_aktivna',
         'sp_role_zmaz',
         'sp_role_prava_uloz',
+        'sp_pouzivatelia_role_vymen',
+        'sp_pouzivatelia_role_zoznam',
     ];
 
     /** Procedúry s výstupnými parametrami na konci: názov => počet OUT parametrov. */

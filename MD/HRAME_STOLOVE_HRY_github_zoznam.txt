@@ -78,3 +78,5 @@ SQL\017b_zmena_roly.sql
 SQL\017c_navrh_oprava_texty_detail.sql
 SQL\testy\test_017b_zmena_roly.php
 SQL\017c_oprava_texty_detail.sql
+SQL\017d_navrh_text_ziadne_opravnenia.sql
+SQL\017d_text_ziadne_opravnenia.sql

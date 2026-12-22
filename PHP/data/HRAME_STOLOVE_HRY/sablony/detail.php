@@ -74,6 +74,9 @@ foreach ($d['prava'] as $r) {
 </form>
 <?php endif; ?>
 <h2><?= T::t('detail.opravnenia_nadpis') ?></h2>
+<?php if ($moduly === []): ?>
+<p><?= T::t('detail.ziadne_opravnenia') ?></p>
+<?php endif; ?>
 <?php foreach ($moduly as $modul => $prava): ?>
 <p><strong><?= S::e($modul) ?></strong>: <?= S::e(\implode(', ', $prava)) ?></p>
 <?php endforeach; ?>

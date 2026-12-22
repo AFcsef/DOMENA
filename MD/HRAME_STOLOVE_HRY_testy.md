@@ -198,3 +198,6 @@
 - Záloha DB pred spustením. `SQL\017c_oprava_texty_detail.sql`: zmazaný duplicitný `detail.rola_nova`, vložené `detail.rola_povodna`, `detail.opravnenia_nadpis`; v tabuľke `texty` je **150** textov (jadro 23, pouzivatelia 127). `MD\..._texty_kluce.md` zosúladený. `test_texty` 28/28, `test_015_texty_obsah` 22/22, `test_017b_zmena_roly` 26/26.
 - **Skúška detailu na skutočnom lokálnom serveri: 11/11 OK** – odkaz zo zoznamu, údaje a roly, výber novej roly (bez už priradenej), dialóg Áno/Nie bez predvolenej voľby, zlý kód 2FA (chyba z tabuľky, rola nezmenená), rovnaká stará a nová rola, bez odpovede Áno/Nie sa nič nevykoná, zmena s 2FA a oznámením, hláška, e-mail v lokálnom logu (predmet, nová rola, bez odkazov a hesiel), zamietnutie vlastnej roly.
 - Na skúšku som vytvoril ďalší dočasný cieľový účet `t_test_ciel` a skúšobnú rolu; po teste oba **zmazané** (v DB 2 roly, 2 používatelia, 0 priamych práv). Testovaciemu účtu `t_test_2fa` boli práva dočasne pridané a odobraté. Poznámka: rola bez práv posiela v e-maile prázdny zoznam oprávnení (zatiaľ bez textu „žiadne oprávnenia“).
+
+## 22. 12. 2026, ~22:05 (AFCSEF-PC) – SQL 017d text bez opravneni (Martin spusti)
+- Zaloha DB pred spustenim. Pridany detail.ziadne_opravnenia; 151 textov. Pouzity v e-maile o zmene roly a v detaile. test_texty 28/28, test_015 22/22, test_017b 26/26.

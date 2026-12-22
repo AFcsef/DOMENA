@@ -26,6 +26,9 @@ final class OznamenieRoly
             foreach ($moduly as $modul => $prava) {
                 $riadky[] = '- ' . $modul . ': ' . \implode(', ', $prava);
             }
+            if ($riadky === []) {
+                $riadky[] = Texty::text('detail.ziadne_opravnenia');
+            }
             $meno = (string)($profil['zobrazene_meno'] ?? '') !== '' ? (string)$profil['zobrazene_meno'] : (string)$profil['prihlasovacie_meno'];
             Posta::posli(
                 (string)$profil['email'],

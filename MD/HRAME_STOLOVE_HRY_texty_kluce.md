@@ -162,3 +162,4 @@ Vaše platné oprávnenia:
 Ak so zmenou nesúhlasíte, obráťte sa na správcu. | meno,rola,opravnenia |
 | `detail.opravnenia_nadpis` | text | Platné oprávnenia |  |
 | `detail.rola_povodna` | text | Vymeniť rolu |  |
+| `detail.ziadne_opravnenia` | text | Žiadne oprávnenia. |  |

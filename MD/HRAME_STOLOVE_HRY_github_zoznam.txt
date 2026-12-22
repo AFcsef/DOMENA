@@ -110,3 +110,4 @@ PHP\data\HRAME_STOLOVE_HRY\src\jadro\QrKod.php
 PHP\testy\test_qr.php
 SQL\024_navrh_qr_kod.sql
 SQL\024_qr_kod.sql
+SQL\025_navrh_text_aktivna.sql

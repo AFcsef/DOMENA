@@ -1,0 +1,47 @@
+# HRAME_STOLOVE_HRY – ručné skúšky (kontrolný zoznam pre Martina)
+Aktualizované: 22. 12. 2026 (AFCSEF-PC)
+
+Web spustíš súborom `spusti_lokalny_web.cmd`. E-maily sa neodosielajú, odkazy z nich sú na konci súboru
+`PHP\data\HRAME_STOLOVE_HRY\logy\posta_lokalna.log`. Na druhý účet použi anonymné okno prehliadača.
+Správcovské kroky rob svojím účtom, ostatné skúšobným účtom. Ku každej chybe napíš číslo bodu a čo si videl.
+
+## 1. Pozvánka a registrácia
+- [ ] 1.1 Pozvánky → nová pozvánka na vymyslenú adresu, odkaz z logu sa otvorí.
+- [ ] 1.2 Registrácia: meno, heslo (skús „Vygenerovať“), potvrdenie e-mailu odkazom z logu, prihlásenie.
+- [ ] 1.3 Ten istý odkaz z pozvánky druhý raz: odmietnutý.
+- [ ] 1.4 Zrušená pozvánka: odkaz neplatí.
+
+## 2. Heslá
+- [ ] 2.1 Kratšie ako 15 znakov: odmietnuté.
+- [ ] 2.2 Známe uniknuté heslo (dlhá známa fráza): odmietnuté.
+- [ ] 2.3 Dve rôzne heslá pri opakovaní: odmietnuté.
+- [ ] 2.4 Obsadené prihlasovacie meno pri registrácii: zrozumiteľná hláška.
+
+## 3. Druhé overenie (skúšobný účet)
+- [ ] 3.1 Zapnutie v sprievodcovi, QR kód sa naskenuje.
+- [ ] 3.2 Zlý kód: odmietnutý. Ten istý kód druhý raz: odmietnutý.
+- [ ] 3.3 Prihlásenie záložným kódom; ten istý kód druhý raz neprejde.
+- [ ] 3.4 „Zapamätať zariadenie“: ďalšie prihlásenie kód nepýta.
+- [ ] 3.5 Vypnutie v Môj profil (heslo + kód).
+
+## 4. Zabudnuté heslo a profil
+- [ ] 4.1 Zabudnuté heslo: odkaz z logu, nové heslo, odkaz druhý raz neplatí.
+- [ ] 4.2 Neexistujúci e-mail: rovnaká odpoveď ako pri existujúcom.
+- [ ] 4.3 Zmena hesla: druhé prihlásené okno sa odhlási.
+- [ ] 4.4 Zmena zobrazeného mena a e-mailu (potvrdenie odkazom z logu).
+
+## 5. Roly
+- [ ] 5.1 Pridať rolu, nastaviť jej práva (kód z aplikácie).
+- [ ] 5.2 Priradiť ju skúšobnému účtu; v menu vidí len to, na čo má právo.
+- [ ] 5.3 Roli nastaviť „Kód z overovacej aplikácie“: účet bez 2FA ju vidí ako čakajúcu, po zapnutí 2FA začne platiť.
+- [ ] 5.4 Čakajúcu zmenu roly zrušiť.
+- [ ] 5.5 Deaktivovať rolu: jej práva prestanú platiť.
+
+## 6. Prístup bez práv
+- [ ] 6.1 Skúšobný účet bez práv otvorí adresu `.../pouzivatelia/zoznam.php`: odmietnutý.
+- [ ] 6.2 Po odhlásení tlačidlo „Späť“ neukáže chránené údaje po obnovení stránky.
+
+## 7. Vzhľad a texty
+- [ ] 7.1 PC: úzke aj široké okno, nič sa neposúva do strany.
+- [ ] 7.2 Telefón: dá sa až po nahratí na hosting (lokálny web beží len na tomto PC).
+- [ ] 7.3 Pravopis a zrozumiteľnosť textov, svetlý aj tmavý režim.

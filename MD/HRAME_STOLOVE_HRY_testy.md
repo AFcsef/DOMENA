@@ -273,3 +273,18 @@
 ## 22. 12. 2026 (AFCSEF-PC) – tabuľky bez posúvania do strany
 - Stránky so zoznamom majú šírku do 90rem; pod 68rem sa zoznam rolí, používateľov a pozvánok zmení na karty. Bez zmeny DB, bez nových textov.
 - Merané v Edge na statických kópiách stránok pri šírkach 1920, 1366, 1100, 1024, 800 a 390: zoznam rolí, používateľov (aj s dlhým e-mailom), pozvánok a práva roly bez vodorovného presahu. Lokálny web 4/4.
+
+## 22. 12. 2026 (AFCSEF-PC) – skúšky rolí, limitov, vstupov a súbehu (Martin "ano")
+- Úplná záloha `*_uplna_pred_skuskami_roli.sql` pred skúškou so skutočne uloženými účtami.
+- Roly a kombinácie: `test_roly_kombinacie.php` 22/22 (ROLLBACK). Cez web 14 skúšobných účtov a 6 rolí: 98/100; obe odchýlky boli chybné očakávanie testu (právo "spravovať" smie pozvánky vidieť a rušiť, nie vytvárať, čo sedí s procedúrou). Účty a roly zmazané, počty tabuliek pred = po.
+- `test_limity_platnost.php` 15/15 (ROLLBACK): obnova hesla 3 za hodinu, vypršanie odkazov a pozvánok, denný limit pozvánok, zapamätané zariadenie, limit adresy.
+- Web, útoky a vstupy 35/35: SQL a skript vo vstupoch, cudzí formulár, pokazené id, prístup bez práv, hlavičky, cookie, dvojité odoslanie, vypršanie relácie (20 min, 8 h), odhlásenie.
+- `soubeh_2026-12-22.php` 4/4: dve súčasné úpravy roly, prijatie pozvánky, ten istý kód 2FA, rovnaká nová rola. Dočasné dáta zmazané.
+- V zázname zmien ostali záznamy zo skúšok.
+- **Zistenia (neopravené, potrebujú zmenu DB):**
+  1. Kto má právo "Spravovať používateľov" a nie je správca, môže svojej roli pridať všetky práva a inému účtu prideliť rolu Administrátor. (Dnes takú rolu nemá nikto okrem správcu.)
+  2. Ak sa čakajúca rola medzitým deaktivuje, po zapnutí 2FA nahradí pôvodnú a používateľ ostane bez práv.
+  3. Web nevie priradiť druhú rolu, len vymeniť existujúcu (databáza viac rolí podporuje).
+  - Drobnosť: priame práva používateľa (web ich neponúka) nepodliehajú požiadavke 2FA z roly.
+- **Neurobené:** obnova zo zálohy DB (chýba skúšobná databáza), skúšky na hostingu.
+- Ručné skúšky: `HRAME_STOLOVE_HRY_skusky_rucne.md`.

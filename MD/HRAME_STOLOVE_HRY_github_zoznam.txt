@@ -112,3 +112,8 @@ SQL\024_navrh_qr_kod.sql
 SQL\024_qr_kod.sql
 SQL\025_navrh_text_aktivna.sql
 SQL\025_text_aktivna.sql
+SQL\testy\spolocne.php
+SQL\testy\test_roly_kombinacie.php
+SQL\testy\test_limity_platnost.php
+SQL\testy\soubeh_2026-12-22.php
+MD\HRAME_STOLOVE_HRY_skusky_rucne.md

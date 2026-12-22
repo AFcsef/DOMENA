@@ -7,7 +7,7 @@ declare(strict_types=1);
 ob_start();
 define('HSH_DATA', dirname(__DIR__) . '/data/HRAME_STOLOVE_HRY');
 foreach (['jadro/Konfiguracia', 'jadro/DbChyba', 'jadro/Db', 'jadro/Hlavicky', 'jadro/Csrf', 'jadro/Relacia',
-          'pouzivatelia/Heslo', 'pouzivatelia/Dvojfaktor', 'pouzivatelia/Prihlasenie', 'pouzivatelia/Prava'] as $s) {
+          'pouzivatelia/Heslo', 'pouzivatelia/Dvojfaktor', 'pouzivatelia/ZapamatanieZariadenia', 'pouzivatelia/Prihlasenie', 'pouzivatelia/Prava'] as $s) {
     require HSH_DATA . '/src/' . $s . '.php';
 }
 
@@ -110,6 +110,48 @@ try {
     t('2FA: opakovany rovnaky kod = zlyhalo (ochrana proti opakovaniu)', Prihlasenie::overDvojfaktor($kod, '192.0.2.10') === Prihlasenie::ZLYHALO);
     t('2FA: bez cakania = zlyhalo', (function () { $_SESSION = []; return Prihlasenie::overDvojfaktor('123456', '192.0.2.10'); })() === Prihlasenie::ZLYHALO);
     $_SESSION = [];
+
+    // --- záložný kód pri prihlásení (jednorazový, bez ohľadu na veľkosť písmen a pomlčku)
+    $pdo->prepare('INSERT INTO zalozne_kody (id_pouzivatelia, kod_hash) VALUES (?, ?)')->execute([$d, Dvojfaktor::hashZalozneho('abcde23456')]);
+    Prihlasenie::spracuj('t_prihl_d', $heslo, '192.0.2.10');
+    t('zalozny kod: zly = zlyhalo', Prihlasenie::overDvojfaktor('zzzzz-22222', '192.0.2.10') === Prihlasenie::ZLYHALO);
+    t('zalozny kod: platny (velke pismena, pomlcka) = OK', Prihlasenie::overDvojfaktor('ABCDE-23456', '192.0.2.10') === Prihlasenie::OK);
+    $_SESSION = [];
+    Prihlasenie::spracuj('t_prihl_d', $heslo, '192.0.2.10');
+    t('zalozny kod: druhy raz = zlyhalo', Prihlasenie::overDvojfaktor('abcde23456', '192.0.2.10') === Prihlasenie::ZLYHALO);
+    $_SESSION = [];
+
+    // --- zapamätanie zariadenia
+    $cookieNazov = \Hsh\Jadro\Hlavicky::jeHttps() ? '__Host-hsh_2fa' : 'hsh_2fa';
+    $dalsi = Dvojfaktor::kod($kluc, intdiv(time(), 30) + 1);
+    Prihlasenie::spracuj('t_prihl_d', $heslo, '192.0.2.10');
+    t('zapamatanie: kod so zaskrtnutim = OK', Prihlasenie::overDvojfaktor($dalsi, '192.0.2.10', true, 'Test prehliadac 1.0') === Prihlasenie::OK);
+    t('zapamatanie: zariadenie sa ulozilo v DB', (int)$val('SELECT COUNT(*) FROM dovercive_zariadenia WHERE id_pouzivatelia=?', [$d]) === 1);
+    $_SESSION = [];
+    $tok = rtrim(strtr(base64_encode(random_bytes(32)), '+/', '-_'), '=');
+    Db::vola('sp_dovercive_zariadenie_pridaj', [$d, \Hsh\Pouzivatelia\ZapamatanieZariadenia::hashTokenu($tok), 'test']);
+    unset($_COOKIE[$cookieNazov]);
+    t('zapamatanie: bez cookie sa pyta kod', Prihlasenie::spracuj('t_prihl_d', $heslo, '192.0.2.10') === Prihlasenie::DVOJFAKTOR);
+    $_SESSION = [];
+    $_COOKIE[$cookieNazov] = rtrim(strtr(base64_encode(random_bytes(32)), '+/', '-_'), '=');
+    t('zapamatanie: cudzia cookie sa pyta kod', Prihlasenie::spracuj('t_prihl_d', $heslo, '192.0.2.10') === Prihlasenie::DVOJFAKTOR);
+    $_SESSION = [];
+    $_COOKIE[$cookieNazov] = 'zly tvar';
+    t('zapamatanie: zly tvar cookie sa pyta kod', Prihlasenie::spracuj('t_prihl_d', $heslo, '192.0.2.10') === Prihlasenie::DVOJFAKTOR);
+    $_SESSION = [];
+    $_COOKIE[$cookieNazov] = $tok;
+    t('zapamatanie: platna cookie = prihlasenie bez kodu', Prihlasenie::spracuj('t_prihl_d', $heslo, '192.0.2.10') === Prihlasenie::OK);
+    t('zapamatanie: relacia nesie id', Relacia::id() === $d);
+    $_SESSION = [];
+    t('zapamatanie: zle heslo aj s cookie = zlyhalo', Prihlasenie::spracuj('t_prihl_d', 'zle-heslo-zle-heslo', '192.0.2.10') === Prihlasenie::ZLYHALO);
+    $pdo->exec("UPDATE pouzivatelia SET heslo_zmenene_o = NOW() + INTERVAL 2 SECOND WHERE id = $d");
+    t('zapamatanie: po zmene hesla sa pyta kod', Prihlasenie::spracuj('t_prihl_d', $heslo, '192.0.2.10') === Prihlasenie::DVOJFAKTOR);
+    $_SESSION = [];
+    $pdo->exec("UPDATE pouzivatelia SET heslo_zmenene_o = NULL WHERE id = $d");
+    \Hsh\Pouzivatelia\ZapamatanieZariadenia::zrusVsetky($d);
+    t('zapamatanie: po zruseni sa pyta kod', Prihlasenie::spracuj('t_prihl_d', $heslo, '192.0.2.10') === Prihlasenie::DVOJFAKTOR);
+    $_SESSION = [];
+    unset($_COOKIE[$cookieNazov]);
 
     // --- platnosť relácie po zmene hesla a deaktivácii
     $zac = time() - 60;

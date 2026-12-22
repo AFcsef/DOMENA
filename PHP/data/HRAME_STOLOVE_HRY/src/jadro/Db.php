@@ -25,6 +25,8 @@ final class Db
         'sp_pouzivatelia_heslo_reset',
         'sp_dvojfaktor_zapni',
         'sp_dvojfaktor_zalozne_kody_pocet',
+        'sp_dovercive_zariadenie_pridaj',
+        'sp_dovercive_zariadenia_zrus',
     ];
 
     /** Procedúry s výstupnými parametrami na konci: názov => počet OUT parametrov. */
@@ -34,6 +36,7 @@ final class Db
         'sp_overovacie_tokeny_poziadaj' => 1,
         'sp_overovacie_tokeny_over' => 2,
         'sp_dvojfaktor_zalozny_kod_pouzi' => 1,
+        'sp_dovercive_zariadenie_over' => 1,
     ];
 
     private static ?PDO $pdo = null;

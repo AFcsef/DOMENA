@@ -21,7 +21,12 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
     } else {
         $kod = \is_string($_POST['kod'] ?? null) ? \trim($_POST['kod']) : '';
         try {
-            $vysledok = Prihlasenie::overDvojfaktor($kod, (string)($_SERVER['REMOTE_ADDR'] ?? ''));
+            $vysledok = Prihlasenie::overDvojfaktor(
+                $kod,
+                (string)($_SERVER['REMOTE_ADDR'] ?? ''),
+                ($_POST['zapamataj'] ?? '') === '1',
+                (string)($_SERVER['HTTP_USER_AGENT'] ?? '')
+            );
         } catch (DbChyba) {
             $vysledok = Prihlasenie::ZLYHALO;
         }

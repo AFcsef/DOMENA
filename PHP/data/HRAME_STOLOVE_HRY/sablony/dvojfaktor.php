@@ -14,5 +14,8 @@ use Hsh\Jadro\Sablona as S;
     <label for="kod">Kód z aplikácie alebo záložný kód</label>
     <input id="kod" name="kod" type="text" maxlength="16" required autocomplete="one-time-code" autocapitalize="none" spellcheck="false">
   </p>
+  <p>
+    <label><input type="checkbox" name="zapamataj" value="1"> Zapamätať toto zariadenie (kód sa na ňom nebude pýtať niekoľko dní)</label>
+  </p>
   <p><button type="submit">Overiť</button></p>
 </form>

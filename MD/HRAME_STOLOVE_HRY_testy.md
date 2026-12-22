@@ -101,3 +101,19 @@
 - `test_totp.php` OK, `test_totp_krok.php` OK, `test_dvojfaktor_nastavenie.php` 15/15, `test_prihlasenie_db.php` 36/36 (prihlásenie vrátane 2FA a opakovaného kódu), `test_011` 51/51, `test_012` 52/52 (nastavenia, zapnutie 2FA, záložné kódy, zapamätanie zariadenia, limity, admin 7 dní).
 - Po testoch: v DB 1 používateľ (admin), žiadne testové dáta.
 - **Nepokryté:** prihlásenie so záložným kódom cez PHP (`Prihlasenie::overDvojfaktor`), stránka `nastavenie_2fa.php` s DB a PHP časť zapamätania zariadenia (cookie) – PHP časť ešte nie je napísaná.
+
+## 22. 12. 2026 (AFCSEF-PC) – DKIM aktívny
+- DNS TXT `smtpeh._domainkey.rodina-ml.com` (v=DKIM1, 402 znakov) viditeľný na 8.8.8.8, 1.1.1.1 aj autoritatívnom ns.exohosting.sk; zhoduje sa so screenshotom z Exoweb (začiatok, stred, koniec). SPF stále `?all`, DMARC chýba. Test s hlavičkami (dkim=pass) čaká na schválenie.
+
+## 22. 12. 2026, 10:54:30 SEČ (AFCSEF-PC) – skúšobný e-mail „Test noreply 3"
+- Martin schválil jeden test na zaregistrovanú adresu (nevypísaná). SMTP: 220, 250, AUTH 235, MAIL FROM 250, RCPT 250, DATA 354, odoslanie **250 OK id=1xfwa1-00000000JUZ-2C8M**. Čaká sa na kontrolu hlavičiek (dkim=pass, spf=pass) u Martina.
+
+## 22. 12. 2026 (AFCSEF-PC) – kontrola DNS po sprísnení SPF a pridaní DMARC (len čítanie)
+- SPF: `v=spf1 a mx include:_spf.dnsserver.eu ~all` (8.8.8.8, 1.1.1.1 aj autoritatívny ns.exohosting.sk).
+- DMARC `_dmarc.rodina-ml.com`: `v=DMARC1; p=none; rua=mailto:<Martinov Gmail>; fo=1` (politika **p=none**, len sledovanie, agregované hlásenia chodia Martinovi).
+- DKIM `smtpeh._domainkey.rodina-ml.com` aktívny (pozri vyššie). Skúšobný e-mail „Test noreply 3" čaká na kontrolu hlavičiek.
+
+## 22. 12. 2026 (AFCSEF-PC) – PHP zapamätanie zariadenia a záložné kódy pri prihlásení
+- Nová trieda `ZapamatanieZariadenia` (cookie `__Host-hsh_2fa` / lokálne `hsh_2fa`, HttpOnly, SameSite=Strict, token 32 bajtov, v DB len HMAC hash), políčko „Zapamätať toto zariadenie" na stránke kódu 2FA, `Prihlasenie` preskočí 2FA pri platnom zariadení.
+- `test_prihlasenie_db.php`: **49/49 OK** (pribudlo 13): záložný kód (zlý, platný s veľkými písmenami a pomlčkou, druhý raz), zapamätanie (uložené v DB, bez cookie sa pýta kód, cudzia a zle tvarovaná cookie, platná cookie = prihlásenie bez kódu, zlé heslo aj s cookie zlyhá, po zmene hesla sa pýta, po zrušení sa pýta).
+- Nepokryté: reálny prehliadač (nastavenie cookie), stránka `nastavenie_2fa.php` s DB.

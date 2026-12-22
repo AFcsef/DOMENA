@@ -68,6 +68,9 @@ final class Prihlasenie
             return self::ZLYHALO; // pravidlo A: neoverený e-mail = rovnaká všeobecná odpoveď, bez prihlásenia
         }
         if ((int)$riadok['dvojfaktor_zapnuty'] === 1) {
+            if (ZapamatanieZariadenia::jePlatne($id)) {
+                return self::dokonci($id, $ip_h, $meno_h); // zapamätané zariadenie: kód sa nepýta
+            }
             Relacia::nastavCakanie2fa($id, (string)$riadok['prihlasovacie_meno']);
             return self::DVOJFAKTOR;
         }
@@ -75,7 +78,7 @@ final class Prihlasenie
     }
 
     /** Druhý krok: overenie TOTP kódu. */
-    public static function overDvojfaktor(string $kod, string $ip): string
+    public static function overDvojfaktor(string $kod, string $ip, bool $zapamataj = false, string $userAgent = ''): string
     {
         $cakanie = Relacia::cakanie2fa();
         if ($cakanie === null) {
@@ -109,7 +112,11 @@ final class Prihlasenie
         if (!$overene) {
             self::zaznamZlyhanie($cakanie['id'], $ip_h, $meno_h);
             return self::ZLYHALO;
-        }        return self::dokonci($cakanie['id'], $ip_h, $meno_h);
+        }
+        if ($zapamataj) {
+            ZapamatanieZariadenia::zapamataj($cakanie['id'], $userAgent);
+        }
+        return self::dokonci($cakanie['id'], $ip_h, $meno_h);
     }
 
     private static function dokonci(int $id, string $ip_h, string $meno_h): string

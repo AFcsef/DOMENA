@@ -293,3 +293,392 @@ Výklad: pri editácii myslieť na súbeh (viac relácií/zariadení jedného po
 - Návrhy hier vzniknú v stave „na schválenie" s odkazom na konektor a vlastníka; schvaľuje operátor (iný človek než vlastník, ak sa to nastaví).
 
 **SQL 013 (návrh 22. 12. 2026, nespustené):** `SQL\013_navrh_spolocne_objekty_stare_procedury.sql` – 17 starších procedúr na spoločné objekty (23x `sp_audit_zapis`, 11x `fn_je_hash`), plus `pouzivatelia.typ` (clovek/sluzobny) a práva `hry.navrhnut` / `hry.schvalit` pre budúci AI konektor. Čaká na schválenie.
+
+## Modul správy používateľov a rolí (návrh 22. 12. 2026, Martin: „Ok" na správu rolí; obrazovky ešte schváli, nič sa neprogramuje)
+**Obrazovky:** zoznam používateľov (hľadanie, filter stavu, tlačidlo Pozvať); detail (údaje, roly, zabezpečenie, história; deaktivovať, export, anonymizovať); pozvánky; môj profil (heslo, 2FA, záložné kódy, zapamätané zariadenia); číselník rolí; formulár roly s právami zoskupenými podľa komponentov.
+**Pravidlá rolí (schválené):**
+- Rolí môže byť viac, každá má vlastné práva, správca vytvára nové. Používateľ môže mať viac rolí naraz (pri konflikte platí zákaz).
+- Rola `admin` je systémová (`role.systemova = 1`): nedá sa zmazať ani deaktivovať, nedajú sa jej odobrať práva, a nikdy nesmie ostať systém bez aktívneho používateľa s touto rolou (ochrana pred vlastným zamknutím).
+- Použitá rola (priradená aspoň jednému používateľovi) sa nemaže, iba deaktivuje (`role.aktivna = 0`); deaktivovaná rola nedáva práva a nedá sa nová priradiť. Nepoužitá nesystémová rola sa dá zmazať (fyzické mazanie len s čerstvým TOTP kódom, podľa štandardu).
+- Tabuľky `role` (kod, nazov, popis, systemova, aktivna), `role_prava`, `pouzivatelia_role` už existujú (SQL 006); stĺpec `verzia` pre optimistické zamykanie treba doplniť do `role`.
+**Chýbajúce procedúry (v DB je zatiaľ len `fn_ma_pravo` a `sp_pouzivatelia_efektivne_prava`; všetky podľa štandardu: default-deny, audit cez `sp_audit_zapis`, jednotné chybové kódy, `verzia`, bez opakovaného kódu):**
+1. `sp_role_zoznam` – zoznam rolí s počtom používateľov a práv (právo `role.zobrazit`).
+2. `sp_role_vyber` – detail roly + jej práva zoskupené podľa komponentov.
+3. `sp_prava_zoznam` – všetky práva podľa komponentov (pre formulár roly).
+4. `sp_role_pridaj` – nová rola (kod, nazov, popis, zoznam práv; validácia kódu, duplicity).
+5. `sp_role_zmen` – názov, popis, sada práv (jedna transakcia, `verzia`; systémovej roly sa práva nemenia; zákaz odobrať si poslednú cestu k správe rolí).
+6. `sp_role_aktivuj` / `sp_role_deaktivuj` – zapnutie/vypnutie (systémová zamietnutá, kontrola, že nikto neostane bez správcu).
+7. `sp_role_zmaz` – len nepoužitá nesystémová rola, vyžaduje čerstvý TOTP (`sp_totp_krok_over`).
+8. `sp_pouzivatelia_role_priraď` a `sp_pouzivatelia_role_odober` (názvy bez diakritiky: `..._role_prirad`, `..._role_odober`) – priradenie/odobratie roly používateľovi, voliteľne s `platne_od/platne_do`; odobrať poslednú admin rolu poslednému správcovi sa nesmie; zákaz zmeny vlastných rolí.
+9. Nové práva (komponent `role`): `role.zobrazit`, `role.spravovat`, `role.priradit`; admin ich dostane v SQL 014.
+10. Pre zoznam/detail používateľov sú potrebné aj `sp_pouzivatelia_zoznam` (existuje), detail s rolami a históriou (`sp_pouzivatelia_vyber_podla_id` existuje; história = audit filtrovaný podľa používateľa – nová `sp_audit_pouzivatela`).
+**Poradie:** SQL 014 (role + práva + procedúry, najprv na schválenie) → test v transakcii → PHP stránky po schválení obrazoviek.
+
+## Analýza možných oprávnení podľa modulov (22. 12. 2026, návrh – nič nenaprogramované ani spustené)
+Legenda: **DB** = už v databáze, **nové** = navrhnuté (SQL 014 a ďalej). **2FA** = vyžaduje čerstvý TOTP kód pri akcii. Roly dnes: `admin` (systémová, má všetkých 7 existujúcich práv), `pouzivatel` (systémová, žiadne práva; vlastný profil nepotrebuje právo, pozná sa podľa vlastného id). Pravidlá pre všetky: default-deny, deny vyhráva, vlastné údaje vždy dostupné, každá zmena do auditu, správca sa nesmie sám zamknúť.
+
+### 1. Používatelia (`pouzivatelia`)
+| právo | dovoľuje | predvolená rola | 2FA | stav |
+|---|---|---|---|---|
+| pouzivatelia.zobrazit | zoznam a detail cudzích účtov (bez hesla a tajomstiev) | admin, neskôr „moderátor" | nie | DB |
+| pouzivatelia.spravovat | meniť údaje, role a stav cudzích účtov | admin | nie | DB |
+| pouzivatelia.pozyvat | vytvoriť pozvánku | admin, voliteľne iná rola | nie | DB |
+| pouzivatelia.deaktivovat | deaktivovať/aktivovať účet | admin | nie | DB |
+| pouzivatelia.gdpr | export osobných údajov, anonymizácia | admin | áno (anonymizácia) | DB |
+| pouzivatelia.zmazat | fyzické zmazanie účtu (výnimočne) | len admin | áno | nové (zatiaľ nepotrebné, odporúčam nezavádzať) |
+| pouzivatelia.odomknut | zrušiť zámok po zlyhaných prihláseniach | admin | nie | nové |
+| pouzivatelia.reset_2fa | vypnúť 2FA cudziemu účtu pri strate zariadenia | admin | áno | nové |
+| pouzivatelia.odhlasit | ukončiť cudzie relácie a zapamätané zariadenia | admin | nie | nové (po relačnom registri) |
+
+### 2. Roly a práva (`role`)
+| právo | dovoľuje | predvolená rola | 2FA | stav |
+|---|---|---|---|---|
+| role.zobrazit | zoznam a detail rolí, zoznam práv | admin | nie | nové |
+| role.spravovat | vytvoriť, upraviť, (de)aktivovať rolu, meniť jej práva | admin | nie (zmena práv roly admin je zakázaná) | nové |
+| role.priradit | priradiť/odobrať rolu používateľovi (vrátane platnosti od-do) | admin | nie | nové |
+| role.zmazat | zmazať nepoužitú nesystémovú rolu | admin | áno | nové |
+Poznámka: priradenie roly `admin` je citlivé, odporúčam ho obmedziť len na správcov (nie na držiteľa `role.priradit`) a zvážiť čerstvý kód 2FA.
+
+### 3. Pozvánky (`pozvanky`; dnes patria pod `pouzivatelia`)
+| právo | dovoľuje | predvolená rola | 2FA | stav |
+|---|---|---|---|---|
+| pozvanky.zobrazit | zoznam pozvánok a ich história | admin | nie | nové (dnes kryje pouzivatelia.pozyvat) |
+| pozvanky.vytvorit (= pouzivatelia.pozyvat) | pozvať s e-mailom a rolou | admin | nie | DB |
+| pozvanky.zrusit | zrušiť nevyužitú pozvánku | admin | nie | nové |
+| pozvanky.poslat_znova | nový odkaz pre pozvaného | admin | nie | nové |
+Pri pozvánke je možné priradiť len role, ktoré pozývajúci sám môže priradiť (nesmie povýšiť).
+
+### 4. Môj profil (`profil`) – bez práv, platí „vlastné vždy"
+Zmena hesla (aktuálne heslo), zapnutie/vypnutie 2FA (vypnutie a nové záložné kódy: čerstvý kód 2FA), záložné kódy, zoznam a zrušenie vlastných zapamätaných zariadení, zmena e-mailu (overenie nového), vlastný export údajov. Žiadne právo nie je potrebné; účet bez overeného e-mailu alebo deaktivovaný nič z toho nevykoná. Vypnutie 2FA môže byť pre roly s vysokými právami (admin) zakázané politikou v nastaveniach.
+
+### 5. Nastavenia (`nastavenia`)
+| právo | dovoľuje | predvolená rola | 2FA | stav |
+|---|---|---|---|---|
+| nastavenia.zobrazit | prezeranie hodnôt a limitov | admin | nie | DB |
+| nastavenia.spravovat | meniť hodnoty v povolenom rozsahu (min/max v tabuľke) | admin | áno pri bezpečnostných (heslo, zámky, 2FA, zapamätanie) | DB |
+| nastavenia.bezpecnost | oddelené právo na bezpečnostné nastavenia (aby ho nemal bežný „správca obsahu") | admin | áno | nové (voliteľné rozdelenie) |
+
+### 6. Audit (`audit`)
+| právo | dovoľuje | predvolená rola | 2FA | stav |
+|---|---|---|---|---|
+| audit.zobrazit | prezeranie záznamov (bez hodnôt a tajomstiev) | admin, neskôr „audítor" (len čítanie) | nie | nové |
+| audit.exportovat | export záznamov | admin/audítor | áno | nové |
+| audit.vycistit | mazanie starých záznamov podľa retencie | len admin (alebo plánovač) | áno | nové; mazanie ručne neodporúčam |
+Audit je len na pridávanie, nikto ho nemôže upraviť; vypnutie auditu vlastných akcií nie je dovolené.
+
+### 7. GDPR (`gdpr`; dnes `pouzivatelia.gdpr`)
+Odporúčam rozdeliť na: `gdpr.export` (export údajov používateľa, DB ako súčasť pouzivatelia.gdpr), `gdpr.anonymizovat` (nevratné, 2FA, nové rozdelenie), `gdpr.zobrazit_ziadosti` (evidencia žiadostí a lehôt, nové). Dôvod: audítor/pomocník môže vybavovať export bez práva na nevratnú anonymizáciu.
+
+### 8. Hry (`hry`)
+| právo | dovoľuje | predvolená rola | 2FA | stav |
+|---|---|---|---|---|
+| hry.zobrazit | prezerať katalóg hier | pouzivatel (verejné/prihlásení) | nie | nové |
+| hry.navrhnut | vytvoriť návrh hry „na schválenie" | člen s právom, AI konektor | nie | DB (nepriradené) |
+| hry.upravit | upravovať vlastné/schválené hry | redaktor | nie | nové |
+| hry.schvalit | schváliť/zamietnuť návrh | redaktor/admin | nie | DB (nepriradené) |
+| hry.zmazat | zmazať hru | admin | áno | nové |
+Zásada: AI konektor má len `hry.navrhnut`; schváliť môže iba človek, nikdy ten istý účet, čo navrhol.
+
+### 9. AI konektor (`konektory`, budúci modul)
+| právo | dovoľuje | predvolená rola | 2FA | stav |
+|---|---|---|---|---|
+| konektory.zobrazit | zoznam konektorov a ich stav | admin | nie | nové |
+| konektory.vytvorit | zriadiť konektor pre používateľa s oprávnením | admin | áno | nové |
+| konektory.zrusit | okamžite zrušiť/pozastaviť konektor | admin (a vlastník svoj) | nie | nové |
+| konektory.pouzit (vlastný) | používateľ spravuje svoj konektor a kľúč | pouzivatel s hry.navrhnut | áno pri vytvorení/obnove kľúča | nové |
+Efektívne práva služobného účtu = prienik práv vlastníka a povolených práv konektora; nikdy nezíska práva správy používateľov, rolí, nastavení či auditu. Služobný účet sa nemôže prihlásiť do webu (typ `sluzobny`).
+
+### Odporúčané predvolené roly
+- **admin** (systémová): všetko, čo existuje.
+- **pouzivatel** (systémová): bez práv, len vlastný profil a `hry.zobrazit`.
+- **redaktor** (nová, vytvorí admin): hry.zobrazit/navrhnut/upravit/schvalit.
+- **audítor** (nová): audit.zobrazit, pouzivatelia.zobrazit, nastavenia.zobrazit (len čítanie).
+- **pomocník správcu** (nová): pouzivatelia.zobrazit/pozyvat/deaktivovat, pozvanky.*; bez rolí, nastavení a GDPR.
+
+### Prierezové otázky pre Martina
+1. Chceš rozdeliť bezpečnostné nastavenia (`nastavenia.bezpecnost`) a GDPR práva na jemnejšie, alebo zatiaľ stačia súčasné hrubšie?
+2. Môže mať ktokoľvek okrem `admin` právo priradiť rolu `admin` (odporúčam nie)?
+3. Má sa 2FA povinne vynútiť pre držiteľov rolí s právami správy (odporúčam áno po zapnutí vlastného 2FA)?
+4. Zavedieme role redaktor/audítor/pomocník hneď, alebo až keď budú potrebné?
+
+## Matica rolí a práv (Martinova predstava, 22. 12. 2026; zapísané, nič nenaprogramované ani spustené)
+**Princíp:** rola sa vyberie z číselníka, dá sa pridať, upraviť a zmazať (pravidlá: `admin` systémová a nezmazateľná, použitá rola len deaktivovaná, zmazanie nepoužitej roly s čerstvým 2FA). Povolenia každej roly sa nastavujú **zaškrtnutím v matici**: riadky = moduly/komponenty, stĺpce = akcie.
+**Stĺpce matice:** `Vidí` (dostupnosť modulu, zobraziť/čítať) · `Pridať` (insert) · `Upraviť` (update) · `Zmazať` (delete, kde to dáva zmysel) · `Osobitné` (zoznam zvláštnych práv modulu, napr. pozvať, exportovať, schváliť).
+**Pravidlá matice:** zaškrtnúť `Pridať`/`Upraviť`/`Zmazať` automaticky vyžaduje `Vidí` (server to vynúti, nielen formulár); nezmyselné bunky sú zašednuté a nedajú sa uložiť; zmenu uloží jedna procedúra v jednej transakcii s `verzia` (súbežná úprava = `KONFLIKT_ZMENY`); do auditu ide rozdiel (čo pribudlo/ubudlo).
+
+### Dá sa to na existujúcich tabuľkách? Áno
+`komponenty` (riadky matice), `prava` (každé zaškrtnutie = jedno právo s kódom `komponent.akcia`), `role_prava` (priradenie), `role`, `pouzivatelia_role` ostávajú. Stačí malé doplnenie tabuľky `prava` (SQL 014): stĺpec `akcia` ENUM('vidi','prida','upravi','zmaze','osobitne') NOT NULL (podľa neho matica rozloží práva do stĺpcov), `poradie` SMALLINT, `vyzaduje_2fa` TINYINT(1) NOT NULL DEFAULT 0 (čerstvý kód pri akcii, nahradí pevné pravidlo v kóde), a v `role` stĺpec `verzia`. Existujúce kódy sa nemenia (procedúry a testy ich používajú), len sa doplní `akcia`.
+
+### Čo sa rozdelí z dnešných hrubých práv `*.spravovat`
+- `pouzivatelia.spravovat` → `pouzivatelia.pridat` (vytvoriť účet priamo; dnes len pozvánkou, takže pravdepodobne nepoužité), `pouzivatelia.upravit` (údaje, stav, role), `pouzivatelia.zmazat` (fyzické, 2FA, zatiaľ nezavádzať). `pouzivatelia.zobrazit` → `pouzivatelia.vidi`.
+- `nastavenia.spravovat` → `nastavenia.upravit` (insert/delete nemá zmysel, hodnoty sú pevná sada kódov); `nastavenia.zobrazit` → `.vidi`.
+- `pouzivatelia.pozyvat`, `.deaktivovat`, `.gdpr` ostávajú ako osobitné; `gdpr` sa dá neskôr rozdeliť na export/anonymizácia.
+- Prechod: staré kódy sa premenujú v jednom kroku spolu s procedúrami a testami (nie dvojitá správa); do SQL 014 sa dá tiež ponechať starý kód ako alias, no odporúčam čistý prechod.
+
+### Matica modulov (✔ dáva zmysel · — nedáva zmysel, zašednuté)
+| modul | Vidí | Pridať | Upraviť | Zmazať | Osobitné |
+|---|---|---|---|---|---|
+| Používatelia | ✔ | ✔ (vzácne) | ✔ | — (nahrádza deaktivácia; fyzické len výnimočne, 2FA) | deaktivovať, odomknúť, reset 2FA (2FA), odhlásiť, GDPR export, anonymizovať (2FA) |
+| Roly a práva | ✔ | ✔ | ✔ | ✔ (len nepoužitá nesystémová, 2FA) | priradiť rolu používateľovi, priradiť rolu správca (len správca) |
+| Pozvánky | ✔ | ✔ (pozvať) | — (pozvánka sa nemení) | ✔ = zrušiť nevyužitú | poslať znova |
+| Nastavenia | ✔ | — (pevná sada) | ✔ (bezpečnostné: 2FA) | — | — |
+| Audit | ✔ | — (píše len systém) | — (nikdy) | — (nikdy ručne; čistí retencia/plánovač) | export (2FA) |
+| Hry | ✔ | ✔ (= navrhnúť) | ✔ | ✔ (2FA) | schváliť/zamietnuť (nie vlastný návrh) |
+| AI konektor | ✔ | ✔ (zriadiť, 2FA) | ✔ (obnoviť kľúč, 2FA) | ✔ (zrušiť) | pozastaviť |
+| Môj profil | bez práv, vždy len vlastné | | | | |
+
+### Kontroly, ktoré sa vynucujú nezávisle od zaškrtnutia
+- Rola `admin` má vždy všetky práva a nedá sa jej nič odobrať; nesmie ostať systém bez aktívneho správcu.
+- Používateľ nemení vlastné roly ani práva; nikto nepridelí právo, ktoré sám nemá (nesmie povýšiť).
+- Práva modulu s vypnutým komponentom (`komponenty.aktivny = 0`) sa nedajú použiť (dostupnosť modulu = zapnutý komponent + právo `vidi`).
+- Deny vyhráva pri viacerých rolách; individuálne výnimky (`pouzivatelia_prava`) ostávajú.
+- Čerstvé 2FA sa riadi stĺpcom `vyzaduje_2fa`, nie rozhodnutím stránky.
+
+### Dopad na plán
+SQL 014 = doplnenie stĺpcov (`prava.akcia/poradie/vyzaduje_2fa`, `role.verzia`), premenovanie dnešných `*.spravovat/zobrazit` na `vidi/upravit` s úpravou procedúr a testov, nové práva podľa matice, procedúry rolí a `sp_role_prava_uloz` (uloží celú maticu roly naraz). Pred spustením ukážem SQL a spravím zálohu; stránky matice až po schválení obrazovky.
+
+### Administrátor má povolené všetko (Martin, 22. 12. 2026)
+- Rola `admin` dostáva **každé právo automaticky**, aj práva nových modulov a komponentov: pri pridaní práva sa doplní do `role_prava` pre `admin` (pomocná procedúra, nie ručné vkladanie), navyše `fn_ma_pravo` pre rolu `admin` vracia áno na každé existujúce právo. Pravidlo je v databáze, nie v stránkach.
+- Adminovi sa nedá nič odobrať (matica jeho riadok zobrazí zaškrtnutý a zamknutý).
+- **Kolízie s „všetko povolené" – ostávajú aj pre admina:**
+  1. Citlivé akcie vyžadujú čerstvý kód 2FA (nevratná anonymizácia, fyzické mazanie, reset cudzieho 2FA, zmazanie roly, export auditu, zriadenie/obnova AI konektora, zmena bezpečnostných nastavení). Právo ho oprávňuje, 2FA je samostatná podmienka.
+  2. Audit sa nedá upraviť ani zmazať nikým, ani adminom (iba retenčné čistenie plánovačom po lehote).
+  3. Ochrana pred zamknutím: nesmie ostať systém bez aktívneho správcu; správca nemôže deaktivovať, anonymizovať ani zmazať seba ani poslednú admin rolu.
+  4. Schvaľovanie hier: admin nemôže schváliť vlastný návrh (oddelenie rolí).
+  5. Prihlásenie sa týka aj admina: zámky po zlyhaných pokusoch, 2FA (odporúčané vynútiť), nastavenie rozsahov min/max.
+  6. Služobný účet (AI konektor) s rolou admin nesmie existovať; konektor nezíska práva správy, ani keď jeho vlastník je admin.
+  7. Admin nevidí hodnoty tajomstiev (hesla, 2FA kľúče, kľúče konektorov) – nikdy sa nezobrazujú nikomu.
+
+## Hĺbková analýza: rozšíriteľný model rolí a práv (22. 12. 2026; Martin schválil poistky aj maticu; len analýza, nič nenaprogramované ani spustené)
+**Cieľ:** nový modul/komponent sa pridá bez prerábania matice, stránok kontroly práv ani existujúcich procedúr; admin ho dostane hneď, ostatné roly nič.
+
+### 1. Dnešný stav (zistené v DB a kóde)
+- `fn_ma_pravo(id, kod)`: právo platí, ak komponent je aktívny, používateľ aktívny, a právo je v aktívnej role (s platnosťou od-do) alebo v individuálnej výnimke `povolene = 1`; individuálne `povolene = 0` vyhráva nad všetkým. Je to jediné miesto rozhodovania v DB; procedúry ho volajú (default-deny).
+- PHP číta práva cez `Prava.php` → `sp_pouzivatelia_efektivne_prava`; spoločný vstup je teda už jeden.
+- **Nedostatky vzhľadom na nové požiadavky:** (a) admin má práva len cez riadky v `role_prava` – nové právo by dostal až po ručnom doplnení; (b) individuálne zakázanie (`povolene = 0`) by dokázalo odobrať právo aj adminovi, čo je v rozpore s „adminovi sa nedá nič odobrať"; (c) 2FA pri citlivých akciách je dnes pevne v procedúrach, nie v údajoch; (d) právo nemá typ akcie, takže matica nemá z čoho zostaviť stĺpce.
+
+### 2. Registrácia nového modulu (jeden skript, idempotentný)
+Nový modul sa zaregistruje jednou procedúrou `sp_komponent_registruj(kod, nazov, popis, definicie_prav)`, ktorú volá migračný skript modulu (nie web):
+1. vloží/aktualizuje `komponenty` (kod, nazov, aktivny); opakované spustenie nič nezdvojí;
+2. pre každé právo vloží/aktualizuje `prava` (kod `komponent.akcia`, nazov, `akcia` = vidi/prida/upravi/zmaze/osobitne, `poradie`, `vyzaduje_2fa`);
+3. doplní **všetky práva do `role_prava` pre `admin`** (pomocná `sp_admin_dopln_prava`, volaná aj na konci registrácie, aby sa nikdy nerozišli);
+4. ostatné roly nedostanú nič (predvolene zakázané);
+5. zapíše audit `komponent.registruj` (kód a zoznam kódov práv, bez hodnôt).
+Definícia modulu leží v súbore migrácie (kód → verzia v GitHube), nie je rozptýlená po stránkach. Odstránenie práva z definície ho nemaže automaticky, len ho označí neaktívnym (rola k nemu mohla byť priradená; zachová sa história a audit).
+
+### 3. Matica sa zostaví sama
+Procedúra `sp_matica_nacitaj(rola)` vráti všetky aktívne komponenty a ich práva zoradené podľa `poradie` s príznakom zaškrtnutia pre danú rolu. Stránka nekóduje žiadny modul: riadok = komponent, stĺpec podľa `akcia` (Vidí, Pridať, Upraviť, Zmazať), `osobitne` ide do posledného stĺpca ako zoznam. Chýbajúca akcia = šedá bunka (nevyplnená v definícii). Nový modul sa v matici objaví hneď po registrácii. `sp_role_prava_uloz(rola, verzia, zoznam práv)` uloží celú maticu v jednej transakcii; server overí závislosť (pridať/upraviť/zmazať vyžaduje vidi) a že pridávajúci sám také právo má.
+
+### 4. Čo dostane admin, čo ostatné roly
+- `admin`: všetko, **vynútené v `fn_ma_pravo`** (ak má používateľ aktívnu rolu `admin` s platnosťou, vráti 1 pre každé právo existujúceho aktívneho komponentu) – už nie len cez riadky v `role_prava`. Riadky v `role_prava` pre admina sa aj tak udržiavajú (zobrazenie v matici, jasné efektívne práva). Individuálne zakázanie sa na admina neuplatní; pokus o zakázanie admina `sp_pouzivatelia_...` odmietne.
+- ostatné roly: nič, kým ich správca nezaškrtne (default-deny); nový komponent je pre ne neviditeľný.
+- vypnutý komponent (`aktivny = 0`) vypne **všetky** jeho práva pre všetkých vrátane admina (jedinou výnimkou je modul „role a práva", ktorý sa vypnúť nesmie, aby sa dal zapnúť späť). Vypnutie vo webe vyžaduje čerstvé 2FA.
+
+### 5. Dopad na databázu
+- `prava`: nové stĺpce `akcia` ENUM, `poradie` SMALLINT, `vyzaduje_2fa` TINYINT(1), `aktivne` TINYINT(1) (zmenené kódy); doplniť existujúce riadky (`*.zobrazit` → vidi, `*.spravovat` → upravi…).
+- `komponenty`: stĺpec `poradie`, `systemovy` TINYINT(1) (modul „pouzivatelia", „role", „nastavenia", „audit" sa nesmú vypnúť).
+- `role`: `verzia`. `role_prava`: bez zmeny.
+- Nové objekty: `sp_komponent_registruj`, `sp_admin_dopln_prava`, `sp_komponent_zapni_vypni`, `sp_matica_nacitaj`, `sp_role_prava_uloz`, `fn_vyzaduje_2fa(kod)`, `fn_ma_pravo` upravená (admin zaručene, deny len pre ne-adminov). Spoločný kód sa vynesie do funkcií podľa štandardu (napr. rozhodnutie „je admin" už existuje ako `fn_je_admin`; použije sa).
+- Kódy práv: formát `komponent.akcia` (CHECK/validácia v registračnej procedúre: len malé písmená, číslice, `_` a `.`, max 80), jedinečné.
+- Výkon: `fn_ma_pravo` sa volá často; pri desiatkach rolí a práv je to zanedbateľné, indexy `role_prava (id_role,id_prava)` a `prava.kod` už existujú.
+
+### 6. Dopad na PHP (kontrola práv na jednom mieste)
+Jedna trieda `Prava` (už existuje) so štyrmi metódami: `ma($kod)`, `vyzaduj($kod)` (HTTP 403 a audit pri zamietnutí), `vyzadujCerstve2fa($kod)` (ak `vyzaduje_2fa`, vyžiada nový kód; platnosť napr. 5 min z nastavenia) a `zoznam()` pre menu. Menu sa generuje z práv `vidi` aktívnych komponentov; stránka modulu nepotrebuje vlastné pravidlá. Každá stránka začína `Prava::vyzaduj('modul.akcia')`; rozhodnutie robí DB, PHP len skrýva tlačidlá (zobrazenie ≠ ochrana, procedúra sa vždy overí znova). Nový modul = nové súbory stránok + migrácia s registráciou, žiadna zmena v jadre ani v matici.
+
+### 7. Migrácie a nasadenie
+- Číslované migrácie SQL (013, 014…) a **migrácia modulu** `SQL/moduly/<modul>_registracia.sql` s volaním `sp_komponent_registruj`; spúšťa sa po schválení, s predchádzajúcou zálohou a testami.
+- Evidencia verzie schémy (`schema_verzie`: číslo, názov, kedy, kto, kontrolný súčet) – aby sa dalo overiť, čo je na ktorom serveri nasadené (lokál vs. hosting), a nespustiť to dvakrát.
+- Pri premenovaní starých práv (`*.spravovat` → `*.upravit`) sa v jednom kroku upravia procedúry, testy a PHP; staré kódy nezostávajú (dvojitá pravda by sa rozišla).
+- Nasadenie na hosting: rovnaký skript, najprv záloha DB, FTPS, test po nasadení; registrácia je idempotentná, takže opakovanie neublíži.
+
+### 8. Audit a testy
+- Audit: registrácia komponentu, zapnutie/vypnutie, zmena sady práv roly (rozdiel pridané/odobrané kódy práv), priradenie/odobratie roly, zamietnutie prístupu (zhluk, nie každý pokus, aby sa audit nezahltil), neúspešné čerstvé 2FA.
+- Testy (v transakcii s ROLLBACK): registrácia modulu je idempotentná; admin dostane nové právo bez zásahu; iná rola nie; vypnutý komponent = zamietnuté aj pre admina; deny sa na admina neuplatní, na iných áno; závislosť vidi↔upravit vynútená serverom; rola s právom, ktoré nemám, sa mi nepriradí; posledný správca sa neodoberie; matica obsahuje nový modul bez zmeny kódu; kód práva s neplatným tvarom sa odmietne; kontrola čerstvého 2FA podľa stĺpca; regresia všetkých existujúcich testov (49/51/52/39).
+
+### 9. Riziká a ako ich pokryť
+1. **Zakódované kódy práv v PHP/procedúrach sa rozídu s DB** → test prejde všetky kódy použité v zdrojoch (zoznam z grep) a overí ich existenciu v `prava`; chýbajúce právo = chyba testu.
+2. **Admin má „všetko" aj pri chybe v definícii** (napr. nový modul s deštruktívnou akciou bez 2FA) → pravidlo: každá nevratná akcia musí mať `vyzaduje_2fa = 1`; test na registračných definíciách.
+3. **Zámok správcu** (vypnutý komponent, zmazaná rola) → systémové komponenty a role sa nedajú vypnúť/zmazať; test.
+4. **Eskalácia práv** (správca roly si pridá právo, ktoré nemá) → pridelené môže byť len to, čo sám má (admin má všetko); vlastné roly nemení.
+5. **Rozsah roly s mnohými právami je neprehľadný** → v matici filter podľa modulu a súhrn „čo táto rola nesmie"; náhľad efektívnych práv používateľa pri viacerých rolách.
+6. **Zmena definície práva (premenovanie kódu)** rozbije priradenia → kód práva je nemenný; zmena = nové právo + migrácia priradení.
+7. **Súbeh úprav matice** → `verzia` roly a `KONFLIKT_ZMENY`.
+8. **Zabudnutá registrácia na hostingu** (lokálne ide, na serveri nie) → `schema_verzie` + kontrola pri štarte/administrácii a test po nasadení.
+9. **Zahltenie auditu** zamietnutiami → zlučovanie opakovaných zamietnutí (rovnaký používateľ + právo za minútu).
+10. **AI konektor** → práva konektora sú prienik vlastníka a povolených práv konektora; pravidlo „admin má všetko" sa na typ `sluzobny` neuplatňuje.
+
+### 10. Poradie prác (po schválení)
+1. SQL 014: štruktúra (stĺpce `akcia/poradie/vyzaduje_2fa/aktivne`, `komponenty.poradie/systemovy`, `role.verzia`, `schema_verzie`), úprava `fn_ma_pravo`, `sp_komponent_registruj`, `sp_admin_dopln_prava`, zálohy a testy.
+2. SQL 015: procedúry rolí, matica (`sp_role_*`, `sp_matica_nacitaj`, `sp_role_prava_uloz`, `sp_pouzivatelia_role_*`), nové práva modulov roly a pozvánky, premenovanie starých kódov.
+3. PHP: `Prava::vyzaduj`/`vyzadujCerstve2fa`, generované menu, stránky číselník rolí a matica.
+4. Až potom ďalšie moduly (hry, konektor, audit) len registráciou.
+
+### Zobrazenie poistiek v matici (Martin, 22. 12. 2026)
+- Poistky a pevne dané bunky sa v matici zobrazia **sivou a nedajú sa upraviť**: celý riadok práv roly `admin` (zaškrtnuté, zamknuté), práva systémových rolí, bunky bez zmyslu (napr. Upraviť/Zmazať pri audite) a bunky zablokované pravidlom (napr. Pridať/Upraviť/Zmazať, kým nie je zaškrtnuté Vidí; právo, ktoré prihlásený sám nemá).
+- Sivá = prvok `disabled` + vysvetlenie pri nabehnutí/dotyku (dôvod, napr. „Správca má vždy všetko", „Audit sa nemení"); zaškrtnutá sivá = platí, nezaškrtnutá sivá = nedá sa povoliť. Aj mobilne čitateľné (dôvod pod riadkom, nie len tooltip) a nielen farbou (ikona zámku, kvôli prístupnosti).
+- Ochrana je aj na serveri: procedúra `sp_role_prava_uloz` zamknuté bunky ignoruje/odmietne s kódom `PRAVO_ZAMKNUTE`, takže úprava požiadavky v prehliadači nič nezmení. Príznak zamknutia a dôvod vracia `sp_matica_nacitaj` (stĺpce `zamknute`, `dovod`), aby pravidlá boli na jednom mieste a nie v stránke.
+
+### Otvorené otázky k hĺbkovej analýze (čakajú na Martinovu odpoveď; 22. 12. 2026, 15:57)
+Odporúčania sú len návrh, nie rozhodnutie. 1) Platnosť čerstvého kódu 2FA pri citlivej akcii: pre každú akciu zvlášť (odporúčané) alebo časové okno? 2) Vypínanie komponentu vo webe s 2FA (odporúčané) alebo len migráciou? 3) Právo, ktoré zmizne z definície modulu: ostane neaktívne (odporúčané) alebo sa zmaže? 4) Premenovanie `spravovat` na `upravit` čistým prechodom bez starých kódov (odporúčané)? Do odpovede sa nič z toho neprogramuje.
+
+### Výmena roly používateľovi (Martin, 22. 12. 2026; len zápis, nič naprogramované)
+- Správca môže používateľovi **vymeniť rolu za inú** v detaile používateľa, **jedným krokom**: nová procedúra `sp_pouzivatelia_role_vymen(konajuci, id_pouzivatela, stara_rola, nova_rola, verzia)` odoberie starú a priradí novú v jednej transakcii (buď prebehne celé, alebo nič; nikdy stav „bez roly" ani „s oboma"). Právo: `role.priradit`; priradenie roly `admin` len správca.
+- **Audit** zapíše starú aj novú rolu (kódy, nie osobné údaje), kto zmenil a koho.
+- **Poistky platia:** vlastnú rolu nemení; nesmie ostať systém bez aktívneho správcu (výmena poslednej admin roly za inú sa odmietne); nepridelí rolu s právami, ktoré sám nemá; neexistujúca, neaktívna alebo rovnaká rola sa odmietne; používateľ typu `sluzobny` nedostane rolu admin; súbežná zmena = `KONFLIKT_ZMENY`.
+- **Nová rola platí hneď, aj pre práve prihláseného:** práva sa nekešujú v relácii (`Prava::moje` ich pri každej požiadavke číta z databázy) a procedúry volajú `fn_ma_pravo`, takže najbližšia požiadavka používateľa už používa nové práva; nie je potrebné odhlásenie. Citlivé akcie s čerstvým 2FA ostávajú.
+- Tlačidlo „Zmeniť rolu" v detaile používateľa je jedna z akcií pri zozname rolí (vedľa „Pridať rolu" a „Odobrať"); pri viacerých rolách sa vymení vybraná.
+- Test: výmena prebehne atómovo (pri chybe nová rola nevznikne ani stará nezanikne), audit obsahuje obe roly, posledný správca a vlastná rola odmietnuté, práva sa u používateľa zmenia okamžite.
+
+### Oznámenie e-mailom pri zmene roly (Martin, 22. 12. 2026; len zápis, nič naprogramované)
+- Pri výmene (aj pridaní/odobratí) roly je zaškrtávacie políčko **„Poslať používateľovi oznámenie e-mailom"**; správca ho môže zaškrtnúť a oznámenie sa odošle hneď po uložení zmeny. Predvolene odporúčam zaškrtnuté (používateľ sa dozvie o zmene práv), správca ho môže vypnúť.
+- Odosiela sa z `noreply@rodina-ml.com` (SMTP cez Exoweb, už otestované), na overený e-mail používateľa; účet s neoverenou adresou, deaktivovaný alebo typu `sluzobny` oznámenie nedostane (zmena sa uloží a v audite je poznámka „oznámenie neodoslané: dôvod").
+- **Obsah:** meno používateľa, stará a nová rola (zobrazené názvy), čas zmeny a veta „ak ste túto zmenu nečakali, kontaktujte správcu". Bez hesiel, kľúčov, zoznamu práv a bez odkazov s tokenmi; prípadný odkaz len na prihlasovaciu stránku.
+- **Zmena roly platí aj keď e-mail zlyhá:** zmena v databáze je hotová pred odoslaním (e-mail sa posiela až po úspešnom COMMIT, nikdy v transakcii). Zlyhanie sa zapíše do auditu (`rola.oznamenie` s výsledkom, bez textu správy a bez adresy) a správcovi sa zobrazí upozornenie „Rola zmenená, oznámenie sa nepodarilo odoslať". Bez nekonečných opakovaní; najviac jeden opakovaný pokus (fronta/cron neskôr).
+- **Ochrana:** hlavičky sa čistia (žiadne nové riadky v údajoch), obsah sa vždy escapuje, limit odoslaní na používateľa a hodinu (proti zneužitiu na záplavu e-mailov), adresa príjemcu sa berie z databázy, nie z formulára.
+- **Podmienka nasadenia:** odosielanie e-mailov z webu je zatiaľ **VYPNUTÉ** do nasadenia na hosting; lokálne sa oznámenie zapíše do `logy/posta_lokalna.log` (rovnako ako ostatné e-maily). Zapnutie až po schválení Martinom.
+- Test: políčko vypnuté = žiadny e-mail; zapnuté = správa v lokálnom logu so starou aj novou rolou a bez citlivých údajov; výpadok SMTP nezruší zmenu roly a zapíše sa do auditu; neoverený e-mail = oznámenie sa nepošle.
+
+### Dotaz na oznámenie pri potvrdení zmien (Martin, 22. 12. 2026; nahrádza predvolené políčko; len zápis)
+- Namiesto predvolene zaškrtnutého políčka sa **pri potvrdení zmien zobrazí dotaz „Poslať používateľovi oznámenie e-mailom?" s voľbami Áno / Nie** (bez predvolenej voľby, správca musí vybrať vedome; tlačidlo Potvrdiť sa aktivuje až po voľbe).
+- Platí pre **potvrdzovanie zmien používateľa vo všeobecnosti** (zmena roly, deaktivácia/aktivácia, zmena údajov, reset 2FA, odhlásenie zariadení), nielen pre rolu. Dotaz sa nezobrazí, ak oznámenie nemá zmysel (neoverený e-mail, deaktivovaný alebo služobný účet) – vtedy sa uvedie „oznámenie nie je možné: dôvod".
+- Voľba sa uloží v jednom kroku so zmenou; „Nie" = e-mail sa neodošle, aj to sa zapíše do auditu (`oznamenie: nie`). Obsah, ochrana a pravidlá zlyhania e-mailu ostávajú podľa predchádzajúcej časti (zmena platí aj pri zlyhaní, e-mail až po COMMIT, odosielanie z webu zatiaľ vypnuté).
+- Otázka na Martina: či sa dotaz má zobraziť pri každej zmene, alebo len pri zmenách, ktoré sa používateľa týkajú (rola, deaktivácia, reset 2FA); pri drobných úpravách údajov správcom navrhujem dotaz tiež zobraziť, aby nikoho nikto nezaskočil.
+
+### Obsah e-mailu o zmene roly: rola a platné oprávnenia (Martin, 22. 12. 2026; mení skorší bod „bez zoznamu práv"; len zápis)
+- E-mail obsahuje **detail: aká je nová rola (všetky aktuálne roly používateľa) a aké oprávnenia sú po zmene platné** – výsledné efektívne práva (po zohľadnení viacerých rolí, platnosti od-do, individuálnych výnimiek a vypnutých komponentov) zo `sp_pouzivatelia_efektivne_prava`, nie len právo jednej roly.
+- Zobrazenie: **zrozumiteľné názvy po moduloch** (napr. „Používatelia: zobraziť, pozývať"), nie interné kódy. Údaje berie procedúra z `komponenty.nazov` a `prava.nazov`, takže nový modul sa v e-maile objaví sám. Pri starej role sa uvedie aj čo sa zmenilo (pribudlo/ubudlo), ak je to užitočné.
+- Dĺžka: moduly bez práv sa neuvádzajú; pri roli správca sa napíše „všetky oprávnenia" namiesto výpisu. Text je aj ako obyčajný text (nielen HTML), čitateľný na mobile.
+- Stále platí: **žiadne heslá, kľúče, tokeny ani odkazy s tokenmi**; všetky hodnoty sa escapujú; príjemca z databázy; e-mail až po COMMIT; zmena platí aj pri zlyhaní odoslania; odosielanie z webu je zatiaľ VYPNUTÉ a lokálne ide do `logy/posta_lokalna.log`.
+- Do auditu ide len informácia, že oznámenie bolo/nebolo odoslané (bez zoznamu práv a bez textu správy).
+- Test: e-mail obsahuje nové aj ostatné platné roly a práva v mene modulov, neobsahuje kódy práv ani citlivé údaje; používateľ s viacerými rolami dostane zjednotený zoznam; deny výnimka sa v zozname neobjaví; správca = „všetky oprávnenia".
+
+## Štandard: všetky texty sú v databázovej tabuľke, nie v kóde (Martin, 22. 12. 2026; len návrh, nič nenaprogramované ani spustené)
+**Rozsah:** texty stránok, nadpisy, popisy polí, tlačidlá, hlášky a chyby, e-maily (predmet aj telo), názvy modulov a práv (už sú v `komponenty.nazov`/`prava.nazov`, ostávajú tam a nepripisujú sa druhýkrát). Mimo rozsahu: technické texty (kódy chýb procedúr, názvy stĺpcov, logy, komentáre v kóde, kódy práv).
+**Dnešný stav:** 32 súborov PHP; reťazce sú najmä v `src\pouzivatelia\*` (Overenie, Dvojfaktor, Prihlasenie, Heslo, Nastavenie2fa, ZapamatanieZariadenia), `src\jadro\*` (Db, Relacia, zaklad) a v `sablony\*`; k tomu `bin\instalacia_admin.php`.
+
+### 1. Tabuľka `texty`
+| stĺpec | typ | NULL | unikátnosť / predvolené |
+|---|---|---|---|
+| id | INT UNSIGNED AUTO_INCREMENT | NOT NULL | PK |
+| id_komponenty | INT UNSIGNED | NOT NULL | FK `komponenty` (modul, kam text patrí; filter a práva podľa modulu) |
+| kluc | VARCHAR(100) | NOT NULL | formát `modul.stranka.prvok`, malé písmená, číslice, `_`, `.`; UNIQUE spolu s `jazyk` |
+| jazyk | CHAR(2) | NOT NULL | predvolené `sk`; pripravené na ďalšie jazyky (zatiaľ len sk) |
+| typ | ENUM('text','email_predmet','email_telo','hlaska','chyba') | NOT NULL | podľa neho sa určí escapovanie a limity |
+| text | TEXT | NOT NULL | aktuálna hodnota (obyčajný text; HTML sa neukladá) |
+| predvoleny_text | TEXT | NOT NULL | pôvodná hodnota z migrácie (návrat na predvolené jedným klikom) |
+| parametre | VARCHAR(255) | NULL | povolené zástupné symboly, napr. `meno,rola` (whitelist) |
+| max_dlzka | SMALLINT UNSIGNED | NOT NULL | predvolené 500; stránka a procedúra ju vynútia |
+| popis | VARCHAR(255) | NULL | kde sa text používa (pre správcu) |
+| aktivny | TINYINT(1) | NOT NULL | predvolené 1 |
+| verzia | INT UNSIGNED | NOT NULL | predvolené 1; optimistické zamykanie (`KONFLIKT_ZMENY`) |
+| zmenene_o | DATETIME | NULL | |
+| id_pouzivatelia_zmenil | INT UNSIGNED | NULL | FK, ON DELETE SET NULL |
+Dôležité: **kľúče vytvára len migrácia** (kód ich pozná), správca upravuje len hodnotu; preto v matici práv modul „Texty" má len `Vidí` a `Upraviť` (Pridať/Zmazať sivé = nemá zmysel). Pre históriu zmien sa neukladá celé telo do auditu (len kľúč a čísla verzií).
+
+### 2. Čítanie a ukladanie (len whitelistované procedúry)
+- `sp_texty_nacitaj(jazyk, predpona_klucov)` – vráti dvojice kľúč/hodnota pre stránku naraz (jedno volanie na požiadavku, nie na každý text); bez práva, lebo ide o verejné texty (aj prihlasovacia stránka); nič citlivé v tabuľke nie je.
+- `sp_texty_zoznam(konajuci, filter, strana)` – správcovi (právo `texty.vidi`), max 100 riadkov.
+- `sp_texty_uloz(konajuci, id, nova_hodnota, verzia)` – právo `texty.upravit`; validácia dĺžky a zástupných symbolov (iba povolené z `parametre`, žiadne iné `{…}`), odmietne HTML značky v textoch typu text/hlaska, audit (kľúč, verzia, bez hodnôt), `KONFLIKT_ZMENY`.
+- `sp_texty_obnov_predvoleny(konajuci, id, verzia)` – návrat na `predvoleny_text` (právo `texty.upravit`).
+- Pridať do `Db::POVOLENE`. Spoločný kód (kontrola práva, audit) cez existujúce `fn_ma_pravo` a `sp_audit_zapis`.
+
+### 3. PHP: jedno miesto prístupu
+Trieda `Hsh\Jadro\Texty`: `Texty::nacitaj('prihlasenie.')` raz na stránku, potom `Texty::t('prihlasenie.nadpis')` a `Texty::t('overenie.vitaj', ['meno' => $meno])`. **Výstup je vždy escapovaný** (`htmlspecialchars`), zástupné symboly sa dosadzujú až po escapovaní hodnoty parametra, takže meno používateľa nemôže vložiť značky ani zmeniť text. Žiadne `eval`, žiadne šablóny s kódom. V e-mailoch sa dosádza do obyčajného textu; hlavičky sa čistia od nových riadkov.
+
+### 4. Náhradné hodnoty a výpadky (fallback)
+1. Chýbajúci kľúč v DB → použije sa vstavaná záložná veta z kódu (len pre **kritické** texty: prihlásenie, všeobecná chyba, „služba nedostupná") + zápis do logu „chýba text <kľúč>"; v lokálnom vývoji sa namiesto textu zobrazí `[chýba: kľúč]`, aby chyba bola vidieť.
+2. Databáza nedostupná → kód nemá čo zobraziť okrem jednej pevnej vstavanej stránky „Služba je dočasne nedostupná" (jediný text, ktorý zostáva v kóde, ak DB nejde).
+3. Neplatná hodnota (prázdna, nad limit) → procedúra ju neuloží; pri načítaní sa prázdny text nahradí `predvoleny_text`.
+4. Jednotnosť bezpečnostných hlášok: správca **nemôže** rozlíšiť „zlé meno" od „zlé heslo" – prihlasovacia chyba je jeden kľúč; rovnako zámok a neoverený e-mail majú tú istú všeobecnú hlášku (pravidlo A). Text sa dá meniť, počet variantov nie.
+
+### 5. Výkon a vyrovnávacia pamäť
+Jedno volanie `sp_texty_nacitaj` na požiadavku (desiatky riadkov); voliteľne krátka vyrovnávacia pamäť na požiadavku/APCu s platnosťou podľa `verzia` – po uložení správcom sa zruší. Na hostingu sa zapne až po meraní.
+
+### 6. Úprava správcom
+Stránka „Texty": zoznam podľa modulu, hľadanie, filter „zmenené oproti predvolenému", úprava v jednom formulári s náhľadom (escapovaným), zobrazenie povolených zástupných symbolov, počítadlo znakov, tlačidlo „Obnoviť predvolený". Oprávnenia: `texty.vidi`, `texty.upravit` (admin automaticky; ostatné roly predvolene nič). Texty typu e-mail pri uložení vyžadujú čerstvý kód 2FA (nesprávny e-mail môže uviesť v omyl), ostatné nie. Zmena platí hneď.
+
+### 7. Presun existujúcich textov (postup)
+1. **Inventúra:** skript prejde `src\` a `sablony\`, vypíše reťazce s diakritikou/slovenským textom mimo komentárov; výsledok sa skontroluje ručne a rozdelí na „text pre používateľa" a „technické".
+2. **Pomenovanie kľúčov** podľa modulu a stránky (`prihlasenie.nadpis`, `prihlasenie.chyba_vseobecna`, `dvojfaktor.pole_kod`, `email.zmena_roly.predmet` …).
+3. **Migrácia SQL 016** (návrh, na schválenie): vloží všetky kľúče s textom aj `predvoleny_text`, aj nový komponent `texty` s právami; zálohy pred spustením, idempotentné (`INSERT … ON DUPLICATE KEY` bez prepisu upravených hodnôt).
+4. **Úprava kódu po jednom module** (prihlásenie → 2FA → heslá → overenie e-mailu → úvod), po každom module test; reťazce nahradí `Texty::t()`.
+5. **Test úplnosti:** (a) každý kľúč použitý v kóde existuje v DB; (b) každý kľúč v DB je použitý v kóde alebo je označený neaktívny (nezostane mŕtvy text); (c) zástupné symboly v texte zodpovedajú `parametre`; (d) text s HTML sa neuloží; (e) výstup je escapovaný aj pri úmyselne zlom mene používateľa; (f) regresia existujúcich testov (49/51/52/39/15).
+6. Nové moduly (správa rolí, matica, e-mail o zmene roly) sa od začiatku píšu s kľúčmi, žiadny nový reťazec do kódu.
+
+### 8. Riziká
+- **Správca vloží zavádzajúci text** (napr. falošná výzva na zadanie hesla) → texty sú len obyčajný text bez odkazov a HTML, e-mailové texty s 2FA, zmeny v audite s kľúčom a verziou.
+- **XSS** cez texty alebo parametre → vždy escapovanie na výstupe, žiadne HTML v hodnote, whitelist zástupných symbolov.
+- **Chýbajúci text pri výpadku/prvom nasadení** → fallback pre kritické texty, test úplnosti, migrácia vkladá všetko naraz.
+- **Rozchod DB a kódu** (kľúč premenovaný len na jednej strane) → test úplnosti; kľúč je nemenný, zmena = nový kľúč + migrácia.
+- **Dlhé stránky = veľa dotazov** → jedno volanie na stránku, voliteľne cache.
+- **Viac jazykov neskôr** → už teraz stĺpec `jazyk` a UNIQUE (`kluc`, `jazyk`), zatiaľ len `sk`.
+
+### 9. Otvorené otázky pre Martina
+1. Majú sa názvy modulov a práv ostať v `komponenty`/`prava` (odporúčané, jedna pravda), alebo sa presunú do `texty`?
+2. Majú sa e-mailové texty upravovať vo webe s čerstvým 2FA (odporúčané), alebo len migráciou?
+3. Zavedieme viac jazykov neskôr (stĺpec už pripravený), alebo zostane len slovenčina?
+4. Presun existujúcich textov robiť hneď (pred stránkami rolí) alebo po nich? Odporúčam hneď, aby nové stránky už texty v tabuľke mali.
+
+### Doplnenie k tabuľke textov: bubliny (tooltipy a kontextová nápoveda) (Martin, 22. 12. 2026; len návrh)
+- **Bubliny sú v tej istej tabuľke `texty`**: nový typ `bublina` (ENUM sa rozšíri), kľúč `modul.stranka.prvok.napoveda` (pripája sa k kľúču prvku, napr. `prihlasenie.heslo` + `prihlasenie.heslo.napoveda`). Pravidlá ako pri ostatných textoch: obyčajný text bez HTML, limit dĺžky (odporúčam 300 znakov), escapovanie, kľúče len z migrácie, úprava správcom, `predvoleny_text`, fallback. Pri prvku bez bubliny sa nič nezobrazí (bublina je voliteľná, nie kritická).
+- **Dôležité informácie nesmú byť len v bubline.** Pravidlo: bublina je doplnok („prečo to pýtame", „v akom tvare"), nie jediný zdroj. Všetko, čo používateľ potrebuje na úspešné vyplnenie (formát, minimálna dĺžka hesla, čo sa stane po akcii, upozornenie na nevratnú akciu, chybová hláška) je v **trvalom texte** (popis pri poli `pomocny_text`, hláška, potvrdzovací text). Test úplnosti to kontroluje pre povinné polia.
+- **Mobil a klávesnica (bez myši):** bublina sa otvára **ťuknutím alebo klávesom** na malú ikonu „?" vedľa popisku (tlačidlo `<button type="button">`, nie hover). Ťuknutím sa otvorí/zavrie panel pod poľom (nie vznášajúce okno, ktoré uteká mimo obrazovky), druhé ťuknutie, tlačidlo „Zavrieť" alebo kláves Esc ho zatvorí, otvorená je vždy najviac jedna. Prístupnosť: `aria-expanded`, `aria-controls`, panel `role="note"` s textom v DOM (čítačka ho prečíta), dostatočná veľkosť cieľa (min. 44 px), kontrast, nie je závislé od farby. Pri myši môže hover zobraziť to isté, ale vždy ide aj klikom (hover nikdy nie je jediná cesta). Funguje bez JavaScriptu ako rozbaľovací prvok `<details>/<summary>` (základ), JS len pridáva Esc a zatváranie ostatných; CSP bez inline skriptov (súbor skriptu z vlastného zdroja).
+- **Matica práv a bubliny:** názvy a popisy práv v matici majú vysvetlenie rovnakým spôsobom (ikona „?" s dôvodom zámku pod riadkom, už navrhnuté).
+- **PHP:** `Texty::bublina('prihlasenie.heslo')` vráti hotový, escapovaný HTML úryvok (tlačidlo + panel s unikátnym id); jediné miesto, kde sa bublina generuje, aby sa správala všade rovnako.
+- **Test:** bublina je escapovaná; všetky `.napoveda` kľúče majú rodičovský kľúč; ikona má `aria-*` atribúty; text dôležitého pravidla (napr. minimálna dĺžka hesla) je v trvalom texte, nie len v bubline; panel sa zatvára Esc.
+
+## Rozhodnutia Martina (22. 12. 2026, 16:07: „vsetko ano"; len zápis, nič naprogramované ani spustené)
+**Texty (priama odpoveď na 4 otázky):** 1) názvy modulov a práv ostávajú v `komponenty`/`prava` (jedna pravda); 2) e-mailové texty sa upravujú vo webe s čerstvým 2FA; 3) zatiaľ len slovenčina (stĺpec `jazyk` pripravený); 4) existujúce texty sa presunú **pred** stránkami rolí.
+**Rozšírenie na skôr otvorené otázky (výklad koordinátora, Martin môže opraviť):** hĺbková analýza rolí – 1) čerstvý kód 2FA platí zvlášť pre každú citlivú akciu, 2) komponent sa vo webe vypína s 2FA, 3) právo, ktoré zmizne z definície modulu, ostane neaktívne, 4) čistý prechod `spravovat` → `upravit` bez starých kódov; dotaz na e-mailové oznámenie sa zobrazuje pri **každej** zmene používateľa (bez predvolenej voľby).
+**Poradie prác (nič sa nespúšťa bez ďalšieho schválenia konkrétneho SQL):**
+1. Inventúra a kľúče textov, SQL 014 pre `texty` (tabuľka, procedúry, komponent a práva `texty.vidi/upravit`, typy text/hlaska/bublina/email), potom SQL 015 migrácia textov; úprava kódu po moduloch s testami.
+2. SQL 016: štruktúra rolí a matice (`prava.akcia/poradie/vyzaduje_2fa/aktivne`, `komponenty.poradie/systemovy`, `role.verzia`, `schema_verzie`, `fn_ma_pravo` s garanciou admina), `sp_komponent_registruj`, procedúry rolí, matica, výmena roly, e-mail o zmene roly.
+3. PHP: trieda `Texty` (vrátane bublín), `Prava::vyzaduj`/`vyzadujCerstve2fa`, stránky číselník rolí, matica, detail používateľa.
+(Čísla SQL sa môžu posunúť podľa skutočného poradia; pred každým spustením: ukážka SQL, záloha, testy.)
+
+### Rola „Editor textov a vzhľadu správ" (Martin, 22. 12. 2026; len zápis, nič naprogramované)
+Výklad: editor upravuje **texty** (stránky, hlášky, bubliny, e-mailové texty) a **vzhľad e-mailových správ** (šablóna: hlavička, päta, farby, logo, rozloženie). Ak Martin myslí aj vzhľad webu (CSS/témy), rozšíri sa o komponent „Vzhľad webu" s rovnakými zásadami; zatiaľ nie je v pláne.
+**Rola:** nová nesystémová rola `editor_textov` (vytvorí správca z číselníka, nie je pridelená nikomu predvolene); správca ju má implicitne, lebo má všetko.
+
+**Práva v matici (nový komponent `vzhlad_sprav` popri `texty`):**
+| modul | Vidí | Pridať | Upraviť | Zmazať | Osobitné |
+|---|---|---|---|---|---|
+| Texty (`texty`) | ✔ | — (kľúče len migrácia) | ✔ (okrem e-mailových textov, viď nižšie) | — | obnoviť predvolený text |
+| Vzhľad správ (`vzhlad_sprav`) | ✔ | — (šablóny len migrácia) | ✔ (obsah šablóny v povolených prvkoch) | — | náhľad, skúšobný e-mail sebe, obnoviť pôvodnú šablónu |
+- Odporúčanie pre citlivé typy: **e-mailové texty a šablóna správ vyžadujú čerstvý kód 2FA pri uložení** (už rozhodnuté pre e-mailové texty); bežné texty stránok a bubliny bez 2FA. Technicky: `prava.vyzaduje_2fa` na právach `texty.upravit_email` a `vzhlad_sprav.upravit`; preto sa `texty.upravit` rozdelí na `texty.upravit` (stránky, hlášky, bubliny) a `texty.upravit_email`.
+
+**Šablóna správ – čo editor smie:** text a poradie blokov z pevnej sady (nadpis, odsek, tlačidlo-odkaz na prihlasovaciu stránku, päta), farby z povolenej palety a písmo z bezpečného zoznamu, logo z vlastného úložiska (nahranie až neskôr, zatiaľ pevné), zástupné symboly z whitelistu (`{meno}`, `{rola}`, `{prava}`, `{cas}`).
+**Čo editor nesmie (vynúti server, nielen formulár):**
+- vložiť skript, HTML značky mimo povolenej sady, `style`/`on…` atribúty, formuláre, iframe, obrázky z cudzích adries (sledovacie pixely);
+- vložiť **cudzí odkaz** – jediný povolený odkaz je na prihlasovaciu stránku našej domény (fixná adresa z nastavenia), nikdy odkaz s tokenom; zákaz zmeniť adresu odosielateľa, predmet mimo kľúča, príjemcu či hlavičky;
+- meniť zástupné symboly mimo whitelistu ani odstrániť povinné časti (upozornenie „ak ste zmenu nečakali, kontaktujte správcu", identifikácia odosielateľa);
+- upravovať texty bezpečnostných hlášok tak, aby rozlíšil dôvod zlyhania prihlásenia (jednotnosť), ani texty právnych oznámení (GDPR) bez práva `pouzivatelia.gdpr`;
+- vidieť alebo meniť heslá, kľúče, nastavenia systému, používateľov a roly, audit; nemá prístup k odosielaniu e-mailov okrem skúšobného sebe.
+
+**Náhľad a skúška:** náhľad sa vykreslí na serveri s ukážkovými údajmi v izolovanom rámci bez skriptov (sandbox, CSP), skúšobný e-mail ide **len na vlastný overený e-mail editora**, s označením „SKÚŠOBNÝ", limit napr. 5 za hodinu; odosielanie z webu je zatiaľ vypnuté, lokálne ide skúška do `logy/posta_lokalna.log`.
+**Obnovenie pôvodného:** `predvoleny_text` / pôvodná šablóna z migrácie jedným klikom (s potvrdením), zmena je verzovaná (`verzia`, `KONFLIKT_ZMENY`) a ide do auditu (kľúč, verzie, kto; bez obsahu).
+**Dopad na návrh:** tabuľka `texty` má typy `email_predmet`/`email_telo`; šablóna správ sa uloží do tabuľky `sablony_sprav` (id, kod, id_komponenty, hlavicka, paticka, paleta, verzia…, obsah v obmedzenej sade prvkov, nie surové HTML) – detail pri príprave SQL; test: pokus o vloženie skriptu, cudzieho odkazu alebo nepovoleného symbolu sa odmietne, náhľad nevykoná skript, skúšobný e-mail ide len editorovi.
+
+### Do budúcnosti: nastaviteľný vzhľad webu (Martin, 22. 12. 2026; len zápis, nič naprogramované)
+**Rozsah:** štýly a komponenty webu, fonty, farby, tmavý/svetlý režim aj „podľa systému" (a podobné voľby). Rozširuje rolu „Editor textov a vzhľadu správ" na „Editor textov a vzhľadu".
+**Bezpečnostný princíp:** nikto nezadáva voľné CSS ani skripty. Vzhľad = **sada hodnôt z povolených volieb** (design tokens), z ktorých server vygeneruje CSS. Hodnota mimo povoleného zoznamu sa odmietne (farba len vo formáte `#rrggbb`, písmo len zo zoznamu, veľkosť v rozsahu, režim z `svetly|tmavy|system`). Žiadne `url()`, `@import`, `expression`, vlastné fonty z cudzích adries; písma vlastné (z nášho servera) alebo systémové; CSP ostáva prísne (bez inline štýlov a skriptov, štýl v súbore z vlastného zdroja).
+**Úrovne nastavenia:**
+1. **Téma webu (správca/editor):** predvolená paleta (farby pozadia, textu, zvýraznenia, chýb), písmo, základná veľkosť, zaoblenie a odsadenie; každá téma má svetlú aj tmavú variantu. Overenie kontrastu (WCAG AA) pri uložení – neprejde = odmietnuté s dôvodom.
+2. **Voľba používateľa (môj profil):** režim svetlý / tmavý / podľa systému (`prefers-color-scheme`), veľkosť písma; uloží sa k účtu (alebo len v prehliadači pre neprihlásených). Nezávisí od práv.
+3. **Komponenty:** tlačidlá, polia, bubliny, tabuľka, matica práv, hlášky dostanú vzhľad výlučne z tokenov; nový komponent sa len pripojí na existujúce tokeny, bez prerábania témy.
+**Dátový návrh (rozšíriteľný):** tabuľka `temy` (id, kod, nazov, aktivna, predvolena, verzia) a `temy_hodnoty` (id, id_temy, token, variant `svetly|tmavy`, hodnota; UNIQUE (id_temy, token, variant)); zoznam povolených tokenov a ich typov/rozsahov je v tabuľke `temy_tokeny` (kod, typ `farba|pismo|velkost|volba`, povolene hodnoty/rozsah) – nový token sa pridá migráciou, validácia sa riadi ňou. Používateľská voľba: stĺpec/tabuľka nastavení používateľa (režim, veľkosť). Čítanie cez whitelistované procedúry; PHP vygeneruje jeden súbor CSS (premenné `--farba-…`), vyrovnávacia pamäť podľa `verzia`.
+**Práva (nový komponent `vzhlad_webu`, registrovaný rovnako ako ostatné moduly):** Vidí (zobraziť tému a náhľad), Upraviť (zmeniť hodnoty tokenov), osobitné: náhľad témy, aktivovať tému, obnoviť pôvodnú tému. Pridať/Zmazať tému: len správca (osobitné), predvolená téma sa nedá zmazať. Aktivácia témy pre všetkých a zmena bezpečnostne citlivých tokenov (napr. farby chýb a upozornení, ktoré by mohli zakryť výstrahu) vyžaduje čerstvé 2FA. Admin má všetko; editor len podľa matice; ostatné roly nič. Moduly dostanú vzhľad automaticky z tokenov (nič sa neprerába).
+**Poistky:** náhľad v izolovanom rámci; vždy zostáva čitateľný kontrast pre chybové a bezpečnostné hlášky (pevné minimum, editor ho nezníži); jedna téma je „núdzová" (vstavaná v kóde, použije sa pri chybnej alebo nedostupnej téme); zmena je verzovaná a auditovaná (token, verzia, kto; bez obsahu); obnovenie pôvodnej témy jedným krokom.
+**Testy (pri realizácii):** neplatná farba/písmo/rozsah sa odmietne; `url()`/`@import` v hodnote sa odmietne; kontrast pod AA sa odmietne; CSP bez inline; núdzová téma pri chybe; tmavý režim „podľa systému" reaguje na `prefers-color-scheme`; používateľská voľba sa uplatní bez práva; nový komponent používa tokeny.
+**Poradie:** až po textoch a rolách (SQL 014+); návrh tabuliek sa spresní pri príprave.
+
+### Predvolený vs. osobný vzhľad (Martin, 22. 12. 2026; spresnenie budúceho modulu; len zápis)
+- **Správca nastavuje predvolený vzhľad webu** (aktívna téma, komponent `vzhlad_webu`, právo Upraviť/aktivovať; citlivé zmeny s čerstvým 2FA). Platí pre všetkých, kým si používateľ nezvolí vlastný, aj pre neprihlásených.
+- **Používateľ si nastaví osobný vzhľad** v „Môj profil" len z povolených volieb, ktoré správca sprístupní (režim svetlý/tmavý/podľa systému, veľkosť písma, výber z povolených tém a písem; farby len ak ich správca povolil). Nepotrebuje právo, platí len pre jeho účet.
+- **Poradie platnosti (prekrytie):** núdzová téma (vstavaná) < predvolený vzhľad správcu < osobný vzhľad používateľa; pevné bezpečnostné minimá (kontrast chýb a výstrah) platia vždy a osobná voľba ich nezníži. Osobná voľba prekrýva len tie tokeny, ktoré správca označil ako „používateľ môže meniť" (`temy_tokeny.pouzivatel_meni`).
+- **Návrat na predvolený:** tlačidlo „Obnoviť predvolený vzhľad" zmaže osobné hodnoty jedným krokom (aj pre jednu skupinu, napr. len písmo). Ak správca zmení predvolenú tému, používateľ bez osobných hodnôt ju dostane hneď; osobné hodnoty zostanú, kým ich nezruší. Ak správca voľbu neskôr zakáže, osobná hodnota sa ignoruje (neplatná sa nepoužije) a platí predvolená.
+- **Dáta:** osobné hodnoty v tabuľke napr. `pouzivatelia_vzhlad` (id, id_pouzivatelia, token, hodnota; UNIQUE (id_pouzivatelia, token); ON DELETE CASCADE; validácia rovnakou procedúrou ako pri téme); čítanie cez whitelistované procedúry (`sp_vzhlad_nacitaj` vráti zlúčený výsledok), CSS sa generuje z výsledku, vyrovnávacia pamäť podľa verzie témy a používateľa. Bez voľného CSS/skriptov, hodnoty len z `temy_tokeny`.
+- **Ukladanie pre neprihlásených:** len v prehliadači (cookie/úložisko s nenazývaným kľúčom `vzhlad`, nič citlivé, SameSite, bez osobných údajov), po prihlásení sa ponúkne uložiť do účtu.
+- **Testy:** osobná hodnota prekryje predvolenú len pre povolený token; neplatná/zakázaná sa ignoruje; obnovenie vráti predvolený; zmena predvolenej sa prejaví u používateľa bez osobných hodnôt; bezpečnostné minimá kontrastu platia aj pri osobnej voľbe; cudzí používateľ nemôže čítať ani meniť osobný vzhľad iného.
+
+**SQL 014 (návrh 22. 12. 2026, nespustené):** `SQL\014_navrh_texty.sql` – tabuľka `texty` (+ komponent a 3 práva `texty.vidi/upravit/upravit_email`), `fn_texty_symboly_ok`, `sp_texty_over_upravu`, `sp_texty_nacitaj/zoznam/uloz/obnov_predvoleny`. Čaká na Martinovu kontrolu.

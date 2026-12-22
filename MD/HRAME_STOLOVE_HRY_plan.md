@@ -706,6 +706,7 @@ Schválené zaradenie do plánu, v databáze ani v kóde zatiaľ nič nie je:
 - **Viac rolí naraz = platí najprísnejší spôsob.** Rátajú sa len aktívne a časovo platné roly.
 - Rola určuje minimum: kto má dobrovoľne zapnutú aplikáciu, používa ju vždy, aj keď jeho rola nič nevyžaduje.
 - **Zmena na vyššiu rolu bez 2FA (Martin 22. 12. 2026: „ostanu mu povodne a po pridani dvojfaktoru sa mu to zmeni“):** používateľ sa ďalej prihlási a ostáva mu pôvodná rola s jej právami. Nová rola čaká. Keď si zapne 2FA, výmena sa dokončí sama. Web ho na to vyzve a správca pri role vidí, že čaká. Čakajúcu zmenu možno zrušiť.
+- **Výzva pri prihlásení (Martin 22. 12. 2026):** komu rola vyžaduje 2FA a nemá ho, toho web po každom prihlásení vyzve na jeho zapnutie. Používateľ môže výzvu odložiť (`Teraz nie`) a platia mu pôvodné práva. **Výnimka je správca:** odložiť nemôže, kým 2FA nezapne, dostane sa len na jeho nastavenie a odhlásenie. Platí aj pre toho, komu bola rola správcu práve pridelená.
 - **Zmena na nižšiu rolu:** 2FA sa samo nevypne, používateľ si ho smie vypnúť, ak ho už žiadna jeho platná rola nevyžaduje.
 - **Keď sa prísnejšie overenie nastaví existujúcej role:** jej držitelia bez 2FA nemajú pôvodnú rolu, na ktorú by sa vrátili, preto práva tejto roly platia až po zapnutí 2FA. Platí aj pre účet správcu; 2FA si môže zapnúť vždy sám, takže sa nezamkne.
 - Návrh: `SQL\022_navrh_overenie_podla_roly_a_profil.sql` (nahrádza `022_navrh_profil.sql`, ktorý sa nespúšťa).

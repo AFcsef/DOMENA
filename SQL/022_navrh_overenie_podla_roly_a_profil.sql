@@ -17,9 +17,10 @@
 -- 7. sp_dvojfaktor_vypni: kódom z aplikácie ALEBO záložným kódom; zamietne sa, kým to niektorá platná rola vyžaduje
 -- 8. sp_pouzivatelia_email_zmen_ziadost: pri zapnutom 2FA vyžaduje aj čerstvý kód (nový parameter p_krok)
 -- 9. sp_overovacie_tokeny_over: po zmene e-mailu prestanú platiť odkazy na obnovu hesla poslané na starú adresu
--- 10. 21 textov
+-- 10. 23 textov
 --
--- POZOR: účet správcu bez zapnutého 2FA stratí práva správcu, kým si 2FA nezapne (zapnúť si ho môže vždy sám).
+-- Pri prihlásení web vyzve na zapnutie 2FA každého, komu ho rola vyžaduje a nemá ho. Bežný používateľ môže výzvu odložiť,
+-- správca nie: kým 2FA nezapne, dostane sa len na jeho nastavenie a odhlásenie.
 
 ALTER TABLE role
   ADD COLUMN overenie ENUM('ziadne','email','aplikacia') NOT NULL DEFAULT 'ziadne' AFTER aktivna;
@@ -310,7 +311,7 @@ BEGIN
   END IF;
   SELECT id, prihlasovacie_meno, email, email_overeny_o, zobrazene_meno, aktivny,
          dvojfaktor_zapnuty, zamknuty_do, posledne_prihlasenie, vytvorene, upravene, dvojfaktor_ziadany,
-         fn_vyzadovane_overenie(id) AS vyzadovane_overenie
+         fn_vyzadovane_overenie(id) AS vyzadovane_overenie, fn_je_admin(id) AS je_admin
     FROM pouzivatelia WHERE id = p_id;
 END;
 
@@ -465,6 +466,8 @@ INSERT INTO texty (id_komponenty, kluc, typ, text, predvoleny_text, parametre, p
       UNION ALL SELECT 'role.overenie_ziadne', 'text', 'Nevyžaduje sa', NULL, 100, 'Voľba pri role'
       UNION ALL SELECT 'role.overenie_aplikacia', 'text', 'Kód z overovacej aplikácie', NULL, 100, 'Voľba pri role'
       UNION ALL SELECT 'profil.rola_obmedzena', 'text', 'Oprávnenia roly {rola} začnú platiť, keď si zapnete dvojfaktorové overenie.', 'rola', 300, 'Na úvode, v profile a v oznámení o zmene roly'
+      UNION ALL SELECT 'nastavenie_2fa.neskor', 'text', 'Teraz nie', NULL, 100, 'Odloženie výzvy po prihlásení; správca ho nemá'
+      UNION ALL SELECT 'nastavenie_2fa.povinne_spravca', 'text', 'Správca musí mať zapnuté dvojfaktorové overenie. Pokračovať môžete až po jeho zapnutí.', NULL, 300, 'Výzva správcovi, nedá sa odložiť'
       UNION ALL SELECT 'detail.rola_obmedzena', 'text', 'Čaká na zapnutie dvojfaktorového overenia', NULL, 100, 'Správca pri role používateľa'
       UNION ALL SELECT 'detail.rola_caka', 'hlaska', 'Nová rola začne platiť, keď si používateľ zapne dvojfaktorové overenie. Dovtedy mu ostáva pôvodná.', NULL, 300, 'Po zmene na rolu, ktorá vyžaduje 2FA'
       UNION ALL SELECT 'email.zmena_emailu.telo', 'email_telo', 'Dobrý deň,\n\nnovú adresu k svojmu účtu potvrdíte na tomto odkaze (platí 24 hodín):\n{odkaz}\n\nAk ste o zmenu nežiadali, tento e-mail ignorujte.', 'odkaz', 2000, 'Ide na NOVÚ adresu; predmet je email.overenie_emailu.predmet'

@@ -23,6 +23,10 @@ if ((int)$profil['dvojfaktor_zapnuty'] === 1) {
 
 $chyba = null;
 $stav = 200;
+// krok sprievodcu; po odoslaní kódu ostáva na overení
+$post = ($_SERVER['REQUEST_METHOD'] ?? '') === 'POST';
+$zadany = \is_string($_GET['krok'] ?? null) ? $_GET['krok'] : '1';
+$krok = $post ? 3 : (\in_array($zadany, ['1', '2', '3'], true) ? (int)$zadany : 1);
 if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
     if (!Csrf::over()) {
         $chyba = Texty::text('jadro.chyba.csrf');
@@ -36,10 +40,13 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
             exit;
         }
         $chyba = Texty::text($v['chyba']);
+        if (\in_array($v['chyba'], ['nastavenie_2fa.chyba_vyprsalo', 'nastavenie_2fa.chyba_limit'], true)) {
+            $krok = 2; // vzniklo nové tajomstvo, účet v aplikácii treba pridať znova
+        }
     }
 }
 $n = Nastavenie2fa::zacni((string)$profil['prihlasovacie_meno']);
 $povinne = StavOverenia::zablokovany($id);
 $roly = StavOverenia::cakajuceRoly($id);
 $vyzva = $povinne ? Texty::text('nastavenie_2fa.povinne_spravca') : ($roly !== '' ? Texty::text('profil.rola_obmedzena', ['rola' => $roly]) : null);
-Sablona::vykresli('nastavenie_2fa', ['vyzva' => $vyzva, 'mozno_odlozit' => !$povinne, 'nadpis' => Texty::text('nastavenie_2fa.nadpis'), 'chyba' => $chyba, 'tajomstvo' => $n], $stav);
+Sablona::vykresli('nastavenie_2fa', ['vyzva' => $vyzva, 'mozno_odlozit' => !$povinne, 'krok' => $krok, 'nadpis' => Texty::text('nastavenie_2fa.nadpis'), 'chyba' => $chyba, 'tajomstvo' => $n], $stav);

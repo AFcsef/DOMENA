@@ -105,3 +105,4 @@ PHP\data\HRAME_STOLOVE_HRY\sablony\profil.php
 PHP\data\HRAME_STOLOVE_HRY\src\pouzivatelia\Profil.php
 PHP\data\HRAME_STOLOVE_HRY\src\pouzivatelia\StavOverenia.php
 spusti_lokalny_web.cmd
+SQL\023_sprievodca_2fa.sql

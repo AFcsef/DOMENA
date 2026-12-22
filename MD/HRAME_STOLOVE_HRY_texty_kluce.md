@@ -258,3 +258,20 @@ Ak ste o zmenu nežiadali, tento e-mail ignorujte. | odkaz |
 | `role.overenie` | text | Druhé overenie |  |
 | `role.overenie_aplikacia` | text | Kód z overovacej aplikácie |  |
 | `role.overenie_ziadne` | text | Nevyžaduje sa |  |
+| `nastavenie_2fa.app_google` | text | Google Authenticator (vydavateľ Google LLC) |  |
+| `nastavenie_2fa.app_microsoft` | text | Microsoft Authenticator (vydavateľ Microsoft Corporation) |  |
+| `nastavenie_2fa.instalacia` | text | Ak aplikáciu ešte nemáte, stačí jedna z týchto dvoch, obe sú zadarmo. Na telefóne otvorte odkaz pre svoj systém alebo ju vyhľadajte v obchode podľa názvu, skontrolujte vydavateľa, nainštalujte ju a otvorte. |  |
+| `nastavenie_2fa.krok_aplikacia` | text | Pripravte si aplikáciu v telefóne |  |
+| `nastavenie_2fa.krok_overenie` | text | Overte, že kód funguje |  |
+| `nastavenie_2fa.krok_ucet` | text | Pridajte účet do aplikácie |  |
+| `nastavenie_2fa.obchod_android` | text | Stiahnuť pre Android (Google Play) |  |
+| `nastavenie_2fa.obchod_iphone` | text | Stiahnuť pre iPhone (App Store) |  |
+| `nastavenie_2fa.url_google_android` | text | https://play.google.com/store/apps/details?id=com.google.android.apps.authenticator2 |  |
+| `nastavenie_2fa.url_google_iphone` | text | https://apps.apple.com/app/google-authenticator/id388497605 |  |
+| `nastavenie_2fa.url_microsoft_android` | text | https://play.google.com/store/apps/details?id=com.azure.authenticator |  |
+| `nastavenie_2fa.url_microsoft_iphone` | text | https://apps.apple.com/app/microsoft-authenticator/id983156458 |  |
+| `sprievodca.dalej` | text | Ďalej |  |
+| `sprievodca.krok` | text | Krok {krok} z {spolu} | krok,spolu |
+| `sprievodca.spat` | text | Späť |  |
+| `zalozne_kody.krok` | text | Odložte si záložné kódy |  |
+| `zalozne_kody.potvrdenie` | text | Záložné kódy mám bezpečne uložené |  |

@@ -242,3 +242,8 @@
 - Návrh `SQL\023_navrh_sprievodca_2fa.sql` (8 textov) overený s ROLLBACK, čaká na schválenie.
 
 - SQL 023 doplnený o návod na inštaláciu (spolu 17 textov), overený s ROLLBACK. Štyri odkazy do obchodov overené: App Store čítaním stránky, Google Play v prehliadači (názov aj vydavateľ sedia).
+
+## 22. 12. 2026 (AFCSEF-PC) – SQL 023 a sprievodca 2FA (Martin „spust“)
+- Úplná záloha `*_uplna_pred_023.sql` (68 objektov), 17 textov (spolu 241).
+- Sprievodca: 1. aplikácia a odkazy do obchodov, 2. pridanie účtu kľúčom, 3. overenie kódu, 4. záložné kódy s potvrdením. Odkaz sa zobrazí len na play.google.com a apps.apple.com.
+- Lokálny web 31/31 vrátane krokov sprievodcu, všetky testy DB a PHP prešli, skúšobné dáta zmazané. Vzhľad na mobile nebol kontrolovaný v prehliadači, odkazy sa v teste neotvárali.

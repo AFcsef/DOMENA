@@ -164,7 +164,7 @@ try {
     // --- práva a zoznam
     $pdo->exec("INSERT INTO pouzivatelia_role (id_pouzivatelia, id_role) SELECT $u, id FROM role WHERE kod = 'admin'");
     $prava = Prava::moje($u);
-    t('admin ma 10 prav (5 pouzivatelia + 2 nastavenia + 3 texty)', count($prava) === 10 && in_array('pouzivatelia.zobrazit', $prava, true));
+    t('admin ma 12 prav (5 pouzivatelia + 2 nastavenia + 3 texty + 2 hry)', count($prava) === 12 && in_array('pouzivatelia.zobrazit', $prava, true));
     $zoznam = Db::vola('sp_pouzivatelia_zoznam', [$u, 't_prihl_', null, 1, 20]);
     t('zoznam vrati testovacich pouzivatelov', count($zoznam) >= 5);
     t('zoznam neobsahuje hash ani tajomstvo', !array_key_exists('heslo_hash', $zoznam[0]) && !array_key_exists('dvojfaktor_tajomstvo', $zoznam[0]));

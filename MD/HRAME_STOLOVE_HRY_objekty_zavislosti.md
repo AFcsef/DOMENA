@@ -182,3 +182,16 @@ Koreň: `PHP\` → na serveri `/public_html/HRAME_STOLOVE_HRY/` (verejné), `/da
 | Testy | – | `SQL\testy\test_014_texty.php`, `test_015_texty_obsah.php`, `PHP\testy\test_texty.php` | – |
 
 - SQL 015a (22. 12. 2026): zjednotenie textov, tabuľka 	exty má 92 riadkov; kľúče uvod.titulok, zoznam.titulok, uvod.odkaz_2fa, email.novy_odkaz.predmet zrušené, email.registracia.predmet → email.overenie_emailu.predmet.
+
+## 14. SQL 016 (22. 12. 2026) – roly a matica práv
+| Objekt | Čo robí | Závislosti |
+|---|---|---|
+| `prava` + `akcia`, `poradie`, `vyzaduje_2fa`, `aktivne`; `komponenty` + `poradie`, `systemovy`; `role` + `verzia` | matica práv (riadok = právo, stĺpec = akcia) | – |
+| `fn_je_admin` | 1, ak má používateľ aktívnu rolu `admin` | pouzivatelia, pouzivatelia_role, role |
+| `fn_ma_pravo` (prepísaná) | admin má každé aktívne právo aktívneho modulu; ostatní ako predtým (deny vyhráva) | prava, komponenty, fn_je_admin |
+| `sp_admin_dopln_prava` | doplní roli `admin` všetky aktívne práva; volať pri každom novom práve | role, prava, role_prava |
+| `sp_role_over_upravu` | spoločné: právo `pouzivatelia.zobrazit`/`spravovat` + voliteľne čerstvé 2FA | fn_ma_pravo, sp_audit_zapis, sp_totp_krok_over |
+| `sp_role_nacitaj_zamkni` | spoločné: načítanie roly FOR UPDATE + kontrola verzie | role |
+| `sp_role_zoznam`, `sp_matica_nacitaj` | čítanie (≤100 riadkov) | role, prava, komponenty, role_prava |
+| `sp_role_pridaj`, `sp_role_zmen`, `sp_role_nastav_aktivna`, `sp_role_zmaz`, `sp_role_prava_uloz` | zápis rolí a práv (2FA pri zmene práv, deaktivácii, zmazaní), audit | pomocné procedúry vyššie |
+| Test | `SQL\testy\test_016_roly.php` | – |

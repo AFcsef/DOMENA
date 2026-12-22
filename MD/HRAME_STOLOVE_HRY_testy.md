@@ -173,3 +173,8 @@
 - Záloha DB pred spustením (SQL_DB). Zmazané 4 duplicitné riadky (`uvod.titulok`, `zoznam.titulok`, `uvod.odkaz_2fa`, `email.novy_odkaz.predmet`), `email.registracia.predmet` premenovaný na `email.overenie_emailu.predmet`. Textov **92** (v predošlej správe som omylom uviedol 93, správne je 96 − 4 = 92). Znenie sa nezmenilo.
 - PHP použité kľúče: úvod → `jadro.menu.uvod`, zoznam → `jadro.menu.pouzivatelia`, odkaz 2FA → `nastavenie_2fa.tlacidlo`.
 - `test_texty.php` 28/28 (nová kontrola: žiadne dva kľúče s rovnakým textom), `test_015_texty_obsah.php` 22/22 po úprave očakávaní (92 textov, 5 e-mailových), `test_014_texty` 68/68, `test_prihlasenie_db` 49/49.
+
+## 22. 12. 2026, ~19:15 (AFCSEF-PC) – SQL 016 roly a matica práv (Martin „Ok spust"; odpovede 1 áno, 2 áno, 3 áno, 4 nepremenovať `spravovat`)
+- Záloha DB pred spustením (SQL_DB). Spustený `SQL\016_role_matica.sql` (kópia návrhu `016_navrh_role_matica.sql`).
+- Nový test `SQL\testy\test_016_roly.php`: **61 OK, 0 chýb** (zaradenie 12 práv, admin má všetko vrátane `hry.*`, zákaz na úrovni používateľa sa na admina nevzťahuje, nové právo/modul hneď pre admina, vypnutý modul/právo aj pre admina nie, `sp_admin_dopln_prava`, zoznam a matica (admin zamknutá), pridanie/zmena/aktivácia/deaktivácia/zmazanie roly, uloženie práv s 2FA, ochrana role admin a systémových, použitá rola sa nezmaže, sebazamknutie, konflikt verzie, audit, ROLLBACK). Poznámka: krok TOTP musí byť v okne ±1 a väčší ako posledný, preto test pred každým použitím nuluje posledný krok konajúcich.
+- Úprava očakávaní (admin má teraz 12 práv): `test_prihlasenie_db` 49/49, `test_procedury` OK. Regresia: `test_texty` 28/28, 014 68/68, 015 22/22, 011 51/51, 012 52/52, dvojfaktor_nastavenie 15/15.

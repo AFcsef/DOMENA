@@ -68,3 +68,6 @@ SQL\testy\test_procedury_2026-12-22.php
 PHP\.gitignore
 MD\HRAME_STOLOVE_HRY_pravidla_programovania.md
 SQL\015a_zjednotenie_textov.sql
+SQL\016_navrh_role_matica.sql
+SQL\016_role_matica.sql
+SQL\testy\test_016_roly.php

@@ -7,7 +7,7 @@ declare(strict_types=1);
 ob_start();
 define('HSH_DATA', dirname(__DIR__) . '/data/HRAME_STOLOVE_HRY');
 foreach (['jadro/Konfiguracia', 'jadro/DbChyba', 'jadro/Db', 'jadro/Hlavicky', 'jadro/Csrf', 'jadro/Relacia',
-          'pouzivatelia/Heslo', 'pouzivatelia/Dvojfaktor', 'pouzivatelia/ZapamatanieZariadenia', 'pouzivatelia/Prihlasenie', 'pouzivatelia/Prava'] as $s) {
+          'pouzivatelia/Heslo', 'pouzivatelia/Dvojfaktor', 'pouzivatelia/ZapamatanieZariadenia', 'pouzivatelia/StavOverenia', 'pouzivatelia/Prihlasenie', 'pouzivatelia/Prava'] as $s) {
     require HSH_DATA . '/src/' . $s . '.php';
 }
 
@@ -163,6 +163,8 @@ try {
 
     // --- práva a zoznam
     $pdo->exec("INSERT INTO pouzivatelia_role (id_pouzivatelia, id_role) SELECT $u, id FROM role WHERE kod = 'admin'");
+    t('admin bez 2FA nema ziadne prava (022)', Prava::moje($u) === []);
+    $pdo->exec("UPDATE pouzivatelia SET dvojfaktor_zapnuty = 1 WHERE id = $u");
     $prava = Prava::moje($u);
     t('admin ma 12 prav (5 pouzivatelia + 2 nastavenia + 3 texty + 2 hry)', count($prava) === 12 && in_array('pouzivatelia.zobrazit', $prava, true));
     $zoznam = Db::vola('sp_pouzivatelia_zoznam', [$u, 't_prihl_', null, 1, 20]);

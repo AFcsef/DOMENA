@@ -28,7 +28,7 @@ foreach ($d['prava'] as $r) {
 <h2><?= T::t('detail.roly_nadpis') ?></h2>
 <ul>
 <?php foreach ($d['role_pouzivatela'] as $r): ?>
-  <li><?= S::e($r['nazov']) ?> <code><?= S::e($r['kod']) ?></code></li>
+  <li><?= S::e($r['nazov']) ?> <code><?= S::e($r['kod']) ?></code><?php if ((int)$r['obmedzena'] === 1): ?> <span class="drobne">(<?= T::t('detail.rola_obmedzena') ?>)</span><?php endif; ?></li>
 <?php endforeach; ?>
 </ul>
 <?php if ($d['potvrdenie'] !== null): ?>

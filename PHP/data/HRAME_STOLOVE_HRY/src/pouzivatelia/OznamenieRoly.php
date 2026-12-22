@@ -29,6 +29,11 @@ final class OznamenieRoly
             if ($riadky === []) {
                 $riadky[] = Texty::text('detail.ziadne_opravnenia');
             }
+            foreach (Db::vola('sp_pouzivatelia_role_zoznam', [$idKonajuci, $idPouzivatela]) as $r) {
+                if ((int)$r['obmedzena'] === 1) {
+                    \array_unshift($riadky, Texty::text('profil.rola_obmedzena', ['rola' => (string)$r['nazov']]));
+                }
+            }
             $meno = (string)($profil['zobrazene_meno'] ?? '') !== '' ? (string)$profil['zobrazene_meno'] : (string)$profil['prihlasovacie_meno'];
             Posta::posli(
                 (string)$profil['email'],

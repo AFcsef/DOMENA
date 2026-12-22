@@ -14,7 +14,7 @@ use Hsh\Jadro\Texty as T;
 <?php endif; ?>
 </p>
 <?php if (empty($d['dvojfaktor_zapnuty'])): ?>
-<p class="upozornenie" role="status"><?= T::t('uvod.upozornenie_2fa') ?> <a href="/HRAME_STOLOVE_HRY/nastavenie_2fa.php"><?= T::t('nastavenie_2fa.tlacidlo') ?></a></p>
+<p class="upozornenie" role="status"><?= $d['cakajuce_roly'] !== '' ? T::t('profil.rola_obmedzena', ['rola' => $d['cakajuce_roly']]) : T::t('uvod.upozornenie_2fa') ?> <a href="/HRAME_STOLOVE_HRY/nastavenie_2fa.php"><?= T::t('nastavenie_2fa.tlacidlo') ?></a></p>
 <?php endif; ?>
 <?php if (!empty($d['prava'])): ?>
 <h2><?= T::t('uvod.prava_nadpis') ?></h2>

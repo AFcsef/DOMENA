@@ -16,7 +16,8 @@ function vytvor(int $kto, ?string $mail, ?string $meno = null, ?string $h = null
 $hash = '$argon2id$v=19$m=19456,t=2,p=1$' . str_repeat('A', 60);
 $stav = fn() => implode(',', [z('SELECT COUNT(*) FROM pozvanky'), z('SELECT COUNT(*) FROM pouzivatelia'), z('SELECT COUNT(*) FROM pouzivatelia_prava'), z('SELECT COUNT(*) FROM nastavenia'), z('SELECT COUNT(*) FROM texty')]);
 $pred = $stav();
-t('mimo transakcie sa nova pozvanka odmietne', in_array(vytvor((int)z("SELECT ur.id_pouzivatelia FROM pouzivatelia_role ur JOIN role r ON r.id=ur.id_role WHERE r.kod='admin' LIMIT 1"), 't18_x@test.invalid'), ['NEPLATNA_HODNOTA'], true));
+$admin2fa = (int)z("SELECT COALESCE(MIN(u.id),0) FROM pouzivatelia u JOIN pouzivatelia_role ur ON ur.id_pouzivatelia=u.id JOIN role r ON r.id=ur.id_role WHERE r.kod='admin' AND u.dvojfaktor_zapnuty=1");
+if ($admin2fa === 0) { echo "PRESKOCENE: mimo transakcie (ziadny spravca s 2FA)\n"; } else t('mimo transakcie sa nova pozvanka odmietne', in_array(vytvor($admin2fa, 't18_x@test.invalid'), ['NEPLATNA_HODNOTA'], true));
 $p->beginTransaction();
 try {
     $id = [];

@@ -211,3 +211,5 @@ Koreň: `PHP\` → na serveri `/public_html/HRAME_STOLOVE_HRY/` (verejné), `/da
 - `Db::zmena()` = meniaca procedúra v transakcii; `Vstup` = kontrola vstupu na každej stránke.
 - (019) `Heslo` → `sp_heslo_politika` (nastavenia) a `UnikleHesla` (haveibeenpwned.com); `sablony/polia_hesla.php` + `assets/js/heslo.js` = spoločné polia nového hesla; `Prihlasenie::ciel()` ← `pouzivatelia.dvojfaktor_ziadany`.
 - (020) `Overenie::zaregistruj` → `sp_registracia_over` (meno a e-mail, len s platnou pozvánkou).
+- (022) Stĺpce `role.overenie`, `pouzivatelia_role.id_role_nahradza`. `fn_vyzadovane_overenie` ← `sp_pouzivatelia_vyber_podla_id`, `sp_dvojfaktor_vypni`. `sp_role_dokonci_vymeny` ← `sp_dvojfaktor_zapni`, `sp_role_overenie_nastav` (PHP ju nevolá).
+- (022) `StavOverenia` ← `Relacia`, `Sablona`, `Prihlasenie`, `index.php`, `nastavenie_2fa.php`, `profil.php`. `Profil` ← `profil.php` → `sp_profil_zmen`, `sp_pouzivatelia_email_zmen_ziadost`, `sp_dvojfaktor_vypni`. `rola.php` → `sp_role_overenie_nastav`.

@@ -57,6 +57,13 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST' && $mozeSpravovat) {
                 if ($_POST['oznamit'] === 'ano') {
                     $kluc = OznamenieRoly::posli($id, $idPouz, $nazvy[$nova]) ? 'detail.oznamenie_odoslane' : 'detail.oznamenie_zlyhalo';
                 }
+                if ($kluc !== 'detail.oznamenie_zlyhalo') {
+                    foreach (Db::vola('sp_pouzivatelia_role_zoznam', [$id, $idPouz]) as $r) {
+                        if ((int)$r['id'] === $nova && (int)$r['obmedzena'] === 1) {
+                            $kluc = 'detail.rola_caka';
+                        }
+                    }
+                }
                 Hlaska::nastav($kluc);
                 Sablona::presmeruj('/HRAME_STOLOVE_HRY/pouzivatelia/detail.php?id=' . $idPouz);
             } catch (DbChyba $e) {
@@ -70,6 +77,9 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST' && $mozeSpravovat) {
 $priradene = [];
 foreach ($rolePouz as $r) {
     $priradene[(int)$r['id']] = true;
+}
+foreach ($rolePouz as $r) {
+    unset($priradene[(int)$r['id_role_nahradza']]); // výmena čakajúcej roly späť na pôvodnú = zrušenie zmeny
 }
 $volne = \array_values(\array_filter($vsetkyRole, static fn(array $r): bool => (int)$r['aktivna'] === 1 && !isset($priradene[(int)$r['id']])));
 Sablona::vykresli('detail', [

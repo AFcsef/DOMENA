@@ -18,6 +18,7 @@ $p->beginTransaction();
 try {
     $adm = (int)z($p, "SELECT pr.id_pouzivatelia FROM pouzivatelia_role pr JOIN role r ON r.id=pr.id_role AND r.kod='admin' ORDER BY pr.id_pouzivatelia LIMIT 1");
     t('existuje admin', $adm > 0);
+    $p->exec("UPDATE pouzivatelia SET dvojfaktor_zapnuty = 1, dvojfaktor_posledny_krok = NULL WHERE id = $adm"); // po 022 ma admin prava len s 2FA
     $p->exec("INSERT INTO pouzivatelia (prihlasovacie_meno, email, email_overeny_o, heslo_hash) VALUES ('t012_c','t012_c@test.invalid',NOW(),'$hash')");
     $c = (int)$p->lastInsertId();
     $p->exec("INSERT INTO pouzivatelia (prihlasovacie_meno, email, heslo_hash) VALUES ('t012_b','t012_b@test.invalid','$hash')");
@@ -34,7 +35,8 @@ try {
     t('mimo rozsahu (heslo 8)', str_contains(ch($p, "CALL sp_nastavenia_zmen($adm,'heslo_min_dlzka',8,1,$krok)"), 'NEPLATNA_HODNOTA'));
     t('neznamy kod', str_contains(ch($p, "CALL sp_nastavenia_zmen($adm,'neexistuje',5,1,$krok)"), 'NASTAVENIE_NEEXISTUJE'));
     t('zla verzia = KONFLIKT_ZMENY', str_contains(ch($p, "CALL sp_nastavenia_zmen($adm,'heslo_min_dlzka',20,99,$krok)"), 'KONFLIKT_ZMENY'));
-    t('bez 2FA u admina = DVOJFAKTOR_POTREBNY', str_contains(ch($p, "CALL sp_nastavenia_zmen($adm,'heslo_min_dlzka',20,1,$krok)"), 'DVOJFAKTOR_POTREBNY'));
+    $p->exec("UPDATE pouzivatelia SET dvojfaktor_zapnuty = 0 WHERE id = $adm");
+    t('admin bez 2FA nema prava (022)', str_contains(ch($p, "CALL sp_nastavenia_zmen($adm,'heslo_min_dlzka',20,1,$krok)"), 'PRISTUP_ZAMIETNUTY'));
     $p->exec("UPDATE pouzivatelia SET dvojfaktor_zapnuty = 1, dvojfaktor_posledny_krok = NULL WHERE id = $adm");
     t('bez kodu = OVERENIE_2FA', str_contains(ch($p, "CALL sp_nastavenia_zmen($adm,'heslo_min_dlzka',20,1,NULL)"), 'OVERENIE_2FA'));
     t('starý krok = OVERENIE_2FA', str_contains(ch($p, "CALL sp_nastavenia_zmen($adm,'heslo_min_dlzka',20,1," . ($krok - 5) . ")"), 'OVERENIE_2FA'));

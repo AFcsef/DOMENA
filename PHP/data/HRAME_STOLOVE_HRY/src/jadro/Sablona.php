@@ -22,6 +22,7 @@ final class Sablona
         if ($d['prihlaseny']) {
             try {
                 $prava = \Hsh\Pouzivatelia\Prava::moje((int)Relacia::id());
+                $d['len_2fa'] = \Hsh\Pouzivatelia\StavOverenia::zablokovany((int)Relacia::id());
             } catch (\Throwable) {
                 $prava = [];
             }

@@ -47,6 +47,12 @@ final class Prihlasenie
         self::zaznamZlyhanie(null, self::hashIp($ip), self::hashMena($meno));
     }
 
+    /** Zapíše neúspešný pokus prihláseného používateľa (zlé heslo alebo kód pri zmene účtu); po piatich sa účet zamkne. */
+    public static function zaznamenajZlyhanie(int $id, string $meno, string $ip): void
+    {
+        self::zaznamZlyhanie($id, self::hashIp($ip), self::hashMena($meno));
+    }
+
     public static function spracuj(string $meno, string $heslo, string $ip): string
     {
         $meno = \trim($meno);
@@ -139,11 +145,12 @@ final class Prihlasenie
         Db::vola('sp_pouzivatelia_prihlasenie_ok', [$id, $ip_h, $meno_h]);
         Relacia::prihlas($id);
         $_SESSION['predchadzajuce_prihlasenie'] = \is_string($predchadzajuce) ? $predchadzajuce : null;
-        self::$nastavit2fa = (int)($profil['dvojfaktor_ziadany'] ?? 0) === 1 && (int)($profil['dvojfaktor_zapnuty'] ?? 0) === 0;
+        $s = StavOverenia::nacitaj($id);
+        self::$nastavit2fa = $s['chyba'] || $s['ziadane'];
         return self::OK;
     }
 
-    /** Kam po prihlásení: kto si pri registrácii zvolil 2FA a ešte ho nemá, ide najprv na jeho nastavenie. */
+    /** Kam po prihlásení: komu 2FA vyžaduje rola alebo si ho zvolil pri registrácii a ešte ho nemá, ide najprv na jeho nastavenie. */
     public static function ciel(): string
     {
         return self::$nastavit2fa ? '/HRAME_STOLOVE_HRY/nastavenie_2fa.php' : '/HRAME_STOLOVE_HRY/index.php';

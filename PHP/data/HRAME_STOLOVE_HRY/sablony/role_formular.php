@@ -51,6 +51,15 @@ $akcia = '/HRAME_STOLOVE_HRY/pouzivatelia/rola.php' . ($nova ? '' : '?id=' . (in
     <input id="kod2fa" name="kod2fa" type="text" inputmode="numeric" maxlength="7" autocomplete="one-time-code">
     <details class="bublina"><summary aria-label="?">?</summary><p><?= T::t('matica.2fa_napoveda') ?></p></details>
   </p>
+  <p>
+    <label for="overenie"><?= T::t('role.overenie') ?></label>
+    <select id="overenie" name="overenie">
+<?php foreach (['ziadne' => 'role.overenie_ziadne', 'aplikacia' => 'role.overenie_aplikacia'] as $o => $kluc): ?>
+      <option value="<?= $o ?>"<?= $r['overenie'] === $o ? ' selected' : '' ?>><?= T::t($kluc) ?></option>
+<?php endforeach; ?>
+    </select>
+    <button type="submit" name="akcia" value="overenie"><?= T::t('jadro.tlacidlo.ulozit') ?></button>
+  </p>
   <?php if ((int)$r['aktivna'] === 1): ?>
   <p><button type="submit" name="akcia" value="deaktivuj"><?= T::t('role.deaktivovat') ?></button></p>
   <?php else: ?>

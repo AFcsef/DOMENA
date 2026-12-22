@@ -20,7 +20,9 @@ use Hsh\Jadro\Texty as T;
   <?php if (!empty($d['prihlaseny'])): ?>
   <nav aria-label="<?= T::t('jadro.zaklad.menu_popis') ?>">
     <ul>
+      <?php if (empty($d['len_2fa'])): ?>
       <li><a href="/HRAME_STOLOVE_HRY/index.php"><?= T::t('jadro.menu.uvod') ?></a></li>
+      <?php endif; ?>
       <?php if (!empty($d['moze_zobrazit'])): ?>
       <li><a href="/HRAME_STOLOVE_HRY/pouzivatelia/zoznam.php"><?= T::t('jadro.menu.pouzivatelia') ?></a></li>
       <li><a href="/HRAME_STOLOVE_HRY/pouzivatelia/role.php"><?= T::t('jadro.menu.roly') ?></a></li>
@@ -28,7 +30,9 @@ use Hsh\Jadro\Texty as T;
       <?php if (!empty($d['moze_pozyvat'])): ?>
       <li><a href="/HRAME_STOLOVE_HRY/pouzivatelia/pozvanky.php"><?= T::t('jadro.menu.pozvanky') ?></a></li>
       <?php endif; ?>
-      <li><a href="/HRAME_STOLOVE_HRY/zmena_hesla.php"><?= T::t('heslo.zmenit') ?></a></li>
+      <?php if (empty($d['len_2fa'])): ?>
+      <li><a href="/HRAME_STOLOVE_HRY/profil.php"><?= T::t('profil.nadpis') ?></a></li>
+      <?php endif; ?>
       <li>
         <form method="post" action="/HRAME_STOLOVE_HRY/odhlasenie.php" class="v-riadku">
           <?= $d['csrf_pole'] ?>

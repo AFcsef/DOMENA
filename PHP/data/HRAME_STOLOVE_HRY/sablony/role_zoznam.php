@@ -23,6 +23,7 @@ use Hsh\Jadro\Texty as T;
     <th scope="col"><?= T::t('role.popis') ?></th>
     <th scope="col"><?= T::t('role.stlpec_pocet_pouzivatelov') ?></th>
     <th scope="col"><?= T::t('role.stlpec_pocet_prav') ?></th>
+    <th scope="col"><?= T::t('role.overenie') ?></th>
     <th scope="col"><?= T::t('role.stlpec_systemova') ?></th>
     <th scope="col"><?= T::t('zoznam.stlpec_aktivny') ?></th>
     <th scope="col"></th>
@@ -35,6 +36,7 @@ use Hsh\Jadro\Texty as T;
       <td><?= S::e($r['popis']) ?></td>
       <td><?= S::e($r['pocet_pouzivatelov']) ?></td>
       <td><?= S::e($r['pocet_prav']) ?></td>
+      <td><?= T::t($r['overenie'] === 'aplikacia' ? 'role.overenie_aplikacia' : 'role.overenie_ziadne') ?></td>
       <td><?= T::t((int)$r['systemova'] === 1 ? 'jadro.hodnota.ano' : 'jadro.hodnota.nie') ?></td>
       <td><?= T::t((int)$r['aktivna'] === 1 ? 'jadro.hodnota.ano' : 'jadro.hodnota.nie') ?></td>
       <td>

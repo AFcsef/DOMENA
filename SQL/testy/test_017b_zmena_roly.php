@@ -26,7 +26,7 @@ try {
         $ids[$m] = (int)$p->lastInsertId();
     }
     $sp = $ids['t17_sprava']; $b2 = $ids['t17_bez2fa']; $ci = $ids['t17_ciel']; $c2 = $ids['t17_ciel2']; $a2 = $ids['t17_admin2'];
-    $p->exec("UPDATE pouzivatelia SET dvojfaktor_zapnuty = 1, dvojfaktor_posledny_krok = NULL WHERE id IN ($sp, $adm)");
+    $p->exec("UPDATE pouzivatelia SET dvojfaktor_zapnuty = 1, dvojfaktor_posledny_krok = NULL WHERE id IN ($sp, $adm, $a2)");
     $p->exec("INSERT INTO pouzivatelia_prava (id_pouzivatelia, id_prava, povolene) SELECT u.id, p.id, 1 FROM prava p JOIN pouzivatelia u ON u.id IN ($sp, $b2) WHERE p.kod IN ('pouzivatelia.spravovat','pouzivatelia.zobrazit')");
     $rAdmin = (int)z($p, "SELECT id FROM role WHERE kod='admin'"); $rPouz = (int)z($p, "SELECT id FROM role WHERE kod='pouzivatel'");
     $p->exec("INSERT INTO role (kod, nazov, systemova) VALUES ('t17_redaktor','Redaktor test',0), ('t17_neaktivna','Neaktivna test',0)");
@@ -85,7 +85,7 @@ try {
     $efA = rows($p, "CALL sp_pouzivatelia_efektivne_prava($a2,$a2)");
     t('efektivne prava admina: vsetky aktivne prava', count($efA) === (int)z($p, 'SELECT COUNT(*) FROM prava WHERE aktivne=1'));
     t('efektivne prava: cudzie bez prava zamietnute', str_contains(ch($p, "CALL sp_pouzivatelia_efektivne_prava($c2,$ci)"), 'PRISTUP_ZAMIETNUTY'));
-    t('texty 017b-d: 18 novych, e-mail telo ma povinne symboly', (int)z($p, "SELECT COUNT(*) FROM texty WHERE kluc LIKE 'detail.%' OR kluc LIKE 'email.zmena_roly.%'") === 18 && z($p, "SELECT povinne_parametre FROM texty WHERE kluc='email.zmena_roly.telo'") === 'rola,opravnenia');
+    t('texty 017b-d: 20 (18 + 2 z 022), e-mail telo ma povinne symboly', (int)z($p, "SELECT COUNT(*) FROM texty WHERE kluc LIKE 'detail.%' OR kluc LIKE 'email.zmena_roly.%'") === 20 && z($p, "SELECT povinne_parametre FROM texty WHERE kluc='email.zmena_roly.telo'") === 'rola,opravnenia');
 } catch (Throwable $x) {
     $zle++; echo 'VYNIMKA: ' . $x->getMessage() . "\n";
 }

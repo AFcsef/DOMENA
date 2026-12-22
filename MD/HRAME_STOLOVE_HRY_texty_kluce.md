@@ -222,3 +222,39 @@ Ak ste to neboli vy, hneď si heslo obnovte cez Zabudnuté heslo na prihlasovace
 | `heslo.zabudnute_poslat` | text | Poslať odkaz na obnovu hesla |  |
 | `heslo.zmena_hotova` | text | Heslo je zmenené. Na ostatných zariadeniach sa treba prihlásiť znova. |  |
 | `heslo.zmenit` | text | Zmeniť heslo |  |
+| `detail.rola_caka` | hlaska | Nová rola začne platiť, keď si používateľ zapne dvojfaktorové overenie. Dovtedy mu ostáva pôvodná. |  |
+| `detail.rola_obmedzena` | text | Čaká na zapnutie dvojfaktorového overenia |  |
+| `email.dvojfaktor_vypnuty.predmet` | email_predmet | Dvojfaktorové overenie bolo vypnuté |  |
+| `email.dvojfaktor_vypnuty.telo` | email_telo | Dobrý deň,
+
+na vašom účte bolo práve vypnuté dvojfaktorové overenie.
+
+Ak ste to neboli vy, hneď si zmeňte heslo, overenie znova zapnite a dajte vedieť správcovi. |  |
+| `email.zmena_emailu_oznam.predmet` | email_predmet | Žiadosť o zmenu e-mailu |  |
+| `email.zmena_emailu_oznam.telo` | email_telo | Dobrý deň,
+
+k vášmu účtu bola zadaná žiadosť o zmenu e-mailu. Zmena platí až po potvrdení novej adresy.
+
+Ak ste to neboli vy, hneď si zmeňte heslo a dajte vedieť správcovi. |  |
+| `email.zmena_emailu.telo` | email_telo | Dobrý deň,
+
+novú adresu k svojmu účtu potvrdíte na tomto odkaze (platí 24 hodín):
+{odkaz}
+
+Ak ste o zmenu nežiadali, tento e-mail ignorujte. | odkaz |
+| `nastavenie_2fa.chyba_povinne` | chyba | Pre vašu rolu je dvojfaktorové overenie povinné, preto sa nedá vypnúť. |  |
+| `nastavenie_2fa.neskor` | text | Teraz nie |  |
+| `nastavenie_2fa.povinne_spravca` | text | Správca musí mať zapnuté dvojfaktorové overenie. Pokračovať môžete až po jeho zapnutí. |  |
+| `nastavenie_2fa.vypnut` | text | Vypnúť dvojfaktorové overenie |  |
+| `nastavenie_2fa.vypnut_upozornenie` | text | Účet bude chránený len heslom. Záložné kódy a zapamätané zariadenia sa zrušia. |  |
+| `nastavenie_2fa.vypnute` | hlaska | Dvojfaktorové overenie je vypnuté. |  |
+| `profil.chyba_meno` | chyba | Zobrazené meno môže mať najviac 80 znakov. |  |
+| `profil.email_hotovo` | hlaska | Ak sa nová adresa dá použiť, poslali sme na ňu overovací odkaz. Dovtedy platí pôvodný e-mail. |  |
+| `profil.email_novy` | text | Nový e-mail |  |
+| `profil.email_zmenit` | text | Zmeniť e-mail |  |
+| `profil.meno_napoveda` | text | Zobrazené meno uvidia ostatní. Prihlasovacie meno môže zmeniť len správca. |  |
+| `profil.nadpis` | text | Môj profil |  |
+| `profil.rola_obmedzena` | text | Oprávnenia roly {rola} začnú platiť, keď si zapnete dvojfaktorové overenie. | rola |
+| `role.overenie` | text | Druhé overenie |  |
+| `role.overenie_aplikacia` | text | Kód z overovacej aplikácie |  |
+| `role.overenie_ziadne` | text | Nevyžaduje sa |  |

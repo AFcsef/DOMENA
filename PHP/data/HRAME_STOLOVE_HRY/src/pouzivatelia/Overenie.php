@@ -164,34 +164,46 @@ final class Overenie
         return null;
     }
 
+    /**
+     * Overí súčasné heslo prihláseného používateľa pred citlivou zmenou účtu.
+     * @return array{chyba:?string,profil:array<string,mixed>,hash:string}
+     */
+    public static function overSucasneHeslo(int $id, string $heslo, string $ip): array
+    {
+        $zle = static fn(string $kluc): array => ['chyba' => Texty::text($kluc), 'profil' => [], 'hash' => ''];
+        $profil = Db::vola('sp_pouzivatelia_vyber_podla_id', [$id, $id])[0] ?? null;
+        if (!\is_array($profil)) {
+            return $zle('heslo.chyba_zmena_zlyhala');
+        }
+        $meno = (string)$profil['prihlasovacie_meno'];
+        $riadok = Db::vola('sp_pouzivatelia_vyber_podla_mena', [$meno])[0] ?? null;
+        if (\is_array($riadok) && $riadok['zamknuty_do'] !== null && \strtotime((string)$riadok['zamknuty_do']) > \time()) {
+            return $zle('jadro.chyba.prilis_pokusov'); // zamknutý účet: ani v prihlásenej relácii sa heslo neskúša ďalej
+        }
+        if (!\is_array($riadok) || $heslo === '' || \strlen($heslo) > 1024 || !Heslo::over($heslo, (string)$riadok['heslo_hash'])) {
+            // zlé heslo sa počíta do ochrany proti hádaniu (aj pri ukradnutej relácii)
+            Prihlasenie::zaznamenajZlyhanie($id, $meno, $ip);
+            return $zle('heslo.chyba_sucasne');
+        }
+        return ['chyba' => null, 'profil' => $profil, 'hash' => (string)$riadok['heslo_hash']];
+    }
+
     /** Zmena hesla prihláseným používateľom. Null pri úspechu, inak text chyby. */
     public static function zmenHeslo(int $id, string $stare, string $nove, string $nove2, string $ip): ?string
     {
         if ($nove !== $nove2) {
             return Texty::text('heslo.chyba_nove_nezhoduju');
         }
-        $profil = Db::vola('sp_pouzivatelia_vyber_podla_id', [$id, $id])[0] ?? null;
-        if (!\is_array($profil)) {
-            return Texty::text('heslo.chyba_zmena_zlyhala');
+        $u = self::overSucasneHeslo($id, $stare, $ip);
+        if ($u['chyba'] !== null) {
+            return $u['chyba'];
         }
-        $meno = (string)$profil['prihlasovacie_meno'];
-        $riadok = Db::vola('sp_pouzivatelia_vyber_podla_mena', [$meno])[0] ?? null;
-        if (\is_array($riadok) && $riadok['zamknuty_do'] !== null && \strtotime((string)$riadok['zamknuty_do']) > \time()) {
-            return Texty::text('jadro.chyba.prilis_pokusov'); // zamknutý účet: ani v prihlásenej relácii sa heslo neskúša ďalej
-        }
-        if (!\is_array($riadok) || $stare === '' || \strlen($stare) > 1024 || !Heslo::over($stare, (string)$riadok['heslo_hash'])) {
-            // zlé súčasné heslo sa počíta do ochrany proti hádaniu hesla (aj pri ukradnutej relácii)
-            try {
-                Db::vola('sp_pouzivatelia_prihlasenie_zlyhalo', [$id, Prihlasenie::hashIp($ip), Prihlasenie::hashMena($meno)]);
-            } catch (DbChyba) {
-            }
-            return Texty::text('heslo.chyba_sucasne');
-        }
-        $problem = Heslo::skontroluj($nove, $meno, (string)$profil['email']);
+        $email = (string)$u['profil']['email'];
+        $problem = Heslo::skontroluj($nove, (string)$u['profil']['prihlasovacie_meno'], $email);
         if ($problem !== null) {
             return $problem;
         }
-        if (Heslo::over($nove, (string)$riadok['heslo_hash'])) {
+        if (Heslo::over($nove, $u['hash'])) {
             return Texty::text('heslo.chyba_nove_ine');
         }
         try {
@@ -199,7 +211,7 @@ final class Overenie
         } catch (DbChyba) {
             return Texty::text('heslo.chyba_zmena_zlyhala');
         }
-        Posta::posli((string)$profil['email'], Texty::text('email.heslo_zmenene.predmet'), Texty::text('email.heslo_zmenene.telo'));
+        Posta::posli($email, Texty::text('email.heslo_zmenene.predmet'), Texty::text('email.heslo_zmenene.telo'));
         Relacia::prihlas($id); // táto relácia ostane platná, ostatné zariadenia sa odhlásia
         return null;
     }

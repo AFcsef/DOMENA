@@ -1,0 +1,54 @@
+<?php
+declare(strict_types=1);
+
+require __DIR__ . '/../../data/HRAME_STOLOVE_HRY/src/zaklad.php';
+
+use Hsh\Jadro\Csrf;
+use Hsh\Jadro\Db;
+use Hsh\Jadro\Hlaska;
+use Hsh\Jadro\Relacia;
+use Hsh\Jadro\Sablona;
+use Hsh\Jadro\Texty;
+use Hsh\Pouzivatelia\Prihlasenie;
+use Hsh\Pouzivatelia\Profil;
+use Hsh\Pouzivatelia\StavOverenia;
+
+$id = Relacia::vyzadujPrihlasenie();
+$chyba = null;
+$stav = 200;
+$text = static fn(string $k): string => \is_string($_POST[$k] ?? null) ? $_POST[$k] : '';
+if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
+    $ip = (string)($_SERVER['REMOTE_ADDR'] ?? '');
+    $akcia = $text('akcia');
+    if (!Csrf::over()) {
+        $chyba = Texty::text('jadro.chyba.csrf');
+        $stav = 400;
+    } elseif (Prihlasenie::prekrocenyLimit($ip)) {
+        $chyba = Texty::text('jadro.chyba.prilis_pokusov');
+        $stav = 429;
+    } elseif (!\in_array($akcia, ['meno', 'email', 'vypni2fa'], true)) {
+        $chyba = Texty::text('heslo.chyba_zmena_zlyhala');
+        $stav = 400;
+    } else {
+        [$chyba, $hlaska] = match ($akcia) {
+            'meno' => [Profil::zmenMeno($id, $text('zobrazene_meno')), 'role.ulozene'],
+            'email' => [Profil::zmenEmail($id, $text('sucasne'), $text('email'), $text('kod'), $ip), 'profil.email_hotovo'],
+            'vypni2fa' => [Profil::vypni2fa($id, $text('sucasne'), $text('kod'), $ip), 'nastavenie_2fa.vypnute'],
+        };
+        if ($chyba === null) {
+            Hlaska::nastav($hlaska);
+            Sablona::presmeruj('/HRAME_STOLOVE_HRY/profil.php');
+        }
+    }
+}
+$profil = Db::vola('sp_pouzivatelia_vyber_podla_id', [$id, $id])[0] ?? null;
+if (!\is_array($profil)) {
+    Sablona::presmeruj('/HRAME_STOLOVE_HRY/prihlasenie.php');
+}
+Sablona::vykresli('profil', [
+    'nadpis' => Texty::text('profil.nadpis'),
+    'profil' => $profil,
+    'cakajuce_roly' => StavOverenia::cakajuceRoly($id),
+    'chyba' => $chyba,
+    'hlaska' => Hlaska::vezmi(),
+], $stav);

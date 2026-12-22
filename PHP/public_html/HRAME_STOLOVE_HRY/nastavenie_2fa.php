@@ -9,8 +9,9 @@ use Hsh\Jadro\Relacia;
 use Hsh\Jadro\Sablona;
 use Hsh\Jadro\Texty;
 use Hsh\Pouzivatelia\Nastavenie2fa;
+use Hsh\Pouzivatelia\StavOverenia;
 
-$id = Relacia::vyzadujPrihlasenie();
+$id = Relacia::vyzadujPrihlasenie(true);
 $profil = Db::vola('sp_pouzivatelia_vyber_podla_id', [$id, $id])[0] ?? null;
 if (!\is_array($profil)) {
     Sablona::presmeruj('/HRAME_STOLOVE_HRY/prihlasenie.php');
@@ -30,6 +31,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
         $kod = \is_string($_POST['kod'] ?? null) ? $_POST['kod'] : '';
         $v = Nastavenie2fa::potvrd($id, $kod);
         if ($v['chyba'] === null) {
+            StavOverenia::zabudni();
             Sablona::vykresli('zalozne_kody', ['nadpis' => Texty::text('zalozne_kody.titulok'), 'kody' => $v['kody']]);
             exit;
         }
@@ -37,4 +39,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
     }
 }
 $n = Nastavenie2fa::zacni((string)$profil['prihlasovacie_meno']);
-Sablona::vykresli('nastavenie_2fa', ['nadpis' => Texty::text('nastavenie_2fa.nadpis'), 'chyba' => $chyba, 'tajomstvo' => $n], $stav);
+$povinne = StavOverenia::zablokovany($id);
+$roly = StavOverenia::cakajuceRoly($id);
+$vyzva = $povinne ? Texty::text('nastavenie_2fa.povinne_spravca') : ($roly !== '' ? Texty::text('profil.rola_obmedzena', ['rola' => $roly]) : null);
+Sablona::vykresli('nastavenie_2fa', ['vyzva' => $vyzva, 'mozno_odlozit' => !$povinne, 'nadpis' => Texty::text('nastavenie_2fa.nadpis'), 'chyba' => $chyba, 'tajomstvo' => $n], $stav);

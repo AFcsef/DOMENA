@@ -37,7 +37,7 @@ try {
             && $cnt('SELECT COUNT(*) c FROM audit_zmien WHERE akcia="instalacia.prvy_admin"') === 1);
         $t('prvy_admin: druhy raz zamietnuty', $call('CALL sp_instalacia_prvy_admin(?,?,?,@x)', ['adm2tmp', 'adm2@example.invalid', $hash]) === 'PRISTUP_ZAMIETNUTY');
     } else {
-        $pdo->exec("INSERT INTO pouzivatelia (prihlasovacie_meno, email, email_overeny_o, heslo_hash) VALUES ('adm_tmp','adm@example.invalid',NOW(),'" . $hash . "')");
+        $pdo->exec("INSERT INTO pouzivatelia (prihlasovacie_meno, email, email_overeny_o, heslo_hash, dvojfaktor_zapnuty) VALUES ('adm_tmp','adm@example.invalid',NOW(),'" . $hash . "',1)");
         $adm = (int)$pdo->lastInsertId();
         $pdo->exec("INSERT INTO pouzivatelia_role (id_pouzivatelia, id_role) SELECT $adm, id FROM role WHERE kod = 'admin'");
         $t('prvy_admin: pri neprazdnej DB zamietnuty', $call('CALL sp_instalacia_prvy_admin(?,?,?,@x)', ['adm2tmp', 'adm2@example.invalid', $hash]) === 'PRISTUP_ZAMIETNUTY');

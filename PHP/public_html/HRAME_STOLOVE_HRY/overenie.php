@@ -25,7 +25,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
     } elseif ($text($_POST, 'akcia') === 'potvrd') {
         if (Overenie::potvrd($text($_POST, 't'))) {
             Hlaska::nastav('overenie.hotovo');
-            Sablona::presmeruj('/HRAME_STOLOVE_HRY/prihlasenie.php');
+            Sablona::presmeruj(\Hsh\Jadro\Relacia::id() !== null ? '/HRAME_STOLOVE_HRY/profil.php' : '/HRAME_STOLOVE_HRY/prihlasenie.php');
         }
         $chyba = Texty::text('overenie.chyba_odkaz');
     } else {

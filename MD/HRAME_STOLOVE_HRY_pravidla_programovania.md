@@ -55,3 +55,8 @@ Zdroj overený 22. 12. 2026: NIST SP 800-63B-4, OWASP Authentication, Password S
 - **Uloženie:** Argon2id najmenej 19 MiB, 2 iterácie, 1 vlákno; po zmeraní na hostingu zvýšiť.
 - **Pokusy:** obmedzenie na účet aj na adresu, chybové správy bez prezradenia, či účet existuje.
 - **Vstupy:** vždy kontrola na serveri (povolený zoznam, dĺžka, rozsah, celá hodnota), neplatná požiadavka sa odmietne celá. Poškodené UTF-8 a nulové znaky odmieta `Vstup`. Výstup sa vždy escapuje, odkazy v e-mailoch sa skladajú z konfigurácie, nie z hlavičky Host.
+
+## Žiadny text v kóde a sprievodca 2FA (Martin 22. 12. 2026)
+- Všetky texty (stránky, e-maily, JavaScript) sú v tabuľke `texty`.
+- **Jediná výnimka (Martin: „suhlas“):** záložné vety pre výpadok databázy, teda `Texty::ZALOHA` a chybová stránka v `src/zaklad.php`. Ďalšie sa nepridávajú.
+- **Pridanie druhého overenia má vždy sprievodcu krok za krokom**, pre každý jeho druh a na každom mieste, kde sa pridáva.

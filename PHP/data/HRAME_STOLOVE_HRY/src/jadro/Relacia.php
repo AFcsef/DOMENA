@@ -114,8 +114,11 @@ final class Relacia
         \session_destroy();
     }
 
-    /** Chránená stránka: bez prihlásenia presmeruje na prihlásenie. */
-    public static function vyzadujPrihlasenie(): int
+    /**
+     * Chránená stránka: bez prihlásenia presmeruje na prihlásenie, správcu bez 2FA na jeho nastavenie.
+     * $ajBez2fa = true má len samotná stránka nastavenia 2FA.
+     */
+    public static function vyzadujPrihlasenie(bool $ajBez2fa = false): int
     {
         $id = self::id();
         if ($id === null) {
@@ -132,6 +135,10 @@ final class Relacia
         if (!$platna) {
             self::znic();
             \header('Location: /HRAME_STOLOVE_HRY/prihlasenie.php', true, 303);
+            exit;
+        }
+        if (!$ajBez2fa && \Hsh\Pouzivatelia\StavOverenia::zablokovany($id)) {
+            \header('Location: /HRAME_STOLOVE_HRY/nastavenie_2fa.php', true, 303);
             exit;
         }
         return $id;

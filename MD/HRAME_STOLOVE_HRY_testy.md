@@ -232,3 +232,11 @@
 - Test `test_procedury` hlásil chybu, lebo rátal aj záznam auditu zo skúšky cez web; opravený test ráta len svoj účet. Kód ani databáza chybu nemali.
 - `Nastavenie2fa` volá zapnutie 2FA cez `Db::zmena()` (transakcia).
 - Návrh `SQL\022_navrh_profil.sql`: overené len vloženie textov s ROLLBACK, procedúry sa dajú otestovať až po spustení.
+
+## 22. 12. 2026 (AFCSEF-PC) – SQL 022, overenie podľa roly a Môj profil (Martin „spust“)
+- Úplná záloha `*_uplna_pred_022.sql` (63 objektov). Spustenie sa prerušilo pri tretom príkaze: server pri `ALTER` poslal hlásenie priebehu, ktoré PDO berie ako chybu. Obmedzenie sa pritom vytvorilo; zvyšné nezmenené príkazy dobehli. `db.php` teraz hlásenia vypína (`progress_report_time=0`).
+- Nový `test_022_overenie_roly_profil.php` 39/39. Staršie testy upravené na pravidlo „správca má práva len s 2FA“; všetky prešli. V `test_018` sa 1 kontrola preskakuje, kým žiadny správca nemá 2FA.
+- Lokálny web 26/26: rola vyžadujúca 2FA, čakajúca rola a jej zrušenie, výzva s odložením, profil (meno, e-mail), zapnutie dokončí výmenu, povinné 2FA sa nedá vypnúť, vypnutie záložným kódom, správca bez 2FA má len nastavenie a odhlásenie. Skúšobné dáta zmazané.
+- Kontrola textov v kóde: okrem povolených záložných viet žiadne.
+- `spusti_lokalny_web.cmd`: overené, že prihlasovacia stránka odpovedá 200.
+- Návrh `SQL\023_navrh_sprievodca_2fa.sql` (8 textov) overený s ROLLBACK, čaká na schválenie.

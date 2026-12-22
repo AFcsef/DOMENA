@@ -97,3 +97,11 @@ PHP\public_html\HRAME_STOLOVE_HRY\zmena_hesla.php
 PHP\data\HRAME_STOLOVE_HRY\sablony\zabudnute_heslo.php
 PHP\data\HRAME_STOLOVE_HRY\sablony\nove_heslo.php
 SQL\022_navrh_overenie_podla_roly_a_profil.sql
+SQL\022_overenie_podla_roly_a_profil.sql
+SQL\023_navrh_sprievodca_2fa.sql
+SQL\testy\test_022_overenie_roly_profil.php
+PHP\public_html\HRAME_STOLOVE_HRY\profil.php
+PHP\data\HRAME_STOLOVE_HRY\sablony\profil.php
+PHP\data\HRAME_STOLOVE_HRY\src\pouzivatelia\Profil.php
+PHP\data\HRAME_STOLOVE_HRY\src\pouzivatelia\StavOverenia.php
+spusti_lokalny_web.cmd

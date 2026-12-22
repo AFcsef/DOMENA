@@ -5,6 +5,9 @@ use Hsh\Jadro\Texty as T;
 /** @var array<string,mixed> $d */
 ?>
 <h1><?= T::t('nastavenie_2fa.nadpis') ?></h1>
+<?php if (!empty($d['vyzva'])): ?>
+<p class="upozornenie" role="status"><?= S::e($d['vyzva']) ?></p>
+<?php endif; ?>
 <p><?= T::t('nastavenie_2fa.uvod') ?></p>
 <ol>
   <li><?= T::t('nastavenie_2fa.krok1') ?></li>
@@ -25,3 +28,6 @@ use Hsh\Jadro\Texty as T;
   </p>
   <p><button type="submit"><?= T::t('nastavenie_2fa.tlacidlo') ?></button></p>
 </form>
+<?php if (!empty($d['mozno_odlozit'])): ?>
+<p><a href="/HRAME_STOLOVE_HRY/index.php"><?= T::t('nastavenie_2fa.neskor') ?></a></p>
+<?php endif; ?>

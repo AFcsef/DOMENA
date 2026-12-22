@@ -15,6 +15,7 @@ Sablona::vykresli('uvod', [
     'nadpis' => Texty::text('jadro.menu.uvod'),
     'prava' => $prava,
     'dvojfaktor_zapnuty' => (int)($profil['dvojfaktor_zapnuty'] ?? 0) === 1,
+    'cakajuce_roly' => \Hsh\Pouzivatelia\StavOverenia::cakajuceRoly($id),
     'predchadzajuce_prihlasenie' => \is_string($_SESSION['predchadzajuce_prihlasenie'] ?? null) ? $_SESSION['predchadzajuce_prihlasenie'] : null,
     'moze_zobrazit' => \in_array('pouzivatelia.zobrazit', $prava, true),
 ]);

@@ -41,6 +41,9 @@ final class Db
         'sp_heslo_politika',
         'sp_registracia_over',
         'sp_pozvanky_zrus',
+        'sp_profil_zmen',
+        'sp_dvojfaktor_vypni',
+        'sp_role_overenie_nastav',
     ];
 
     /** Procedúry s výstupnými parametrami na konci: názov => počet OUT parametrov. */
@@ -52,6 +55,7 @@ final class Db
         'sp_overovacie_tokeny_over' => 2,
         'sp_dvojfaktor_zalozny_kod_pouzi' => 1,
         'sp_dovercive_zariadenie_over' => 1,
+        'sp_pouzivatelia_email_zmen_ziadost' => 1,
     ];
 
     private static ?PDO $pdo = null;
@@ -160,7 +164,7 @@ final class Db
     }
 
     /** Chyby, ktoré procedúry hlásia ešte pred akoukoľvek zmenou, ale po zápise do auditu; audit sa nesmie stratiť. */
-    private const AUDITOVANE = ['PRISTUP_ZAMIETNUTY', 'OVERENIE_2FA'];
+    private const AUDITOVANE = ['PRISTUP_ZAMIETNUTY', 'OVERENIE_2FA', 'DVOJFAKTOR_POVINNY'];
 
     /**
      * Zavolá meniacu procedúru v transakcii: zmena prebehne celá alebo vôbec a zámky držia do konca.

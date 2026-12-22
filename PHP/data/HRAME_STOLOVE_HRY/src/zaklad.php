@@ -13,7 +13,7 @@ use Hsh\Jadro\Zaznam;
 \define('HSH_DATA', \dirname(__DIR__));
 
 \spl_autoload_register(static function (string $trieda): void {
-    if (!\preg_match('/^Hsh(\\\\[A-Za-z]+)+$/', $trieda)) {
+    if (!\preg_match('/^Hsh(\\\\[A-Za-z][A-Za-z0-9]*)+$/', $trieda)) {
         return;
     }
     $casti = \explode('\\', $trieda);

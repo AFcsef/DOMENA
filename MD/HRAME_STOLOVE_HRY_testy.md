@@ -117,3 +117,13 @@
 - Nová trieda `ZapamatanieZariadenia` (cookie `__Host-hsh_2fa` / lokálne `hsh_2fa`, HttpOnly, SameSite=Strict, token 32 bajtov, v DB len HMAC hash), políčko „Zapamätať toto zariadenie" na stránke kódu 2FA, `Prihlasenie` preskočí 2FA pri platnom zariadení.
 - `test_prihlasenie_db.php`: **49/49 OK** (pribudlo 13): záložný kód (zlý, platný s veľkými písmenami a pomlčkou, druhý raz), zapamätanie (uložené v DB, bez cookie sa pýta kód, cudzia a zle tvarovaná cookie, platná cookie = prihlásenie bez kódu, zlé heslo aj s cookie zlyhá, po zmene hesla sa pýta, po zrušení sa pýta).
 - Nepokryté: reálny prehliadač (nastavenie cookie), stránka `nastavenie_2fa.php` s DB.
+
+## 22. 12. 2026, ~13:30 SEČ (AFCSEF-PC) – test v skutočnom prehliadači (lokálny server, dočasný účet t_test_2fa; Martin schválil)
+- Záloha DB pred testom: `SQL\zalohy\zaloha_<dátum>_pred_testovacim_uctom.sql` + kópia v `Z:\Zálohy\DOMENA\SQL_DB\`. Účet vytvorený s náhodným heslom (heslo nevypísané, súbor po teste zmazaný).
+- **Nájdená a opravená chyba:** `nastavenie_2fa.php` vracal 500, lebo autoloader (`zaklad.php`) neprijímal v názve triedy číslicu (`Nastavenie2fa`). Regex upravený na `[A-Za-z][A-Za-z0-9]*`.
+- Prehliadač: prihlásenie bez 2FA → výzva na zapnutie 2FA na úvode OK; stránka nastavenia ukáže kľúč, zlý kód odmietnutý (kľúč ostáva), správny kód zapne 2FA a ukáže 10 záložných kódov raz; opakované otvorenie = „už zapnuté".
+- Odhlásiť → heslo → stránka s kódom a políčkom „Zapamätať" → kód + zaškrtnutie → úvod (bez výzvy na 2FA). Odhlásiť → heslo → **rovno úvod bez kódu** (zapamätané zariadenie funguje).
+- DB: 2FA zapnuté, tajomstvo uložené zašifrované, 10 záložných kódov, zariadenie platné 30 dní, hash 64 znakov.
+- Cookie (cez curl): `hsh_2fa` HttpOnly, SameSite=Strict, Max-Age 30 dní (na HTTPS `__Host-hsh_2fa` + Secure); `document.cookie` v prehliadači je prázdny (HttpOnly).
+- Záložný kód: platný raz (tvar `BF4MN-5AUYY` s veľkými písmenami), druhýkrát odmietnutý, zlý kód odmietnutý.
+- Po teste: server zastavený (PID 36452), port 8081 zatvorený, testovací účet zmazaný (kaskádou aj kódy a zariadenia), v DB 1 používateľ (admin, 2FA vypnuté), `zalozne_kody`, `dovercive_zariadenia`, `overovacie_tokeny` = 0. V `audit_zmien` a `prihlasovacie_pokusy` zostali záznamy z testu (bez osobných údajov).

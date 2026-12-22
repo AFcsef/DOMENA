@@ -1,0 +1,34 @@
+<?php
+declare(strict_types=1);
+
+require __DIR__ . '/../../../data/HRAME_STOLOVE_HRY/src/zaklad.php';
+
+use Hsh\Jadro\Db;
+use Hsh\Jadro\DbChyba;
+use Hsh\Jadro\Relacia;
+use Hsh\Jadro\Sablona;
+use Hsh\Pouzivatelia\Prava;
+
+$id = Relacia::vyzadujPrihlasenie();
+
+$hladaj = \is_string($_GET['hladaj'] ?? null) ? \mb_substr(\trim($_GET['hladaj']), 0, 100) : '';
+$aktivnyText = ($_GET['aktivny'] ?? '') === '1' ? '1' : (($_GET['aktivny'] ?? '') === '0' ? '0' : '');
+$strana = \max(1, \min(100000, (int)($_GET['strana'] ?? 1)));
+$naStranu = 20;
+
+try {
+    $riadky = Db::vola('sp_pouzivatelia_zoznam', [$id, $hladaj, $aktivnyText === '' ? null : (int)$aktivnyText, $strana, $naStranu]);
+} catch (DbChyba) {
+    Sablona::vykresli('chyba', ['nadpis' => 'Nemáte oprávnenie', 'sprava' => 'K tejto stránke nemáte prístup.'], 403);
+    exit;
+}
+Sablona::vykresli('zoznam', [
+    'nadpis' => 'Používatelia',
+    'riadky' => $riadky,
+    'celkom' => $riadky === [] ? 0 : (int)$riadky[0]['celkom'],
+    'strana' => $strana,
+    'na_stranu' => $naStranu,
+    'hladaj' => $hladaj,
+    'aktivny_text' => $aktivnyText,
+    'moze_zobrazit' => \in_array('pouzivatelia.zobrazit', Prava::moje($id), true),
+]);

@@ -1,0 +1,14 @@
+<?php
+declare(strict_types=1);
+
+require __DIR__ . '/../../data/HRAME_STOLOVE_HRY/src/zaklad.php';
+
+use Hsh\Jadro\Csrf;
+use Hsh\Jadro\Relacia;
+use Hsh\Jadro\Sablona;
+
+// odhlásenie len cez POST s platným CSRF tokenom
+if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST' && Csrf::over()) {
+    Relacia::znic();
+}
+Sablona::presmeruj('/HRAME_STOLOVE_HRY/prihlasenie.php');

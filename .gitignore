@@ -1,0 +1,21 @@
+# Tajomstva a prístupy – nikdy do repozitára
+.env
+*.env
+PHP/conf/HRAME_STOLOVE_HRY/konfiguracia.php
+PHP/conf/HRAME_STOLOVE_HRY/konfiguracia.lokalna_db.php
+**/fiktivny_hash.txt
+MD/HRAME_STOLOVE_HRY_pristupy.md
+# Logy a dočasné súbory
+PHP/data/**/logy/
+PHP/data/**/relacie/
+*.log
+*.tmp
+server_pid.txt
+# Zálohy a dumpy databázy (obsahujú osobné údaje) – len lokálne v Z:\Zálohy\DOMENA\SQL_DB\
+SQL/zalohy/
+*.dump
+# Povolené len kód a dokumentácia
+*.zip
+*.pdf
+*.png
+*.jpg

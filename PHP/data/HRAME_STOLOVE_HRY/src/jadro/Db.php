@@ -1,0 +1,143 @@
+<?php
+declare(strict_types=1);
+
+namespace Hsh\Jadro;
+
+use PDO;
+
+/**
+ * Jediné miesto, odkiaľ PHP komunikuje s databázou. Povolené sú len uložené procedúry
+ * zo zoznamov nižšie, žiadny iný SQL.
+ */
+final class Db
+{
+    /** Procedúry bez výstupných (OUT) parametrov. */
+    private const POVOLENE = [
+        'sp_pouzivatelia_vyber_podla_mena',
+        'sp_pouzivatelia_vyber_podla_id',
+        'sp_pouzivatelia_efektivne_prava',
+        'sp_pouzivatelia_zoznam',
+        'sp_pouzivatelia_prihlasenie_zlyhalo',
+        'sp_pouzivatelia_prihlasenie_ok',
+        'sp_prihlasovacie_pokusy_pocet_ip',
+        'sp_pouzivatelia_relacia_platna',
+        'sp_pouzivatelia_heslo_zmen',
+        'sp_pouzivatelia_heslo_reset',
+        'sp_dvojfaktor_zapni',
+        'sp_dvojfaktor_zalozne_kody_pocet',
+    ];
+
+    /** Procedúry s výstupnými parametrami na konci: názov => počet OUT parametrov. */
+    private const POVOLENE_OUT = [
+        'sp_pouzivatelia_totp_krok' => 1,
+        'sp_pozvanky_prijmi' => 1,
+        'sp_overovacie_tokeny_poziadaj' => 1,
+        'sp_overovacie_tokeny_over' => 2,
+        'sp_dvojfaktor_zalozny_kod_pouzi' => 1,
+    ];
+
+    private static ?PDO $pdo = null;
+
+    private static function pripojenie(): PDO
+    {
+        if (self::$pdo === null) {
+            $c = Konfiguracia::daj('db');
+            if (!\is_array($c)) {
+                throw new \RuntimeException('Konfiguracia db');
+            }
+            $dsn = \sprintf('mysql:host=%s;port=%d;dbname=%s;charset=utf8mb4', $c['host'], (int)$c['port'], $c['nazov']);
+            self::$pdo = new PDO($dsn, (string)$c['pouzivatel'], (string)$c['heslo'], [
+                PDO::ATTR_ERRMODE            => PDO::ERRMODE_EXCEPTION,
+                PDO::ATTR_EMULATE_PREPARES   => false,
+                PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
+            ]);
+        }
+        return self::$pdo;
+    }
+
+    /** Chybu procedúry (SIGNAL 45000 s kódom) prevedie na DbChyba, inú chybu necháva. */
+    private static function prelozChybu(\PDOException $e): \Throwable
+    {
+        $sprava = (string)($e->errorInfo[2] ?? '');
+        if (($e->errorInfo[0] ?? '') === '45000' && \preg_match('/^[A-Z_0-9]{3,40}$/', $sprava) === 1) {
+            return new DbChyba($sprava, 0, $e);
+        }
+        return $e;
+    }
+
+    /**
+     * Zavolá uloženú procedúru a vráti riadky prvého výsledku.
+     *
+     * @param list<int|string|null> $parametre
+     * @return list<array<string,mixed>>
+     */
+    public static function vola(string $procedura, array $parametre = []): array
+    {
+        if (!\in_array($procedura, self::POVOLENE, true)) {
+            throw new \InvalidArgumentException('Nepovolena procedura');
+        }
+        $zastupne = \implode(',', \array_fill(0, \count($parametre), '?'));
+        try {
+            $stmt = self::pripojenie()->prepare("CALL {$procedura}({$zastupne})");
+            $stmt->execute($parametre);
+            $riadky = $stmt->columnCount() > 0 ? $stmt->fetchAll() : [];
+            $stmt->closeCursor();
+            return $riadky;
+        } catch (\PDOException $e) {
+            throw self::prelozChybu($e);
+        }
+    }
+
+    /**
+     * Zavolá procedúru s výstupnými parametrami na konci a vráti ich hodnoty v poradí.
+     *
+     * @param list<int|string|null> $parametre
+     * @return list<int|string|null>
+     */
+    public static function volaOut(string $procedura, array $parametre = []): array
+    {
+        $pocetOut = self::POVOLENE_OUT[$procedura] ?? null;
+        if ($pocetOut === null) {
+            throw new \InvalidArgumentException('Nepovolena procedura');
+        }
+        $pdo = self::pripojenie();
+        $zastupne = \array_fill(0, \count($parametre), '?');
+        $premenne = [];
+        for ($i = 1; $i <= $pocetOut; $i++) {
+            $premenne[] = '@hsh_out' . $i;
+        }
+        try {
+            $stmt = $pdo->prepare("CALL {$procedura}(" . \implode(',', \array_merge($zastupne, $premenne)) . ')');
+            $stmt->execute($parametre);
+            $stmt->closeCursor();
+            $vysledok = $pdo->query('SELECT ' . \implode(',', $premenne))->fetch(PDO::FETCH_NUM);
+            return \is_array($vysledok) ? \array_values($vysledok) : [];
+        } catch (\PDOException $e) {
+            throw self::prelozChybu($e);
+        }
+    }
+
+    /**
+     * Vykoná funkciu v jednej transakcii: pri úspechu commit, pri výnimke rollback.
+     * Potrebné pre procedúry, ktoré vyžadujú transakciu (sp_pozvanky_prijmi, tokeny).
+     *
+     * @template T
+     * @param callable():T $akcia
+     * @return T
+     */
+    public static function transakcia(callable $akcia): mixed
+    {
+        $pdo = self::pripojenie();
+        $pdo->beginTransaction();
+        try {
+            $vysledok = $akcia();
+            $pdo->commit();
+            return $vysledok;
+        } catch (\Throwable $e) {
+            if ($pdo->inTransaction()) {
+                $pdo->rollBack();
+            }
+            throw $e;
+        }
+    }
+}

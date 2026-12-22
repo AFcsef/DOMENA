@@ -1,0 +1,103 @@
+﻿<!-- Aktualizované: 21. 12. 2026 · PC: AFCSEF-PC -->
+# HRAME_STOLOVE_HRY – výsledky testov
+
+## 21. 12. 2026 (AFCSEF-PC)
+- Kontrola existencie (SHOW TABLES, SHOW TRIGGERS): OK. Tabuľky pouzivatelia, pozvanky, pozvanky_historia a triggery tr_pozvanky_po_vlozeni, tr_pozvanky_po_zmene existujú.
+- Zápisový test triggerov: čaká na schválenie Martina.
+
+## 21. 12. 2026, 22:15 (AFCSEF-PC) – test triggerov
+- Transakcia s ROLLBACK (schválil Martin). INSERT do pozvanky zapísal do pozvanky_historia udalosť 'vytvorena'; zmena stavu na 'prijata' zapísala druhý záznam s poznámkou 'stav z odoslana na prijata'; UPDATE bez zmeny stavu nezapísal nič. Výsledok: OK.
+- Po ROLLBACK sú všetky tri tabuľky prázdne (0, 0, 0).
+
+## 21. 12. 2026, 23:40 (AFCSEF-PC) – PHP na hostingu
+- Dočasný test_verzia.php nahraný cez FTPS, otvorený cez HTTPS (HTTP 200): PHP 8.4.29, PDO_MYSQL: ano. Súbor hneď zmazaný, zoznam adresára potvrdil, že tam už nie je. Výsledok: OK.
+- Na serveri už boli podpriečinky SQL, SUBORY, PHP v /public_html/HRAME_STOLOVE_HRY/.
+
+## 21. 12. 2026, 23:59 (AFCSEF-PC) – vytvorenie ďalších objektov a testy (transakcia s ROLLBACK)
+- Záloha pred zmenou: `SQL\zalohy\zaloha_2026-12-21_pred_005_006_004.sql`. Vytvorené: prihlasovacie_pokusy, komponenty, role, prava, role_prava, pouzivatelia_role, pouzivatelia_prava a procedúry pridaj, vyber_podla_id, vyber_podla_mena, prihlasenie_zlyhalo, prihlasenie_ok, deaktivuj, efektivne_prava, vycisti, pocet_ip.
+- Výsledok: **27 kontrol OK**. Pri prvom behu vyšla jedna kontrola chybne kvôli mojej nesprávnej očakávanej hodnote v teste (22 namiesto 23 riadkov po vyčistení); procedúra bola správna, po oprave testu všetko prešlo.
+- pridaj: vloženie, email na malé písmená, prázdne zobrazené meno = NULL, duplicita, neplatný email, krátke meno, krátky hash.
+- vyber: podľa id bez hesla a tajomstva 2FA; podľa mena aj emailu (bez ohľadu na veľkosť písmen, ostrihané), neexistujúci = prázdny výsledok.
+- prihlasenie_zlyhalo: 1.–4. pokus bez zamknutia; 5. = 15 min, 10. = 30 min, 15. = 60 min, 20. = 120 min; počítadlo 20. prihlasenie_ok vynuluje počítadlo a zamknutie. pocet_ip správne (21; úspešný pokus sa nepočíta). vycisti zmaže záznam starší ako 30 dní.
+- efektivne_prava: zjednotenie z viacerých rolí bez duplicít, povolená výnimka, zákaz má prednosť, expirovaný zákaz sa neuplatní, rola s budúcou platnosťou sa neuplatní, neaktívny komponent / rola / používateľ nedáva práva.
+- deaktivuj: nastaví aktivny = 0, neexistujúci používateľ dá chybu. Trigger pozvánok: vytvorena + prijata.
+- Po ROLLBACK sú všetky dotknuté tabuľky prázdne (0).
+
+## 22. 12. 2026 (AFCSEF-PC) – bezpečnostné prepracovanie procedúr, GDPR, pozvánky (všetko v transakcii s ROLLBACK)
+- Záloha pred zmenou: `SQL\zalohy\zaloha_2026-12-22_pred_007_010.sql` (dáta a štruktúra) a `..._procedury.sql` (pôvodné definície 9 procedúr).
+- Vytvorené: tabuľka `audit_zmien`, funkcia `fn_ma_pravo`, procedúry `zoznam`, `zmen`, `deaktivuj` (právo `deaktivovat`), prepracované `pridaj`, `vyber_podla_id`, `vyber_podla_mena`, `efektivne_prava`, `prihlasenie_zlyhalo`, `prihlasenie_ok`, `vycisti`, `pocet_ip`, nové `anonymizuj`, `export`, `sp_instalacia_prvy_admin`, `sp_pozvanky_prijmi`; počiatočné dáta (komponent pouzivatelia, 5 práv, roly admin a pouzivatel, 5 prepojení). **Prvý admin nebol vytvorený** (urobí sa na Martinov pokyn).
+- Výsledok: **všetkých 41 kontrol OK** (skript `SQL\testy\test_procedury_2026-12-22.php`, Argon2id hash).
+- Kontrola práv: bez práva, neexistujúci a neaktívny konajúci = `PRISTUP_ZAMIETNUTY`; zamietnuté pokusy sa zapíšu do auditu; samotné `spravovat` nestačí na deaktiváciu.
+- Validácia: zlý formát hashu (čistý text), meno, email, hodnoty; nedá sa deaktivovať ani anonymizovať vlastný účet.
+- Zamykanie 5./10./15. pokus = 15/30/60 min, zamknutie sa zapíše do auditu; zamknutý a neaktívny účet sa neprihlási ani cez `prihlasenie_ok`.
+- Zoznam: filter, `%` a `_` doslovne, bez hesla a tajomstva, limit 100. Audit obsahuje len názvy stĺpcov.
+- Pozvánky: neplatný, expirovaný a použitý token = `POZVANKA_NEPLATNA`; mimo transakcie sa registrácia odmietne (`@@in_transaction` v MariaDB funguje); po prijatí účet s overeným emailom, rola `pouzivatel`, história.
+- GDPR: export (6 sád, bez hesla a tajomstva 2FA, zapíše audit), anonymizácia (nahradí údaje, zruší pozvánky a poznámky, zapíše audit, druhé volanie = `POUZIVATEL_NEEXISTUJE`).
+- Prvý admin: len raz (druhé volanie zamietnuté).
+- Po ROLLBACK sú dátové tabuľky prázdne; zostali len počiatočné dáta (1 komponent, 5 práv, 2 roly, 5 prepojení).
+
+## 22. 12. 2026, 00:25 (AFCSEF-PC) – PHP kostra lokálne (bez DB, `php -S` na 127.0.0.1:8081, server po teste zastavený)
+- Syntax všetkých .php súborov: OK. Prvý beh odhalil chybu: PHP 8.4 označuje `session.sid_length` a `sid_bits_per_character` ako zastarané (deprecated) a prísny obsluhovač chýb to zmenil na výnimku; nastavenia odstránené (predvolené hodnoty sú dosť silné), druhý beh OK.
+- TOTP podľa RFC 6238 (5 testovacích vektorov), zlý kód, zlý formát, kód mimo okna, šifrovanie tajomstva a poškodené dáta: **9 kontrol OK** (`PHP\testy\test_totp.php`).
+- Stránka prihlásenia: HTTP 200, HTML5 (`<!DOCTYPE html>`, `lang="sk"`, viewport), CSRF pole; hlavičky CSP, X-Content-Type-Options, Referrer-Policy, Permissions-Policy, COOP, CORP, X-Frame-Options, Cache-Control no-store, cookie HttpOnly a SameSite=Strict; bez X-Powered-By. HSTS a Secure/`__Host-` cookie sa uplatnia až cez HTTPS (lokálne len loopback bez HTTPS).
+- Chránená stránka bez prihlásenia = presmerovanie (303); POST bez tokenu, so zlým tokenom aj s platným tokenom a cudzím Origin = 400; odhlásenie cez GET nič nerobí; 2FA stránka bez čakajúceho prihlásenia = presmerovanie.
+- NEOTESTOVANÉ (čaká na pokyn Martina, vyžaduje pripojenie k DB a prvého admina): celé prihlásenie s databázou, limit pokusov, 2FA s reálnym účtom, zoznam používateľov, .htaccess (vstavaný server ho nepoužíva), správanie na hostingu (HTTPS, hlavičky, /data a /conf mimo webu).
+
+## 22. 12. 2026 (AFCSEF-PC) – overenie Event Scheduler (len čítanie, so súhlasom Martina)
+- `SHOW VARIABLES LIKE 'event_scheduler'` = **ON**.
+- `SHOW GRANTS FOR CURRENT_USER`: účet má na našej DB práva SELECT, INSERT, UPDATE, DELETE, CREATE, DROP, INDEX, ALTER, CREATE TEMPORARY TABLES, LOCK TABLES, EXECUTE, CREATE VIEW, SHOW VIEW, CREATE ROUTINE, ALTER ROUTINE, **EVENT**, TRIGGER; globálne len USAGE. (Meno účtu, hostiteľ a heslo vo výpise nezobrazené ani uložené.)
+- Záver: udalosti MariaDB sú na hostingu použiteľné. Nič sa nezmenilo.
+
+## 22. 12. 2026 (AFCSEF-PC) – SQL 011 spustené (Martin: „spusti") a otestované
+- Záloha pred spustením: `SQL\zalohy\zaloha_2026-12-22_pred_011.sql` (tabuľky a údaje) a `..._pred_011_procedury.sql` (16 rutín).
+- Spustené: tabuľka `overovacie_tokeny`; stĺpce `pouzivatelia.dvojfaktor_posledny_krok` a `pouzivatelia.heslo_zmenene_o`; upravená `sp_pozvanky_prijmi` (nový parameter `p_overovaci_hash`); nové procedúry `sp_overovacie_tokeny_poziadaj`, `sp_overovacie_tokeny_over`, `sp_pouzivatelia_email_zmen_ziadost`, `sp_pouzivatelia_heslo_zmen`, `sp_pouzivatelia_heslo_reset`, `sp_pouzivatelia_totp_krok`, `sp_pouzivatelia_relacia_platna`. Súbor: `SQL\011_overenie_heslo_totp.sql` (rovnaký ako návrh). Nástroj `db.php` upravený, aby rozdeľoval aj príkazy `ALTER`.
+- Test v transakcii s ROLLBACK (`SQL\testy\test_011_2026-12-22.php`): **51 kontrol OK, 0 chýb**. Pokryté: registrácia z pozvánky (e-mail neoverený, token 24 h, druhé použitie pozvánky zlyhá), overenie tokenu (jednorazový, expirovaný, zlý formát), žiadosť o nový odkaz (neznámy e-mail bez chyby, správny účel podľa stavu e-mailu, limit 3 za hodinu, starý token sa zneplatní, reset 30 min), reset hesla (nastaví heslo a `heslo_zmenene_o`, vynuluje zamknutie, 2FA ostáva, druhé použitie a cudzí účel zlyhajú), zmena hesla (len overený účet, zlý hash, audit bez hodnôt), zmena e-mailu (starý platí do potvrdenia, existujúci e-mail = bez tokenu, kolízia pri potvrdení), TOTP krok (rovnaký a starší krok odmietnutý, účet bez 2FA = 0, audit), platnosť relácie (staršia ako zmena hesla = 0, deaktivovaný = 0). Po ROLLBACK nezostali testovacie záznamy ani tokeny.
+- PHP: `php -l` všetkých súborov OK (bez BOM); `test_totp_krok.php` 6/6 OK, `test_totp.php` 9/9 OK; lokálny server: prihlásenie 200, `index.php` bez prihlásenia 303.
+- Zmeny v PHP: povolené procedúry `sp_pouzivatelia_relacia_platna` a `sp_pouzivatelia_totp_krok` (nový `Db::volaOut`), pravidlo A (neoverený e-mail = všeobecné zlyhanie bez počítania pokusov), ochrana TOTP proti opakovaniu, kontrola platnosti relácie pri každej požiadavke.
+- NEOTESTOVANÉ: prihlásenie PHP proti reálnej DB (čaká na lokálnu konfiguráciu a prvého admina, na pokyn Martina), stránky registrácie/overenia/resetu (ešte nenapísané), odosielanie e-mailov.
+
+## 22. 12. 2026 (AFCSEF-PC) – prvý správca a test prihlásenia proti reálnej DB
+- Prvý správca vytvorený skriptom `bin\instalacia_admin.php --subor` zo súboru `D:\.env\spravca.env` (Martin ho dal na vstup, hodnoty sa nevypisovali ani nekopírovali). Heslo zahashované Argon2id, zavolaná `sp_instalacia_prvy_admin`. Kontrola (len počty): 1 používateľ, rola admin, e-mail overený, aktívny, hash Argon2id, 1 záznam v audite `instalacia.prvy_admin`.
+- Prvý pokus zlyhal na formáte súboru (riadky bez kľúča), skript vtedy nič nezapísal; Martin súbor opravil.
+- Test logiky prihlásenia (`PHP\testy\test_prihlasenie_db.php`, testovací používatelia v transakcii s ROLLBACK, bez hesla skutočného správcu): **33 kontrol OK, 0 chýb**. Pokryté: dobré heslo = OK a relácia nesie id; zlé heslo, neznáme meno, prázdne a príliš dlhé heslo = rovnaké zlyhanie; počítadlo; zamknutie po 5 zlyhaniach, počas zamknutia ani dobré heslo neprejde a počítadlo sa nezvyšuje; neoverený e-mail (pravidlo A) a neaktívny účet = zlyhanie bez počítania; limit IP 20/15 min = LIMIT; 2FA (dobré heslo → DVOJFAKTOR, zlý kód, dobrý kód, **opakovaný kód odmietnutý**, bez čakania odmietnuté); platnosť relácie po zmene hesla; práva admina (5), zoznam bez hashov a tajomstiev, bez práva = PRISTUP_ZAMIETNUTY, nepovolená procedúra sa nevykoná. Po ROLLBACK nezostali testovacie účty a v DB je stále 1 používateľ.
+- NEOTESTOVANÉ: skutočné prihlásenie v prehliadači s heslom správcu (urobí Martin), HTTP odhlásenie s relevantnou reláciou.
+
+## 22. 12. 2026 (AFCSEF-PC) – oprava CSRF v prehliadači a „naposledy prihlásený"
+- Martin: po odoslaní prihlásenia v prehliadači chyba „Požiadavku sa nepodarilo overiť". Reprodukované v prehliadači (Browser pane); príčina: pri `Referrer-Policy: no-referrer` posiela prehliadač pri POST hlavičku `Origin: null`, kontrola Origin ju správne odmietla. Oprava: `Referrer-Policy: same-origin` (v `Hlavicky.php` aj `.htaccess`); kontrola Origin zostala prísna (hodnota `null` sa nepovolí), token CSRF aj SameSite=Strict platia. Po oprave v prehliadači s neexistujúcim testovacím menom: všeobecná hláška o neúspešnom prihlásení (bez chyby CSRF). Ladiaci záznam odstránený.
+- Nové: úvodná stránka ukazuje „Naposledy ste sa prihlásili: <čas>" (predchádzajúce prihlásenie, prečítané pred prepísaním; pri prvom prihlásení „prvé prihlásenie"). Bez zmeny DB. Test prihlásenia proti DB: 36 kontrol (+3 nové), výsledok vyššie v tomto beh.
+
+## 22. 12. 2026, 00:00 UTC (01:00 stredoeurópsky) (AFCSEF-PC) – skúšobný e-mail z noreply na adresu správcu
+- Martin schválil jeden test na jeho zaregistrovanú adresu (adresa v DB, nevypísaná). Odosielateľ noreply@rodina-ml.com, predmet „Test noreply 2", smtp.exohosting.com:465 (SSL, certifikát servera overený).
+- Odpovede SMTP: banner 220, EHLO 250, AUTH 235, MAIL FROM 250, RCPT 250, DATA 354, odoslanie **250 OK id=1xfnI6-000BAS-5z**.
+- Doručenie sa overuje u Martina (schránka a spam). Staršia správa „Test noreply" (21. 12. 21:40:45 UTC, id 1xfl7u-00000000J6t-11Qy) na info@rodina-ml.com sa nedoručila.
+- DNS (len čítanie): SPF `v=spf1 a mx include:_spf.dnsserver.eu ?all` (neutrálne), DMARC chýba, DKIM neoverený.
+
+**Výsledok (22. 12. 2026, Martin):** e-mail „Test noreply 2" **dorazil** do doručenej pošty, odosielanie z noreply@rodina-ml.com cez SMTP funguje. Staršia správa na info@ sa nedoručila (adresa pravdepodobne nie je skutočná schránka).
+
+## 22. 12. 2026, ~02:10 SEČ (AFCSEF-PC) – kontrola DNS po zapnutí SPF/DKIM v Exoweb (len čítanie)
+- Martin uložil v správe e-mailov SPF send, SPF receive a DKIM send okolo 01:03 SEČ. Po ~1 hodine: `rodina-ml.com` TXT stále `v=spf1 a mx include:_spf.dnsserver.eu ?all` (rovnako na 8.8.8.8, 1.1.1.1 aj na autoritatívnom ns.exohosting.sk), **DMARC záznam neexistuje**, **DKIM záznam sa nenašiel** pri bežných selektoroch (default, mail, dkim, exo, selector1, selector2, s1, k1, x, exohosting, dnsserver; kontrola proti náhodnému názvu potvrdila, že sa nevracia zástupný záznam).
+- `_spf.dnsserver.eu` (hostingový include) = `v=spf1 ip4:92.240.253.0/24 ip4:185.184.28.0/26 ~all`; odosielací server by mal byť v týchto rozsahoch, takže SPF pass pravdepodobne už teraz prechádza (nedá sa potvrdiť bez hlavičiek správy).
+- Poznámka: moja predchádzajúca DNS kontrola z 22. 12. hlásila „DKIM nájdený" pre všetky selektory chybne (skript nepovažoval „bez záznamu" za chybu); správne zistenie je, že DKIM zatiaľ nie je viditeľný.
+- Nový test e-mailu sa nerobil (schválený bol len „Test noreply 2").
+
+## 22. 12. 2026, noc (AFCSEF-PC) – príprava nastavenia 2FA (lokálne, bez zápisu do DB)
+- Nový test `PHP\testy\test_dvojfaktor_nastavenie.php`: **15/15 OK** (tajomstvo base32 32 znakov, RFC 4648 vektor, vlastný TOTP kód prejde, otpauth URI, 10 jedinečných záložných kódov tvaru xxxxx-xxxxx, normalizácia, HMAC hash, šifrovanie tam a späť).
+- Všetky PHP súbory prešli `php -l`, žiadny BOM.
+- Stránka `nastavenie_2fa.php` a procedúry z SQL 012 **nie sú otestované s DB** (SQL 012 je len návrh, nespustený). Po schválení: záloha, spustenie, transakčný test.
+- Lokálny server (PID 412) zastavený, port 8081 je zatvorený. `D:\.env\spravca.env` už neexistuje.
+
+## 22. 12. 2026 (AFCSEF-PC) – SQL 012a a 012 spustené (Martin: „spusti")
+- Záloha pred spustením: `SQL\zalohy\zaloha_2026-12-22_pred_012.sql` (tabuľky a dáta, bez hesiel). Nové procedúry sa len vytvárali, žiadne staré sa nemenili.
+- 012a: tabuľka `nastavenia` (10 hodnôt), práva `nastavenia.zobrazit/spravovat` pre rolu admin, `fn_nastavenie`, `sp_nastavenia_zoznam`, `sp_nastavenia_zmen`. 012: `zalozne_kody`, `dovercive_zariadenia`, 6 procedúr. Všetko prešlo bez chyby.
+- Test `SQL\testy\test_012_2026-12-22.php` (transakcia + ROLLBACK): **51 OK, 1 chyba**. Chyba: `sp_dovercive_zariadenie_over` vrátil 0 pri druhom overení toho istého zariadenia v tej istej sekunde (ROW_COUNT je 0, keď sa riadok nezmenil). Oprava je v návrhu `012b_navrh_spolocne_funkcie.sql` (nespustené). Po ROLLBACK: 10 nastavení, žiadne testové účty, hodnota hesla znova 14.
+
+## 22. 12. 2026 (AFCSEF-PC) – SQL 012b spustené (Martin: „spust")
+- Záloha procedúr pred spustením: `SQL\zalohy\zaloha_2026-12-22_pred_012b_procedury.sql` (32 objektov).
+- Vytvorené: `fn_je_hash`, `fn_je_admin`, `sp_audit_zapis`, `sp_totp_krok_over`; prepracované `sp_nastavenia_zmen`, `sp_dvojfaktor_zapni`, `sp_dvojfaktor_zalozny_kod_pouzi`, `sp_dovercive_zariadenie_pridaj/over/zrus`.
+- `test_012_2026-12-22.php`: **52 OK, 0 chýb** (chyba s opakovaným overením zariadenia opravená). Regresné testy 011 a prihlásenia pozri nižšie.
+- Regresia: test 011 51/51 OK; test prihlásenia s DB 36/36 OK po úprave očakávania (admin má teraz 7 práv: 5 používatelia + 2 nastavenia).
+
+## 22. 12. 2026 (AFCSEF-PC) – úplný beh testov po SQL 012b (Martin: „testni")
+- `test_totp.php` OK, `test_totp_krok.php` OK, `test_dvojfaktor_nastavenie.php` 15/15, `test_prihlasenie_db.php` 36/36 (prihlásenie vrátane 2FA a opakovaného kódu), `test_011` 51/51, `test_012` 52/52 (nastavenia, zapnutie 2FA, záložné kódy, zapamätanie zariadenia, limity, admin 7 dní).
+- Po testoch: v DB 1 používateľ (admin), žiadne testové dáta.
+- **Nepokryté:** prihlásenie so záložným kódom cez PHP (`Prihlasenie::overDvojfaktor`), stránka `nastavenie_2fa.php` s DB a PHP časť zapamätania zariadenia (cookie) – PHP časť ešte nie je napísaná.

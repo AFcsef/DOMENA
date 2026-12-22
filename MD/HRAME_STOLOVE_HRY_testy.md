@@ -259,3 +259,6 @@
 - Neoverené: naskenovanie telefónom a vzhľad v prehliadači.
 
 - QR kód naskenovaný telefónom: Martin potvrdil "funguje" (22. 12. 2026). Vzhľad v prehliadači na mobile ostáva neoverený.
+
+## 22. 12. 2026 (AFCSEF-PC) – hlásenie "nedá sa editovať samotná rola"
+- Skúška s dočasným správcom s 2FA: úprava názvu a popisu aj uloženie práv skúšobnej roly fungujú. Rola Používateľ má všetky polia aktívne. Rola Administrátor má upraviteľný názov a popis; práva sú zámerne sivé a druhé overenie, deaktivácia a zmazanie sa neponúkajú. V zázname zmien nie je od Martina žiadny neúspešný pokus o úpravu roly. Skúšobné dáta zmazané, kód ani DB sa nemenili.

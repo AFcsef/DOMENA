@@ -1,5 +1,5 @@
 # HRAME_STOLOVE_HRY – stav a pokračovanie
-Aktualizované: 23. 12. 2026 00:45 (AFCSEF-PC)
+Aktualizované: 23. 12. 2026 00:50 (AFCSEF-PC)
 
 ## Kde sme
 - Lokálny web (správa používateľov, prihlásenie, roly, pozvánky, 2FA, profil). Na hosting sa nič nenahralo, len databáza beží na hostingu.
@@ -14,21 +14,21 @@ Aktualizované: 23. 12. 2026 00:45 (AFCSEF-PC)
 | Web: roly a kombinácie (14 účtov, 6 rolí, zmazané) | 100/100 |
 | Web: hranice nesprávcu (nová, `web_026.ps1`) | 4/4 |
 | Web: útoky a vstupy | 35/35 |
-| Web: `web_022.ps1` a `web_role.ps1` | **neoverené po 026**, pozri nižšie |
+| Web: `web_022.ps1` (2FA, profil, roly) | 32/32 |
+| Web: `web_role.ps1` (stránky rolí) | 4/4 |
 
 - Staré testy 016, 017b, 022 a kombinácie mali očakávania spred 026 (nesprávca rozdával cudzie práva alebo rolu správcu). Upravené na nové pravidlá.
-- `web_022` a `web_role` robia správcovské kroky účtom `t_test_2fa`, ktorý nie je správca, čo 026 zakazuje. Po dočasnom pridelení roly správcu (skript ju na konci zmaže) stále zlyhávajú hneď pri úprave roly; príčina sa zisťuje. Nie je to potvrdená chyba webu.
+- `web_022` a `web_role` robia správcovské kroky účtom `t_test_2fa`, preto mu na čas skúšky pridelia rolu správcu a na konci ju zmažú. Posledné zlyhania spôsobilo len kódovanie skriptov (musia byť uložené s BOM).
 
 ## Stav databázy
 Žiadne skúšobné dáta: 2 účty (správca a trvalý `t_test_2fa` bez roly), 3 roly (admin, používateľ, Martinova `test`), 0 pozvánok. V zázname zmien ostali záznamy zo skúšok.
 
 ## Otvorené a ďalšie kroky
-1. Dokončiť `web_022.ps1` a `web_role.ps1`.
-2. Ručné skúšky: `HRAME_STOLOVE_HRY_skusky_rucne.md` (robí Martin).
-3. Obnova zo zálohy: treba prázdnu skúšobnú databázu z hostingu.
-4. Web nevie dať používateľovi dve roly naraz (databáza áno).
-5. Neskôr: nastavenia správcu, výmena telefónu, nové záložné kódy, zoznam zariadení, kód e-mailom, passkey, rola Návštevník, otvorená registrácia (podrobnosti v `plan.md`).
-6. Na konci projektu zmazať `t_test_2fa`.
+1. Ručné skúšky: `HRAME_STOLOVE_HRY_skusky_rucne.md` (robí Martin).
+2. Obnova zo zálohy: treba prázdnu skúšobnú databázu z hostingu.
+3. Web nevie dať používateľovi dve roly naraz (databáza áno).
+4. Neskôr: nastavenia správcu, výmena telefónu, nové záložné kódy, zoznam zariadení, kód e-mailom, passkey, rola Návštevník, otvorená registrácia (podrobnosti v `plan.md`).
+5. Na konci projektu zmazať `t_test_2fa`.
 
 ## Ako pokračovať po zapnutí PC
 - Web: `spusti_lokalny_web.cmd`.

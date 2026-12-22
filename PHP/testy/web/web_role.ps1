@@ -1,4 +1,4 @@
-. "$PSScriptRoot\web_spolocne.ps1"
+﻿. "$PSScriptRoot\web_spolocne.ps1"
 $script:pouzite=@{}
 $b='D:\CLAUDE\DOMENA\HRAME_STOLOVE_HRY'
 function Get-Kod($t){ while($true){ $k=[int][Math]::Floor(([DateTimeOffset]::UtcNow.ToUnixTimeSeconds())/30); foreach($o in 0,1){ if(($k+$o) -gt [int]$script:pouzite[$t]){ $script:pouzite[$t]=$k+$o; return (& $php "$s\totp_kod.php" $t $o).Trim() } }; Start-Sleep 2 } }

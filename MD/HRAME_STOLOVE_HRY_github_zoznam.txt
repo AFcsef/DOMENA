@@ -106,3 +106,6 @@ PHP\data\HRAME_STOLOVE_HRY\src\pouzivatelia\Profil.php
 PHP\data\HRAME_STOLOVE_HRY\src\pouzivatelia\StavOverenia.php
 spusti_lokalny_web.cmd
 SQL\023_sprievodca_2fa.sql
+PHP\data\HRAME_STOLOVE_HRY\src\jadro\QrKod.php
+PHP\testy\test_qr.php
+SQL\024_navrh_qr_kod.sql

@@ -247,3 +247,8 @@
 - Úplná záloha `*_uplna_pred_023.sql` (68 objektov), 17 textov (spolu 241).
 - Sprievodca: 1. aplikácia a odkazy do obchodov, 2. pridanie účtu kľúčom, 3. overenie kódu, 4. záložné kódy s potvrdením. Odkaz sa zobrazí len na play.google.com a apps.apple.com.
 - Lokálny web 31/31 vrátane krokov sprievodcu, všetky testy DB a PHP prešli, skúšobné dáta zmazané. Vzhľad na mobile nebol kontrolovaný v prehliadači, odkazy sa v teste neotvárali.
+
+## 22. 12. 2026 (AFCSEF-PC) – QR kód pre 2FA (Martin „Ano“)
+- `src/jadro/QrKod.php`: vlastný generátor (SVG na serveri, bez cudzej služby). `test_qr.php` 116/116: spätné prečítanie vlastnou čítačkou pre verzie 1–13 a kontrola Reed-Solomon.
+- Overenie nezávislou knižnicou v prehliadači nebolo vykonané (automatický režim ho zablokoval). **Naskenovanie telefónom zatiaľ neoverené.**
+- Návrh `SQL\024_navrh_qr_kod.sql` (3 texty) overený s ROLLBACK, čaká na schválenie; po ňom sa QR pridá do 2. kroku sprievodcu.

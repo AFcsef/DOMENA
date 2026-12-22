@@ -214,3 +214,4 @@ Koreň: `PHP\` → na serveri `/public_html/HRAME_STOLOVE_HRY/` (verejné), `/da
 - (022) Stĺpce `role.overenie`, `pouzivatelia_role.id_role_nahradza`. `fn_vyzadovane_overenie` ← `sp_pouzivatelia_vyber_podla_id`, `sp_dvojfaktor_vypni`. `sp_role_dokonci_vymeny` ← `sp_dvojfaktor_zapni`, `sp_role_overenie_nastav` (PHP ju nevolá).
 - (022) `StavOverenia` ← `Relacia`, `Sablona`, `Prihlasenie`, `index.php`, `nastavenie_2fa.php`, `profil.php`. `Profil` ← `profil.php` → `sp_profil_zmen`, `sp_pouzivatelia_email_zmen_ziadost`, `sp_dvojfaktor_vypni`. `rola.php` → `sp_role_overenie_nastav`.
 - (023) `nastavenie_2fa.php` + šablóny `nastavenie_2fa`, `zalozne_kody` = sprievodca 4 krokov; texty `sprievodca.*`, `nastavenie_2fa.*`, `zalozne_kody.*`.
+- `QrKod` (src/jadro) → `Sablona::e`; použije ho šablóna `nastavenie_2fa` po SQL 024. Test `PHP/testy/test_qr.php`.

@@ -714,3 +714,12 @@ Schválené zaradenie do plánu, v databáze ani v kóde zatiaľ nič nie je:
 - **Kód e-mailom sa dá zapnúť až so spusteným odosielaním e-mailov z webu**, inak by sa používatelia neprihlásili.
 - **Výmena telefónu:** pri povinnej aplikácii sa 2FA nedá vypnúť, len nahradiť novou v jednom kroku (kód zo starej aplikácie alebo záložný kód).
 - Zmena spôsobu pri role vyžaduje čerstvý kód 2FA a zapisuje sa do auditu. Zmeny databázy najprv ukázať.
+
+## Prístupový kľúč (passkey / WebAuthn) ako ďalší druhý faktor (Martin 22. 12. 2026: „zarad“)
+Zaradené do plánu, v databáze ani v kóde zatiaľ nič nie je:
+- Ďalšia možnosť popri kóde z aplikácie, nič sa neruší. Windows Hello, telefón (odtlačok, tvár) alebo USB bezpečnostný kľúč. Každý si vyberie, môže mať oboje aj viac kľúčov.
+- Splní aj rolu, ktorá vyžaduje aplikáciu (voľba pri role potom znamená „silné druhé overenie“; text sa upraví). Silnejší proti podvodným stránkam (viaže sa na doménu).
+- So sprievodcom krok za krokom, texty v tabuľke `texty`. Správa kľúčov v Môj profil: názov, dátum pridania a posledného použitia, odstránenie (heslo + overenie).
+- Server ukladá len verejný kľúč, identifikátor a počítadlo; nová tabuľka a procedúry. Biometria neopustí zariadenie.
+- **Podmienky:** HTTPS a pevná doména (lokálne funguje `localhost`, nie `127.0.0.1`); kľúč z lokálneho testu nebude platiť na hostingu. Overenie podpisu v PHP potrebuje overenú knižnicu alebo vlastný kód, rozhodne sa pri návrhu (stiahnutie knižnice sa schvaľuje zvlášť).
+- Záložné kódy ostávajú pre stratu zariadenia. Zmeny databázy najprv ukázať.

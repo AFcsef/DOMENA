@@ -96,3 +96,4 @@ PHP\public_html\HRAME_STOLOVE_HRY\reset_hesla.php
 PHP\public_html\HRAME_STOLOVE_HRY\zmena_hesla.php
 PHP\data\HRAME_STOLOVE_HRY\sablony\zabudnute_heslo.php
 PHP\data\HRAME_STOLOVE_HRY\sablony\nove_heslo.php
+SQL\022_navrh_overenie_podla_roly_a_profil.sql

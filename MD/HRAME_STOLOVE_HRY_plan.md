@@ -1,4 +1,4 @@
-﻿<!-- Aktualizované: 21. 12. 2026, 23:40 · PC: AFCSEF-PC -->
+<!-- Aktualizované: 21. 12. 2026, 23:40 · PC: AFCSEF-PC -->
 # HRAME_STOLOVE_HRY – plán a dohody (PHP 8.4 + MariaDB)
 
 > Bez hesiel a prihlasovacích údajov. Prístupy sú v `HRAME_STOLOVE_HRY_pristupy.md` a v `D:\.env` (nikdy do kódu ani na server).
@@ -705,7 +705,10 @@ Schválené zaradenie do plánu, v databáze ani v kóde zatiaľ nič nie je:
 - V číselníku rolí má každá rola jeden spôsob: **žiadne** (bežný používateľ), **kód e-mailom** (napr. editori), **aplikácia 2FA** (správca, vždy povinne a nedá sa znížiť).
 - **Viac rolí naraz = platí najprísnejší spôsob.** Rátajú sa len aktívne a časovo platné roly.
 - Rola určuje minimum: kto má dobrovoľne zapnutú aplikáciu, používa ju vždy, aj keď jeho rola nič nevyžaduje.
-- **Povinná aplikácia, ktorá ešte nie je zapnutá:** po prihlásení heslom sa dá len dokončiť jej nastavenie, dovtedy nič iné. Pri zavedení treba myslieť na existujúci účet správcu, aby sa nezamkol.
+- **Zmena na vyššiu rolu bez 2FA (Martin 22. 12. 2026: „ostanu mu povodne a po pridani dvojfaktoru sa mu to zmeni“):** používateľ sa ďalej prihlási a ostáva mu pôvodná rola s jej právami. Nová rola čaká. Keď si zapne 2FA, výmena sa dokončí sama. Web ho na to vyzve a správca pri role vidí, že čaká. Čakajúcu zmenu možno zrušiť.
+- **Zmena na nižšiu rolu:** 2FA sa samo nevypne, používateľ si ho smie vypnúť, ak ho už žiadna jeho platná rola nevyžaduje.
+- **Keď sa prísnejšie overenie nastaví existujúcej role:** jej držitelia bez 2FA nemajú pôvodnú rolu, na ktorú by sa vrátili, preto práva tejto roly platia až po zapnutí 2FA. Platí aj pre účet správcu; 2FA si môže zapnúť vždy sám, takže sa nezamkne.
+- Návrh: `SQL\022_navrh_overenie_podla_roly_a_profil.sql` (nahrádza `022_navrh_profil.sql`, ktorý sa nespúšťa).
 - **Kód e-mailom:** náhodný 6-miestny kód, platí krátko (návrh 10 minút) a len raz, v databáze len odtlačok, limit pokusov aj odoslaní. Je slabší než aplikácia (kto má schránku, obnoví aj heslo), preto nestačí na citlivé akcie (roly, práva, nastavenia): tie ďalej vyžadujú kód z aplikácie.
 - **Kód e-mailom sa dá zapnúť až so spusteným odosielaním e-mailov z webu**, inak by sa používatelia neprihlásili.
 - **Výmena telefónu:** pri povinnej aplikácii sa 2FA nedá vypnúť, len nahradiť novou v jednom kroku (kód zo starej aplikácie alebo záložný kód).

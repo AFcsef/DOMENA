@@ -141,7 +141,7 @@ final class Overenie
     }
 
     /** Nové heslo cez token z e-mailu. Null pri úspechu, inak text chyby. */
-    public static function resetuj(string $token, string $heslo, string $heslo2): ?string
+    public static function resetuj(string $token, string $heslo, string $heslo2, string $ip): ?string
     {
         if (!self::formatTokenu($token)) {
             return Texty::text('overenie.chyba_odkaz');
@@ -158,6 +158,7 @@ final class Overenie
                 Db::vola('sp_pouzivatelia_heslo_reset', [self::hashTokenu($token), Heslo::hashuj($heslo)]);
             });
         } catch (DbChyba) {
+            Prihlasenie::zaznamenajPokus($ip, '');
             return Texty::text('overenie.chyba_odkaz');
         }
         return null;
@@ -175,6 +176,9 @@ final class Overenie
         }
         $meno = (string)$profil['prihlasovacie_meno'];
         $riadok = Db::vola('sp_pouzivatelia_vyber_podla_mena', [$meno])[0] ?? null;
+        if (\is_array($riadok) && $riadok['zamknuty_do'] !== null && \strtotime((string)$riadok['zamknuty_do']) > \time()) {
+            return Texty::text('jadro.chyba.prilis_pokusov'); // zamknutý účet: ani v prihlásenej relácii sa heslo neskúša ďalej
+        }
         if (!\is_array($riadok) || $stare === '' || \strlen($stare) > 1024 || !Heslo::over($stare, (string)$riadok['heslo_hash'])) {
             // zlé súčasné heslo sa počíta do ochrany proti hádaniu hesla (aj pri ukradnutej relácii)
             try {
@@ -191,10 +195,11 @@ final class Overenie
             return Texty::text('heslo.chyba_nove_ine');
         }
         try {
-            Db::vola('sp_pouzivatelia_heslo_zmen', [$id, Heslo::hashuj($nove)]);
+            Db::zmena('sp_pouzivatelia_heslo_zmen', [$id, Heslo::hashuj($nove)]);
         } catch (DbChyba) {
             return Texty::text('heslo.chyba_zmena_zlyhala');
         }
+        Posta::posli((string)$profil['email'], Texty::text('email.heslo_zmenene.predmet'), Texty::text('email.heslo_zmenene.telo'));
         Relacia::prihlas($id); // táto relácia ostane platná, ostatné zariadenia sa odhlásia
         return null;
     }

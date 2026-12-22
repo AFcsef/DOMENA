@@ -89,3 +89,10 @@ SQL\020_navrh_kontrola_mena_a_emailu.sql
 SQL\020_kontrola_mena_a_emailu.sql
 SQL\testy\test_020_registracia_over.php
 SQL\021_navrh_texty_hesla.sql
+SQL\021_texty_hesla.sql
+SQL\022_navrh_profil.sql
+PHP\public_html\HRAME_STOLOVE_HRY\zabudnute_heslo.php
+PHP\public_html\HRAME_STOLOVE_HRY\reset_hesla.php
+PHP\public_html\HRAME_STOLOVE_HRY\zmena_hesla.php
+PHP\data\HRAME_STOLOVE_HRY\sablony\zabudnute_heslo.php
+PHP\data\HRAME_STOLOVE_HRY\sablony\nove_heslo.php

@@ -23,3 +23,4 @@ use Hsh\Jadro\Texty as T;
   </p>
   <p><button type="submit"><?= T::t('prihlasenie.tlacidlo') ?></button></p>
 </form>
+<p><a href="/HRAME_STOLOVE_HRY/zabudnute_heslo.php"><?= T::t('heslo.zabudnute') ?></a></p>

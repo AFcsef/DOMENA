@@ -109,7 +109,7 @@ try {
         $min[$i] = $r['zamknuty_do'] === null ? null : (int)$q("SELECT TIMESTAMPDIFF(MINUTE, NOW(), ?) AS c", [$r['zamknuty_do']])[0]['c'];
     }
     $t('zlyhalo: 5.=15 min, 10.=30 min, 15.=60 min', $min[4] === null && in_array($min[5], [14, 15], true) && in_array($min[10], [29, 30], true) && in_array($min[15], [59, 60], true), json_encode([$min[5], $min[10], $min[15]]));
-    $t('zlyhalo: zamknutie sa zapisalo do auditu (3x)', $cnt('SELECT COUNT(*) c FROM audit_zmien WHERE akcia="pouzivatelia.zamknutie"') === 3);
+    $t('zlyhalo: zamknutie sa zapisalo do auditu (3x)', $cnt('SELECT COUNT(*) c FROM audit_zmien WHERE akcia="pouzivatelia.zamknutie" AND id_objektu=?', [$usr]) === 3);
     $t('ok: zamknuty ucet sa neprihlasi', $call('CALL sp_pouzivatelia_prihlasenie_ok(?,?,?)', [$usr, $ip, $mh]) === 'PRISTUP_ZAMIETNUTY');
     $pdo->exec("UPDATE pouzivatelia SET zamknuty_do = NOW() - INTERVAL 1 MINUTE WHERE id=$usr");
     $q('CALL sp_pouzivatelia_prihlasenie_ok(?,?,?)', [$usr, $ip, $mh]);

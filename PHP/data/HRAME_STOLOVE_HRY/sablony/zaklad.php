@@ -28,6 +28,7 @@ use Hsh\Jadro\Texty as T;
       <?php if (!empty($d['moze_pozyvat'])): ?>
       <li><a href="/HRAME_STOLOVE_HRY/pouzivatelia/pozvanky.php"><?= T::t('jadro.menu.pozvanky') ?></a></li>
       <?php endif; ?>
+      <li><a href="/HRAME_STOLOVE_HRY/zmena_hesla.php"><?= T::t('heslo.zmenit') ?></a></li>
       <li>
         <form method="post" action="/HRAME_STOLOVE_HRY/odhlasenie.php" class="v-riadku">
           <?= $d['csrf_pole'] ?>

@@ -699,3 +699,14 @@ Schválené zaradenie do plánu, v databáze ani v kóde zatiaľ nič nie je:
 - **Kontrola práva** pre neprihláseného pôjde cez vlastnú funkciu; `fn_ma_pravo` s prázdnym používateľom ostáva vždy zamietnuté.
 - Zmena vyžaduje čerstvý kód 2FA a zapisuje sa do auditu, tak ako pri iných rolách.
 - Robiť spolu s prvým verejným modulom (hry), dovtedy nemá čo sprístupniť. Zmeny databázy najprv ukázať.
+
+## Spôsob druhého overenia podľa roly (Martin 22. 12. 2026: „to som myslel“)
+Schválené zaradenie do plánu, v databáze ani v kóde zatiaľ nič nie je:
+- V číselníku rolí má každá rola jeden spôsob: **žiadne** (bežný používateľ), **kód e-mailom** (napr. editori), **aplikácia 2FA** (správca, vždy povinne a nedá sa znížiť).
+- **Viac rolí naraz = platí najprísnejší spôsob.** Rátajú sa len aktívne a časovo platné roly.
+- Rola určuje minimum: kto má dobrovoľne zapnutú aplikáciu, používa ju vždy, aj keď jeho rola nič nevyžaduje.
+- **Povinná aplikácia, ktorá ešte nie je zapnutá:** po prihlásení heslom sa dá len dokončiť jej nastavenie, dovtedy nič iné. Pri zavedení treba myslieť na existujúci účet správcu, aby sa nezamkol.
+- **Kód e-mailom:** náhodný 6-miestny kód, platí krátko (návrh 10 minút) a len raz, v databáze len odtlačok, limit pokusov aj odoslaní. Je slabší než aplikácia (kto má schránku, obnoví aj heslo), preto nestačí na citlivé akcie (roly, práva, nastavenia): tie ďalej vyžadujú kód z aplikácie.
+- **Kód e-mailom sa dá zapnúť až so spusteným odosielaním e-mailov z webu**, inak by sa používatelia neprihlásili.
+- **Výmena telefónu:** pri povinnej aplikácii sa 2FA nedá vypnúť, len nahradiť novou v jednom kroku (kód zo starej aplikácie alebo záložný kód).
+- Zmena spôsobu pri role vyžaduje čerstvý kód 2FA a zapisuje sa do auditu. Zmeny databázy najprv ukázať.

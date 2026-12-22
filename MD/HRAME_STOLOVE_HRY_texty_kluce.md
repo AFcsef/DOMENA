@@ -208,3 +208,17 @@ Ak pozvánku nečakáte, tento e-mail ignorujte. | odkaz,dni |
 | `pozvanky.chyba_email_existuje` | chyba | Používateľ s týmto e-mailom už existuje. |  |
 | `registracia.chyba_email_existuje` | chyba | Účet s vaším e-mailom už existuje. Prihláste sa. |  |
 | `registracia.chyba_meno_obsadene` | chyba | Toto prihlasovacie meno je už obsadené. Zvoľte iné. |  |
+| `email.heslo_zmenene.predmet` | email_predmet | Vaše heslo bolo zmenené |  |
+| `email.heslo_zmenene.telo` | email_telo | Dobrý deň,
+
+heslo k vášmu účtu bolo práve zmenené.
+
+Ak ste to neboli vy, hneď si heslo obnovte cez Zabudnuté heslo na prihlasovacej stránke a dajte vedieť správcovi. |  |
+| `heslo.nove_nastavit` | text | Nastaviť nové heslo |  |
+| `heslo.obnova_hotova` | text | Heslo je zmenené. Prihláste sa novým heslom. |  |
+| `heslo.pole_sucasne` | text | Súčasné heslo |  |
+| `heslo.zabudnute` | text | Zabudnuté heslo |  |
+| `heslo.zabudnute_hotovo` | text | Ak účet s touto adresou existuje, poslali sme naň odkaz na obnovu hesla. |  |
+| `heslo.zabudnute_poslat` | text | Poslať odkaz na obnovu hesla |  |
+| `heslo.zmena_hotova` | text | Heslo je zmenené. Na ostatných zariadeniach sa treba prihlásiť znova. |  |
+| `heslo.zmenit` | text | Zmeniť heslo |  |

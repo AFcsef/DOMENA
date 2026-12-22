@@ -225,3 +225,10 @@
 - Záloha DB pred spustením. `sp_registracia_over`, upravená `sp_pozvanky_vytvor`, 3 texty (spolu 191). `test_020_registracia_over.php` 12/12, všetky ostatné testy prešli.
 - Lokálny web 4/4: presná hláška pri pozvánke, obsadené meno (ostatné údaje ostanú, heslo nie), bez platnej pozvánky sa nič neprezradí, voľné meno sa zaregistruje. Skúšobné dáta zmazané.
 - Návrh `SQL\021_navrh_texty_hesla.sql` (10 textov) overený s ROLLBACK, čaká na schválenie.
+
+## 22. 12. 2026 (AFCSEF-PC) – SQL 021, zabudnuté heslo a zmena hesla (Martin „ano“)
+- 10 textov (spolu 201). Stránky `zabudnute_heslo.php`, `reset_hesla.php`, `zmena_hesla.php`, spoločný formulár `nove_heslo.php`. Lokálny web 21/21: neutrálna odpoveď, politika a uniknuté heslá, jednorazový odkaz, odhlásenie ostatných zariadení, upozornenie e-mailom, po 5 zlých pokusoch sa heslo ďalej neskúša.
+- **Nález v zálohách:** skript `db.php zaloha` ukladal len tabuľky, nie procedúry, funkcie a triggery. Opravené, úplná záloha `*_uplna_po_021.sql` má 63 objektov. Obnova zo zálohy sa neskúšala (nie je kam).
+- Test `test_procedury` hlásil chybu, lebo rátal aj záznam auditu zo skúšky cez web; opravený test ráta len svoj účet. Kód ani databáza chybu nemali.
+- `Nastavenie2fa` volá zapnutie 2FA cez `Db::zmena()` (transakcia).
+- Návrh `SQL\022_navrh_profil.sql`: overené len vloženie textov s ROLLBACK, procedúry sa dajú otestovať až po spustení.

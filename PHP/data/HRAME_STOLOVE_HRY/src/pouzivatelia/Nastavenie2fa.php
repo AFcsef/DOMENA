@@ -58,7 +58,7 @@ final class Nastavenie2fa
             $hashe[] = Dvojfaktor::hashZalozneho((string)Dvojfaktor::normalizujZalozny($k));
         }
         try {
-            Db::vola('sp_dvojfaktor_zapni', [$id, Dvojfaktor::zasifruj((string)$n['tajomstvo']), $krok, \json_encode($hashe, JSON_THROW_ON_ERROR)]);
+            Db::zmena('sp_dvojfaktor_zapni', [$id, Dvojfaktor::zasifruj((string)$n['tajomstvo']), $krok, \json_encode($hashe, JSON_THROW_ON_ERROR)]);
         } catch (DbChyba $e) {
             if ($e->kod() === 'DVOJFAKTOR_UZ_ZAPNUTY') {
                 unset($_SESSION['nastavenie_2fa']);

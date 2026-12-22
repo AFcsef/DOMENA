@@ -7,6 +7,7 @@ use Hsh\Jadro\Csrf;
 use Hsh\Jadro\DbChyba;
 use Hsh\Jadro\Relacia;
 use Hsh\Jadro\Sablona;
+use Hsh\Jadro\Texty;
 use Hsh\Pouzivatelia\Prihlasenie;
 
 if (Relacia::cakanie2fa() === null) {
@@ -16,7 +17,7 @@ $chyba = null;
 $stav = 200;
 if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
     if (!Csrf::over()) {
-        $chyba = 'Požiadavku sa nepodarilo overiť. Skúste to znova.';
+        $chyba = Texty::text('jadro.chyba.csrf');
         $stav = 400;
     } else {
         $kod = \is_string($_POST['kod'] ?? null) ? \trim($_POST['kod']) : '';
@@ -36,8 +37,8 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
         if (Relacia::cakanie2fa() === null) {
             Sablona::presmeruj('/HRAME_STOLOVE_HRY/prihlasenie.php');
         }
-        $chyba = $vysledok === Prihlasenie::LIMIT ? 'Príliš veľa pokusov. Skúste to neskôr.' : 'Kód nie je správny.';
+        $chyba = $vysledok === Prihlasenie::LIMIT ? Texty::text('jadro.chyba.prilis_pokusov') : Texty::text('dvojfaktor.chyba_kod');
         $stav = $vysledok === Prihlasenie::LIMIT ? 429 : 200;
     }
 }
-Sablona::vykresli('dvojfaktor', ['nadpis' => 'Overenie kódom', 'chyba' => $chyba], $stav);
+Sablona::vykresli('dvojfaktor', ['nadpis' => Texty::text('dvojfaktor.nadpis'), 'chyba' => $chyba], $stav);

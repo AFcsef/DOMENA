@@ -156,3 +156,10 @@
 - **Test `SQL\testy\test_015_texty_obsah.php`: 22 OK, 0 chýb** (kľúče v DB = schválený zoznam 96, symboly a povinné symboly platné vo všetkých textoch, text = predvolený, bez HTML, dĺžky, typy e-mailov, jediný kľúč chyby prihlásenia, uloženie bez povinného symbolu odmietnuté a kód 2FA sa nespotrebuje, s povinným symbolom prejde, obnovenie predvoleného, stav DB po ROLLBACK identický).
 - Regresia: `test_014_texty` 68/68, `test_prihlasenie_db` 49/49, `test_011` 51/51, `test_012` 52/52, `test_procedury` OK, `test_dvojfaktor_nastavenie` 15/15.
 - Web sa správaním nezmenil (PHP číta texty ešte z kódu); presun čítania po jednom module je ďalší krok.
+
+## 22. 12. 2026, ~17:25 (AFCSEF-PC) – prepis prihlásenia, kódu 2FA a úvodu na texty z tabuľky (Martin: „Ano")
+- Nová trieda `Hsh\Jadro\Texty`, `sp_texty_nacitaj` pridaná do `Db::POVOLENE`; prepísané šablóny `prihlasenie`, `dvojfaktor`, `uvod`, `zaklad` a stránky `prihlasenie.php`, `dvojfaktor.php`, `index.php` (28 kľúčov, žiadny pevný text).
+- `PHP\testy\test_texty.php`: **22 OK, 0 chýb** (texty z DB, escapovanie parametrov, `{cas}` sa nedosádza dvakrát, chýbajúci kľúč do logu, záložné vety bez DB, všetky použité kľúče existujú v tabuľke, v šablónach nezostal pevný text).
+- Vykreslenie úvodu (skúška šablóny s ukážkovými údajmi): všetkých 12 kontrolovaných viet zhodných s pôvodným výstupom. Skutočný server: stránka prihlásenia (curl aj prehliadač) zobrazuje texty z tabuľky, chyba overenia formulára (HTTP 400) hlási „Požiadavku sa nepodarilo overiť…". Prihlásenie s heslom a 2FA som tentoraz netestoval (bez testovacieho účtu), pokrytý je len výstup.
+- Regresia: `test_prihlasenie_db` 49/49, `test_015_texty_obsah` 22/22, `test_014_texty` 68/68. Server (PID 50168) zastavený, port 8081 zatvorený, DB bez zmeny (1 používateľ).
+- Pravidlá pre programovanie zapísané do `MD\HRAME_STOLOVE_HRY_pravidla_programovania.md`; prehľad objektov doplnený o SQL 013–015 a triedu `Texty`.

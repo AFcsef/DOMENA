@@ -1,0 +1,45 @@
+<!-- Aktualizované: 22. 12. 2026, 17:25 · PC: AFCSEF-PC -->
+# HRAME_STOLOVE_HRY – pravidlá pre programovanie
+
+Záväzné pravidlá, ktoré určil Martin (zdroje: jeho pokyny v projektovom vlákne, KODEX D:\.env\KODEX.md a schválený plán). Pri konflikte pravidla s funkciou platí bezpečnosť a Martinovi sa to oznámi. Čo tu nie je, sa nedomýšľa, ale sa ho spýtame.
+
+## 1. Bezpečnosť (má prednosť)
+- Heslá, kľúče a prístupové údaje sa nikdy nepíšu do kódu, chatu, súborov, súhrnov ani pamäte; `.env` sa otvára len na Martinov pokyn a len na prístup; `.env` ani `D:\.env\` sa nenahrávajú nikam.
+- Každý vstup sa čistí a overuje (pripravené dotazy, escapovanie výstupu); všetky stránky len cez HTTPS.
+- Nahrávanie na server len cez FTPS (explicitné TLS) s certifikátom CN=*.dnsserver.eu od Sectigo, nikdy obyčajné FTP.
+- Podozrenie na únik sa hlási okamžite. Nič sa nemaže ani neprepisuje bez povolenia.
+- Zmeny na serveri a v databáze len po schválení; SQL sa najprv ukáže (aj opravy, napr. doplnkový krok), pred zmenou DB je záloha.
+- Štandardy: PHP 8.4 so `strict_types`, Argon2id, PDO, HTML5, OWASP ASVS 5.0.0, Top 10:2025, NIST SP 800-63B-4, TOTP RFC 6238, TLS 1.2+, CSP/HSTS.
+
+## 2. Databáza
+- PHP nepíše priame SQL. Všetko (čítanie aj zápis) ide cez uložené procedúry povolené v zozname (`Db::POVOLENE`, `Db::POVOLENE_OUT`); čo sa dá, rieši trigger. Aplikačný DB účet neskôr len s právom EXECUTE.
+- Pomenovanie: slovensky, bez diakritiky, správnou slovenčinou, okrem `id`. Hlavná tabuľka má `id`; číselníky a prepojovacie tabuľky majú vlastné `id` a odkaz `id_<hlavná_tabuľka>`.
+- Pri každom stĺpci sa uvádza: typ, NULL/NOT NULL, jedinečnosť, predvolená hodnota.
+- Spoločný kód sa neopakuje: čo sa v procedúrach alebo funkciách opakuje (v rámci objektu aj medzi objektmi), sa vyberie do samostatnej funkcie alebo procedúry (platí pre nový aj prerábaný SQL kód).
+- Štandard procedúr (schválený): zamietnuté pravidlom `default-deny` (`p_id_konajuci` + `fn_ma_pravo`, jednotný `PRISTUP_ZAMIETNUTY`), audit do `audit_zmien` (bez hodnôt a tajomstiev), jednotné chybové kódy, prísna validácia, najviac 100 riadkov, žiadny dynamický SQL, nič citlivé vo výstupe, žiadne vlastné zamknutie; zmeny súbežne cez optimistické zamykanie (`KONFLIKT_ZMENY`, `verzia`), jednorazový token formulára, idempotentnosť, pevné poradie zámkov, opakovanie pri deadlocku. Fyzické mazanie vyžaduje čerstvý TOTP kód.
+- Texty a regulárne výrazy: kolácia stĺpcov je `_ci`, preto regulárne výrazy s malými písmenami sa píšu s `(?-i)` (inak prejdú aj veľké).
+
+## 3. Texty a bubliny v tabuľke
+- Všetky texty webu (stránky, tlačidlá, hlášky, e-maily, bubliny) sú v tabuľke `texty`, nie v kóde; názvy modulov a práv ostávajú v `komponenty` a `prava`.
+- PHP číta texty cez triedu `Texty` (`Texty::text()` obyčajný, `Texty::t()` escapovaný); nový text vždy cez kľúč `modul.stranka.prvok`, nový kľúč vzniká migráciou.
+- Hlášky o chybe prihlásenia ostávajú jedna, ktorá neprezradí dôvod.
+- Bubliny sa otvárajú ťuknutím alebo klávesom; dôležitá informácia nesmie byť len v bubline.
+- E-mailové texty a vzhľad správ sa upravujú len s čerstvým 2FA; texty sú obyčajný text bez HTML, zástupné symboly len z povolených (povinné sa nesmú odstrániť).
+
+## 4. Testy
+- Po každej zmene sa testuje; testy zapisujúce do DB bežia v transakcii s ROLLBACK (výnimky len po výslovnom schválení).
+- Výsledok každého testu sa zapisuje do `MD\HRAME_STOLOVE_HRY_testy.md` (dátum, čas, PC, krátky výsledok, bez hesiel).
+- Pred zmenou sa overí, že regresné testy prechádzajú rovnako ako predtým; chyba, ktorú test nájde, sa opraví a zapíše.
+
+## 5. Zálohy
+- Kód sa zálohuje dvoma spôsobmi: na GitHub (len kód, bez hesiel a bez výpisov DB s osobnými údajmi; vetva `zaloha-kod`, nie `main`, najprv skontrolovať zoznam súborov) a lokálne do `Z:\Zálohy\DOMENA\Zaloha_KOD_AI\`. Ak Z: nie je dostupný, zapamätá sa to a urobí sa hneď po sprístupnení.
+- Databáza sa zálohuje do `SQL_DB` (`Z:\Zálohy\DOMENA\SQL_DB\`) vždy pred zmenou DB.
+
+## 6. Dokumentácia
+- Všetky .md sa ukladajú do `D:\CLAUDE\DOMENA\HRAME_STOLOVE_HRY\MD\` a kópia do `D:\CLAUDE\MD\`; v hlavičke je dátum, čas a PC (`<!-- Aktualizované: dátum, čas · PC: AFCSEF-PC -->`).
+- Prehľad objektov a závislostí (`HRAME_STOLOVE_HRY_objekty_zavislosti.md`) sa aktualizuje po každej zmene objektu (tabuľka, procedúra, trigger, funkcia, udalosť, PHP súbor či trieda, SQL skript).
+- Výstupy pre Martina idú do `D:\CLAUDE\DOWNLOAD\`.
+
+## 7. Postup práce
+- Nová funkcia: návrh a plán do MD, SQL na schválenie, potom záloha, spustenie, test, zápis testu a aktualizácia prehľadu objektov.
+- Nasadenie na server až po lokálnom teste a Martinovom schválení; na server zatiaľ nič nejde (bez verejnej adresy; odkaz z `/public_html/index.html` až neskôr).

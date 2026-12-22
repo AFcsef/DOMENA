@@ -7,18 +7,19 @@ use Hsh\Jadro\Csrf;
 use Hsh\Jadro\DbChyba;
 use Hsh\Jadro\Relacia;
 use Hsh\Jadro\Sablona;
+use Hsh\Jadro\Texty;
 use Hsh\Pouzivatelia\Prihlasenie;
 
 if (Relacia::id() !== null) {
     Sablona::presmeruj('/HRAME_STOLOVE_HRY/index.php');
 }
-$vseobecna = 'Prihlásenie sa nepodarilo. Skontrolujte údaje a skúste to znova.';
+$vseobecna = Texty::text('prihlasenie.chyba_vseobecna');
 $chyba = null;
 $stav = 200;
 
 if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
     if (!Csrf::over()) {
-        $chyba = 'Požiadavku sa nepodarilo overiť. Skúste to znova.';
+        $chyba = Texty::text('jadro.chyba.csrf');
         $stav = 400;
     } else {
         $meno = \is_string($_POST['meno'] ?? null) ? $_POST['meno'] : '';
@@ -34,8 +35,8 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
         if ($vysledok === Prihlasenie::DVOJFAKTOR) {
             Sablona::presmeruj('/HRAME_STOLOVE_HRY/dvojfaktor.php');
         }
-        $chyba = $vysledok === Prihlasenie::LIMIT ? 'Príliš veľa pokusov. Skúste to neskôr.' : $vseobecna;
+        $chyba = $vysledok === Prihlasenie::LIMIT ? Texty::text('jadro.chyba.prilis_pokusov') : $vseobecna;
         $stav = $vysledok === Prihlasenie::LIMIT ? 429 : 200;
     }
 }
-Sablona::vykresli('prihlasenie', ['nadpis' => 'Prihlásenie', 'chyba' => $chyba], $stav);
+Sablona::vykresli('prihlasenie', ['nadpis' => Texty::text('prihlasenie.nadpis'), 'chyba' => $chyba], $stav);

@@ -1,21 +1,22 @@
 <?php
 declare(strict_types=1);
 use Hsh\Jadro\Sablona as S;
+use Hsh\Jadro\Texty as T;
 /** @var array<string,mixed> $d */
 ?>
-<h1>Overenie kódom</h1>
-<p>Zadajte šesťmiestny kód z overovacej aplikácie alebo jeden zo záložných kódov.</p>
+<h1><?= T::t('dvojfaktor.nadpis') ?></h1>
+<p><?= T::t('dvojfaktor.popis') ?></p>
 <?php if (!empty($d['chyba'])): ?>
 <p class="chyba" role="alert"><?= S::e($d['chyba']) ?></p>
 <?php endif; ?>
 <form method="post" action="/HRAME_STOLOVE_HRY/dvojfaktor.php">
   <?= $d['csrf_pole'] ?>
   <p>
-    <label for="kod">Kód z aplikácie alebo záložný kód</label>
+    <label for="kod"><?= T::t('dvojfaktor.pole_kod') ?></label>
     <input id="kod" name="kod" type="text" maxlength="16" required autocomplete="one-time-code" autocapitalize="none" spellcheck="false">
   </p>
   <p>
-    <label><input type="checkbox" name="zapamataj" value="1"> Zapamätať toto zariadenie (kód sa na ňom nebude pýtať niekoľko dní)</label>
+    <label><input type="checkbox" name="zapamataj" value="1"> <?= T::t('dvojfaktor.zapamataj') ?></label>
   </p>
-  <p><button type="submit">Overiť</button></p>
+  <p><button type="submit"><?= T::t('dvojfaktor.tlacidlo') ?></button></p>
 </form>

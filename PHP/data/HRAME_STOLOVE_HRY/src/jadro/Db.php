@@ -27,6 +27,7 @@ final class Db
         'sp_dvojfaktor_zalozne_kody_pocet',
         'sp_dovercive_zariadenie_pridaj',
         'sp_dovercive_zariadenia_zrus',
+        'sp_texty_nacitaj',
     ];
 
     /** Procedúry s výstupnými parametrami na konci: názov => počet OUT parametrov. */

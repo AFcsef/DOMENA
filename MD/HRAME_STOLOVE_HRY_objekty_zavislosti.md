@@ -166,3 +166,17 @@ Koreň: `PHP\` → na serveri `/public_html/HRAME_STOLOVE_HRY/` (verejné), `/da
 6. Procedúra `sp_pouzivatelia_pridaj` sa v PHP nepoužíva (používatelia vznikajú pozvánkou alebo inštaláciou).
 7. Tabuľka `test` z pamäte projektu nie je v SQL súboroch; neoverené, či v DB ešte existuje. Počet objektov v živej DB som nekontroloval.
 8. V `test_totp.php` je pevná cesta `D:/CLAUDE/DOMENA/...`.
+
+## 13. Zmeny 22. 12. 2026 (SQL 013, 014, 014a, 015; PHP Texty)
+| Objekt | Skript | Čo robí | Závislosti |
+|---|---|---|---|
+| `pouzivatelia.typ` (clovek/sluzobny) | 013 | príprava na AI konektor | pouzivatelia |
+| komponenty `hry`, `jadro`, `texty`; práva `hry.navrhnut`, `hry.schvalit`, `texty.vidi`, `texty.upravit`, `texty.upravit_email` | 013, 014 | moduly a práva (admin má `texty.*`) | komponenty, prava, role_prava |
+| tabuľka `texty` (+ `povinne_parametre`) | 014, 015 | všetky texty webu; 96 záznamov | komponenty, pouzivatelia |
+| `fn_texty_symboly_ok`, `fn_texty_povinne_ok` | 014/014a, 015 | kontrola zástupných symbolov (povolené, povinné) | – |
+| `sp_texty_over_upravu` | 014 | spoločná kontrola práva a 2FA pri úprave textu | fn_ma_pravo, sp_audit_zapis, sp_totp_krok_over |
+| `sp_texty_nacitaj` (verejná), `sp_texty_zoznam`, `sp_texty_uloz`, `sp_texty_obnov_predvoleny` | 014/014a, 015 | čítanie a úprava textov | texty, fn_texty_*, sp_texty_over_upravu |
+| 17 procedúr 007–011 prepísaných na `sp_audit_zapis` a `fn_je_hash` | 013 | bez zmeny správania | pozri skripty |
+| PHP `Hsh\Jadro\Texty` (`src/jadro/Texty.php`) | – | čítanie textov z DB po skupinách, escapovanie, zálohy pre kritické texty | `Db` (`sp_texty_nacitaj`) |
+| Prepísané na texty z tabuľky: šablóny `prihlasenie`, `dvojfaktor`, `uvod`, `zaklad`; stránky `prihlasenie.php`, `dvojfaktor.php`, `index.php` | – | 28 kľúčov | `Texty` |
+| Testy | – | `SQL\testy\test_014_texty.php`, `test_015_texty_obsah.php`, `PHP\testy\test_texty.php` | – |

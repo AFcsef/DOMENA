@@ -1,21 +1,22 @@
 <?php
 declare(strict_types=1);
 use Hsh\Jadro\Sablona as S;
+use Hsh\Jadro\Texty as T;
 /** @var array<string,mixed> $d */
 ?>
-<h1>Prihlásenie</h1>
+<h1><?= T::t('prihlasenie.nadpis') ?></h1>
 <?php if (!empty($d['chyba'])): ?>
 <p class="chyba" role="alert"><?= S::e($d['chyba']) ?></p>
 <?php endif; ?>
 <form method="post" action="/HRAME_STOLOVE_HRY/prihlasenie.php" autocomplete="on">
   <?= $d['csrf_pole'] ?>
   <p>
-    <label for="meno">Prihlasovacie meno alebo email</label>
+    <label for="meno"><?= T::t('prihlasenie.pole_meno') ?></label>
     <input id="meno" name="meno" type="text" maxlength="190" required autocomplete="username" autocapitalize="none" spellcheck="false">
   </p>
   <p>
-    <label for="heslo">Heslo</label>
+    <label for="heslo"><?= T::t('prihlasenie.pole_heslo') ?></label>
     <input id="heslo" name="heslo" type="password" maxlength="1024" required autocomplete="current-password">
   </p>
-  <p><button type="submit">Prihlásiť</button></p>
+  <p><button type="submit"><?= T::t('prihlasenie.tlacidlo') ?></button></p>
 </form>

@@ -22,7 +22,7 @@ $cnt = fn($sql, $p = []) => (int)$q($sql, $p)[0]['c'];
 echo "Pred: " . $stav() . " | seed " . $seed() . " | algoritmus " . ($alg === PASSWORD_ARGON2ID ? 'argon2id' : 'bcrypt') . "\n";
 
 // mimo transakcie: registrácia z pozvánky musí byť odmietnutá (nič sa nezapíše)
-$t('prijmi mimo transakcie sa odmietne', $call('CALL sp_pozvanky_prijmi(?,?,?,?,@x)', [str_repeat('a', 64), 'abc', $hash, str_repeat('9', 64)]) === 'NEPLATNA_HODNOTA');
+$t('prijmi mimo transakcie sa odmietne', $call('CALL sp_pozvanky_prijmi(?,?,?,?,0,@x)', [str_repeat('a', 64), 'abc', $hash, str_repeat('9', 64)]) === 'NEPLATNA_HODNOTA');
 
 $pdo->beginTransaction();
 try {
@@ -128,12 +128,12 @@ try {
     $pdo->exec("INSERT INTO pozvanky (email,meno_pozvaneho,id_pouzivatelia_pozval,token_hash,platne_do) VALUES ('pozvany@example.invalid','Pozvany Clovek',$adm,'$tok',NOW()+INTERVAL 1 DAY)");
     $pid = (int)$pdo->lastInsertId();
     $t('prijmi: neplatny token a expirovana pozvanka = POZVANKA_NEPLATNA',
-        $call('CALL sp_pozvanky_prijmi(?,?,?,?,@x)', [str_repeat('e', 64), 'novy_clovek', $hash, str_repeat('9', 64)]) === 'POZVANKA_NEPLATNA');
+        $call('CALL sp_pozvanky_prijmi(?,?,?,?,0,@x)', [str_repeat('e', 64), 'novy_clovek', $hash, str_repeat('9', 64)]) === 'POZVANKA_NEPLATNA');
     $pdo->exec("INSERT INTO pozvanky (email,id_pouzivatelia_pozval,token_hash,platne_do) VALUES ('stara@example.invalid',$adm,'" . str_repeat('f', 64) . "',NOW() - INTERVAL 1 HOUR)");
-    $t('prijmi: expirovana', $call('CALL sp_pozvanky_prijmi(?,?,?,?,@x)', [str_repeat('f', 64), 'novy_clovek', $hash, str_repeat('9', 64)]) === 'POZVANKA_NEPLATNA');
-    $t('prijmi: zly hash hesla a zle meno', $call('CALL sp_pozvanky_prijmi(?,?,?,?,@x)', [$tok, 'novy_clovek', 'slabe', str_repeat('9', 64)]) === 'NEPLATNY_HASH' && $call('CALL sp_pozvanky_prijmi(?,?,?,?,@x)', [$tok, 'a b', $hash, str_repeat('9', 64)]) === 'NEPLATNE_MENO');
-    $t('prijmi: duplicitne meno', $call('CALL sp_pozvanky_prijmi(?,?,?,?,@x)', [$tok, 'usr_tmp', $hash, str_repeat('9', 64)]) === 'POUZIVATEL_EXISTUJE');
-    $pdo->exec("CALL sp_pozvanky_prijmi('$tok','novy_clovek','$hash','" . str_repeat('9', 64) . "',@n)");
+    $t('prijmi: expirovana', $call('CALL sp_pozvanky_prijmi(?,?,?,?,0,@x)', [str_repeat('f', 64), 'novy_clovek', $hash, str_repeat('9', 64)]) === 'POZVANKA_NEPLATNA');
+    $t('prijmi: zly hash hesla a zle meno', $call('CALL sp_pozvanky_prijmi(?,?,?,?,0,@x)', [$tok, 'novy_clovek', 'slabe', str_repeat('9', 64)]) === 'NEPLATNY_HASH' && $call('CALL sp_pozvanky_prijmi(?,?,?,?,0,@x)', [$tok, 'a b', $hash, str_repeat('9', 64)]) === 'NEPLATNE_MENO');
+    $t('prijmi: duplicitne meno', $call('CALL sp_pozvanky_prijmi(?,?,?,?,0,@x)', [$tok, 'usr_tmp', $hash, str_repeat('9', 64)]) === 'POUZIVATEL_EXISTUJE');
+    $pdo->exec("CALL sp_pozvanky_prijmi('$tok','novy_clovek','$hash','" . str_repeat('9', 64) . "',0,@n)");
     $nov = (int)$q('SELECT @n AS c')[0]['c'];
     $r = $q('SELECT email,email_overeny_o,zobrazene_meno FROM pouzivatelia WHERE id=?', [$nov])[0];
     // od SQL 011 vzniká účet s NEOVERENÝM e-mailom (overí sa tokenom registracia, pravidlo A)
@@ -142,7 +142,7 @@ try {
         && $cnt('SELECT COUNT(*) c FROM pouzivatelia_role ur JOIN role r ON r.id=ur.id_role WHERE r.kod="pouzivatel" AND ur.id_pouzivatelia=?', [$nov]) === 1
         && $q('SELECT stav,id_pouzivatelia_pozvany FROM pozvanky WHERE id=?', [$pid])[0]['stav'] === 'prijata'
         && $cnt('SELECT COUNT(*) c FROM pozvanky_historia WHERE id_pozvanky=? AND udalost="prijata"', [$pid]) === 1);
-    $t('prijmi: druhe pouzitie tej istej pozvanky odmietnute', $call('CALL sp_pozvanky_prijmi(?,?,?,?,@x)', [$tok, 'dalsi_clovek', $hash, str_repeat('9', 64)]) === 'POZVANKA_NEPLATNA');
+    $t('prijmi: druhe pouzitie tej istej pozvanky odmietnute', $call('CALL sp_pozvanky_prijmi(?,?,?,?,0,@x)', [$tok, 'dalsi_clovek', $hash, str_repeat('9', 64)]) === 'POZVANKA_NEPLATNA');
 
     // deaktivuj
     $pdo->exec("INSERT INTO pouzivatelia_prava (id_pouzivatelia,id_prava,povolene) SELECT $usr, id, 1 FROM prava WHERE kod='pouzivatelia.spravovat'");

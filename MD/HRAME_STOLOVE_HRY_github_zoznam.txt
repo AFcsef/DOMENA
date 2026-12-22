@@ -84,3 +84,5 @@ SQL\018_navrh_pozvanky.sql
 SQL\018_pozvanky.sql
 SQL\testy\test_018_pozvanky.php
 SQL\019_navrh_politika_hesiel_registracia.sql
+SQL\019_politika_hesiel_registracia.sql
+SQL\020_navrh_kontrola_mena_a_emailu.sql

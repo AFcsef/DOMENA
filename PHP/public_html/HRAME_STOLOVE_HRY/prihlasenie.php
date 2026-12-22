@@ -31,7 +31,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
             $vysledok = Prihlasenie::ZLYHALO;
         }
         if ($vysledok === Prihlasenie::OK) {
-            Sablona::presmeruj('/HRAME_STOLOVE_HRY/index.php');
+            Sablona::presmeruj(Prihlasenie::ciel());
         }
         if ($vysledok === Prihlasenie::DVOJFAKTOR) {
             Sablona::presmeruj('/HRAME_STOLOVE_HRY/dvojfaktor.php');

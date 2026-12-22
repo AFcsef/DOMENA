@@ -26,13 +26,13 @@ try {
 
     // --- sp_pozvanky_prijmi
     $p->exec("INSERT INTO pozvanky (email, meno_pozvaneho, id_pouzivatelia_pozval, token_hash, platne_do) VALUES ('t011_d@test.invalid','D Test',$a,'" . h('poz1') . "',NOW() + INTERVAL 1 DAY)");
-    $p->exec("CALL sp_pozvanky_prijmi('" . h('poz1') . "','t011_d','$hash','" . h('reg1') . "',@d)");
+    $p->exec("CALL sp_pozvanky_prijmi('" . h('poz1') . "','t011_d','$hash','" . h('reg1') . "',0,@d)");
     $d = (int)$p->query('SELECT @d')->fetchColumn();
     t('prijmi vytvori ucet', $d > 0);
     t('email neoverený po registrácii', zisti($p, 'SELECT email_overeny_o IS NULL FROM pouzivatelia WHERE id=?', [$d]) == 1);
     t('token registracia vznikol (24 h)', zisti($p, "SELECT COUNT(*) FROM overovacie_tokeny WHERE id_pouzivatelia=? AND ucel='registracia' AND pouzity_o IS NULL AND platne_do > NOW() + INTERVAL 23 HOUR", [$d]) == 1);
-    t('pozvanka druhy raz zlyha', str_contains(chyba($p, "CALL sp_pozvanky_prijmi('" . h('poz1') . "','t011_e','$hash','" . h('reg2') . "',@x)"), 'POZVANKA_NEPLATNA'));
-    t('prijmi bez overovacieho hashu zlyha', str_contains(chyba($p, "CALL sp_pozvanky_prijmi('" . h('poz1') . "','t011_e','$hash','zly',@x)"), 'POZVANKA_NEPLATNA'));
+    t('pozvanka druhy raz zlyha', str_contains(chyba($p, "CALL sp_pozvanky_prijmi('" . h('poz1') . "','t011_e','$hash','" . h('reg2') . "',0,@x)"), 'POZVANKA_NEPLATNA'));
+    t('prijmi bez overovacieho hashu zlyha', str_contains(chyba($p, "CALL sp_pozvanky_prijmi('" . h('poz1') . "','t011_e','$hash','zly',0,@x)"), 'POZVANKA_NEPLATNA'));
 
     // --- sp_overovacie_tokeny_over (registracia)
     $p->exec("CALL sp_overovacie_tokeny_over('" . h('reg1') . "',@u,@i)");

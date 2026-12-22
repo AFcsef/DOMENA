@@ -39,7 +39,7 @@ final class Overenie
     /**
      * Registrácia z pozvánky. Vráti null pri úspechu, inak text chyby pre používateľa.
      */
-    public static function zaregistruj(string $tokenPozvanky, string $meno, string $heslo, string $heslo2, string $ip): ?string
+    public static function zaregistruj(string $tokenPozvanky, string $meno, string $heslo, string $heslo2, string $ip, bool $chce2fa): ?string
     {
         $meno = \trim($meno);
         if (!self::formatTokenu($tokenPozvanky)) {
@@ -57,9 +57,9 @@ final class Overenie
         }
         $overovaci = self::nahodnyToken();
         try {
-            $id = (int)Db::transakcia(static function () use ($tokenPozvanky, $meno, $heslo, $overovaci): int {
+            $id = (int)Db::transakcia(static function () use ($tokenPozvanky, $meno, $heslo, $overovaci, $chce2fa): int {
                 return (int)(Db::volaOut('sp_pozvanky_prijmi', [
-                    self::hashTokenu($tokenPozvanky), $meno, Heslo::hashuj($heslo), self::hashTokenu($overovaci),
+                    self::hashTokenu($tokenPozvanky), $meno, Heslo::hashuj($heslo), self::hashTokenu($overovaci), $chce2fa ? 1 : 0,
                 ])[0] ?? 0);
             });
         } catch (DbChyba $e) {

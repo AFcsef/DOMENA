@@ -19,7 +19,7 @@ main { max-width: 60rem; margin: 0 auto; padding: 1rem; }
 h1 { font-size: 1.6rem; margin-top: 0; }
 label { display: block; font-weight: 600; margin-bottom: .25rem; }
 input, select, button { font: inherit; }
-input[type=text], input[type=password], input[type=search], select { width: 100%; max-width: 24rem; padding: .5rem; border: 1px solid var(--okraj); border-radius: .35rem; background: var(--pozadie); color: var(--text); }
+input[type=text], input[type=password], input[type=email], input[type=search], select { width: 100%; max-width: 24rem; padding: .5rem; border: 1px solid var(--okraj); border-radius: .35rem; background: var(--pozadie); color: var(--text); }
 button { padding: .5rem 1rem; border: 1px solid var(--akcent); background: var(--akcent); color: #fff; border-radius: .35rem; cursor: pointer; }
 button.odkaz { background: none; border: 0; color: var(--akcent); padding: 0; text-decoration: underline; }
 :focus-visible { outline: 3px solid var(--akcent); outline-offset: 2px; }
@@ -57,3 +57,5 @@ th, td { text-align: left; padding: .4rem .6rem; border-bottom: 1px solid var(--
   .matica td { border-bottom: 0; padding: .15rem .6rem; }
   .matica td::before { content: attr(data-akcia); display: block; font-weight: 700; color: var(--jemny); font-size: .9rem; }
 }
+[hidden] { display: none; }
+.volba { display: inline; font-weight: 400; }

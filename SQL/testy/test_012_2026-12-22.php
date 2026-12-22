@@ -24,8 +24,8 @@ try {
     $b = (int)$p->lastInsertId();
 
     // --- nastavenia
-    t('12 pociatocnych nastaveni', (int)z($p, 'SELECT COUNT(*) FROM nastavenia') === 12);
-    t('fn_nastavenie heslo_min_dlzka = 14', (int)z($p, "SELECT fn_nastavenie('heslo_min_dlzka')") === 14);
+    t('13 pociatocnych nastaveni', (int)z($p, 'SELECT COUNT(*) FROM nastavenia') === 13);
+    t('fn_nastavenie heslo_min_dlzka = 15', (int)z($p, "SELECT fn_nastavenie('heslo_min_dlzka')") === 15);
     t('fn_nastavenie neznama', str_contains(ch($p, "SELECT fn_nastavenie('neexistuje')"), 'NASTAVENIE_NEEXISTUJE'));
     t('rola admin ma pravo nastavenia.spravovat', (int)z($p, "SELECT fn_ma_pravo($adm,'nastavenia.spravovat')") === 1);
     t('zoznam ako admin', ch($p, "CALL sp_nastavenia_zoznam($adm)") === '');
@@ -40,7 +40,7 @@ try {
     t('starý krok = OVERENIE_2FA', str_contains(ch($p, "CALL sp_nastavenia_zmen($adm,'heslo_min_dlzka',20,1," . ($krok - 5) . ")"), 'OVERENIE_2FA'));
     t('zmena s cerstvym krokom', ch($p, "CALL sp_nastavenia_zmen($adm,'heslo_min_dlzka',20,1,$krok)") === '');
     t('hodnota 20, verzia 2', (int)z($p, "SELECT fn_nastavenie('heslo_min_dlzka')") === 20 && (int)z($p, "SELECT verzia FROM nastavenia WHERE kod='heslo_min_dlzka'") === 2);
-    t('audit zmeny nastavenia', (int)z($p, "SELECT COUNT(*) FROM audit_zmien WHERE akcia='nastavenia.zmen' AND uspesne=1 AND zmeny='heslo_min_dlzka: 14 -> 20'") === 1);
+    t('audit zmeny nastavenia', (int)z($p, "SELECT COUNT(*) FROM audit_zmien WHERE akcia='nastavenia.zmen' AND uspesne=1 AND zmeny='heslo_min_dlzka: 15 -> 20'") === 1);
     t('krok sa ulozil (opakovanie kodu)', (int)z($p, "SELECT dvojfaktor_posledny_krok FROM pouzivatelia WHERE id=$adm") === $krok);
     t('rovnaky krok znova = OVERENIE_2FA', str_contains(ch($p, "CALL sp_nastavenia_zmen($adm,'heslo_min_dlzka',25,2,$krok)"), 'OVERENIE_2FA'));
     t('rovnaka hodnota = bez zmeny (verzia 2)', ch($p, "CALL sp_nastavenia_zmen($adm,'heslo_min_dlzka',20,2,$krok)") === '' && (int)z($p, "SELECT verzia FROM nastavenia WHERE kod='heslo_min_dlzka'") === 2);
@@ -111,7 +111,7 @@ try {
     if (!str_contains($x->getMessage(), 'DVOJFAKTOR_UZ_ZAPNUTY')) { $zle++; echo "VYNIMKA: " . $x->getMessage() . "\n"; }
 }
 $p->rollBack();
-t('po ROLLBACK 12 nastaveni, bez testovych uctov', (int)z($p, 'SELECT COUNT(*) FROM nastavenia') === 12 && (int)z($p, "SELECT COUNT(*) FROM pouzivatelia WHERE prihlasovacie_meno LIKE 't012_%'") === 0);
-t('po ROLLBACK hodnota hesla znova 14', (int)z($p, "SELECT fn_nastavenie('heslo_min_dlzka')") === 14);
+t('po ROLLBACK 13 nastaveni, bez testovych uctov', (int)z($p, 'SELECT COUNT(*) FROM nastavenia') === 13 && (int)z($p, "SELECT COUNT(*) FROM pouzivatelia WHERE prihlasovacie_meno LIKE 't012_%'") === 0);
+t('po ROLLBACK hodnota hesla znova 15', (int)z($p, "SELECT fn_nastavenie('heslo_min_dlzka')") === 15);
 echo "Vysledok: $ok OK, $zle chyb\n";
 exit($zle === 0 ? 0 : 1);

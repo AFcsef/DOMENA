@@ -213,3 +213,10 @@
 - Skúšobný účet `t_test_reg`, 2 pozvánky a dočasné práva účtu `t_test_2fa` po teste zmazané (2 používatelia, 2 roly, 0 pozvánok). Audit a záznamy pokusov ostali.
 - Kontrola vstupu `Vstup` na všetkých stránkach (poškodené UTF-8, nulový znak, hlboko vnorené polia = 400) a najkratšie heslo 15 znakov v PHP.
 - Návrh `SQL\019_navrh_politika_hesiel_registracia.sql`: vkladané dáta overené s ROLLBACK, procedúry a ALTER ešte neboli spustené.
+
+## 22. 12. 2026 (AFCSEF-PC) – SQL 019 politika hesiel a registračný formulár (Martin „spust“)
+- Záloha DB pred spustením. 188 textov, 13 nastavení, stĺpec `pouzivatelia.dvojfaktor_ziadany`, `sp_heslo_politika`, `sp_pozvanky_prijmi` s voľbou 2FA. Všetky testy databázy a PHP prešli (012: 52, 015: 22, texty 28; staré očakávania upravené na 15 znakov a 13 nastavení).
+- Lokálny web 7/7: 14 znakov odmietnutých, uniknuté heslo odmietnuté (skutočný dopyt na službu, asi 1 s), heslo s diakritikou a medzerou prijaté, po prihlásení nastavenie 2FA.
+- Prehliadač: 200 vygenerovaných hesiel bolo rôznych, 24 znakov, obe polia zhodné, pred odoslaním sa heslo skryje, na šírke 375 px nič nepretŕča.
+- Skúšobný účet, pozvánka a dočasné práva zmazané. Lokálne PHP nemá `intl`, takže zjednotenie Unicode (NFC) nie je vyskúšané; na hostingu treba `intl` overiť. Bez dostupnej služby sa kontrola únikov preskočí a zapíše do logu (výpadok nebol skúšaný).
+- Návrh `SQL\020_navrh_kontrola_mena_a_emailu.sql` čaká na schválenie.

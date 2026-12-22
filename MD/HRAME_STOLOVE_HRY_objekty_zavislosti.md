@@ -209,3 +209,4 @@ Koreň: `PHP\` → na serveri `/public_html/HRAME_STOLOVE_HRY/` (verejné), `/da
 - `sp_pozvanky_over_pravo` ← `sp_pozvanky_vytvor`, `sp_pozvanky_zoznam`, `sp_pozvanky_zrus` (PHP `Pozvanky`, stránka `pouzivatelia/pozvanky.php`); limity z `fn_nastavenie`.
 - `registracia.php`, `overenie.php` → `Overenie` → `sp_pozvanky_prijmi`, `sp_overovacie_tokeny_*`; `pouzivatelia/detail.php` → `sp_pouzivatelia_role_vymen`, `OznamenieRoly`.
 - `Db::zmena()` = meniaca procedúra v transakcii; `Vstup` = kontrola vstupu na každej stránke.
+- (019) `Heslo` → `sp_heslo_politika` (nastavenia) a `UnikleHesla` (haveibeenpwned.com); `sablony/polia_hesla.php` + `assets/js/heslo.js` = spoločné polia nového hesla; `Prihlasenie::ciel()` ← `pouzivatelia.dvojfaktor_ziadany`.

@@ -32,7 +32,7 @@ if ($post) {
         $chyba = Texty::text('jadro.chyba.prilis_pokusov');
         $stav = 429;
     } else {
-        $chyba = Overenie::zaregistruj($token, $text('meno'), $text('heslo'), $text('heslo2'), $ip);
+        $chyba = Overenie::zaregistruj($token, $text('meno'), $text('heslo'), $text('heslo2'), $ip, $text('chce_2fa') === '1');
         if ($chyba === null) {
             Hlaska::nastav('registracia.hotovo');
             Sablona::presmeruj('/HRAME_STOLOVE_HRY/overenie.php');
@@ -43,5 +43,6 @@ Sablona::vykresli('registracia', [
     'nadpis' => Texty::text('registracia.nadpis'),
     'token' => $token,
     'meno' => \trim($text('meno')),
+    'chce_2fa' => !$post || $text('chce_2fa') === '1',
     'chyba' => $chyba,
 ], $stav);

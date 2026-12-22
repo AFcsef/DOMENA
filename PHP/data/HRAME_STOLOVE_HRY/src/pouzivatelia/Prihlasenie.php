@@ -23,6 +23,8 @@ final class Prihlasenie
     private const OKNO_MINUT = 15;
     private const MAX_HESLO = 1024;
 
+    private static bool $nastavit2fa = false;
+
     public static function hashIp(string $ip): string
     {
         return \hash_hmac('sha256', $ip, self::hmacKluc());
@@ -132,11 +134,19 @@ final class Prihlasenie
     private static function dokonci(int $id, string $ip_h, string $meno_h): string
     {
         // predchádzajúce prihlásenie sa prečíta pred jeho prepísaním (zobrazí sa na úvode ako ochrana pred cudzím prihlásením)
-        $predchadzajuce = Db::vola('sp_pouzivatelia_vyber_podla_id', [$id, $id])[0]['posledne_prihlasenie'] ?? null;
+        $profil = Db::vola('sp_pouzivatelia_vyber_podla_id', [$id, $id])[0] ?? [];
+        $predchadzajuce = $profil['posledne_prihlasenie'] ?? null;
         Db::vola('sp_pouzivatelia_prihlasenie_ok', [$id, $ip_h, $meno_h]);
         Relacia::prihlas($id);
         $_SESSION['predchadzajuce_prihlasenie'] = \is_string($predchadzajuce) ? $predchadzajuce : null;
+        self::$nastavit2fa = (int)($profil['dvojfaktor_ziadany'] ?? 0) === 1 && (int)($profil['dvojfaktor_zapnuty'] ?? 0) === 0;
         return self::OK;
+    }
+
+    /** Kam po prihlásení: kto si pri registrácii zvolil 2FA a ešte ho nemá, ide najprv na jeho nastavenie. */
+    public static function ciel(): string
+    {
+        return self::$nastavit2fa ? '/HRAME_STOLOVE_HRY/nastavenie_2fa.php' : '/HRAME_STOLOVE_HRY/index.php';
     }
 
     private static function zaznamZlyhanie(?int $id, string $ip_h, string $meno_h): void

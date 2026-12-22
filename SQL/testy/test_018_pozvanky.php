@@ -43,8 +43,8 @@ try {
     t('zoznam: vlastne 2, najnovsia prva, bez hashu', count($zo) === 2 && (int)$zo[0]['id'] === $i2 && !array_key_exists('token_hash', $zo[0]) && $zo[0]['pozval'] === 't18_a');
     t('zoznam: iny nevidi, spravca vidi', count(rows('CALL sp_pozvanky_zoznam(?,1,20)', [$b])) === 0 && count(rows('CALL sp_pozvanky_zoznam(?,1,20)', [$sp])) >= 2);
     t('zrusit cudziu nejde, vyzera ako neexistujuca', ch('CALL sp_pozvanky_zrus(?,?)', [$b, $i2]) === 'POZVANKA_NEAKTIVNA' && ch('CALL sp_pozvanky_zrus(?,99999999)', [$b]) === 'POZVANKA_NEAKTIVNA' && ch('CALL sp_pozvanky_zrus(?,NULL)', [$b]) === 'POZVANKA_NEAKTIVNA');
-    t('stara pozvanka po nahradeni neplati', ch('CALL sp_pozvanky_prijmi(?,?,?,?,@n)', [$h1, 't18_prijaty', $hash, tok()]) === 'POZVANKA_NEPLATNA');
-    t('nova sa da prijat raz', ch('CALL sp_pozvanky_prijmi(?,?,?,?,@n)', [$h2, 't18_prijaty', $hash, tok()]) === '' && ch('CALL sp_pozvanky_prijmi(?,?,?,?,@n)', [$h2, 't18_druhy', $hash, tok()]) === 'POZVANKA_NEPLATNA');
+    t('stara pozvanka po nahradeni neplati', ch('CALL sp_pozvanky_prijmi(?,?,?,?,0,@n)', [$h1, 't18_prijaty', $hash, tok()]) === 'POZVANKA_NEPLATNA');
+    t('nova sa da prijat raz', ch('CALL sp_pozvanky_prijmi(?,?,?,?,0,@n)', [$h2, 't18_prijaty', $hash, tok()]) === '' && ch('CALL sp_pozvanky_prijmi(?,?,?,?,0,@n)', [$h2, 't18_druhy', $hash, tok()]) === 'POZVANKA_NEPLATNA');
     t('prijatu zrusit nejde', ch('CALL sp_pozvanky_zrus(?,?)', [$a, $i2]) === 'POZVANKA_NEAKTIVNA');
     vytvor($a, 't18_zrus@test.invalid'); $i3 = (int)z('SELECT @id');
     t('spravca zrusi cudziu + audit', ch('CALL sp_pozvanky_zrus(?,?)', [$sp, $i3]) === '' && z('SELECT stav FROM pozvanky WHERE id=?', [$i3]) === 'zrusena' && (int)z("SELECT COUNT(*) FROM audit_zmien WHERE akcia='pozvanky.zrus' AND uspesne=1 AND id_objektu=?", [$i3]) === 1);

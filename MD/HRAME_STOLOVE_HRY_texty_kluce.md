@@ -198,3 +198,10 @@ Ak pozvánku nečakáte, tento e-mail ignorujte. | odkaz,dni |
 | `registracia.pole_heslo_znova` | text | Heslo ešte raz |  |
 | `registracia.pole_meno` | text | Prihlasovacie meno |  |
 | `registracia.tlacidlo` | text | Zaregistrovať sa |  |
+| `heslo.chyba_uniknute` | chyba | Toto heslo sa nachádza v databáze uniknutých hesiel. Zvoľte iné. |  |
+| `heslo.napoveda` | text | Môžete použiť medzery aj diakritiku. Veľké písmená, číslice ani znaky nie sú povinné, dôležitá je dĺžka. |  |
+| `heslo.napoveda_vygenerovane` | text | Heslo si hneď uložte do správcu hesiel. Neskôr sa už nedá zobraziť. |  |
+| `heslo.vygenerovat` | text | Vygenerovať náhodné heslo |  |
+| `heslo.zobrazit` | text | Zobraziť heslo |  |
+| `registracia.chce_2fa` | text | Chcem zapnúť dvojfaktorové overenie (odporúčame) |  |
+| `registracia.napoveda_2fa` | text | Po prihlásení vás prevedieme nastavením. Budete potrebovať overovaciu aplikáciu v telefóne. |  |

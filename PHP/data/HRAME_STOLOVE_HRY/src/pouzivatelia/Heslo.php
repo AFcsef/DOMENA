@@ -3,14 +3,36 @@ declare(strict_types=1);
 
 namespace Hsh\Pouzivatelia;
 
+use Hsh\Jadro\Db;
 use Hsh\Jadro\Texty;
 
 /** Hashovanie a overovanie hesiel (Argon2id, začiatočné parametre podľa OWASP; po zmeraní na hostingu zvýšiť). */
 final class Heslo
 {
-    public const MIN_DLZKA = 15;
+    private const MIN_DLZKA = 15; // spodná hranica podľa NIST; nastavenie v databáze ju môže len zvýšiť
     public const MAX_DLZKA = 200;
     private const PARAMETRE = ['memory_cost' => 19456, 'time_cost' => 2, 'threads' => 1];
+
+    /** @var array{min:int,uniky:bool}|null */
+    private static ?array $politika = null;
+
+    /** Pravidlá hesla z nastavení webu (jedno načítanie na požiadavku). @return array{min:int,uniky:bool} */
+    private static function politika(): array
+    {
+        if (self::$politika === null) {
+            $r = Db::vola('sp_heslo_politika')[0] ?? [];
+            self::$politika = [
+                'min' => \max(self::MIN_DLZKA, (int)($r['min_dlzka'] ?? 0)),
+                'uniky' => (int)($r['kontrola_unikov'] ?? 1) === 1,
+            ];
+        }
+        return self::$politika;
+    }
+
+    public static function minDlzka(): int
+    {
+        return self::politika()['min'];
+    }
 
     /** Rovnaké znaky zapísané rôzne (napr. š z iného zariadenia) dajú rovnaké heslo: Unicode NFC podľa NIST SP 800-63B-4. Na hostingu treba rozšírenie intl. */
     private static function normalizuj(string $heslo): string
@@ -39,8 +61,8 @@ final class Heslo
     public static function skontroluj(string $heslo, string $meno = '', string $email = ''): ?string
     {
         $dlzka = \mb_strlen($heslo);
-        if ($dlzka < self::MIN_DLZKA) {
-            return Texty::text('heslo.chyba_kratke', ['min' => self::MIN_DLZKA]);
+        if ($dlzka < self::minDlzka()) {
+            return Texty::text('heslo.chyba_kratke', ['min' => self::minDlzka()]);
         }
         if ($dlzka > self::MAX_DLZKA) {
             return Texty::text('heslo.chyba_dlhe');
@@ -58,6 +80,9 @@ final class Heslo
         $caste = ['passwordpassword', 'password123456', '12345678901234', 'qwertyuiopasdf', 'heslo12345678', 'hesloheslohesloheslo', '1234567890123456'];
         if (\in_array($male, $caste, true)) {
             return Texty::text('heslo.chyba_ciste');
+        }
+        if (self::politika()['uniky'] && UnikleHesla::obsahuje($heslo)) {
+            return Texty::text('heslo.chyba_uniknute');
         }
         return null;
     }

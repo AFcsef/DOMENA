@@ -275,3 +275,6 @@ Ak ste o zmenu nežiadali, tento e-mail ignorujte. | odkaz |
 | `sprievodca.spat` | text | Späť |  |
 | `zalozne_kody.krok` | text | Odložte si záložné kódy |  |
 | `zalozne_kody.potvrdenie` | text | Záložné kódy mám bezpečne uložené |  |
+| `nastavenie_2fa.qr` | text | V aplikácii zvoľte pridanie účtu, potom naskenovanie QR kódu, a namierte fotoaparát na tento obrázok. |  |
+| `nastavenie_2fa.qr_popis` | text | QR kód na pridanie účtu do overovacej aplikácie |  |
+| `nastavenie_2fa.qr_rucne` | text | Ak sa QR kód nedá naskenovať, pridajte účet ručne: |  |

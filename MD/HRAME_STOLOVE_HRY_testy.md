@@ -252,3 +252,8 @@
 - `src/jadro/QrKod.php`: vlastný generátor (SVG na serveri, bez cudzej služby). `test_qr.php` 116/116: spätné prečítanie vlastnou čítačkou pre verzie 1–13 a kontrola Reed-Solomon.
 - Overenie nezávislou knižnicou v prehliadači nebolo vykonané (automatický režim ho zablokoval). **Naskenovanie telefónom zatiaľ neoverené.**
 - Návrh `SQL\024_navrh_qr_kod.sql` (3 texty) overený s ROLLBACK, čaká na schválenie; po ňom sa QR pridá do 2. kroku sprievodcu.
+
+## 22. 12. 2026 (AFCSEF-PC) – SQL 024 a QR v sprievodcovi (Martin „Spust“)
+- Úplná záloha `*_uplna_pred_024.sql` (68 objektov), 3 texty (spolu 244).
+- QR kód v 2. kroku sprievodcu, ručné zadanie ostáva. Lokálny web 32/32 (QR na stránke zodpovedá adrese účtu), všetky testy DB a PHP prešli, skúšobné dáta zmazané.
+- Neoverené: naskenovanie telefónom a vzhľad v prehliadači.

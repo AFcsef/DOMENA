@@ -39,6 +39,9 @@ $odkaz = static function (string $klucAdresy, string $klucTextu): string {
 </ul>
 <?php elseif ($krok === 2): ?>
 <h2><?= T::t('nastavenie_2fa.krok_ucet') ?></h2>
+<p><?= T::t('nastavenie_2fa.qr') ?></p>
+<p><?= \Hsh\Jadro\QrKod::svg($d['tajomstvo']['uri'], T::text('nastavenie_2fa.qr_popis')) ?></p>
+<p><strong><?= T::t('nastavenie_2fa.qr_rucne') ?></strong></p>
 <p><?= T::t('nastavenie_2fa.krok1') ?></p>
 <p><?= T::t('nastavenie_2fa.krok2') ?></p>
 <p class="kluc"><code><?= S::e($d['tajomstvo']['formatovane']) ?></code></p>

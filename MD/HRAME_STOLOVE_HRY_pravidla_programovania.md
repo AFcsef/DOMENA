@@ -44,3 +44,4 @@ Záväzné pravidlá, ktoré určil Martin (zdroje: jeho pokyny v projektovom vl
 ## 7. Postup práce
 - Nová funkcia: návrh a plán do MD, SQL na schválenie, potom záloha, spustenie, test, zápis testu a aktualizácia prehľadu objektov.
 - Nasadenie na server až po lokálnom teste a Martinovom schválení; na server zatiaľ nič nejde (bez verejnej adresy; odkaz z `/public_html/index.html` až neskôr).
+- **Zmeny v DB z PHP:** každá meniaca procedúra sa volá cez `Db::zmena()` alebo v `Db::transakcia()`, nikdy cez samotné `Db::vola()` (22. 12. 2026).

@@ -201,3 +201,8 @@
 
 ## 22. 12. 2026, ~22:05 (AFCSEF-PC) – SQL 017d text bez opravneni (Martin spusti)
 - Zaloha DB pred spustenim. Pridany detail.ziadne_opravnenia; 151 textov. Pouzity v e-maile o zmene roly a v detaile. test_texty 28/28, test_015 22/22, test_017b 26/26.
+
+## 22. 12. 2026 (AFCSEF-PC) – oprava: zmeny rolí bežia v transakcii; návrh 018
+- NÁJDENÁ CHYBA (moja): stránky volali meniace procedúry rolí bez transakcie, takže zámky nedržali a pri výpadku uprostred mohla zmena ostať polovičná. Oprava `Db::zmena()` (detail, rola, rola_prava). Zamietnutie a zlý kód 2FA ostávajú v audite.
+- Overené: zamietnutá zmena zapíše 1 riadok auditu; test_texty 28/28, test_prihlasenie_db 49/49, test_016 61/61, test_017b 26/26. Úspešná zmena cez `Db::zmena` v prehliadači sa ešte len otestuje (spolu s 018).
+- Návrh `SQL\018_navrh_pozvanky.sql`: vkladané dáta overené v transakcii s ROLLBACK (2 nastavenia, 30 textov, bez duplicít); procedúry ešte neboli spustené.

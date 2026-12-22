@@ -31,7 +31,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
         $verzia = \is_string($_POST['verzia'] ?? null) && \preg_match('/^[0-9]{1,10}$/', $_POST['verzia']) === 1 ? (int)$_POST['verzia'] : 0;
         $kod = \is_string($_POST['kod2fa'] ?? null) ? $_POST['kod2fa'] : '';
         try {
-            Db::vola('sp_role_prava_uloz', [$id, $idRole, \implode(',', $prava), $verzia, Cerstve2fa::krok($id, $kod)]);
+            Db::zmena('sp_role_prava_uloz', [$id, $idRole, \implode(',', $prava), $verzia, Cerstve2fa::krok($id, $kod)]);
             Hlaska::nastav('role.ulozene');
             Sablona::presmeruj('/HRAME_STOLOVE_HRY/pouzivatelia/rola_prava.php?id=' . $idRole);
         } catch (DbChyba $e) {

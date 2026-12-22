@@ -153,4 +153,33 @@ final class Db
             throw $e;
         }
     }
+
+    /** Chyby, ktoré procedúry hlásia ešte pred akoukoľvek zmenou, ale po zápise do auditu; audit sa nesmie stratiť. */
+    private const AUDITOVANE = ['PRISTUP_ZAMIETNUTY', 'OVERENIE_2FA'];
+
+    /**
+     * Zavolá meniacu procedúru v transakcii: zmena prebehne celá alebo vôbec a zámky držia do konca.
+     *
+     * @param list<int|string|null> $parametre
+     * @return list<array<string,mixed>>
+     */
+    public static function zmena(string $procedura, array $parametre = []): array
+    {
+        $chyba = null;
+        $riadky = self::transakcia(static function () use ($procedura, $parametre, &$chyba): array {
+            try {
+                return self::vola($procedura, $parametre);
+            } catch (DbChyba $e) {
+                if (!\in_array($e->kod(), self::AUDITOVANE, true)) {
+                    throw $e;
+                }
+                $chyba = $e;
+                return [];
+            }
+        });
+        if ($chyba !== null) {
+            throw $chyba;
+        }
+        return $riadky;
+    }
 }

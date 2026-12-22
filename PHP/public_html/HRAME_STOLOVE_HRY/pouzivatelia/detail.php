@@ -52,7 +52,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST' && $mozeSpravovat) {
             $potvrdenie = ['stara' => $stara, 'nova' => $nova, 'kod2fa' => $kod, 'stara_nazov' => $nazvy[$stara], 'nova_nazov' => $nazvy[$nova]];
         } elseif ($akcia === 'vymen' && \in_array($_POST['oznamit'] ?? '', ['ano', 'nie'], true) && isset($nazvy[$stara], $nazvy[$nova])) {
             try {
-                Db::vola('sp_pouzivatelia_role_vymen', [$id, $idPouz, $stara, $nova, Cerstve2fa::krok($id, $kod)]);
+                Db::zmena('sp_pouzivatelia_role_vymen', [$id, $idPouz, $stara, $nova, Cerstve2fa::krok($id, $kod)]);
                 $kluc = 'detail.rola_zmenena';
                 if ($_POST['oznamit'] === 'ano') {
                     $kluc = OznamenieRoly::posli($id, $idPouz, $nazvy[$nova]) ? 'detail.oznamenie_odoslane' : 'detail.oznamenie_zlyhalo';

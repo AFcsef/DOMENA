@@ -44,21 +44,21 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
         $hodnoty = ['kod' => $text('kod'), 'nazov' => $text('nazov'), 'popis' => $text('popis')];
         try {
             if ($rola === null && $akcia === 'uloz') {
-                $novy = Db::vola('sp_role_pridaj', [$id, $hodnoty['kod'], $hodnoty['nazov'], $hodnoty['popis'] === '' ? null : $hodnoty['popis']]);
+                $novy = Db::zmena('sp_role_pridaj', [$id, $hodnoty['kod'], $hodnoty['nazov'], $hodnoty['popis'] === '' ? null : $hodnoty['popis']]);
                 Hlaska::nastav('role.pridana');
                 Sablona::presmeruj('/HRAME_STOLOVE_HRY/pouzivatelia/rola.php?id=' . (int)($novy[0]['id'] ?? 0));
             } elseif ($rola !== null && $akcia === 'uloz') {
-                Db::vola('sp_role_zmen', [$id, $idRole, $hodnoty['nazov'], $hodnoty['popis'] === '' ? null : $hodnoty['popis'], $verzia]);
+                Db::zmena('sp_role_zmen', [$id, $idRole, $hodnoty['nazov'], $hodnoty['popis'] === '' ? null : $hodnoty['popis'], $verzia]);
                 Hlaska::nastav('role.ulozene');
                 Sablona::presmeruj('/HRAME_STOLOVE_HRY/pouzivatelia/rola.php?id=' . $idRole);
             } elseif ($rola !== null && \in_array($akcia, ['aktivuj', 'deaktivuj', 'zmaz'], true)) {
                 $krok = $akcia === 'aktivuj' ? null : Cerstve2fa::krok($id, $text('kod2fa'));
                 if ($akcia === 'zmaz') {
-                    Db::vola('sp_role_zmaz', [$id, $idRole, $verzia, $krok]);
+                    Db::zmena('sp_role_zmaz', [$id, $idRole, $verzia, $krok]);
                     Hlaska::nastav('role.zmazana');
                     Sablona::presmeruj('/HRAME_STOLOVE_HRY/pouzivatelia/role.php');
                 }
-                Db::vola('sp_role_nastav_aktivna', [$id, $idRole, $akcia === 'aktivuj' ? 1 : 0, $verzia, $krok]);
+                Db::zmena('sp_role_nastav_aktivna', [$id, $idRole, $akcia === 'aktivuj' ? 1 : 0, $verzia, $krok]);
                 Hlaska::nastav('role.ulozene');
                 Sablona::presmeruj('/HRAME_STOLOVE_HRY/pouzivatelia/rola.php?id=' . $idRole);
             }

@@ -206,3 +206,10 @@
 - NÁJDENÁ CHYBA (moja): stránky volali meniace procedúry rolí bez transakcie, takže zámky nedržali a pri výpadku uprostred mohla zmena ostať polovičná. Oprava `Db::zmena()` (detail, rola, rola_prava). Zamietnutie a zlý kód 2FA ostávajú v audite.
 - Overené: zamietnutá zmena zapíše 1 riadok auditu; test_texty 28/28, test_prihlasenie_db 49/49, test_016 61/61, test_017b 26/26. Úspešná zmena cez `Db::zmena` v prehliadači sa ešte len otestuje (spolu s 018).
 - Návrh `SQL\018_navrh_pozvanky.sql`: vkladané dáta overené v transakcii s ROLLBACK (2 nastavenia, 30 textov, bez duplicít); procedúry ešte neboli spustené.
+
+## 22. 12. 2026 (AFCSEF-PC) – SQL 018 pozvánky (Martin „spust“), stránky pozvánok, registrácie a overenia
+- Záloha DB pred spustením. `SQL\018_pozvanky.sql`: 4 procedúry, 2 nastavenia, 30 textov (spolu 181). `test_018_pozvanky.php` 29/29; všetky staršie testy prešli po úprave počtov (012: 52, 015: 22).
+- Skúška cez lokálny web: 29/29 (pozvánka, zrušenie, registrácia, jednorazovosť, overenie až kliknutím, starý odkaz neplatí, rovnaká odpoveď pre neznámu adresu, CSRF, 403 bez práva, stav Prijatá, pridanie a zmazanie roly s 2FA cez `Db::zmena`).
+- Skúšobný účet `t_test_reg`, 2 pozvánky a dočasné práva účtu `t_test_2fa` po teste zmazané (2 používatelia, 2 roly, 0 pozvánok). Audit a záznamy pokusov ostali.
+- Kontrola vstupu `Vstup` na všetkých stránkach (poškodené UTF-8, nulový znak, hlboko vnorené polia = 400) a najkratšie heslo 15 znakov v PHP.
+- Návrh `SQL\019_navrh_politika_hesiel_registracia.sql`: vkladané dáta overené s ROLLBACK, procedúry a ALTER ešte neboli spustené.

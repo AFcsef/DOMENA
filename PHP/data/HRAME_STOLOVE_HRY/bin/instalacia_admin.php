@@ -74,8 +74,8 @@ if (preg_match('/^[A-Za-z0-9._-]{3,50}$/', $meno) !== 1) {
 if (strlen($email) > 190 || filter_var($email, FILTER_VALIDATE_EMAIL) === false) {
     koniec('Chyba: neplatny e-mail.', 2);
 }
-if (mb_strlen($heslo) < 14 || mb_strlen($heslo) > 200) {
-    koniec('Chyba: heslo ma mat 14 az 200 znakov.', 2);
+if (mb_strlen($heslo) < 15 || mb_strlen($heslo) > 200) {
+    koniec('Chyba: heslo ma mat 15 az 200 znakov.', 2);
 }
 if (mb_strtolower($heslo) === mb_strtolower($meno) || mb_strtolower($heslo) === $email) {
     koniec('Chyba: heslo nesmie byt rovnake ako meno alebo e-mail.', 2);

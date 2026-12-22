@@ -5,6 +5,9 @@ use Hsh\Jadro\Texty as T;
 /** @var array<string,mixed> $d */
 ?>
 <h1><?= T::t('prihlasenie.nadpis') ?></h1>
+<?php if (!empty($d['hlaska'])): ?>
+<p class="hlaska" role="status"><?= S::e($d['hlaska']) ?></p>
+<?php endif; ?>
 <?php if (!empty($d['chyba'])): ?>
 <p class="chyba" role="alert"><?= S::e($d['chyba']) ?></p>
 <?php endif; ?>

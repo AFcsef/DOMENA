@@ -33,14 +33,25 @@ final class Prihlasenie
         return \hash_hmac('sha256', \mb_strtolower(\trim($meno)), self::hmacKluc());
     }
 
+    /** Priveľa neúspešných pokusov z jednej adresy (prihlásenie aj registrácia majú spoločné počítadlo). */
+    public static function prekrocenyLimit(string $ip): bool
+    {
+        return (int)(Db::vola('sp_prihlasovacie_pokusy_pocet_ip', [self::hashIp($ip), self::OKNO_MINUT])[0]['pokusov'] ?? 0) >= self::LIMIT_IP;
+    }
+
+    /** Zapíše neúspešný pokus bez účtu (napr. neplatná pozvánka). */
+    public static function zaznamenajPokus(string $ip, string $meno): void
+    {
+        self::zaznamZlyhanie(null, self::hashIp($ip), self::hashMena($meno));
+    }
+
     public static function spracuj(string $meno, string $heslo, string $ip): string
     {
         $meno = \trim($meno);
         $ip_h = self::hashIp($ip);
         $meno_h = self::hashMena($meno);
 
-        $pokusov = (int)(Db::vola('sp_prihlasovacie_pokusy_pocet_ip', [$ip_h, self::OKNO_MINUT])[0]['pokusov'] ?? 0);
-        if ($pokusov >= self::LIMIT_IP) {
+        if (self::prekrocenyLimit($ip)) {
             return self::LIMIT;
         }
 
@@ -87,8 +98,7 @@ final class Prihlasenie
         $ip_h = self::hashIp($ip);
         $meno_h = self::hashMena($cakanie['meno']);
 
-        $pokusov = (int)(Db::vola('sp_prihlasovacie_pokusy_pocet_ip', [$ip_h, self::OKNO_MINUT])[0]['pokusov'] ?? 0);
-        if ($pokusov >= self::LIMIT_IP) {
+        if (self::prekrocenyLimit($ip)) {
             return self::LIMIT;
         }
         $riadok = Db::vola('sp_pouzivatelia_vyber_podla_mena', [$cakanie['meno']])[0] ?? null;

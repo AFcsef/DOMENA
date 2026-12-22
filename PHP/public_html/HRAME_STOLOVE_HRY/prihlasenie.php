@@ -5,6 +5,7 @@ require __DIR__ . '/../../data/HRAME_STOLOVE_HRY/src/zaklad.php';
 
 use Hsh\Jadro\Csrf;
 use Hsh\Jadro\DbChyba;
+use Hsh\Jadro\Hlaska;
 use Hsh\Jadro\Relacia;
 use Hsh\Jadro\Sablona;
 use Hsh\Jadro\Texty;
@@ -39,4 +40,4 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
         $stav = $vysledok === Prihlasenie::LIMIT ? 429 : 200;
     }
 }
-Sablona::vykresli('prihlasenie', ['nadpis' => Texty::text('prihlasenie.nadpis'), 'chyba' => $chyba], $stav);
+Sablona::vykresli('prihlasenie', ['nadpis' => Texty::text('prihlasenie.nadpis'), 'chyba' => $chyba, 'hlaska' => Hlaska::vezmi()], $stav);

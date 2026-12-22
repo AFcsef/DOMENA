@@ -144,7 +144,7 @@ Koreň: `PHP\` → na serveri `/public_html/HRAME_STOLOVE_HRY/` (verejné), `/da
 | `Prihlasenie` | Postup prihlásenia (limit IP, rovnaký čas odpovede, pravidlo A pre neoverený email, 2FA krok) | Db: `pocet_ip`, `vyber_podla_mena`, `vyber_podla_id`, `prihlasenie_zlyhalo`, `prihlasenie_ok`, `totp_krok`, `zalozny_kod_pouzi`; Heslo, Dvojfaktor, Relacia, Konfiguracia |
 | `Dvojfaktor` | TOTP (RFC 6238), Base32, záložné kódy, šifrovanie tajomstva (libsodium), HMAC hash záložného kódu | Konfiguracia (`kluce.hmac`, `kluce.sifrovanie`) |
 | `Nastavenie2fa` | Zapnutie 2FA: tajomstvo v relácii, potvrdenie kódom, 10 záložných kódov | Dvojfaktor, Db: `sp_dvojfaktor_zapni` |
-| `Heslo` | Argon2id hash/overenie, pravidlá hesla (min. 14 znakov), fiktívny hash | – (súbor `fiktivny_hash.txt`) |
+| `Heslo` | Argon2id hash/overenie, pravidlá hesla (min. 15 znakov, NFC), fiktívny hash | – (súbor `fiktivny_hash.txt`) |
 | `Overenie` | Registrácia z pozvánky, overenie emailu, nový odkaz, reset a zmena hesla | Db: `pozvanky_prijmi`, `overovacie_tokeny_over/poziadaj`, `heslo_reset`, `heslo_zmen`, `vyber_podla_id/mena`, `prihlasenie_zlyhalo`; Heslo, Posta, Relacia, Prihlasenie |
 | `Prava` | Práva prihláseného (načítajú sa pri každej požiadavke) | Db: `sp_pouzivatelia_efektivne_prava` |
 
@@ -204,3 +204,8 @@ Koreň: `PHP\` → na serveri `/public_html/HRAME_STOLOVE_HRY/` (verejné), `/da
 | `.../rola_prava.php` + `matica` | matica práv roly (zamknutá pre admina), uloženie s 2FA | `sp_matica_nacitaj`, `sp_role_prava_uloz` |
 | `src/pouzivatelia/Role.php`, `Cerstve2fa.php`, `src/jadro/Hlaska.php` | mapovanie chýb na texty, krok TOTP pre citlivé akcie, jednorazová hláška | – |
 | SQL 017 (`017_texty_roly.sql`) | 41 textov pre stránky rolí a matice | `texty` |
+
+## Doplnené 22. 12. 2026 (SQL 017b–018)
+- `sp_pozvanky_over_pravo` ← `sp_pozvanky_vytvor`, `sp_pozvanky_zoznam`, `sp_pozvanky_zrus` (PHP `Pozvanky`, stránka `pouzivatelia/pozvanky.php`); limity z `fn_nastavenie`.
+- `registracia.php`, `overenie.php` → `Overenie` → `sp_pozvanky_prijmi`, `sp_overovacie_tokeny_*`; `pouzivatelia/detail.php` → `sp_pouzivatelia_role_vymen`, `OznamenieRoly`.
+- `Db::zmena()` = meniaca procedúra v transakcii; `Vstup` = kontrola vstupu na každej stránke.

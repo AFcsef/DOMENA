@@ -12,7 +12,7 @@ Write-Host 'Instalacia prveho spravcu (HRAME_STOLOVE_HRY)'
 Write-Host 'Prihlasovacie meno: 3-50 znakov, pismena bez diakritiky, cislice, bodka, podciarkovnik, pomlcka.'
 $meno = Read-Host 'Prihlasovacie meno'
 $email = Read-Host 'E-mail'
-Write-Host 'Heslo: najmenej 14 znakov (odporucam dlhu vetu). Pise sa skryte.'
+Write-Host 'Heslo: najmenej 15 znakov (odporucam dlhu vetu). Pise sa skryte.'
 $h1 = Read-Host 'Heslo' -AsSecureString
 $h2 = Read-Host 'Heslo znova' -AsSecureString
 

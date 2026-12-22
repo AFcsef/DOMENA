@@ -37,12 +37,15 @@ final class Db
         'sp_role_prava_uloz',
         'sp_pouzivatelia_role_vymen',
         'sp_pouzivatelia_role_zoznam',
+        'sp_pozvanky_zoznam',
+        'sp_pozvanky_zrus',
     ];
 
     /** Procedúry s výstupnými parametrami na konci: názov => počet OUT parametrov. */
     private const POVOLENE_OUT = [
         'sp_pouzivatelia_totp_krok' => 1,
         'sp_pozvanky_prijmi' => 1,
+        'sp_pozvanky_vytvor' => 1,
         'sp_overovacie_tokeny_poziadaj' => 1,
         'sp_overovacie_tokeny_over' => 2,
         'sp_dvojfaktor_zalozny_kod_pouzi' => 1,
@@ -161,14 +164,14 @@ final class Db
      * Zavolá meniacu procedúru v transakcii: zmena prebehne celá alebo vôbec a zámky držia do konca.
      *
      * @param list<int|string|null> $parametre
-     * @return list<array<string,mixed>>
+     * @return list<mixed> riadky výsledku, pri procedúre s OUT parametrami ich hodnoty
      */
     public static function zmena(string $procedura, array $parametre = []): array
     {
         $chyba = null;
         $riadky = self::transakcia(static function () use ($procedura, $parametre, &$chyba): array {
             try {
-                return self::vola($procedura, $parametre);
+                return isset(self::POVOLENE_OUT[$procedura]) ? self::volaOut($procedura, $parametre) : self::vola($procedura, $parametre);
             } catch (DbChyba $e) {
                 if (!\in_array($e->kod(), self::AUDITOVANE, true)) {
                     throw $e;

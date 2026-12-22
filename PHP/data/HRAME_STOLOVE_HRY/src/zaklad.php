@@ -52,3 +52,4 @@ use Hsh\Jadro\Zaznam;
 
 Hlavicky::posli();
 Relacia::zacni();
+Jadro\Vstup::vyzadujPlatny();

@@ -81,3 +81,6 @@ SQL\017c_oprava_texty_detail.sql
 SQL\017d_navrh_text_ziadne_opravnenia.sql
 SQL\017d_text_ziadne_opravnenia.sql
 SQL\018_navrh_pozvanky.sql
+SQL\018_pozvanky.sql
+SQL\testy\test_018_pozvanky.php
+SQL\019_navrh_politika_hesiel_registracia.sql

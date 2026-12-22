@@ -45,3 +45,13 @@ Záväzné pravidlá, ktoré určil Martin (zdroje: jeho pokyny v projektovom vl
 - Nová funkcia: návrh a plán do MD, SQL na schválenie, potom záloha, spustenie, test, zápis testu a aktualizácia prehľadu objektov.
 - Nasadenie na server až po lokálnom teste a Martinovom schválení; na server zatiaľ nič nejde (bez verejnej adresy; odkaz z `/public_html/index.html` až neskôr).
 - **Zmeny v DB z PHP:** každá meniaca procedúra sa volá cez `Db::zmena()` alebo v `Db::transakcia()`, nikdy cez samotné `Db::vola()` (22. 12. 2026).
+
+## Heslá a vstupy podľa najnovších štandardov (Martin 22. 12. 2026: „vsetko najnovsy standart“)
+Zdroj overený 22. 12. 2026: NIST SP 800-63B-4, OWASP Authentication, Password Storage a Input Validation Cheat Sheet. Pri ďalších zmenách znenie znova overiť.
+- **Dĺžka:** najmenej 15 znakov (heslo môže byť jediný faktor), najviac 200, heslo sa nikdy neskracuje.
+- **Žiadne vynútené zloženie** (veľké písmená, číslice, znaky), žiadna pravidelná výmena, žiadne nápovede ani kontrolné otázky. Zmena len pri podozrení na únik.
+- **Blokované heslá:** časté, uniknuté a rovnaké ako meno alebo e-mail. Porovnáva sa celé heslo, nie jeho časti. Používateľ dostane dôvod.
+- **Pohodlie:** vkladanie, správca hesiel a zobrazenie hesla musia fungovať; povolené sú medzery a Unicode (pred hashovaním NFC, na hostingu treba `intl`).
+- **Uloženie:** Argon2id najmenej 19 MiB, 2 iterácie, 1 vlákno; po zmeraní na hostingu zvýšiť.
+- **Pokusy:** obmedzenie na účet aj na adresu, chybové správy bez prezradenia, či účet existuje.
+- **Vstupy:** vždy kontrola na serveri (povolený zoznam, dĺžka, rozsah, celá hodnota), neplatná požiadavka sa odmietne celá. Poškodené UTF-8 a nulové znaky odmieta `Vstup`. Výstup sa vždy escapuje, odkazy v e-mailoch sa skladajú z konfigurácie, nie z hlavičky Host.

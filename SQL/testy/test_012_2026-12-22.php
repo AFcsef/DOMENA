@@ -24,7 +24,7 @@ try {
     $b = (int)$p->lastInsertId();
 
     // --- nastavenia
-    t('10 pociatocnych nastaveni', (int)z($p, 'SELECT COUNT(*) FROM nastavenia') === 10);
+    t('12 pociatocnych nastaveni', (int)z($p, 'SELECT COUNT(*) FROM nastavenia') === 12);
     t('fn_nastavenie heslo_min_dlzka = 14', (int)z($p, "SELECT fn_nastavenie('heslo_min_dlzka')") === 14);
     t('fn_nastavenie neznama', str_contains(ch($p, "SELECT fn_nastavenie('neexistuje')"), 'NASTAVENIE_NEEXISTUJE'));
     t('rola admin ma pravo nastavenia.spravovat', (int)z($p, "SELECT fn_ma_pravo($adm,'nastavenia.spravovat')") === 1);
@@ -111,7 +111,7 @@ try {
     if (!str_contains($x->getMessage(), 'DVOJFAKTOR_UZ_ZAPNUTY')) { $zle++; echo "VYNIMKA: " . $x->getMessage() . "\n"; }
 }
 $p->rollBack();
-t('po ROLLBACK 10 nastaveni, bez testovych uctov', (int)z($p, 'SELECT COUNT(*) FROM nastavenia') === 10 && (int)z($p, "SELECT COUNT(*) FROM pouzivatelia WHERE prihlasovacie_meno LIKE 't012_%'") === 0);
+t('po ROLLBACK 12 nastaveni, bez testovych uctov', (int)z($p, 'SELECT COUNT(*) FROM nastavenia') === 12 && (int)z($p, "SELECT COUNT(*) FROM pouzivatelia WHERE prihlasovacie_meno LIKE 't012_%'") === 0);
 t('po ROLLBACK hodnota hesla znova 14', (int)z($p, "SELECT fn_nastavenie('heslo_min_dlzka')") === 14);
 echo "Vysledok: $ok OK, $zle chyb\n";
 exit($zle === 0 ? 0 : 1);

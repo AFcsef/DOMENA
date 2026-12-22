@@ -25,6 +25,9 @@ use Hsh\Jadro\Texty as T;
       <li><a href="/HRAME_STOLOVE_HRY/pouzivatelia/zoznam.php"><?= T::t('jadro.menu.pouzivatelia') ?></a></li>
       <li><a href="/HRAME_STOLOVE_HRY/pouzivatelia/role.php"><?= T::t('jadro.menu.roly') ?></a></li>
       <?php endif; ?>
+      <?php if (!empty($d['moze_pozyvat'])): ?>
+      <li><a href="/HRAME_STOLOVE_HRY/pouzivatelia/pozvanky.php"><?= T::t('jadro.menu.pozvanky') ?></a></li>
+      <?php endif; ?>
       <li>
         <form method="post" action="/HRAME_STOLOVE_HRY/odhlasenie.php" class="v-riadku">
           <?= $d['csrf_pole'] ?>

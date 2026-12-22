@@ -19,12 +19,14 @@ final class Sablona
         }
         \http_response_code($stav);
         $d['prihlaseny'] = Relacia::id() !== null;
-        if ($d['prihlaseny'] && !isset($d['moze_zobrazit'])) {
+        if ($d['prihlaseny']) {
             try {
-                $d['moze_zobrazit'] = \in_array('pouzivatelia.zobrazit', \Hsh\Pouzivatelia\Prava::moje((int)Relacia::id()), true);
+                $prava = \Hsh\Pouzivatelia\Prava::moje((int)Relacia::id());
             } catch (\Throwable) {
-                $d['moze_zobrazit'] = false;
+                $prava = [];
             }
+            $d['moze_zobrazit'] = \in_array('pouzivatelia.zobrazit', $prava, true);
+            $d['moze_pozyvat'] = \array_intersect(['pouzivatelia.pozyvat', 'pouzivatelia.spravovat'], $prava) !== [];
         }
         $d['csrf_pole'] = \session_status() === PHP_SESSION_ACTIVE ? Csrf::pole() : '';
         \ob_start();

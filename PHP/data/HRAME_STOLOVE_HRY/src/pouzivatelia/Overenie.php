@@ -8,6 +8,7 @@ use Hsh\Jadro\DbChyba;
 use Hsh\Jadro\Konfiguracia;
 use Hsh\Jadro\Posta;
 use Hsh\Jadro\Relacia;
+use Hsh\Jadro\Texty;
 
 /**
  * Registrácia z pozvánky, overenie e-mailu, nový odkaz, zabudnuté a zmena hesla.
@@ -38,17 +39,17 @@ final class Overenie
     /**
      * Registrácia z pozvánky. Vráti null pri úspechu, inak text chyby pre používateľa.
      */
-    public static function zaregistruj(string $tokenPozvanky, string $meno, string $heslo, string $heslo2): ?string
+    public static function zaregistruj(string $tokenPozvanky, string $meno, string $heslo, string $heslo2, string $ip): ?string
     {
         $meno = \trim($meno);
         if (!self::formatTokenu($tokenPozvanky)) {
-            return 'Pozvánka je neplatná alebo už bola použitá.';
+            return Texty::text('registracia.chyba_pozvanka');
         }
         if (\preg_match('/^[A-Za-z0-9._-]{3,50}$/', $meno) !== 1) {
-            return 'Prihlasovacie meno má mať 3 až 50 znakov: písmená bez diakritiky, číslice, bodku, podčiarkovník alebo pomlčku.';
+            return Texty::text('registracia.chyba_meno_format');
         }
         if ($heslo !== $heslo2) {
-            return 'Heslá sa nezhodujú.';
+            return Texty::text('heslo.chyba_nezhoduju');
         }
         $problem = Heslo::skontroluj($heslo, $meno);
         if ($problem !== null) {
@@ -62,20 +63,21 @@ final class Overenie
                 ])[0] ?? 0);
             });
         } catch (DbChyba $e) {
+            if ($e->kod() === 'POZVANKA_NEPLATNA') {
+                Prihlasenie::zaznamenajPokus($ip, $meno);
+            }
             return match ($e->kod()) {
-                'POUZIVATEL_EXISTUJE' => 'Toto prihlasovacie meno alebo e-mail už existuje. Zvoľte iné meno.',
-                'NEPLATNE_MENO' => 'Prihlasovacie meno nie je platné.',
-                default => 'Pozvánka je neplatná alebo už bola použitá.',
+                'POUZIVATEL_EXISTUJE' => Texty::text('registracia.chyba_pouzivatel_existuje'),
+                'NEPLATNE_MENO' => Texty::text('registracia.chyba_meno_neplatne'),
+                default => Texty::text('registracia.chyba_pozvanka'),
             };
         }
         $email = (string)(Db::vola('sp_pouzivatelia_vyber_podla_id', [$id, $id])[0]['email'] ?? '');
         if ($email !== '') {
             Posta::posli(
                 $email,
-                'Overte svoj e-mail',
-                "Dobrý deň,\n\nvaša registrácia bola prijatá. Svoj e-mail overíte na tomto odkaze (platí 24 hodín):\n"
-                . Posta::odkaz('overenie.php', $overovaci)
-                . "\n\nAk ste sa neregistrovali, tento e-mail ignorujte.\n"
+                Texty::text('email.overenie_emailu.predmet'),
+                Texty::text('email.registracia.telo', ['odkaz' => Posta::odkaz('overenie.php', $overovaci)])
             );
         }
         return null;
@@ -118,13 +120,9 @@ final class Overenie
             return;
         }
         if ($ucel === 'registracia') {
-            Posta::posli($email, 'Overte svoj e-mail',
-                "Dobrý deň,\n\nnový odkaz na overenie e-mailu (platí 24 hodín):\n" . Posta::odkaz('overenie.php', $token)
-                . "\n\nAk ste o odkaz nežiadali, e-mail ignorujte.\n");
+            Posta::posli($email, Texty::text('email.overenie_emailu.predmet'), Texty::text('email.novy_odkaz.telo', ['odkaz' => Posta::odkaz('overenie.php', $token)]));
         } else {
-            Posta::posli($email, 'Obnovenie hesla',
-                "Dobrý deň,\n\nheslo obnovíte na tomto odkaze (platí 30 minút, použiť ho možno raz):\n" . Posta::odkaz('reset_hesla.php', $token)
-                . "\n\nAk ste o obnovenie nežiadali, e-mail ignorujte, vaše heslo sa nezmenilo.\n");
+            Posta::posli($email, Texty::text('email.reset_hesla.predmet'), Texty::text('email.reset_hesla.telo', ['odkaz' => Posta::odkaz('reset_hesla.php', $token)]));
         }
     }
 
@@ -132,10 +130,10 @@ final class Overenie
     public static function resetuj(string $token, string $heslo, string $heslo2): ?string
     {
         if (!self::formatTokenu($token)) {
-            return 'Odkaz je neplatný alebo už vypršal.';
+            return Texty::text('overenie.chyba_odkaz');
         }
         if ($heslo !== $heslo2) {
-            return 'Heslá sa nezhodujú.';
+            return Texty::text('heslo.chyba_nezhoduju');
         }
         $problem = Heslo::skontroluj($heslo);
         if ($problem !== null) {
@@ -146,7 +144,7 @@ final class Overenie
                 Db::vola('sp_pouzivatelia_heslo_reset', [self::hashTokenu($token), Heslo::hashuj($heslo)]);
             });
         } catch (DbChyba) {
-            return 'Odkaz je neplatný alebo už vypršal.';
+            return Texty::text('overenie.chyba_odkaz');
         }
         return null;
     }
@@ -155,11 +153,11 @@ final class Overenie
     public static function zmenHeslo(int $id, string $stare, string $nove, string $nove2, string $ip): ?string
     {
         if ($nove !== $nove2) {
-            return 'Nové heslá sa nezhodujú.';
+            return Texty::text('heslo.chyba_nove_nezhoduju');
         }
         $profil = Db::vola('sp_pouzivatelia_vyber_podla_id', [$id, $id])[0] ?? null;
         if (!\is_array($profil)) {
-            return 'Zmenu sa nepodarilo vykonať.';
+            return Texty::text('heslo.chyba_zmena_zlyhala');
         }
         $meno = (string)$profil['prihlasovacie_meno'];
         $riadok = Db::vola('sp_pouzivatelia_vyber_podla_mena', [$meno])[0] ?? null;
@@ -169,19 +167,19 @@ final class Overenie
                 Db::vola('sp_pouzivatelia_prihlasenie_zlyhalo', [$id, Prihlasenie::hashIp($ip), Prihlasenie::hashMena($meno)]);
             } catch (DbChyba) {
             }
-            return 'Súčasné heslo nie je správne.';
+            return Texty::text('heslo.chyba_sucasne');
         }
         $problem = Heslo::skontroluj($nove, $meno, (string)$profil['email']);
         if ($problem !== null) {
             return $problem;
         }
         if (Heslo::over($nove, (string)$riadok['heslo_hash'])) {
-            return 'Nové heslo musí byť iné ako súčasné.';
+            return Texty::text('heslo.chyba_nove_ine');
         }
         try {
             Db::vola('sp_pouzivatelia_heslo_zmen', [$id, Heslo::hashuj($nove)]);
         } catch (DbChyba) {
-            return 'Zmenu sa nepodarilo vykonať.';
+            return Texty::text('heslo.chyba_zmena_zlyhala');
         }
         Relacia::prihlas($id); // táto relácia ostane platná, ostatné zariadenia sa odhlásia
         return null;

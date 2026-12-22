@@ -163,3 +163,38 @@ Ak so zmenou nesúhlasíte, obráťte sa na správcu. | meno,rola,opravnenia |
 | `detail.opravnenia_nadpis` | text | Platné oprávnenia |  |
 | `detail.rola_povodna` | text | Vymeniť rolu |  |
 | `detail.ziadne_opravnenia` | text | Žiadne oprávnenia. |  |
+| `email.pozvanka.predmet` | email_predmet | Pozvánka na web Hráme stolové hry |  |
+| `email.pozvanka.telo` | email_telo | Dobrý deň,
+
+pozývame vás na web Hráme stolové hry. Zaregistrujete sa na tomto odkaze (počet dní platnosti: {dni}, použiť ho možno raz):
+{odkaz}
+
+Ak pozvánku nečakáte, tento e-mail ignorujte. | odkaz,dni |
+| `jadro.menu.pozvanky` | text | Pozvánky |  |
+| `overenie.hotovo` | text | E-mail je overený. Môžete sa prihlásiť. |  |
+| `overenie.nadpis` | text | Overenie e-mailu |  |
+| `overenie.novy_odkaz` | text | Poslať nový odkaz |  |
+| `overenie.novy_odkaz_hotovo` | text | Ak adresa čaká na overenie, poslali sme na ňu nový odkaz. |  |
+| `overenie.tlacidlo` | text | Overiť e-mail |  |
+| `pozvanky.chyba_email` | chyba | E-mailová adresa nie je platná. |  |
+| `pozvanky.chyba_limit` | chyba | Dosiahli ste denný limit pozvánok. Skúste to neskôr. |  |
+| `pozvanky.chyba_neaktivna` | chyba | Túto pozvánku už nie je možné zrušiť. |  |
+| `pozvanky.chyba_nemozna` | chyba | Na túto adresu sa pozvánka nedá poslať. |  |
+| `pozvanky.nova_nadpis` | text | Nová pozvánka |  |
+| `pozvanky.odoslana` | text | Pozvánka bola odoslaná. |  |
+| `pozvanky.odoslat` | text | Odoslať pozvánku |  |
+| `pozvanky.pole_meno` | text | Meno pozvaného (nepovinné) |  |
+| `pozvanky.stav_odoslana` | text | Čaká na prijatie |  |
+| `pozvanky.stav_prijata` | text | Prijatá |  |
+| `pozvanky.stav_vyprsana` | text | Vypršala |  |
+| `pozvanky.stav_zrusena` | text | Zrušená |  |
+| `pozvanky.stlpec_platne` | text | Platná do |  |
+| `pozvanky.stlpec_pozval` | text | Kto pozval |  |
+| `pozvanky.ziadne` | text | Žiadne pozvánky. |  |
+| `pozvanky.zrusena` | text | Pozvánka bola zrušená. |  |
+| `pozvanky.zrusit` | text | Zrušiť pozvánku |  |
+| `registracia.hotovo` | text | Registrácia bola prijatá. Na váš e-mail sme poslali odkaz na jeho overenie. |  |
+| `registracia.nadpis` | text | Registrácia |  |
+| `registracia.pole_heslo_znova` | text | Heslo ešte raz |  |
+| `registracia.pole_meno` | text | Prihlasovacie meno |  |
+| `registracia.tlacidlo` | text | Zaregistrovať sa |  |

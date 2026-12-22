@@ -28,6 +28,13 @@ final class Db
         'sp_dovercive_zariadenie_pridaj',
         'sp_dovercive_zariadenia_zrus',
         'sp_texty_nacitaj',
+        'sp_role_zoznam',
+        'sp_matica_nacitaj',
+        'sp_role_pridaj',
+        'sp_role_zmen',
+        'sp_role_nastav_aktivna',
+        'sp_role_zmaz',
+        'sp_role_prava_uloz',
     ];
 
     /** Procedúry s výstupnými parametrami na konci: názov => počet OUT parametrov. */

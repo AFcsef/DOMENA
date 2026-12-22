@@ -38,3 +38,12 @@ th, td { text-align: left; padding: .4rem .6rem; border-bottom: 1px solid var(--
 .kluc code, .zalozne-kody code { font-size: 1.15rem; letter-spacing: .08em; }
 .zalozne-kody { list-style: none; padding: 0; columns: 2; }
 .upozornenie { border-left: 4px solid currentColor; padding-left: .75rem; }
+
+.hlaska { border-left: 4px solid var(--akcent); padding-left: .75rem; font-weight: 600; }
+.tlacidlo { display: inline-block; padding: .5rem 1rem; border: 1px solid var(--akcent); background: var(--akcent); color: #fff; border-radius: .35rem; text-decoration: none; }
+.bublina { display: inline-block; margin-left: .5rem; vertical-align: top; }
+.bublina summary { cursor: pointer; display: inline-block; width: 1.6rem; height: 1.6rem; line-height: 1.5rem; text-align: center; border: 1px solid var(--akcent); border-radius: 50%; list-style: none; }
+.bublina summary::-webkit-details-marker { display: none; }
+.bublina p { max-width: 24rem; margin: .25rem 0 0; padding: .5rem; background: var(--plocha); border: 1px solid var(--okraj); border-radius: .35rem; font-weight: 400; }
+.matica td, .matica th { vertical-align: top; }
+.pravo { display: block; font-weight: 400; }

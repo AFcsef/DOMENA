@@ -1,0 +1,64 @@
+<?php
+declare(strict_types=1);
+use Hsh\Jadro\Sablona as S;
+use Hsh\Jadro\Texty as T;
+/** @var array<string,mixed> $d */
+$nova = $d['rola'] === null;
+$r = $d['rola'] ?? [];
+$akcia = '/HRAME_STOLOVE_HRY/pouzivatelia/rola.php' . ($nova ? '' : '?id=' . (int)$r['id']);
+?>
+<h1><?= T::t($nova ? 'role.formular_nova' : 'role.formular_uprava') ?></h1>
+<p><a href="/HRAME_STOLOVE_HRY/pouzivatelia/role.php"><?= T::t('jadro.menu.roly') ?></a></p>
+<?php if (!empty($d['hlaska'])): ?>
+<p class="hlaska" role="status"><?= S::e($d['hlaska']) ?></p>
+<?php endif; ?>
+<?php if (!empty($d['chyba'])): ?>
+<p class="chyba" role="alert"><?= S::e($d['chyba']) ?></p>
+<?php endif; ?>
+<form method="post" action="<?= S::e($akcia) ?>" autocomplete="off">
+  <?= $d['csrf_pole'] ?>
+  <input type="hidden" name="akcia" value="uloz">
+  <?php if (!$nova): ?><input type="hidden" name="verzia" value="<?= S::e($r['verzia']) ?>"><?php endif; ?>
+  <p>
+    <label for="kod"><?= T::t('role.kod') ?></label>
+    <?php if ($nova): ?>
+    <input id="kod" name="kod" type="text" maxlength="40" required pattern="[a-z][a-z0-9_]{2,39}" value="<?= S::e($d['hodnoty']['kod'] ?? '') ?>" autocapitalize="none" spellcheck="false">
+    <details class="bublina"><summary aria-label="?">?</summary><p><?= T::t('role.kod_napoveda') ?></p></details>
+    <?php else: ?>
+    <code><?= S::e($r['kod']) ?></code>
+    <?php endif; ?>
+  </p>
+  <p>
+    <label for="nazov"><?= T::t('role.nazov') ?></label>
+    <input id="nazov" name="nazov" type="text" maxlength="80" required value="<?= S::e($d['hodnoty']['nazov'] ?? ($r['nazov'] ?? '')) ?>">
+  </p>
+  <p>
+    <label for="popis"><?= T::t('role.popis') ?></label>
+    <input id="popis" name="popis" type="text" maxlength="255" value="<?= S::e($d['hodnoty']['popis'] ?? ($r['popis'] ?? '')) ?>">
+  </p>
+  <p>
+    <button type="submit"><?= T::t('jadro.tlacidlo.ulozit') ?></button>
+    <a href="/HRAME_STOLOVE_HRY/pouzivatelia/role.php"><?= T::t('jadro.tlacidlo.zrusit') ?></a>
+  </p>
+</form>
+<?php if (!$nova && $r['kod'] !== 'admin'): ?>
+<hr>
+<form method="post" action="<?= S::e($akcia) ?>" autocomplete="off">
+  <?= $d['csrf_pole'] ?>
+  <input type="hidden" name="verzia" value="<?= S::e($r['verzia']) ?>">
+  <p>
+    <label for="kod2fa"><?= T::t('nastavenie_2fa.pole_kod') ?></label>
+    <input id="kod2fa" name="kod2fa" type="text" inputmode="numeric" maxlength="7" autocomplete="one-time-code">
+    <details class="bublina"><summary aria-label="?">?</summary><p><?= T::t('matica.2fa_napoveda') ?></p></details>
+  </p>
+  <?php if ((int)$r['aktivna'] === 1): ?>
+  <p><button type="submit" name="akcia" value="deaktivuj"><?= T::t('role.deaktivovat') ?></button></p>
+  <?php else: ?>
+  <p><button type="submit" name="akcia" value="aktivuj"><?= T::t('role.aktivovat') ?></button></p>
+  <?php endif; ?>
+  <?php if ((int)$r['systemova'] !== 1 && (int)$r['pocet_pouzivatelov'] === 0): ?>
+  <p><?= T::t('role.potvrdenie_zmazania', ['rola' => $r['nazov']]) ?></p>
+  <p><button type="submit" name="akcia" value="zmaz"><?= T::t('jadro.akcia.zmazat') ?></button></p>
+  <?php endif; ?>
+</form>
+<?php endif; ?>

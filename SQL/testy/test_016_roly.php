@@ -139,9 +139,10 @@ try {
     t('zmaz: systemova rola nie', str_contains(ch($p, "CALL sp_role_zmaz($adm,$idUser,$vu," . K($p, $adm, $sp) . ")"), 'ROLA_CHRANENA') && str_contains(ch($p, "CALL sp_role_zmaz($adm,$idAdmin,$zk," . K($p, $adm, $sp) . ")"), 'ROLA_CHRANENA'));
     $p->exec("DELETE FROM pouzivatelia_role WHERE id_role=$idR");
     t('zmaz: bez 2FA kodu odmietnute', ch($p, "CALL sp_role_zmaz($adm,$idR,$v,NULL)") !== '' && (int)z($p, "SELECT COUNT(*) FROM role WHERE id=$idR") === 1);
+    $auditPred = (int)z($p, "SELECT COUNT(*) FROM audit_zmien WHERE akcia='role.zmaz' AND uspesne=1");
     $p->exec("CALL sp_role_zmaz($adm,$idR,$v," . K($p, $adm, $sp) . ")");
     t('zmaz: nepouzita nesystemova rola zmazana vratane prav', (int)z($p, "SELECT COUNT(*) FROM role WHERE id=$idR") === 0 && (int)z($p, "SELECT COUNT(*) FROM role_prava WHERE id_role=$idR") === 0);
-    t('zmaz: audit', (int)z($p, "SELECT COUNT(*) FROM audit_zmien WHERE akcia='role.zmaz' AND uspesne=1") === 1);
+    t('zmaz: audit (pribudol prave 1 zaznam)', (int)z($p, "SELECT COUNT(*) FROM audit_zmien WHERE akcia='role.zmaz' AND uspesne=1") === $auditPred + 1);
 } catch (Throwable $x) {
     $zle++; echo 'VYNIMKA: ' . $x->getMessage() . "\n";
 }

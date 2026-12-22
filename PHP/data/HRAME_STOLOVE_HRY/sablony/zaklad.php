@@ -23,6 +23,7 @@ use Hsh\Jadro\Texty as T;
       <li><a href="/HRAME_STOLOVE_HRY/index.php"><?= T::t('jadro.menu.uvod') ?></a></li>
       <?php if (!empty($d['moze_zobrazit'])): ?>
       <li><a href="/HRAME_STOLOVE_HRY/pouzivatelia/zoznam.php"><?= T::t('jadro.menu.pouzivatelia') ?></a></li>
+      <li><a href="/HRAME_STOLOVE_HRY/pouzivatelia/role.php"><?= T::t('jadro.menu.roly') ?></a></li>
       <?php endif; ?>
       <li>
         <form method="post" action="/HRAME_STOLOVE_HRY/odhlasenie.php" class="v-riadku">

@@ -195,3 +195,12 @@ Koreň: `PHP\` → na serveri `/public_html/HRAME_STOLOVE_HRY/` (verejné), `/da
 | `sp_role_zoznam`, `sp_matica_nacitaj` | čítanie (≤100 riadkov) | role, prava, komponenty, role_prava |
 | `sp_role_pridaj`, `sp_role_zmen`, `sp_role_nastav_aktivna`, `sp_role_zmaz`, `sp_role_prava_uloz` | zápis rolí a práv (2FA pri zmene práv, deaktivácii, zmazaní), audit | pomocné procedúry vyššie |
 | Test | `SQL\testy\test_016_roly.php` | – |
+
+## 15. Stránky rolí a matice (22. 12. 2026)
+| Súbor | Čo robí | Volá |
+|---|---|---|
+| `public_html/.../pouzivatelia/role.php` + šablóna `role_zoznam` | zoznam rolí | `sp_role_zoznam` |
+| `.../rola.php` + `role_formular` | nová rola, úprava, aktivácia/deaktivácia, zmazanie (2FA) | `sp_role_pridaj`, `sp_role_zmen`, `sp_role_nastav_aktivna`, `sp_role_zmaz` |
+| `.../rola_prava.php` + `matica` | matica práv roly (zamknutá pre admina), uloženie s 2FA | `sp_matica_nacitaj`, `sp_role_prava_uloz` |
+| `src/pouzivatelia/Role.php`, `Cerstve2fa.php`, `src/jadro/Hlaska.php` | mapovanie chýb na texty, krok TOTP pre citlivé akcie, jednorazová hláška | – |
+| SQL 017 (`017_texty_roly.sql`) | 41 textov pre stránky rolí a matice | `texty` |

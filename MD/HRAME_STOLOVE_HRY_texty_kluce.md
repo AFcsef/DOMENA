@@ -97,3 +97,44 @@ Stav: NÁVRH, nič nespustené. Stĺpce: kľúč · typ · text (predvolená hod
 | `email.novy_odkaz.telo` | email_telo | Dobrý deň, ⏎  ⏎ nový odkaz na overenie e-mailu (platí 24 hodín): ⏎ {odkaz} ⏎  ⏎ Ak ste o odkaz nežiadali, e-mail ignorujte. | odkaz |
 | `email.reset_hesla.predmet` | email_predmet | Obnovenie hesla |  |
 | `email.reset_hesla.telo` | email_telo | Dobrý deň, ⏎  ⏎ heslo obnovíte na tomto odkaze (platí 30 minút, použiť ho možno raz): ⏎ {odkaz} ⏎  ⏎ Ak ste o obnovenie nežiadali, e-mail ignorujte, vaše heslo sa nezmenilo. | odkaz |
+| `jadro.akcia.osobitne` | text | Osobitné |  |
+| `jadro.akcia.pridat` | text | Pridať |  |
+| `jadro.akcia.upravit` | text | Upraviť |  |
+| `jadro.akcia.vidi` | text | Vidí |  |
+| `jadro.akcia.zmazat` | text | Zmazať |  |
+| `jadro.menu.roly` | text | Roly |  |
+| `jadro.tlacidlo.ulozit` | text | Uložiť |  |
+| `jadro.tlacidlo.zrusit` | text | Zrušiť |  |
+| `matica.2fa_napoveda` | bublina | Zmena práv roly vyžaduje čerstvý kód z overovacej aplikácie. Kód platí len raz. |  |
+| `matica.nadpis` | text | Práva roly {rola} | rola |
+| `matica.stlpec_modul` | text | Modul |  |
+| `matica.vyzaduje_2fa` | text | Vyžaduje overovací kód |  |
+| `matica.zamknute_admin` | text | Rola Administrátor má vždy všetky práva a nedá sa meniť. |  |
+| `matica.zamknute_ikona` | text | Zamknuté |  |
+| `role.aktivovat` | text | Aktivovať |  |
+| `role.chyba_2fa_potrebne` | chyba | Na túto zmenu potrebujete zapnuté dvojfaktorové overenie. |  |
+| `role.chyba_chranena` | chyba | Túto rolu nemožno zmeniť, deaktivovať ani zmazať. |  |
+| `role.chyba_existuje` | chyba | Rola s týmto kódom už existuje. |  |
+| `role.chyba_konflikt` | chyba | Rolu medzitým zmenil niekto iný. Načítajte stránku znova a zopakujte zmenu. |  |
+| `role.chyba_neexistuje` | chyba | Rola neexistuje. |  |
+| `role.chyba_neplatne` | chyba | Zadané údaje nie sú platné. Skontrolujte kód, názov a popis. |  |
+| `role.chyba_pouzita` | chyba | Rola je priradená používateľom, preto ju nemožno zmazať. Môžete ju deaktivovať. |  |
+| `role.chyba_seba_zamknutie` | chyba | Túto zmenu nemožno uložiť, prišli by ste o právo spravovať roly. |  |
+| `role.deaktivovat` | text | Deaktivovať |  |
+| `role.formular_nova` | text | Nová rola |  |
+| `role.formular_uprava` | text | Úprava roly |  |
+| `role.kod` | text | Kód roly |  |
+| `role.kod_napoveda` | bublina | Malé písmená bez diakritiky, číslice a podčiarkovník, 3 až 40 znakov, začína písmenom. Kód sa po uložení už nemení. |  |
+| `role.nazov` | text | Názov |  |
+| `role.popis` | text | Popis |  |
+| `role.popis_tabulky` | text | Zoznam rolí |  |
+| `role.potvrdenie_zmazania` | text | Naozaj zmazať rolu {rola}? Zmazanie sa nedá vrátiť. | rola |
+| `role.prava_odkaz` | text | Práva roly |  |
+| `role.pridana` | hlaska | Rola bola pridaná. |  |
+| `role.pridat` | text | Pridať rolu |  |
+| `role.stlpec_pocet_pouzivatelov` | text | Počet používateľov |  |
+| `role.stlpec_pocet_prav` | text | Počet práv |  |
+| `role.stlpec_systemova` | text | Systémová |  |
+| `role.ulozene` | hlaska | Zmeny boli uložené. |  |
+| `role.ziadne` | text | Žiadne roly. |  |
+| `role.zmazana` | hlaska | Rola bola zmazaná. |  |

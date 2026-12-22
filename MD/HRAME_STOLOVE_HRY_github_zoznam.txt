@@ -71,3 +71,5 @@ SQL\015a_zjednotenie_textov.sql
 SQL\016_navrh_role_matica.sql
 SQL\016_role_matica.sql
 SQL\testy\test_016_roly.php
+SQL\017_navrh_texty_roly.sql
+SQL\017_texty_roly.sql

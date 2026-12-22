@@ -19,6 +19,13 @@ final class Sablona
         }
         \http_response_code($stav);
         $d['prihlaseny'] = Relacia::id() !== null;
+        if ($d['prihlaseny'] && !isset($d['moze_zobrazit'])) {
+            try {
+                $d['moze_zobrazit'] = \in_array('pouzivatelia.zobrazit', \Hsh\Pouzivatelia\Prava::moje((int)Relacia::id()), true);
+            } catch (\Throwable) {
+                $d['moze_zobrazit'] = false;
+            }
+        }
         $d['csrf_pole'] = \session_status() === PHP_SESSION_ACTIVE ? Csrf::pole() : '';
         \ob_start();
         require HSH_DATA . '/sablony/' . $nazov . '.php';
@@ -29,7 +36,7 @@ final class Sablona
     public static function presmeruj(string $cesta): never
     {
         // len interné cesty
-        if (\preg_match('#^/HRAME_STOLOVE_HRY/[A-Za-z0-9_./-]*$#', $cesta) !== 1) {
+        if (\preg_match('#^/HRAME_STOLOVE_HRY/[A-Za-z0-9_./-]*(\?id=[0-9]{1,10})?$#', $cesta) !== 1) {
             $cesta = '/HRAME_STOLOVE_HRY/index.php';
         }
         \header('Location: ' . $cesta, true, 303);

@@ -47,3 +47,13 @@ th, td { text-align: left; padding: .4rem .6rem; border-bottom: 1px solid var(--
 .bublina p { max-width: 24rem; margin: .25rem 0 0; padding: .5rem; background: var(--plocha); border: 1px solid var(--okraj); border-radius: .35rem; font-weight: 400; }
 .matica td, .matica th { vertical-align: top; }
 .pravo { display: block; font-weight: 400; }
+
+@media (max-width: 40rem) {
+  .matica thead { position: absolute; left: -999px; }
+  .matica, .matica tbody, .matica tr, .matica th, .matica td { display: block; width: 100%; }
+  .matica tr { margin-bottom: 1rem; border: 1px solid var(--okraj); border-radius: .35rem; padding: .25rem .5rem; }
+  .matica th[scope=row] { border-bottom: 0; font-size: 1.1rem; }
+  .matica td.prazdne { display: none; }
+  .matica td { border-bottom: 0; padding: .15rem .6rem; }
+  .matica td::before { content: attr(data-akcia); display: block; font-weight: 700; color: var(--jemny); font-size: .9rem; }
+}

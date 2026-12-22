@@ -38,8 +38,8 @@ $akcia = '/HRAME_STOLOVE_HRY/pouzivatelia/rola_prava.php?id=' . (int)$d['id_role
 <?php foreach ($moduly as $m): ?>
       <tr>
         <th scope="row"><?= S::e($m['nazov']) ?></th>
-<?php foreach (array_keys($akcie) as $kod): ?>
-        <td>
+<?php foreach ($akcie as $kod => $kluc): ?>
+        <td data-akcia="<?= T::t($kluc) ?>"<?= ($m['prava'][$kod] ?? []) === [] ? ' class="prazdne"' : '' ?>>
 <?php foreach ($m['prava'][$kod] ?? [] as $p): ?>
           <label class="pravo">
             <input type="checkbox" name="prava[]" value="<?= S::e($p['id_prava']) ?>"<?= (int)$p['povolene'] === 1 ? ' checked' : '' ?><?= (int)$p['zamknute'] === 1 ? ' disabled' : '' ?>>

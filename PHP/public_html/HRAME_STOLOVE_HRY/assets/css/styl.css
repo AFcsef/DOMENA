@@ -59,3 +59,8 @@ th, td { text-align: left; padding: .4rem .6rem; border-bottom: 1px solid var(--
 }
 [hidden] { display: none; }
 .volba { display: inline; font-weight: 400; }
+
+/* viac akcií v riadku zoznamu: samostatné tlačidlá, text sa nezalamuje */
+.akcie { display: flex; flex-direction: column; gap: .5rem; }
+.akcie .tlacidlo { white-space: nowrap; text-align: center; padding: .35rem .75rem; }
+.tlacidlo.druhe { background: none; color: var(--akcent); }

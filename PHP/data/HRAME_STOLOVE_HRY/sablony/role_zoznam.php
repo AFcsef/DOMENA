@@ -40,8 +40,10 @@ use Hsh\Jadro\Texty as T;
       <td><?= T::t((int)$r['systemova'] === 1 ? 'jadro.hodnota.ano' : 'jadro.hodnota.nie') ?></td>
       <td><?= T::t((int)$r['aktivna'] === 1 ? 'jadro.hodnota.ano' : 'jadro.hodnota.nie') ?></td>
       <td>
-        <a href="/HRAME_STOLOVE_HRY/pouzivatelia/rola.php?id=<?= S::e($r['id']) ?>"><?= T::t('jadro.akcia.upravit') ?></a>
-        <a href="/HRAME_STOLOVE_HRY/pouzivatelia/rola_prava.php?id=<?= S::e($r['id']) ?>"><?= T::t('role.prava_odkaz') ?></a>
+        <div class="akcie">
+          <a class="tlacidlo druhe" href="/HRAME_STOLOVE_HRY/pouzivatelia/rola.php?id=<?= S::e($r['id']) ?>"><?= T::t('jadro.akcia.upravit') ?></a>
+          <a class="tlacidlo druhe" href="/HRAME_STOLOVE_HRY/pouzivatelia/rola_prava.php?id=<?= S::e($r['id']) ?>"><?= T::t('role.prava_odkaz') ?></a>
+        </div>
       </td>
     </tr>
 <?php endforeach; ?>

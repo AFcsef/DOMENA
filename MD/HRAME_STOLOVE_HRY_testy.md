@@ -265,3 +265,7 @@
 
 ## 22. 12. 2026 (AFCSEF-PC) – SQL 025, stĺpec "Aktívna" v zozname rolí (Martin "spust")
 - Úplná záloha `*_uplna_pred_025.sql`, 1 text (spolu 245). Testy textov a skúška zoznamu rolí cez lokálny web prešli, skúšobné dáta zmazané.
+
+## 22. 12. 2026 (AFCSEF-PC) – dve tlačidlá v zozname rolí (pripomienka Martina)
+- "Upraviť" a "Práva roly" sú dve samostatné tlačidlá pod sebou, bez zalamovania textu. Lokálny web 4/4, snímky šírky PC a mobilu (Edge, statická kópia stránky) skontrolované. Na mobile sa široká tabuľka posúva do strany.
+- Iný zoznam s viacerými akciami v riadku nie je. Bez zmeny DB.

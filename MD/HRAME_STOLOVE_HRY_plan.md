@@ -682,3 +682,11 @@ Výklad: editor upravuje **texty** (stránky, hlášky, bubliny, e-mailové text
 - **Testy:** osobná hodnota prekryje predvolenú len pre povolený token; neplatná/zakázaná sa ignoruje; obnovenie vráti predvolený; zmena predvolenej sa prejaví u používateľa bez osobných hodnôt; bezpečnostné minimá kontrastu platia aj pri osobnej voľbe; cudzí používateľ nemôže čítať ani meniť osobný vzhľad iného.
 
 **SQL 014 (návrh 22. 12. 2026, nespustené):** `SQL\014_navrh_texty.sql` – tabuľka `texty` (+ komponent a 3 práva `texty.vidi/upravit/upravit_email`), `fn_texty_symboly_ok`, `sp_texty_over_upravu`, `sp_texty_nacitaj/zoznam/uloz/obnov_predvoleny`. Čaká na Martinovu kontrolu.
+
+## Registrácia bez pozvánky (Martin 22. 12. 2026: „treba pocitat aj z registraciou bez pozvanky do buducna admin nastavy“)
+Návrh, zatiaľ nič nie je v databáze ani v kóde:
+- **Zapína správca** v nastaveniach webu (s 2FA), predvolene vypnutá. Vypnutá = stránka bez pozvánky ukáže len, že registrácia je na pozvánku. Prepínač stráži aj databáza, nielen stránka.
+- **E-mail zadáva cudzí návštevník**, preto je odpoveď vždy rovnaká, či účet existuje alebo nie („ak je adresa voľná, poslali sme na ňu odkaz“). Majiteľ existujúceho účtu dostane e-mail, že sa niekto pokúsil o registráciu.
+- **Najprv overenie e-mailu, až potom účet:** z odkazu v e-maile sa otvorí ten istý formulár ako z pozvánky (meno, heslo, 2FA). Kontrola obsadeného mena je tak dostupná len overenej adrese. Využije sa hotový registračný formulár aj postup pozvánky.
+- **Limity** na adresu IP, na e-mail a celkový denný strop; ochrana pred robotmi bez cudzích sledovacích služieb. Voliteľne schválenie účtu správcom.
+- Nový účet dostane len základnú rolu.

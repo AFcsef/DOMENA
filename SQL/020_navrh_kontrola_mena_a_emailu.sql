@@ -6,7 +6,9 @@
 --    takže cudzí človek ani robot nemôže zisťovať, kto má na webe účet. Nič nemení.
 -- B) sp_pozvanky_vytvor: pribudol jediný blok – kto má právo `pouzivatelia.zobrazit`, dostane presný dôvod EMAIL_EXISTUJE.
 --    Ostatní naďalej len všeobecné POZVANKA_NEMOZNA. Zvyšok procedúry je rovnaký ako v 018.
--- C) 4 texty.
+-- C) 3 texty.
+-- Meno sa kontroluje po odoslaní formulára, ostatné údaje (okrem hesla) ostanú vyplnené.
+-- Registrácia bez pozvánky (do budúcna, zapne ju správca) tu ešte nie je; bude mať vlastnú procedúru s neutrálnymi odpoveďami.
 
 -- ===== A) kontrola pri registrácii =====
 DROP PROCEDURE IF EXISTS sp_registracia_over;
@@ -31,7 +33,8 @@ BEGIN
          NOT EXISTS (SELECT 1 FROM pouzivatelia WHERE email = v_email) AS email_volny;
 END;
 
--- ===== B) presný dôvod pre správcu =====DROP PROCEDURE IF EXISTS sp_pozvanky_vytvor;
+-- ===== B) presný dôvod pre správcu =====
+DROP PROCEDURE IF EXISTS sp_pozvanky_vytvor;
 CREATE PROCEDURE sp_pozvanky_vytvor (
   IN  p_id_konajuci INT UNSIGNED,
   IN  p_email       VARCHAR(190),
@@ -86,8 +89,7 @@ INSERT INTO texty (id_komponenty, kluc, typ, text, predvoleny_text, parametre, p
   SELECT k.id, v.kluc, v.typ, v.text, v.text, NULL, NULL, 300, v.popis
     FROM komponenty k
     JOIN (
-      SELECT 'registracia.meno_volne' AS kluc, 'text' AS typ, 'Meno je voľné.' AS text, 'Zobrazí sa hneď po vyplnení mena' AS popis
-      UNION ALL SELECT 'registracia.chyba_meno_obsadene', 'chyba', 'Toto prihlasovacie meno je už obsadené. Zvoľte iné.', 'Hneď po vyplnení mena aj po odoslaní'
+      SELECT 'registracia.chyba_meno_obsadene' AS kluc, 'chyba' AS typ, 'Toto prihlasovacie meno je už obsadené. Zvoľte iné.' AS text, 'Po odoslaní formulára' AS popis
       UNION ALL SELECT 'registracia.chyba_email_existuje', 'chyba', 'Účet s vaším e-mailom už existuje. Prihláste sa.', 'Účet vznikol skôr, ako bola pozvánka použitá'
       UNION ALL SELECT 'pozvanky.chyba_email_existuje', 'chyba', 'Používateľ s týmto e-mailom už existuje.', 'Len pre toho, kto smie vidieť používateľov'
     ) v

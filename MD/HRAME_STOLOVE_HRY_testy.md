@@ -127,3 +127,16 @@
 - Cookie (cez curl): `hsh_2fa` HttpOnly, SameSite=Strict, Max-Age 30 dní (na HTTPS `__Host-hsh_2fa` + Secure); `document.cookie` v prehliadači je prázdny (HttpOnly).
 - Záložný kód: platný raz (tvar `BF4MN-5AUYY` s veľkými písmenami), druhýkrát odmietnutý, zlý kód odmietnutý.
 - Po teste: server zastavený (PID 36452), port 8081 zatvorený, testovací účet zmazaný (kaskádou aj kódy a zariadenia), v DB 1 používateľ (admin, 2FA vypnuté), `zalozne_kody`, `dovercive_zariadenia`, `overovacie_tokeny` = 0. V `audit_zmien` a `prihlasovacie_pokusy` zostali záznamy z testu (bez osobných údajov).
+
+## 22. 12. 2026 (AFCSEF-PC) – SQL 013 spustené (Martin: „Spust")
+- Záloha pred spustením: `SQL\zalohy\zaloha_<dátum>_pred_013_tabulky.sql` a `..._pred_013_procedury.sql` (+ kópie v `Z:\Zálohy\DOMENA\SQL_DB\`).
+- Spustené bez chyby: `pouzivatelia.typ`, komponent `hry` + práva `hry.navrhnut`/`hry.schvalit`, 17 procedúr prepísaných na `sp_audit_zapis` a `fn_je_hash`.
+- Po spustení: `test_totp` OK, `test_totp_krok` OK, `test_dvojfaktor_nastavenie` 15/15, `test_prihlasenie_db` **49/49**, `test_011` **51/51**, `test_012` **52/52**. V DB po testoch 1 používateľ (admin), tabuľky kódov a zariadení prázdne.
+- **Nespustený starší test** `test_procedury_2026-12-22.php` (procedúry 007–010): padá na `sp_instalacia_prvy_admin` (vyžaduje prázdnu tabuľku používateľov, ktorá už nie je prázdna). Test som upravil (blok prvého admina sa pri neprázdnej DB preskočí a testovací admin sa vloží priamo), no jeho spustenie bolo zablokované, čaká na Martinovo schválenie.
+- **Procedúry zmenené v 013, ktoré tým pádom nie sú pokryté testom:** sp_instalacia_prvy_admin, sp_pouzivatelia_anonymizuj, deaktivuj, export, pridaj, zmen, sp_prihlasovacie_pokusy_vycisti (ostatné z 17 pokrývajú testy 011, 012 a prihlásenia).
+
+## 22. 12. 2026 (AFCSEF-PC) – starší test procedúr 007–010 po SQL 013 (Martin: „Ano")
+- `test_procedury_2026-12-22.php` upravený na aktuálny stav DB (v transakcii s ROLLBACK): blok `sp_instalacia_prvy_admin` sa pri neprázdnej DB nahradí vložením testovacieho admina a kontrolou zamietnutia; `sp_pozvanky_prijmi` má 5 parametrov (pribudol hash IP); účet z pozvánky má e-mail zatiaľ neoverený (pravidlo A); admin má 7 práv; zoznam používateľov počíta aj skutočného admina.
+- Výsledok: **39 OK, 0 chýb, CELKOVÝ VÝSLEDOK: OK**. Po ROLLBACK stav DB identický s počiatočným (1 používateľ, 7 práv admina). Tým sú pokryté aj procedúry zmenené v 013 (anonymizuj, deaktivuj, export, pridaj, zmen, vyčisti, pozvanky_prijmi).
+- Kontrola 013: komponenty `hry`, `nastavenia`, `pouzivatelia`; práva `hry.navrhnut`, `hry.schvalit` existujú a nie sú nikomu priradené; `pouzivatelia.typ` = `clovek` (admin).
+- Poznámka: `sp_instalacia_prvy_admin` vetva „prázdna DB" sa týmto testom neoveruje (test by musel zmazať skutočného admina); pokrytá bola pred 013 a zmena je len volanie `sp_audit_zapis`.

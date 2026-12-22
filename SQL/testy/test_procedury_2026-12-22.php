@@ -22,17 +22,26 @@ $cnt = fn($sql, $p = []) => (int)$q($sql, $p)[0]['c'];
 echo "Pred: " . $stav() . " | seed " . $seed() . " | algoritmus " . ($alg === PASSWORD_ARGON2ID ? 'argon2id' : 'bcrypt') . "\n";
 
 // mimo transakcie: registrácia z pozvánky musí byť odmietnutá (nič sa nezapíše)
-$t('prijmi mimo transakcie sa odmietne', $call('CALL sp_pozvanky_prijmi(?,?,?,@x)', [str_repeat('a', 64), 'abc', $hash]) === 'NEPLATNA_HODNOTA');
+$t('prijmi mimo transakcie sa odmietne', $call('CALL sp_pozvanky_prijmi(?,?,?,?,@x)', [str_repeat('a', 64), 'abc', $hash, str_repeat('9', 64)]) === 'NEPLATNA_HODNOTA');
 
 $pdo->beginTransaction();
 try {
     // prvý admin
-    $t('prvy_admin: zly hash', $call('CALL sp_instalacia_prvy_admin(?,?,?,@x)', ['adm_tmp', 'adm@example.invalid', 'heslo']) === 'NEPLATNY_HASH');
-    $pdo->exec("CALL sp_instalacia_prvy_admin('adm_tmp','adm@example.invalid','" . $hash . "',@a)");
-    $adm = (int)$q('SELECT @a AS c')[0]['c'];
-    $t('prvy_admin: vytvoreny s rolou admin a auditom', $adm > 0 && $cnt('SELECT COUNT(*) c FROM pouzivatelia_role ur JOIN role r ON r.id=ur.id_role WHERE r.kod="admin" AND ur.id_pouzivatelia=?', [$adm]) === 1
-        && $cnt('SELECT COUNT(*) c FROM audit_zmien WHERE akcia="instalacia.prvy_admin"') === 1);
-    $t('prvy_admin: druhy raz zamietnuty', $call('CALL sp_instalacia_prvy_admin(?,?,?,@x)', ['adm2tmp', 'adm2@example.invalid', $hash]) === 'PRISTUP_ZAMIETNUTY');
+    // Prvý admin sa dá vytvoriť len pri prázdnej tabuľke. Skutočný admin už existuje, takže tento blok sa preskočí
+    // (sp_instalacia_prvy_admin sa testuje len na prázdnej DB) a testovací admin sa vytvorí priamo v transakcii.
+    if ($cnt('SELECT COUNT(*) c FROM pouzivatelia') === 0) {
+        $t('prvy_admin: zly hash', $call('CALL sp_instalacia_prvy_admin(?,?,?,@x)', ['adm_tmp', 'adm@example.invalid', 'heslo']) === 'NEPLATNY_HASH');
+        $pdo->exec("CALL sp_instalacia_prvy_admin('adm_tmp','adm@example.invalid','" . $hash . "',@a)");
+        $adm = (int)$q('SELECT @a AS c')[0]['c'];
+        $t('prvy_admin: vytvoreny s rolou admin a auditom', $adm > 0 && $cnt('SELECT COUNT(*) c FROM pouzivatelia_role ur JOIN role r ON r.id=ur.id_role WHERE r.kod="admin" AND ur.id_pouzivatelia=?', [$adm]) === 1
+            && $cnt('SELECT COUNT(*) c FROM audit_zmien WHERE akcia="instalacia.prvy_admin"') === 1);
+        $t('prvy_admin: druhy raz zamietnuty', $call('CALL sp_instalacia_prvy_admin(?,?,?,@x)', ['adm2tmp', 'adm2@example.invalid', $hash]) === 'PRISTUP_ZAMIETNUTY');
+    } else {
+        $pdo->exec("INSERT INTO pouzivatelia (prihlasovacie_meno, email, email_overeny_o, heslo_hash) VALUES ('adm_tmp','adm@example.invalid',NOW(),'" . $hash . "')");
+        $adm = (int)$pdo->lastInsertId();
+        $pdo->exec("INSERT INTO pouzivatelia_role (id_pouzivatelia, id_role) SELECT $adm, id FROM role WHERE kod = 'admin'");
+        $t('prvy_admin: pri neprazdnej DB zamietnuty', $call('CALL sp_instalacia_prvy_admin(?,?,?,@x)', ['adm2tmp', 'adm2@example.invalid', $hash]) === 'PRISTUP_ZAMIETNUTY');
+    }
 
     // bežný používateľ cez pridaj
     $t('pridaj: bez prava zamietnuty (konajuci neexistuje)', $call('CALL sp_pouzivatelia_pridaj(?,?,?,?,?,@x)', [999999, 'usr_tmp', 'u@example.invalid', $hash, null]) === 'PRISTUP_ZAMIETNUTY');
@@ -51,7 +60,9 @@ try {
     // zoznam
     $t('zoznam: bez prava zamietnuty', $call('CALL sp_pouzivatelia_zoznam(?,?,?,?,?)', [$usr, null, null, 1, 20]) === 'PRISTUP_ZAMIETNUTY');
     $z = $q('CALL sp_pouzivatelia_zoznam(?,?,?,?,?)', [$adm, null, null, 1, 500]);
-    $t('zoznam: admin vidi 2, celkom=2, bez hesla/tajomstva', count($z) === 2 && (int)$z[0]['celkom'] === 2 && !array_key_exists('heslo_hash', $z[0]) && !array_key_exists('dvojfaktor_tajomstvo', $z[0]));
+    // v DB je okrem testovacích účtov (adm_tmp, usr_tmp) aj skutočný admin, preto sa očakáva počet z tabuľky
+    $pocet = $cnt('SELECT COUNT(*) c FROM pouzivatelia');
+    $t('zoznam: admin vidi vsetkych (' . $pocet . '), celkom zhodne, bez hesla/tajomstva', count($z) === $pocet && (int)$z[0]['celkom'] === $pocet && !array_key_exists('heslo_hash', $z[0]) && !array_key_exists('dvojfaktor_tajomstvo', $z[0]));
     $z2 = $q('CALL sp_pouzivatelia_zoznam(?,?,?,?,?)', [$adm, 'usr_', 1, 1, 20]);
     $z3 = $q('CALL sp_pouzivatelia_zoznam(?,?,?,?,?)', [$adm, 'usr%', 1, 1, 20]);
     $t('zoznam: filter, % a _ sa berú doslovne (usr_ nájde, usr% nenájde)', count($z2) === 1 && count($z3) === 0);
@@ -77,8 +88,8 @@ try {
         count($q('CALL sp_pouzivatelia_vyber_podla_id(?,?)', [$usr, $usr])) === 1
         && $call('CALL sp_pouzivatelia_vyber_podla_id(?,?)', [$usr, $adm]) === 'PRISTUP_ZAMIETNUTY'
         && count($q('CALL sp_pouzivatelia_vyber_podla_id(?,?)', [$adm, $usr])) === 1);
-    $t('efektivne_prava: admin ma 5, bezny 0, cudzie bez prava zamietnute',
-        count($q('CALL sp_pouzivatelia_efektivne_prava(?,?)', [$adm, $adm])) === 5
+    $t('efektivne_prava: admin ma 7 (po 012a), bezny 0, cudzie bez prava zamietnute',
+        count($q('CALL sp_pouzivatelia_efektivne_prava(?,?)', [$adm, $adm])) === 7
         && count($q('CALL sp_pouzivatelia_efektivne_prava(?,?)', [$usr, $usr])) === 0
         && $call('CALL sp_pouzivatelia_efektivne_prava(?,?)', [$usr, $adm]) === 'PRISTUP_ZAMIETNUTY');
     $t('vyber_podla_mena: kratky vstup a neexistujuci = prazdny; meno aj email = 1',
@@ -117,20 +128,21 @@ try {
     $pdo->exec("INSERT INTO pozvanky (email,meno_pozvaneho,id_pouzivatelia_pozval,token_hash,platne_do) VALUES ('pozvany@example.invalid','Pozvany Clovek',$adm,'$tok',NOW()+INTERVAL 1 DAY)");
     $pid = (int)$pdo->lastInsertId();
     $t('prijmi: neplatny token a expirovana pozvanka = POZVANKA_NEPLATNA',
-        $call('CALL sp_pozvanky_prijmi(?,?,?,@x)', [str_repeat('e', 64), 'novy_clovek', $hash]) === 'POZVANKA_NEPLATNA');
+        $call('CALL sp_pozvanky_prijmi(?,?,?,?,@x)', [str_repeat('e', 64), 'novy_clovek', $hash, str_repeat('9', 64)]) === 'POZVANKA_NEPLATNA');
     $pdo->exec("INSERT INTO pozvanky (email,id_pouzivatelia_pozval,token_hash,platne_do) VALUES ('stara@example.invalid',$adm,'" . str_repeat('f', 64) . "',NOW() - INTERVAL 1 HOUR)");
-    $t('prijmi: expirovana', $call('CALL sp_pozvanky_prijmi(?,?,?,@x)', [str_repeat('f', 64), 'novy_clovek', $hash]) === 'POZVANKA_NEPLATNA');
-    $t('prijmi: zly hash hesla a zle meno', $call('CALL sp_pozvanky_prijmi(?,?,?,@x)', [$tok, 'novy_clovek', 'slabe']) === 'NEPLATNY_HASH' && $call('CALL sp_pozvanky_prijmi(?,?,?,@x)', [$tok, 'a b', $hash]) === 'NEPLATNE_MENO');
-    $t('prijmi: duplicitne meno', $call('CALL sp_pozvanky_prijmi(?,?,?,@x)', [$tok, 'usr_tmp', $hash]) === 'POUZIVATEL_EXISTUJE');
-    $pdo->exec("CALL sp_pozvanky_prijmi('$tok','novy_clovek','$hash',@n)");
+    $t('prijmi: expirovana', $call('CALL sp_pozvanky_prijmi(?,?,?,?,@x)', [str_repeat('f', 64), 'novy_clovek', $hash, str_repeat('9', 64)]) === 'POZVANKA_NEPLATNA');
+    $t('prijmi: zly hash hesla a zle meno', $call('CALL sp_pozvanky_prijmi(?,?,?,?,@x)', [$tok, 'novy_clovek', 'slabe', str_repeat('9', 64)]) === 'NEPLATNY_HASH' && $call('CALL sp_pozvanky_prijmi(?,?,?,?,@x)', [$tok, 'a b', $hash, str_repeat('9', 64)]) === 'NEPLATNE_MENO');
+    $t('prijmi: duplicitne meno', $call('CALL sp_pozvanky_prijmi(?,?,?,?,@x)', [$tok, 'usr_tmp', $hash, str_repeat('9', 64)]) === 'POUZIVATEL_EXISTUJE');
+    $pdo->exec("CALL sp_pozvanky_prijmi('$tok','novy_clovek','$hash','" . str_repeat('9', 64) . "',@n)");
     $nov = (int)$q('SELECT @n AS c')[0]['c'];
     $r = $q('SELECT email,email_overeny_o,zobrazene_meno FROM pouzivatelia WHERE id=?', [$nov])[0];
-    $t('prijmi: ucet vytvoreny, email overeny, rola pouzivatel, pozvanka prijata, historia',
-        $r['email'] === 'pozvany@example.invalid' && $r['email_overeny_o'] !== null && $r['zobrazene_meno'] === 'Pozvany Clovek'
+    // od SQL 011 vzniká účet s NEOVERENÝM e-mailom (overí sa tokenom registracia, pravidlo A)
+    $t('prijmi: ucet vytvoreny, email zatial neoverený, rola pouzivatel, pozvanka prijata, historia',
+        $r['email'] === 'pozvany@example.invalid' && $r['email_overeny_o'] === null && $r['zobrazene_meno'] === 'Pozvany Clovek'
         && $cnt('SELECT COUNT(*) c FROM pouzivatelia_role ur JOIN role r ON r.id=ur.id_role WHERE r.kod="pouzivatel" AND ur.id_pouzivatelia=?', [$nov]) === 1
         && $q('SELECT stav,id_pouzivatelia_pozvany FROM pozvanky WHERE id=?', [$pid])[0]['stav'] === 'prijata'
         && $cnt('SELECT COUNT(*) c FROM pozvanky_historia WHERE id_pozvanky=? AND udalost="prijata"', [$pid]) === 1);
-    $t('prijmi: druhe pouzitie tej istej pozvanky odmietnute', $call('CALL sp_pozvanky_prijmi(?,?,?,@x)', [$tok, 'dalsi_clovek', $hash]) === 'POZVANKA_NEPLATNA');
+    $t('prijmi: druhe pouzitie tej istej pozvanky odmietnute', $call('CALL sp_pozvanky_prijmi(?,?,?,?,@x)', [$tok, 'dalsi_clovek', $hash, str_repeat('9', 64)]) === 'POZVANKA_NEPLATNA');
 
     // deaktivuj
     $pdo->exec("INSERT INTO pouzivatelia_prava (id_pouzivatelia,id_prava,povolene) SELECT $usr, id, 1 FROM prava WHERE kod='pouzivatelia.spravovat'");

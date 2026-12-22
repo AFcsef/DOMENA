@@ -291,3 +291,5 @@ Výklad: pri editácii myslieť na súbeh (viac relácií/zariadení jedného po
 - **Efektívne práva konektora = prienik** práv vlastníka a práv povolených pre konektor (`hry.navrhnut`); nikdy viac než vlastník. Procedúry kontrolujú `fn_ma_pravo(vlastnik)` aj `fn_ma_pravo(ucet)`; zamietnutie vyhráva.
 - Povolenie a zrušenie pre každého zvlášť správcom (právo `konektory.spravovat`, zmena sa auditom a čerstvým kódom 2FA); zrušenie používateľa alebo odobratie práva konektor okamžite vyradí. Globálny vypínač a dĺžka platnosti v `nastavenia`.
 - Návrhy hier vzniknú v stave „na schválenie" s odkazom na konektor a vlastníka; schvaľuje operátor (iný človek než vlastník, ak sa to nastaví).
+
+**SQL 013 (návrh 22. 12. 2026, nespustené):** `SQL\013_navrh_spolocne_objekty_stare_procedury.sql` – 17 starších procedúr na spoločné objekty (23x `sp_audit_zapis`, 11x `fn_je_hash`), plus `pouzivatelia.typ` (clovek/sluzobny) a práva `hry.navrhnut` / `hry.schvalit` pre budúci AI konektor. Čaká na schválenie.

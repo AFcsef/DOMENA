@@ -148,7 +148,6 @@ Stav: NÁVRH, nič nespustené. Stĺpce: kľúč · typ · text (predvolená hod
 | `detail.oznamit_ano` | text | Áno, poslať e-mail |  |
 | `detail.oznamit_nie` | text | Nie, neposielať |  |
 | `detail.oznamit_otazka` | text | Poslať používateľovi oznámenie o zmene e-mailom? |  |
-| `detail.rola_nova` | text | Nová rola |  |
 | `detail.rola_zmenena` | hlaska | Rola bola zmenená. |  |
 | `detail.roly_nadpis` | text | Roly používateľa |  |
 | `detail.vymenit` | text | Zmeniť rolu |  |
@@ -161,3 +160,5 @@ Vaše platné oprávnenia:
 {opravnenia}
 
 Ak so zmenou nesúhlasíte, obráťte sa na správcu. | meno,rola,opravnenia |
+| `detail.opravnenia_nadpis` | text | Platné oprávnenia |  |
+| `detail.rola_povodna` | text | Vymeniť rolu |  |

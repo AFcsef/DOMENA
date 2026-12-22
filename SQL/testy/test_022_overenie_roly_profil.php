@@ -32,7 +32,7 @@ try {
     $R['admin'] = (int)z("SELECT id FROM role WHERE kod='admin'");
     $p->exec("INSERT INTO role_prava (id_role,id_prava) SELECT {$R['nizka']},id FROM prava WHERE kod='texty.vidi'");
     $p->exec("INSERT INTO role_prava (id_role,id_prava) SELECT {$R['vysoka']},id FROM prava WHERE kod='texty.upravit'");
-    $p->exec("INSERT INTO pouzivatelia_role (id_pouzivatelia,id_role) VALUES ($u,{$R['nizka']}),($v,{$R['vysoka']}),($a,{$R['admin']})");
+    $p->exec("INSERT INTO pouzivatelia_role (id_pouzivatelia,id_role) VALUES ($u,{$R['nizka']}),($v,{$R['vysoka']}),($a,{$R['admin']}),($sp,{$R['admin']})");
     $vym = fn(int $kto, int $z, int $na): string => ch("CALL sp_pouzivatelia_role_vymen($sp,$kto,$z,$na," . K($sp) . ')');
     $over = fn(int $r, string $o): string => ch("CALL sp_role_overenie_nastav($sp,$r,'$o',(SELECT verzia FROM role WHERE id=$r)," . K($sp) . ')');
 
@@ -73,11 +73,11 @@ try {
     t('uvolnenie roly dokonci cakajuce vymeny', role($u) === 't22_nizka,t22_vysoka*' && $over($R['vysoka'], 'ziadne') === '' && role($u) === 't22_vysoka' && pravo($u, 'texty.upravit') === 1);
 
     // posledny spravca: cakajuci spravca sa nerata
-    $p->exec("UPDATE pouzivatelia_role ur JOIN role r ON r.id=ur.id_role SET ur.platne_do=NOW() - INTERVAL 1 DAY WHERE r.kod='admin' AND ur.id_pouzivatelia<>$a");
     t('povysenie na spravcu bez 2FA caka', $vym($u, $R['vysoka'], $R['admin']) === '' && role($u) === 'admin*,t22_vysoka');
-    t('cakajuci spravca nestaci: POSLEDNY_SPRAVCA', $vym($a, $R['admin'], $R['nizka']) === 'POSLEDNY_SPRAVCA');
+    $p->exec("UPDATE pouzivatelia_role ur JOIN role r ON r.id=ur.id_role SET ur.platne_do=NOW() - INTERVAL 1 DAY WHERE r.kod='admin' AND ur.id_pouzivatelia NOT IN ($a,$u)");
+    t('bez dalsieho platneho spravcu admin rolu neodoberie nikto iny', $vym($a, $R['admin'], $R['nizka']) === 'PRISTUP_ZAMIETNUTY');
     zapni($u);
-    t('po zapnuti 2FA uz staci', $vym($a, $R['admin'], $R['nizka']) === '');
+    t('po zapnuti 2FA je z cakajuceho spravca', ch("CALL sp_pouzivatelia_role_vymen($u,$a,{$R['admin']},{$R['nizka']}," . K($u) . ')') === '');
 
     // profil a e-mail
     t('profil: meno sa orezava a ulozi', ch("CALL sp_profil_zmen($v,'  Janka Ž.  ')") === '' && z("SELECT zobrazene_meno FROM pouzivatelia WHERE id=$v") === 'Janka Ž.');

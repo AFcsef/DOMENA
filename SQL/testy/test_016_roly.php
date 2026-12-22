@@ -119,6 +119,8 @@ try {
     $v6 = (int)z($p, "SELECT verzia FROM role WHERE id=$idR");
     t('sebazamknutie: odobratie spravovat zo svojej roly odmietnute', str_contains(ch($p, "CALL sp_role_prava_uloz($sp,$idR,'$pz',$v6," . K($p, $adm, $sp) . ")"), 'SEBA_ZAMKNUTIE'));
     t('sebazamknutie: stav roly nezmeneny', (int)z($p, "SELECT COUNT(*) FROM role_prava WHERE id_role=$idR") === 2);
+    t('sprava nemoze pridat pravo, ktore sam nema', str_contains(ch($p, "CALL sp_role_prava_uloz($sp,$idR,'$pz,$ps,$ph',$v6," . K($p, $adm, $sp) . ")"), 'PRISTUP_ZAMIETNUTY'));
+    $p->exec("INSERT INTO pouzivatelia_prava (id_pouzivatelia, id_prava, povolene) VALUES ($sp,$ph,1)");
     $p->exec("CALL sp_role_prava_uloz($sp,$idR,'$pz,$ps,$ph',$v6," . K($p, $adm, $sp) . ")");
     t('sprava smie pridat pravo a ponechat spravovat', (int)z($p, "SELECT COUNT(*) FROM role_prava WHERE id_role=$idR") === 3);
 

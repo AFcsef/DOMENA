@@ -62,7 +62,7 @@ try {
     // vymeny pri viacerych rolach
     $p->exec("UPDATE role SET aktivna=1 WHERE id={$R['s']}");
     $p->exec("UPDATE pouzivatelia SET dvojfaktor_zapnuty=1 WHERE id=$sp");
-    foreach (['pouzivatelia.spravovat', 'pouzivatelia.zobrazit'] as $k) { $priame($sp, $k, 1); }
+    $p->exec("INSERT INTO pouzivatelia_prava (id_pouzivatelia,id_prava,povolene) SELECT $sp,id,1 FROM prava WHERE aktivne=1"); // nie spravca, ale ma vsetky prava
     $vym = fn(int $kto, int $z, int $na): string => ch("CALL sp_pouzivatelia_role_vymen($sp,$kto,$z,$na," . K($sp) . ')');
     $p->exec("DELETE FROM pouzivatelia_role WHERE id_pouzivatelia=$x"); $prirad($x, $R['a']); $prirad($x, $R['b']);
     t('vymena jednej z dvoch roli druhu necha', $vym($x, $R['a'], $R['c']) === '' && role($x) === 'tk_b,tk_c');
@@ -74,17 +74,36 @@ try {
     t('dve cakajuce naraz', role($x) === 'tk_a,tk_b*,tk_c,tk_s*' && $vyz($x) === 'aplikacia');
     t('zapnutie 2FA dokonci obe', zapni($x) === '' && role($x) === 'tk_b,tk_s');
 
-    // co smie spravca pouzivatelov, ktory nie je Administrator
+    // hranice toho, kto spravuje pouzivatelov, ale nie je Administrator (SQL 026)
     $prirad($mng, $R['m']); $prirad($sp, $R['c']);
-    $ako = fn(string $sql) => ch($sql);
-    $vysl = [];
-    $vysl['prida vlastnej role vsetky prava'] = zapni($mng) === '' && $ako("CALL sp_role_prava_uloz($mng,{$R['m']},'" . implode(',', array_column(rows('SELECT id FROM prava WHERE aktivne=1'), 'id')) . "',(SELECT verzia FROM role WHERE id={$R['m']})," . K($mng) . ')') === '';
-    $vysl['prideli inemu uctu rolu Administrator'] = $ako("CALL sp_pouzivatelia_role_vymen($mng,$sp,{$R['c']},{$R['admin']}," . K($mng) . ')') === '';
-    foreach ($vysl as $n => $v) { echo 'ZISTENIE: ne-spravca s pravom spravovat ' . $n . ': ' . ($v ? 'ANO' : 'nie') . "\n"; }
-    // deaktivovana cakajuca rola
+    $no = 'PRISTUP_ZAMIETNUTY';
+    $verzia = fn(int $r): int => (int)z("SELECT verzia FROM role WHERE id=$r");
+    $uloz = function (int $kto, int $rola, array $ids) use ($verzia): string { return ch("CALL sp_role_prava_uloz($kto,$rola,'" . implode(',', $ids) . "'," . $verzia($rola) . ',' . K($kto) . ')'); };
+    $akt = function (int $kto, int $rola, int $na) use ($verzia): string { return ch("CALL sp_role_nastav_aktivna($kto,$rola,$na," . $verzia($rola) . ',' . K($kto) . ')'); };
+    $vymena = fn(int $kto, int $komu, int $z, int $na): string => ch("CALL sp_pouzivatelia_role_vymen($kto,$komu,$z,$na," . K($kto) . ')');
+    $vsetky = array_column(rows('SELECT id FROM prava WHERE aktivne=1'), 'id');
+    $p->exec("INSERT INTO role (kod,nazov) VALUES ('tk_n','Nova')"); $R['n'] = (int)z("SELECT id FROM role WHERE kod='tk_n'");
+    t('ne-spravca ma 2FA', zapni($mng) === '');
+    t('ne-spravca: vlastnej roli vsetky prava odmietnute', $uloz($mng, $R['m'], $vsetky) === $no);
+    t('ne-spravca: cudzie pravo do inej roly odmietnute', $uloz($mng, $R['n'], [$pr('texty.upravit')]) === $no);
+    t('ne-spravca: vlastne pravo do roly prida', $uloz($mng, $R['n'], [$pr('pouzivatelia.spravovat')]) === '');
+    t('ne-spravca: rolu s cudzim pravom nedeaktivuje', $akt($mng, $R['b'], 0) === $no);
+    t('ne-spravca: rolu Administrator neprideli', $vymena($mng, $sp, $R['c'], $R['admin']) === $no);
+    t('ne-spravca: silnejsiu rolu neodoberie', $vymena($mng, $x, $R['b'], $R['c']) === $no);
+    t('ne-spravca: rolu vo svojom dosahu prideli', $vymena($mng, $sp, $R['c'], $R['n']) === '');
+    foreach (['pouzivatelia.deaktivovat', 'pouzivatelia.gdpr'] as $kk) { $priame($mng, $kk, 1); }
+    t('ne-spravca: ucet spravcu nezmeni', ch("CALL sp_pouzivatelia_zmen($mng,$a,NULL,'tk_zmena@test.invalid',NULL,NULL)") === $no);
+    t('ne-spravca: ucet spravcu nedeaktivuje', ch("CALL sp_pouzivatelia_deaktivuj($mng,$a)") === $no);
+    t('ne-spravca: ucet spravcu neanonymizuje', ch("CALL sp_pouzivatelia_anonymizuj($mng,$a,'ANONYMIZUJ')") === $no);
+    t('ne-spravca: bezny ucet zmeni', ch("CALL sp_pouzivatelia_zmen($mng,$sp,NULL,NULL,'Skuska',NULL)") === '');
+    t('spravca: silnu rolu odoberie a prideli Administratora', $vymena($a, $x, $R['b'], $R['admin']) === '');
+    t('spravca: cudziu rolu upravi', $uloz($a, $R['n'], $vsetky) === '');
+    // deaktivacia roly, na ktoru sa caka
     $p->exec("INSERT INTO pouzivatelia (prihlasovacie_meno,email,email_overeny_o,heslo_hash) VALUES ('tk_y','tk_y@test.invalid',NOW(),'$hash')"); $y = (int)$p->lastInsertId();
-    $prirad($y, $R['a']); $vym($y, $R['a'], $R['s']); $p->exec("UPDATE role SET aktivna=0 WHERE id={$R['s']}"); zapni($y);
-    echo 'ZISTENIE: cakajuca rola medzitym deaktivovana, po zapnuti 2FA ostane: ' . role($y) . ' (pravo z povodnej roly: ' . (pravo($y, 'texty.vidi') ? 'ano' : 'nie') . ")\n";
+    $prirad($y, $R['a']); $vym($y, $R['a'], $R['s']);
+    t('cakajuca rola pred deaktivaciou', role($y) === 'tk_a,tk_s*');
+    t('spravca cakajucu rolu deaktivuje', $akt($a, $R['s'], 0) === '');
+    t('po deaktivacii ostane povodna rola aj po zapnuti 2FA', role($y) === 'tk_a' && zapni($y) === '' && role($y) === 'tk_a' && pravo($y, 'texty.vidi') === 1);
 } catch (Throwable $e) {
     $zle++; echo 'VYNIMKA: ' . $e->getMessage() . ' r. ' . $e->getLine() . "\n";
 }

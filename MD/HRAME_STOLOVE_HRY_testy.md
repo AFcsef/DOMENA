@@ -288,3 +288,9 @@
   - Drobnosť: priame práva používateľa (web ich neponúka) nepodliehajú požiadavke 2FA z roly.
 - **Neurobené:** obnova zo zálohy DB (chýba skúšobná databáza), skúšky na hostingu.
 - Ručné skúšky: `HRAME_STOLOVE_HRY_skusky_rucne.md`.
+
+## 23. 12. 2026 00:45 (AFCSEF-PC) – SQL 026 a opakované skúšky
+- Úplná záloha pred 026, potom spustené (Martin "Ano").
+- Všetky test_*.php prešli; roly a kombinácie 39/39 (nové kontroly hraníc nesprávcu a deaktivovanej čakajúcej roly). Testy 016, 017b, 022 upravené na nové pravidlá.
+- Súbeh 4/4. Web: roly a kombinácie 100/100 (účty a roly zmazané), hranice nesprávcu 4/4, útoky 35/35.
+- web_022 a web_role po 026 neoverené (skúšobný účet nie je správca), rieši sa.

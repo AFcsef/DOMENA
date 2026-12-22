@@ -27,7 +27,7 @@ try {
     }
     $sp = $ids['t17_sprava']; $b2 = $ids['t17_bez2fa']; $ci = $ids['t17_ciel']; $c2 = $ids['t17_ciel2']; $a2 = $ids['t17_admin2'];
     $p->exec("UPDATE pouzivatelia SET dvojfaktor_zapnuty = 1, dvojfaktor_posledny_krok = NULL WHERE id IN ($sp, $adm, $a2)");
-    $p->exec("INSERT INTO pouzivatelia_prava (id_pouzivatelia, id_prava, povolene) SELECT u.id, p.id, 1 FROM prava p JOIN pouzivatelia u ON u.id IN ($sp, $b2) WHERE p.kod IN ('pouzivatelia.spravovat','pouzivatelia.zobrazit')");
+    $p->exec("INSERT INTO pouzivatelia_prava (id_pouzivatelia, id_prava, povolene) SELECT u.id, p.id, 1 FROM prava p JOIN pouzivatelia u ON u.id IN ($sp, $b2) WHERE p.aktivne=1"); // nie spravcovia, ale maju vsetky prava
     $rAdmin = (int)z($p, "SELECT id FROM role WHERE kod='admin'"); $rPouz = (int)z($p, "SELECT id FROM role WHERE kod='pouzivatel'");
     $p->exec("INSERT INTO role (kod, nazov, systemova) VALUES ('t17_redaktor','Redaktor test',0), ('t17_neaktivna','Neaktivna test',0)");
     $rRed = (int)z($p, "SELECT id FROM role WHERE kod='t17_redaktor'"); $rNea = (int)z($p, "SELECT id FROM role WHERE kod='t17_neaktivna'");
@@ -43,7 +43,7 @@ try {
     t('vlastna zmena zamietnuta', str_contains(ch($p, "CALL sp_pouzivatelia_role_vymen($sp,$sp,$rPouz,$rRed," . K($p, $sp) . ")"), 'VLASTNA_ZMENA'));
     t('neexistujuci pouzivatel', str_contains(ch($p, "CALL sp_pouzivatelia_role_vymen($sp,99999999,$rPouz,$rRed," . K($p, $sp) . ")"), 'POUZIVATEL_NEEXISTUJE'));
     t('neexistujuca rola', str_contains(ch($p, "CALL sp_pouzivatelia_role_vymen($sp,$ci,$rPouz,99999999," . K($p, $sp) . ")"), 'ROLA_NEEXISTUJE'));
-    t('stara rola nie je priradena', str_contains(ch($p, "CALL sp_pouzivatelia_role_vymen($sp,$ci,$rRed,$rAdmin," . K($p, $sp) . ")"), 'PRIRADENIE_NEEXISTUJE'));
+    t('stara rola nie je priradena', str_contains(ch($p, "CALL sp_pouzivatelia_role_vymen($sp,$ci,$rRed,$rPouz," . K($p, $sp) . ")"), 'PRIRADENIE_NEEXISTUJE'));
     $p->exec("INSERT INTO pouzivatelia_role (id_pouzivatelia, id_role) VALUES ($c2, $rRed)");
     t('nova rola uz priradena', str_contains(ch($p, "CALL sp_pouzivatelia_role_vymen($sp,$c2,$rPouz,$rRed," . K($p, $sp) . ")"), 'UZ_PRIRADENA'));
     $p->exec("DELETE FROM pouzivatelia_role WHERE id_pouzivatelia=$c2 AND id_role=$rRed");
@@ -51,7 +51,7 @@ try {
 
     // --- posledny sprava
     $p->exec("DELETE FROM pouzivatelia_role WHERE id_pouzivatelia=$a2 AND id_role=$rAdmin");
-    t('posledny aktivny sprava: odobratie admin roly zamietnute', str_contains(ch($p, "CALL sp_pouzivatelia_role_vymen($sp,$adm,$rAdmin,$rRed," . K($p, $sp) . ")"), 'POSLEDNY_SPRAVCA') && (int)z($p, "SELECT COUNT(*) FROM pouzivatelia_role WHERE id_pouzivatelia=$adm AND id_role=$rAdmin") === 1);
+    t('ne-spravca neodoberie admin rolu ani so vsetkymi pravami', str_contains(ch($p, "CALL sp_pouzivatelia_role_vymen($sp,$adm,$rAdmin,$rRed," . K($p, $sp) . ")"), 'PRISTUP_ZAMIETNUTY') && (int)z($p, "SELECT COUNT(*) FROM pouzivatelia_role WHERE id_pouzivatelia=$adm AND id_role=$rAdmin") === 1);
 
     // --- 2FA: zly kod nezmeni nic, platny kod zmeni, spotrebuje sa len pri uspechu
     K($p, $sp);
@@ -71,8 +71,8 @@ try {
 
     // --- druhy admin: odobratie admin role uz ide
     $p->exec("INSERT INTO pouzivatelia_role (id_pouzivatelia, id_role) VALUES ($a2, $rAdmin)");
-    K($p, $sp);
-    $p->exec("CALL sp_pouzivatelia_role_vymen($sp,$adm,$rAdmin,$rRed,$krok)");
+    K($p, $a2);
+    $p->exec("CALL sp_pouzivatelia_role_vymen($a2,$adm,$rAdmin,$rRed,$krok)");
     t('s druhym adminom sa admin rola odobrat da', (int)z($p, "SELECT COUNT(*) FROM pouzivatelia_role WHERE id_pouzivatelia=$adm AND id_role=$rAdmin") === 0);
 
     // --- role pouzivatela a efektivne prava s nazvami

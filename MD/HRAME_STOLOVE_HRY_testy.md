@@ -240,3 +240,5 @@
 - Kontrola textov v kóde: okrem povolených záložných viet žiadne.
 - `spusti_lokalny_web.cmd`: overené, že prihlasovacia stránka odpovedá 200.
 - Návrh `SQL\023_navrh_sprievodca_2fa.sql` (8 textov) overený s ROLLBACK, čaká na schválenie.
+
+- SQL 023 doplnený o návod na inštaláciu (spolu 17 textov), overený s ROLLBACK. Štyri odkazy do obchodov overené: App Store čítaním stránky, Google Play v prehliadači (názov aj vydavateľ sedia).

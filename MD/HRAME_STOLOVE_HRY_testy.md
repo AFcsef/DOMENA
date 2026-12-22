@@ -257,3 +257,5 @@
 - Úplná záloha `*_uplna_pred_024.sql` (68 objektov), 3 texty (spolu 244).
 - QR kód v 2. kroku sprievodcu, ručné zadanie ostáva. Lokálny web 32/32 (QR na stránke zodpovedá adrese účtu), všetky testy DB a PHP prešli, skúšobné dáta zmazané.
 - Neoverené: naskenovanie telefónom a vzhľad v prehliadači.
+
+- QR kód naskenovaný telefónom: Martin potvrdil "funguje" (22. 12. 2026). Vzhľad v prehliadači na mobile ostáva neoverený.

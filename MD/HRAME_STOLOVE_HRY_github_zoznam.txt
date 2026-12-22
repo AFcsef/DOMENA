@@ -117,3 +117,4 @@ SQL\testy\test_roly_kombinacie.php
 SQL\testy\test_limity_platnost.php
 SQL\testy\soubeh_2026-12-22.php
 MD\HRAME_STOLOVE_HRY_skusky_rucne.md
+SQL\026_navrh_prava_v_rolach.sql

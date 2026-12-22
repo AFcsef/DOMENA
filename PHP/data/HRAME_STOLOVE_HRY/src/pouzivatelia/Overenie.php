@@ -48,6 +48,20 @@ final class Overenie
         if (\preg_match('/^[A-Za-z0-9._-]{3,50}$/', $meno) !== 1) {
             return Texty::text('registracia.chyba_meno_format');
         }
+        // najprv pozvánka a obsadenosť (lacné), až potom heslo; bez platnej pozvánky sa o účtoch nič neprezradí
+        try {
+            $volne = Db::vola('sp_registracia_over', [self::hashTokenu($tokenPozvanky), $meno])[0] ?? [];
+        } catch (DbChyba) {
+            Prihlasenie::zaznamenajPokus($ip, $meno);
+            return Texty::text('registracia.chyba_pozvanka');
+        }
+        if ((int)($volne['email_volny'] ?? 0) !== 1) {
+            return Texty::text('registracia.chyba_email_existuje');
+        }
+        if ((int)($volne['meno_volne'] ?? 0) !== 1) {
+            Prihlasenie::zaznamenajPokus($ip, $meno); // brzda proti skúšaniu mien
+            return Texty::text('registracia.chyba_meno_obsadene');
+        }
         if ($heslo !== $heslo2) {
             return Texty::text('heslo.chyba_nezhoduju');
         }

@@ -220,3 +220,8 @@
 - Prehliadač: 200 vygenerovaných hesiel bolo rôznych, 24 znakov, obe polia zhodné, pred odoslaním sa heslo skryje, na šírke 375 px nič nepretŕča.
 - Skúšobný účet, pozvánka a dočasné práva zmazané. Lokálne PHP nemá `intl`, takže zjednotenie Unicode (NFC) nie je vyskúšané; na hostingu treba `intl` overiť. Bez dostupnej služby sa kontrola únikov preskočí a zapíše do logu (výpadok nebol skúšaný).
 - Návrh `SQL\020_navrh_kontrola_mena_a_emailu.sql` čaká na schválenie.
+
+## 22. 12. 2026 (AFCSEF-PC) – SQL 020 kontrola existujúceho mena a e-mailu (Martin „spust“)
+- Záloha DB pred spustením. `sp_registracia_over`, upravená `sp_pozvanky_vytvor`, 3 texty (spolu 191). `test_020_registracia_over.php` 12/12, všetky ostatné testy prešli.
+- Lokálny web 4/4: presná hláška pri pozvánke, obsadené meno (ostatné údaje ostanú, heslo nie), bez platnej pozvánky sa nič neprezradí, voľné meno sa zaregistruje. Skúšobné dáta zmazané.
+- Návrh `SQL\021_navrh_texty_hesla.sql` (10 textov) overený s ROLLBACK, čaká na schválenie.

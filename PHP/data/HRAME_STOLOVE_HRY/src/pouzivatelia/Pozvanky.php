@@ -15,6 +15,7 @@ final class Pozvanky
         'PRISTUP_ZAMIETNUTY' => 'jadro.chyba.bez_opravnenia_sprava',
         'NEPLATNA_HODNOTA' => 'role.chyba_neplatne',
         'NEPLATNY_EMAIL' => 'pozvanky.chyba_email',
+        'EMAIL_EXISTUJE' => 'pozvanky.chyba_email_existuje',
         'POZVANKA_NEMOZNA' => 'pozvanky.chyba_nemozna',
         'LIMIT_POZVANOK' => 'pozvanky.chyba_limit',
         'POZVANKA_NEAKTIVNA' => 'pozvanky.chyba_neaktivna',

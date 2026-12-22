@@ -205,3 +205,6 @@ Ak pozvánku nečakáte, tento e-mail ignorujte. | odkaz,dni |
 | `heslo.zobrazit` | text | Zobraziť heslo |  |
 | `registracia.chce_2fa` | text | Chcem zapnúť dvojfaktorové overenie (odporúčame) |  |
 | `registracia.napoveda_2fa` | text | Po prihlásení vás prevedieme nastavením. Budete potrebovať overovaciu aplikáciu v telefóne. |  |
+| `pozvanky.chyba_email_existuje` | chyba | Používateľ s týmto e-mailom už existuje. |  |
+| `registracia.chyba_email_existuje` | chyba | Účet s vaším e-mailom už existuje. Prihláste sa. |  |
+| `registracia.chyba_meno_obsadene` | chyba | Toto prihlasovacie meno je už obsadené. Zvoľte iné. |  |

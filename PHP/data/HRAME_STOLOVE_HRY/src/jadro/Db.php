@@ -39,6 +39,7 @@ final class Db
         'sp_pouzivatelia_role_zoznam',
         'sp_pozvanky_zoznam',
         'sp_heslo_politika',
+        'sp_registracia_over',
         'sp_pozvanky_zrus',
     ];
 

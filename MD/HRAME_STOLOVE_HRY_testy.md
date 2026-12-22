@@ -163,3 +163,8 @@
 - Vykreslenie úvodu (skúška šablóny s ukážkovými údajmi): všetkých 12 kontrolovaných viet zhodných s pôvodným výstupom. Skutočný server: stránka prihlásenia (curl aj prehliadač) zobrazuje texty z tabuľky, chyba overenia formulára (HTTP 400) hlási „Požiadavku sa nepodarilo overiť…". Prihlásenie s heslom a 2FA som tentoraz netestoval (bez testovacieho účtu), pokrytý je len výstup.
 - Regresia: `test_prihlasenie_db` 49/49, `test_015_texty_obsah` 22/22, `test_014_texty` 68/68. Server (PID 50168) zastavený, port 8081 zatvorený, DB bez zmeny (1 používateľ).
 - Pravidlá pre programovanie zapísané do `MD\HRAME_STOLOVE_HRY_pravidla_programovania.md`; prehľad objektov doplnený o SQL 013–015 a triedu `Texty`.
+
+## 22. 12. 2026, ~17:50 (AFCSEF-PC) – prihlásenie s heslom a 2FA cez skutočný lokálny server, trvalý testovací účet
+- **Trvalý testovací účet `t_test_2fa` (id 190, e-mail t_test_2fa@test.invalid, rola bez práv, 2FA zapnuté)** vytvorený na Martinov pokyn („nemaž ho, používaj na testy, na konci projektu zmaž"). **NA KONCI PROJEKTU ZMAZAŤ** (pred tým záloha DB). Heslo a 2FA tajomstvo sú len v scratchpade, nie v súboroch projektu.
+- Záloha DB pred vytvorením: SQL_DB (`zaloha_..._pred_trvalym_testovacim_uctom.sql`).
+- 15/15 OK: texty prihlásenia z tabuľky, prihlásenie heslom, úvod (prvé prihlásenie, upozornenie 2FA, menu, päta, titulok), zapnutie 2FA (kľúč, 10 záložných kódov), odhlásenie, prihlásenie + stránka kódu s textami z tabuľky, zlý kód → chyba z tabuľky, správny kód → úvod (čas posledného prihlásenia, bez upozornenia), záložný kód funguje, ten istý druhýkrát odmietnutý, chýbajúci CSRF → HTTP 400 s textom z tabuľky. Server zastavený.

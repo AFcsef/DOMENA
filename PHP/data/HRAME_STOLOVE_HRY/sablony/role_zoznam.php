@@ -25,7 +25,7 @@ use Hsh\Jadro\Texty as T;
     <th scope="col"><?= T::t('role.stlpec_pocet_prav') ?></th>
     <th scope="col"><?= T::t('role.overenie') ?></th>
     <th scope="col"><?= T::t('role.stlpec_systemova') ?></th>
-    <th scope="col"><?= T::t('zoznam.stlpec_aktivny') ?></th>
+    <th scope="col"><?= T::t('role.stlpec_aktivna') ?></th>
     <th scope="col"></th>
   </tr></thead>
   <tbody>

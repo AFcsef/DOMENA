@@ -690,3 +690,12 @@ Návrh, zatiaľ nič nie je v databáze ani v kóde:
 - **Najprv overenie e-mailu, až potom účet:** z odkazu v e-maile sa otvorí ten istý formulár ako z pozvánky (meno, heslo, 2FA). Kontrola obsadeného mena je tak dostupná len overenej adrese. Využije sa hotový registračný formulár aj postup pozvánky.
 - **Limity** na adresu IP, na e-mail a celkový denný strop; ochrana pred robotmi bez cudzích sledovacích služieb. Voliteľne schválenie účtu správcom.
 - Nový účet dostane len základnú rolu.
+
+## Rola „Návštevník“ = neprihlásený (Martin 22. 12. 2026: „ano“)
+Schválené zaradenie do plánu, v databáze ani v kóde zatiaľ nič nie je:
+- **Systémová rola** v matici práv, nedá sa zmazať, vypnúť ani priradiť používateľovi. Predvolene nevidí nič.
+- **Správca jej povolí len čítanie** (práva s akciou `vidi`) vybraných modulov, napríklad zoznam hier a pravidlá. Ostatné políčka sú v matici sivé a zamknuté a stráži to aj databáza.
+- **Nikdy nie moduly** Používatelia, Nastavenia webu a Texty: návštevník ich nedostane ani na čítanie (osobné údaje, zabezpečenie). Na právach treba príznak, či sa smú dať návštevníkovi, predvolene nie.
+- **Kontrola práva** pre neprihláseného pôjde cez vlastnú funkciu; `fn_ma_pravo` s prázdnym používateľom ostáva vždy zamietnuté.
+- Zmena vyžaduje čerstvý kód 2FA a zapisuje sa do auditu, tak ako pri iných rolách.
+- Robiť spolu s prvým verejným modulom (hry), dovtedy nemá čo sprístupniť. Zmeny databázy najprv ukázať.

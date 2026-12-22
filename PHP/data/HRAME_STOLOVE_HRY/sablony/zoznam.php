@@ -30,19 +30,19 @@ $dopyt = static fn(int $s): string => \http_build_query(['hladaj' => $d['hladaj'
 <?php if ($riadky === []): ?>
 <p><?= T::t('zoznam.ziadni') ?></p>
 <?php else: ?>
-<div class="tabulka">
+<div class="tabulka karty">
 <table>
   <caption class="skryte"><?= T::t('zoznam.popis_tabulky') ?></caption>
   <thead><tr><th scope="col"><?= T::t('zoznam.stlpec_meno') ?></th><th scope="col"><?= T::t('zoznam.stlpec_email') ?></th><th scope="col"><?= T::t('zoznam.stlpec_zobrazene') ?></th><th scope="col"><?= T::t('zoznam.stlpec_aktivny') ?></th><th scope="col"><?= T::t('zoznam.stlpec_2fa') ?></th><th scope="col"><?= T::t('zoznam.stlpec_posledne') ?></th></tr></thead>
   <tbody>
 <?php foreach ($riadky as $r): ?>
     <tr>
-      <td><a href="/HRAME_STOLOVE_HRY/pouzivatelia/detail.php?id=<?= (int)$r['id'] ?>"><?= S::e($r['prihlasovacie_meno']) ?></a></td>
-      <td><?= S::e($r['email']) ?></td>
-      <td><?= S::e($r['zobrazene_meno']) ?></td>
-      <td><?= T::t((int)$r['aktivny'] === 1 ? 'jadro.hodnota.ano' : 'jadro.hodnota.nie') ?></td>
-      <td><?= T::t((int)$r['dvojfaktor_zapnuty'] === 1 ? 'jadro.hodnota.ano' : 'jadro.hodnota.nie') ?></td>
-      <td><?= S::e($r['posledne_prihlasenie']) ?></td>
+      <td data-label="<?= T::t('zoznam.stlpec_meno') ?>"><a href="/HRAME_STOLOVE_HRY/pouzivatelia/detail.php?id=<?= (int)$r['id'] ?>"><?= S::e($r['prihlasovacie_meno']) ?></a></td>
+      <td data-label="<?= T::t('zoznam.stlpec_email') ?>"><?= S::e($r['email']) ?></td>
+      <td data-label="<?= T::t('zoznam.stlpec_zobrazene') ?>"><?= S::e($r['zobrazene_meno']) ?></td>
+      <td data-label="<?= T::t('zoznam.stlpec_aktivny') ?>"><?= T::t((int)$r['aktivny'] === 1 ? 'jadro.hodnota.ano' : 'jadro.hodnota.nie') ?></td>
+      <td data-label="<?= T::t('zoznam.stlpec_2fa') ?>"><?= T::t((int)$r['dvojfaktor_zapnuty'] === 1 ? 'jadro.hodnota.ano' : 'jadro.hodnota.nie') ?></td>
+      <td data-label="<?= T::t('zoznam.stlpec_posledne') ?>"><?= S::e($r['posledne_prihlasenie']) ?></td>
     </tr>
 <?php endforeach; ?>
   </tbody>

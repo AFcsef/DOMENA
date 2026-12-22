@@ -269,3 +269,7 @@
 ## 22. 12. 2026 (AFCSEF-PC) – dve tlačidlá v zozname rolí (pripomienka Martina)
 - "Upraviť" a "Práva roly" sú dve samostatné tlačidlá pod sebou, bez zalamovania textu. Lokálny web 4/4, snímky šírky PC a mobilu (Edge, statická kópia stránky) skontrolované. Na mobile sa široká tabuľka posúva do strany.
 - Iný zoznam s viacerými akciami v riadku nie je. Bez zmeny DB.
+
+## 22. 12. 2026 (AFCSEF-PC) – tabuľky bez posúvania do strany
+- Stránky so zoznamom majú šírku do 90rem; pod 68rem sa zoznam rolí, používateľov a pozvánok zmení na karty. Bez zmeny DB, bez nových textov.
+- Merané v Edge na statických kópiách stránok pri šírkach 1920, 1366, 1100, 1024, 800 a 390: zoznam rolí, používateľov (aj s dlhým e-mailom), pozvánok a práva roly bez vodorovného presahu. Lokálny web 4/4.

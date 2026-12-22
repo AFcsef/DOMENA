@@ -33,19 +33,19 @@ $strana = $d['strana'];
 <?php if ($d['riadky'] === []): ?>
 <p><?= T::t('pozvanky.ziadne') ?></p>
 <?php else: ?>
-<div class="tabulka">
+<div class="tabulka karty">
 <table>
   <caption class="skryte"><?= T::t('jadro.menu.pozvanky') ?></caption>
   <thead><tr><th scope="col"><?= T::t('zoznam.stlpec_email') ?></th><th scope="col"><?= T::t('zoznam.stlpec_meno') ?></th><th scope="col"><?= T::t('zoznam.stav') ?></th><th scope="col"><?= T::t('pozvanky.stlpec_platne') ?></th><th scope="col"><?= T::t('pozvanky.stlpec_pozval') ?></th><th></th></tr></thead>
   <tbody>
 <?php foreach ($d['riadky'] as $r): ?>
     <tr>
-      <td><?= S::e($r['email']) ?></td>
-      <td><?= S::e($r['meno_pozvaneho']) ?></td>
-      <td><?= isset($stavy[$r['stav']]) ? T::t($stavy[$r['stav']]) : '' ?></td>
-      <td><?= S::e($r['platne_do']) ?></td>
-      <td><?= S::e($r['pozval']) ?></td>
-      <td>
+      <td data-label="<?= T::t('zoznam.stlpec_email') ?>"><?= S::e($r['email']) ?></td>
+      <td data-label="<?= T::t('zoznam.stlpec_meno') ?>"><?= S::e($r['meno_pozvaneho']) ?></td>
+      <td data-label="<?= T::t('zoznam.stav') ?>"><?= isset($stavy[$r['stav']]) ? T::t($stavy[$r['stav']]) : '' ?></td>
+      <td data-label="<?= T::t('pozvanky.stlpec_platne') ?>"><?= S::e($r['platne_do']) ?></td>
+      <td data-label="<?= T::t('pozvanky.stlpec_pozval') ?>"><?= S::e($r['pozval']) ?></td>
+      <td class="bez-popisu">
 <?php if ($r['stav'] === 'odoslana'): ?>
         <form method="post" action="/HRAME_STOLOVE_HRY/pouzivatelia/pozvanky.php" class="v-riadku">
           <?= $d['csrf_pole'] ?>

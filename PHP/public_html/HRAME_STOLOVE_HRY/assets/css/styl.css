@@ -64,3 +64,16 @@ th, td { text-align: left; padding: .4rem .6rem; border-bottom: 1px solid var(--
 .akcie { display: flex; flex-direction: column; gap: .5rem; }
 .akcie .tlacidlo { white-space: nowrap; text-align: center; padding: .35rem .75rem; }
 .tlacidlo.druhe { background: none; color: var(--akcent); }
+
+/* stránky so zoznamom využijú šírku okna; na užšom okne sa z riadkov stanú karty, nič sa neposúva do strany */
+main:has(.tabulka) { max-width: 90rem; }
+td { overflow-wrap: break-word; }
+@media (max-width: 68rem) {
+  .karty table, .karty tbody, .karty tr, .karty td { display: block; width: 100%; }
+  .karty thead { position: absolute; left: -999px; }
+  .karty tr { margin-bottom: 1rem; border: 1px solid var(--okraj); border-radius: .35rem; padding: .5rem .75rem; }
+  .karty td { display: grid; grid-template-columns: minmax(7rem, 14rem) minmax(0, 1fr); gap: .75rem; justify-items: start; border: 0; padding: .2rem 0; overflow-wrap: anywhere; }
+  .karty td::before { content: attr(data-label); font-weight: 700; color: var(--jemny); }
+  .karty td.bez-popisu { display: block; padding-top: .5rem; }
+  .karty .akcie { flex-direction: row; flex-wrap: wrap; }
+}

@@ -1,0 +1,103 @@
+<!-- Aktualizované: 22. 12. 2026 · PC: AFCSEF-PC -->
+# Texty webu – návrh kľúčov pre SQL 015 (96 textov)
+
+Stav: NÁVRH, nič nespustené. Stĺpce: kľúč · typ · text (predvolená hodnota) · zástupné symboly. Povinné symboly (e-maily: {odkaz}, {cas}, {pocet}, {strana}, {spolu}, {min}) správca nemôže odstrániť.
+
+| kľúč | typ | text | symboly |
+|---|---|---|---|
+| `jadro.web.nazov` | text | Hráme stolové hry |  |
+| `jadro.zaklad.preskocit` | text | Preskočiť na obsah |  |
+| `jadro.zaklad.menu_popis` | text | Hlavná ponuka |  |
+| `jadro.menu.uvod` | text | Úvod |  |
+| `jadro.menu.pouzivatelia` | text | Používatelia |  |
+| `jadro.menu.odhlasit` | text | Odhlásiť |  |
+| `jadro.zaklad.pata` | text | Interná vývojová verzia. |  |
+| `jadro.chyba.server_nadpis` | chyba | Nastala chyba |  |
+| `jadro.chyba.server_sprava` | chyba | Požiadavku sa nepodarilo spracovať. Skúste to neskôr. |  |
+| `jadro.chyba.csrf` | chyba | Požiadavku sa nepodarilo overiť. Skúste to znova. |  |
+| `jadro.chyba.prilis_pokusov` | chyba | Príliš veľa pokusov. Skúste to neskôr. |  |
+| `jadro.chyba.bez_opravnenia_nadpis` | chyba | Nemáte oprávnenie |  |
+| `jadro.chyba.bez_opravnenia_sprava` | chyba | K tejto stránke nemáte prístup. |  |
+| `jadro.hodnota.ano` | text | áno |  |
+| `jadro.hodnota.nie` | text | nie |  |
+| `prihlasenie.nadpis` | text | Prihlásenie |  |
+| `prihlasenie.pole_meno` | text | Prihlasovacie meno alebo email |  |
+| `prihlasenie.pole_heslo` | text | Heslo |  |
+| `prihlasenie.tlacidlo` | text | Prihlásiť |  |
+| `prihlasenie.chyba_vseobecna` | chyba | Prihlásenie sa nepodarilo. Skontrolujte údaje a skúste to znova. |  |
+| `dvojfaktor.nadpis` | text | Overenie kódom |  |
+| `dvojfaktor.popis` | text | Zadajte šesťmiestny kód z overovacej aplikácie alebo jeden zo záložných kódov. |  |
+| `dvojfaktor.pole_kod` | text | Kód z aplikácie alebo záložný kód |  |
+| `dvojfaktor.zapamataj` | text | Zapamätať toto zariadenie (kód sa na ňom nebude pýtať niekoľko dní) |  |
+| `dvojfaktor.tlacidlo` | text | Overiť |  |
+| `dvojfaktor.chyba_kod` | chyba | Kód nie je správny. |  |
+| `nastavenie_2fa.nadpis` | text | Zapnutie dvojfaktorového overenia |  |
+| `nastavenie_2fa.uvod` | text | Dvojfaktorové overenie chráni účet aj vtedy, keď niekto zistí vaše heslo. Potrebujete overovaciu aplikáciu v telefóne (napríklad Google Authenticator, Microsoft Authenticator, Aegis alebo FreeOTP). |  |
+| `nastavenie_2fa.krok1` | text | V aplikácii pridajte nový účet a zvoľte ručné zadanie kľúča (QR kód pribudne neskôr). |  |
+| `nastavenie_2fa.krok2` | text | Zadajte tento kľúč (typ: časový, 6 číslic, 30 sekúnd): |  |
+| `nastavenie_2fa.kluc_upozornenie` | text | Kľúč nikomu nehovorte a nikam ho neposielajte. Ak aplikácia chce adresu, použite: |  |
+| `nastavenie_2fa.krok3` | text | Prepíšte sem šesťmiestny kód, ktorý aplikácia ukazuje. Dvojfaktor sa zapne až po správnom kóde. |  |
+| `nastavenie_2fa.pole_kod` | text | Kód z aplikácie |  |
+| `nastavenie_2fa.tlacidlo` | text | Zapnúť dvojfaktorové overenie |  |
+| `nastavenie_2fa.chyba_vyprsalo` | chyba | Nastavenie vypršalo. Začnite znova. |  |
+| `nastavenie_2fa.chyba_limit` | chyba | Príliš veľa nesprávnych kódov. Začnite znova (vygeneruje sa nové tajomstvo). |  |
+| `nastavenie_2fa.chyba_kod` | chyba | Kód nie je správny. Skontrolujte čas v telefóne a skúste nový kód. |  |
+| `nastavenie_2fa.chyba_uz_zapnute` | chyba | Dvojfaktorové overenie je už zapnuté. |  |
+| `nastavenie_2fa.chyba_kod_neplatny` | chyba | Kód už nie je platný. Zadajte nový kód z aplikácie. |  |
+| `nastavenie_2fa.chyba_zlyhalo` | chyba | Zapnutie sa nepodarilo. Skúste to znova. |  |
+| `nastavenie_2fa.nadpis_uz_zapnute` | text | Dvojfaktorové overenie |  |
+| `zalozne_kody.titulok` | text | Záložné kódy |  |
+| `zalozne_kody.nadpis` | text | Dvojfaktorové overenie je zapnuté |  |
+| `zalozne_kody.dolezite` | text | Uložte si tieto záložné kódy na bezpečné miesto. |  |
+| `zalozne_kody.popis` | text | Každý sa dá použiť raz, keď nemáte telefón. Zobrazia sa len teraz a potom ich už nikto nevie zistiť (v databáze je len ich odtlačok). |  |
+| `zalozne_kody.pokracovat` | text | Pokračovať na úvod |  |
+| `uvod.titulok` | text | Úvod |  |
+| `uvod.nadpis` | text | Vitajte |  |
+| `uvod.text` | text | Ste prihlásený. Toto je úvodná stránka internej vývojovej verzie. |  |
+| `uvod.naposledy` | text | Naposledy ste sa prihlásili: {cas} (čas servera). Ak to nebolo vaše prihlásenie, ihneď zmeňte heslo a upovedomte správcu. | cas |
+| `uvod.prve_prihlasenie` | text | Toto je vaše prvé prihlásenie. |  |
+| `uvod.upozornenie_2fa` | text | Váš účet zatiaľ nemá zapnuté dvojfaktorové overenie. |  |
+| `uvod.odkaz_2fa` | text | Zapnúť dvojfaktorové overenie |  |
+| `uvod.prava_nadpis` | text | Vaše oprávnenia |  |
+| `zoznam.titulok` | text | Používatelia |  |
+| `zoznam.hladat` | text | Hľadať (meno, email) |  |
+| `zoznam.stav` | text | Stav |  |
+| `zoznam.stav_vsetci` | text | Všetci |  |
+| `zoznam.stav_aktivni` | text | Aktívni |  |
+| `zoznam.stav_neaktivni` | text | Neaktívni |  |
+| `zoznam.filtrovat` | text | Filtrovať |  |
+| `zoznam.najdenych` | text | Nájdených: {pocet} | pocet |
+| `zoznam.ziadni` | text | Žiadni používatelia. |  |
+| `zoznam.popis_tabulky` | text | Zoznam používateľov |  |
+| `zoznam.stlpec_meno` | text | Meno |  |
+| `zoznam.stlpec_email` | text | Email |  |
+| `zoznam.stlpec_zobrazene` | text | Zobrazené meno |  |
+| `zoznam.stlpec_aktivny` | text | Aktívny |  |
+| `zoznam.stlpec_2fa` | text | 2FA |  |
+| `zoznam.stlpec_posledne` | text | Posledné prihlásenie |  |
+| `zoznam.strankovanie` | text | Stránkovanie |  |
+| `zoznam.predchadzajuca` | text | Predchádzajúca |  |
+| `zoznam.dalsia` | text | Ďalšia |  |
+| `zoznam.strana` | text | Strana {strana} z {spolu} | strana,spolu |
+| `heslo.chyba_kratke` | chyba | Heslo má mať aspoň {min} znakov. Najlepšie je dlhá veta. | min |
+| `heslo.chyba_dlhe` | chyba | Heslo môže mať najviac 200 znakov. |  |
+| `heslo.chyba_medzery` | chyba | Heslo nesmie obsahovať len medzery. |  |
+| `heslo.chyba_rovnake_s_menom` | chyba | Heslo nesmie byť rovnaké ako prihlasovacie meno alebo e-mail. |  |
+| `heslo.chyba_jednoduche` | chyba | Heslo je príliš jednoduché. |  |
+| `heslo.chyba_ciste` | chyba | Toto heslo je príliš časté. Zvoľte iné. |  |
+| `registracia.chyba_pozvanka` | chyba | Pozvánka je neplatná alebo už bola použitá. |  |
+| `registracia.chyba_meno_format` | chyba | Prihlasovacie meno má mať 3 až 50 znakov: písmená bez diakritiky, číslice, bodku, podčiarkovník alebo pomlčku. |  |
+| `registracia.chyba_pouzivatel_existuje` | chyba | Toto prihlasovacie meno alebo e-mail už existuje. Zvoľte iné meno. |  |
+| `registracia.chyba_meno_neplatne` | chyba | Prihlasovacie meno nie je platné. |  |
+| `heslo.chyba_nezhoduju` | chyba | Heslá sa nezhodujú. |  |
+| `heslo.chyba_nove_nezhoduju` | chyba | Nové heslá sa nezhodujú. |  |
+| `heslo.chyba_sucasne` | chyba | Súčasné heslo nie je správne. |  |
+| `heslo.chyba_nove_ine` | chyba | Nové heslo musí byť iné ako súčasné. |  |
+| `heslo.chyba_zmena_zlyhala` | chyba | Zmenu sa nepodarilo vykonať. |  |
+| `overenie.chyba_odkaz` | chyba | Odkaz je neplatný alebo už vypršal. |  |
+| `email.registracia.predmet` | email_predmet | Overte svoj e-mail |  |
+| `email.registracia.telo` | email_telo | Dobrý deň, ⏎  ⏎ vaša registrácia bola prijatá. Svoj e-mail overíte na tomto odkaze (platí 24 hodín): ⏎ {odkaz} ⏎  ⏎ Ak ste sa neregistrovali, tento e-mail ignorujte. | odkaz |
+| `email.novy_odkaz.predmet` | email_predmet | Overte svoj e-mail |  |
+| `email.novy_odkaz.telo` | email_telo | Dobrý deň, ⏎  ⏎ nový odkaz na overenie e-mailu (platí 24 hodín): ⏎ {odkaz} ⏎  ⏎ Ak ste o odkaz nežiadali, e-mail ignorujte. | odkaz |
+| `email.reset_hesla.predmet` | email_predmet | Obnovenie hesla |  |
+| `email.reset_hesla.telo` | email_telo | Dobrý deň, ⏎  ⏎ heslo obnovíte na tomto odkaze (platí 30 minút, použiť ho možno raz): ⏎ {odkaz} ⏎  ⏎ Ak ste o obnovenie nežiadali, e-mail ignorujte, vaše heslo sa nezmenilo. | odkaz |

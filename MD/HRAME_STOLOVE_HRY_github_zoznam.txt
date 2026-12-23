@@ -139,3 +139,9 @@ PHP\public_html\HRAME_STOLOVE_HRY\assets\js\ponuka.js
 PHP\testy\web\web_dizajn.ps1
 
 PHP/testy/web/meranie_vzhladu.ps1
+
+SQL/031_vzhlad.sql
+PHP/data/HRAME_STOLOVE_HRY/src/jadro/Vzhlad.php
+PHP/data/HRAME_STOLOVE_HRY/sablony/vzhlad.php
+PHP/public_html/HRAME_STOLOVE_HRY/farby.php
+PHP/public_html/HRAME_STOLOVE_HRY/vzhlad/index.php

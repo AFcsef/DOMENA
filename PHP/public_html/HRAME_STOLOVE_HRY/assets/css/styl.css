@@ -194,3 +194,30 @@ th[scope=col] { overflow-wrap: normal; }
   .siroka .akcie { flex-direction: row; flex-wrap: wrap; }
 }
 @media (max-width: 32rem) { .siroka td { grid-template-columns: 7rem minmax(0, 1fr); } }
+/* zvýraznenie pri nabehnutí myšou, klávesnici a ťuknutí; všetko z jednej farby --akcent (stránka Vzhľad) */
+input[type=color] { width: 5rem; height: 2.75rem; padding: .25rem; border: 1px solid #d1d5db; border-radius: .6rem; background: var(--pozadie); cursor: pointer; }
+.akcie-formulara { display: flex; flex-wrap: wrap; gap: .75rem; }
+button.druhe { background: none; color: var(--akcent); }
+a { text-underline-offset: .2em; }
+main a:not(.tlacidlo), .pata a { text-decoration: none; }
+button, .tlacidlo, a, .blok, tbody tr, summary, input, select { transition: background-color .15s, border-color .15s, color .15s, box-shadow .15s, transform .15s; }
+input[type=text]:focus, input[type=password]:focus, input[type=email]:focus, input[type=search]:focus, input[type=number]:focus, select:focus { border-color: var(--akcent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--akcent) 22%, transparent); }
+@media (hover: hover) {
+  button:not(:disabled):not(.odkaz):not(.polozka):not(.druhe):hover, .tlacidlo:not(.druhe):hover { background: color-mix(in srgb, var(--akcent) 85%, #000); border-color: color-mix(in srgb, var(--akcent) 85%, #000); transform: translateY(-1px); box-shadow: 0 6px 16px color-mix(in srgb, var(--akcent) 35%, transparent); }
+  button.druhe:hover, .tlacidlo.druhe:hover { background: color-mix(in srgb, var(--akcent) 10%, #fff); transform: translateY(-1px); box-shadow: 0 6px 16px color-mix(in srgb, var(--akcent) 20%, transparent); }
+  main a:not(.tlacidlo):hover, .pata a:hover, button.odkaz:hover { color: color-mix(in srgb, var(--akcent) 75%, #000); text-decoration: underline; }
+  .ponuka nav a:hover, .ponuka .polozka:hover, .bok a:hover { background: var(--plocha); box-shadow: inset 3px 0 0 var(--akcent); }
+  .bok a[aria-current=page]:hover { background: color-mix(in srgb, var(--akcent) 85%, #000); }
+  .ponuka summary:hover { background: var(--plocha); }
+  .bublina summary:hover { background: color-mix(in srgb, var(--akcent) 12%, #fff); }
+  main tbody tr:hover { background: var(--plocha); }
+  .blok:hover { border-color: color-mix(in srgb, var(--akcent) 30%, #fff); box-shadow: 0 8px 24px color-mix(in srgb, var(--akcent) 12%, transparent); }
+  input[type=text]:hover:not(:focus), input[type=password]:hover:not(:focus), input[type=email]:hover:not(:focus), input[type=search]:hover:not(:focus), input[type=number]:hover:not(:focus), input[type=color]:hover, select:hover:not(:focus) { border-color: color-mix(in srgb, var(--akcent) 45%, #fff); }
+  .matica input[type=checkbox]:not(:disabled):hover { box-shadow: 0 0 0 4px color-mix(in srgb, var(--vypnute) 25%, transparent); }
+  .matica input[type=checkbox]:checked:not(:disabled):hover { background: color-mix(in srgb, var(--zapnute) 82%, #000); box-shadow: 0 0 0 4px color-mix(in srgb, var(--zapnute) 25%, transparent); }
+}
+button:not(:disabled):not(.odkaz):not(.polozka):not(.druhe):active, .tlacidlo:not(.druhe):active { background: color-mix(in srgb, var(--akcent) 68%, #000); border-color: color-mix(in srgb, var(--akcent) 68%, #000); transform: none; box-shadow: none; }
+button.druhe:active, .tlacidlo.druhe:active, .ponuka nav a:active, .ponuka .polozka:active, .bok a:not([aria-current=page]):active, main tbody tr:active { background: color-mix(in srgb, var(--akcent) 16%, #fff); }
+main a:not(.tlacidlo):active, button.odkaz:active { opacity: .7; }
+.matica input[type=checkbox]:checked:not(:disabled):active { background: color-mix(in srgb, var(--zapnute) 65%, #000); }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } button:hover, .tlacidlo:hover { transform: none !important; } }

@@ -5,7 +5,7 @@ use Hsh\Jadro\Texty as T;
 /** @var array<string,mixed> $d */
 /** @var string $obsah */
 $sprava = !empty($d['prihlaseny']) && empty($d['len_2fa'])
-    && \in_array($d['sablona'], ['zoznam', 'detail', 'pozvanky', 'role_zoznam', 'role_formular', 'matica', 'moduly', 'nastavenie'], true);
+    && \in_array($d['sablona'], ['zoznam', 'detail', 'pozvanky', 'role_zoznam', 'role_formular', 'matica', 'moduly', 'nastavenie', 'vzhlad'], true);
 ?><!DOCTYPE html>
 <html lang="sk">
 <head>
@@ -14,6 +14,7 @@ $sprava = !empty($d['prihlaseny']) && empty($d['len_2fa'])
 <meta name="robots" content="noindex, nofollow">
 <title><?= S::e(($d['nadpis'] ?? '') !== '' ? $d['nadpis'] . ' – ' : '') ?><?= T::t('jadro.web.nazov') ?></title>
 <link rel="stylesheet" href="/HRAME_STOLOVE_HRY/assets/css/styl.css">
+<link rel="stylesheet" href="/HRAME_STOLOVE_HRY/farby.php">
 <script src="/HRAME_STOLOVE_HRY/assets/js/ponuka.js" defer></script>
 </head>
 <body class="<?= $sprava ? 'sprava' : (\in_array($d['sablona'], ['prihlasenie', 'dvojfaktor', 'registracia', 'zabudnute_heslo', 'overenie', 'nove_heslo', 'chyba', 'nastavenie_2fa', 'zalozne_kody'], true) ? 'uzke' : '') ?>">

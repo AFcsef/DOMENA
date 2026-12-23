@@ -51,5 +51,8 @@ use Hsh\Jadro\Zaznam;
 });
 
 Hlavicky::posli();
-Relacia::zacni();
+// štýlový súbor farby.php reláciu nepotrebuje
+if (!\defined('HSH_BEZ_RELACIE')) {
+    Relacia::zacni();
+}
 Jadro\Vstup::vyzadujPlatny();

@@ -307,3 +307,9 @@ Ak ste o zmenu nežiadali, tento e-mail ignorujte. | odkaz |
 | `jednotka.znaky.malo` | text | znaky |  |
 | `jednotka.znaky.vela` | text | znakov |  |
 | `jadro.menu.sprava` | text | Správa |  |
+| `jadro.menu.vzhlad` | text | Vzhľad |  |
+| `vzhlad.chyba_neplatna` | chyba | Vyberte farbu z ponuky. |  |
+| `vzhlad.chyba_svetla` | chyba | Farba je príliš svetlá, biely text na tlačidlách by sa nedal čítať. Vyberte tmavšiu. |  |
+| `vzhlad.pole_farba` | text | Farba zvýraznenia |  |
+| `vzhlad.popis` | text | Farba tlačidiel, odkazov a zvýraznení na celom webe. |  |
+| `vzhlad.povodna` | text | Vrátiť pôvodnú farbu |  |

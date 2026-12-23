@@ -46,6 +46,8 @@ final class Db
         'sp_role_overenie_nastav',
         'sp_nastavenia_zoznam',
         'sp_nastavenia_zmen',
+        'sp_vzhlad_nacitaj',
+        'sp_vzhlad_zmen',
     ];
 
     /** Procedúry s výstupnými parametrami na konci: názov => počet OUT parametrov. */

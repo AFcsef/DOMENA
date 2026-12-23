@@ -58,3 +58,9 @@ Správcovské kroky rob svojím účtom, ostatné skúšobným účtom. Ku každ
 - [ ] 9.3 Položky menu vedú na správne stránky; v správe je na PC bočný panel.
 - [ ] 9.4 Práva roly: zelený prepínač = zapnuté, sivý = vypnuté; uloženie funguje.
 - [ ] 9.5 To isté na telefóne alebo v úzkom okne.
+
+## 10. Vzhľad a zvýraznenie
+1. Nabehnite myšou na tlačidlo, odkaz, položku menu, riadok zoznamu, blok, pole a prepínač: má sa jemne zvýrazniť.
+2. Na telefóne pri ťuknutí sa tlačidlo a riadok na chvíľu zafarbia.
+3. Správa → Vzhľad: vyberte farbu a Uložiť; zmení sa celý web, aj prihlásenie.
+4. Vyberte veľmi svetlú (žltú): má sa odmietnuť. Potom „Vrátiť pôvodnú farbu“.

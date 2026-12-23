@@ -16,6 +16,9 @@ if (!empty($d['moze_zobrazit'])) {
 if (!empty($d['moze_nastavenia'])) {
     $odkazy['moduly'] = ['moduly/index.php', 'jadro.menu.moduly'];
 }
+if (!empty($d['moze_vzhlad'])) {
+    $odkazy['vzhlad'] = ['vzhlad/index.php', 'jadro.menu.vzhlad'];
+}
 // podstránky zvýraznia svoju sekciu
 $aktivna = ['detail' => 'zoznam', 'role_formular' => 'role_zoznam', 'matica' => 'role_zoznam', 'nastavenie' => 'moduly'][$d['sablona']] ?? $d['sablona'];
 ?>

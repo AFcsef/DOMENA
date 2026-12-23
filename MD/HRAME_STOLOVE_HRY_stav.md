@@ -47,3 +47,6 @@ Aktualizované: 23. 12. 2026 15:11 (AFCSEF-PC)
 
 ## Teraz (23. 12., poobede)
 - Všetky stránky majú biele zaoblené bloky zoskupené podľa obsahu; vizuálna kontrola presahov a orezaní hotová (`testy.md`). Lokálne, na hosting nič. **Martin ide pozrieť.**
+
+## Teraz (23. 12., večer)
+- **SQL 031 spustené**: tabuľka `vzhlad`, právo `vzhlad.upravit` (má ho admin), stránka `vzhlad/index.php`, farba sa načíta cez `farby.php`. Zvýraznenia pri myši, klávesnici a ťuknutí v `styl.css`. Lokálne, na hosting nič. **Martin ide pozrieť.**

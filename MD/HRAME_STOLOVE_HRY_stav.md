@@ -24,7 +24,7 @@ Aktualizované: 23. 12. 2026 11:11 (AFCSEF-PC)
 Žiadne skúšobné dáta: 2 účty (správca a trvalý `t_test_2fa` bez roly), 3 roly (admin, používateľ, Martinova `test`), 0 pozvánok. V zázname zmien ostali záznamy zo skúšok.
 
 ## Teraz (23. 12.)
-- Príprava jadra na odoberateľné moduly: rozbor v `plan.md` (Jadro a odoberateľné moduly), návrh `SQL\027_navrh_jadro_pre_moduly.sql` **nespustený**, čaká na súhlas.
+- Príprava jadra na odoberateľné moduly: rozbor v `plan.md` (Jadro a odoberateľné moduly), návrh `SQL\027_navrh_jadro_pre_moduly.sql` **nespustený**, čaká na súhlas. V rozbore sú aj roly a práva modulov (web zatiaľ nevie dať viac rolí).
 
 ## Otvorené a ďalšie kroky
 1. Ručné skúšky: `HRAME_STOLOVE_HRY_skusky_rucne.md` (robí Martin).

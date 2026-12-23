@@ -749,3 +749,17 @@ Zaradené do plánu, v databáze ani v kóde zatiaľ nič nie je:
 
 Poradie: 1 → 2 až 5 → 6 a 10 → 7 až 9. Zmeny databázy najprv ukázať.
 V databáze je aj tabuľka `test` (jeden stĺpec, prázdna, nepatrí k webu); zmazanie len so súhlasom.
+
+### Roly a oprávnenia ďalších modulov (Martin 23. 12. 2026: „pametaj na role e nove role a opravnenia pre dalsie moduly“)
+**Už funguje:** právo patrí modulu (`prava.id_komponenty`), matica rolí sa skladá z databázy, správca má nové práva automaticky, nesprávca nerozdá právo, ktoré sám nemá, vypnutý modul práva nedáva.
+
+**Pravidlá pre modul:**
+- Modul pri inštalácii pridá svoje práva `<kod>.*` (akcia, poradie, či vyžaduje 2FA) a môže priniesť vlastné roly s predvolenými právami a spôsobom overenia.
+- Inštalácia nikomu rolu nepridelí a nepridá práva do existujúcich rolí (okrem správcu). O tom rozhoduje správca v matici.
+- Odobratie zmaže práva modulu zo všetkých rolí. Rolu, ktorú modul priniesol, zmaže len ak ju nikto nemá a nemá práva iných modulov; inak ostane ako vlastná rola.
+
+**Treba doplniť:**
+1. `role.id_komponenty` (SQL 027): ktorú rolu priniesol modul.
+2. **Viac rolí jedného používateľa na webe** (pridať a odobrať, nie len vymeniť). Databáza to vie, web nie; s viacerými modulmi to bude potrebné.
+3. Limity: matica práv číta najviac 100 riadkov a pri uložení posiela zoznam do 200 práv (1000 znakov). Pred rastom modulov zvýšiť alebo ukladať po moduloch, inak by uloženie roly mohlo odobrať nezobrazené práva. Texty sa čítajú najviac po 200 na skupinu kľúčov.
+4. Matica po moduloch (skupiny s nadpisom modulu), aby ostala prehľadná.

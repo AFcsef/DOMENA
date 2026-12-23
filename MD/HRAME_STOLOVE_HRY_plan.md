@@ -763,3 +763,9 @@ V databáze je aj tabuľka `test` (jeden stĺpec, prázdna, nepatrí k webu); zm
 2. **Viac rolí jedného používateľa na webe** (pridať a odobrať, nie len vymeniť). Databáza to vie, web nie; s viacerými modulmi to bude potrebné.
 3. Limity: matica práv číta najviac 100 riadkov a pri uložení posiela zoznam do 200 práv (1000 znakov). Pred rastom modulov zvýšiť alebo ukladať po moduloch, inak by uloženie roly mohlo odobrať nezobrazené práva. Texty sa čítajú najviac po 200 na skupinu kľúčov.
 4. Matica po moduloch (skupiny s nadpisom modulu), aby ostala prehľadná.
+
+### Doplnenia k modulom (Martin 23. 12. 2026)
+- „nastavenia dalsich modulov budu zvlast v zakladnom module podla toho ake moduly su aktyvovane“: nastavenia sa spravujú v hlavnom module, každý modul má vlastnú časť a zobrazia sa len aktivované moduly.
+- „pridat poverenie pre aktivaciu modulov“, „kazdy modul bude mat samostatne poverena“, „zvlast kedze to je modularny projekt“: každý modul má vlastné oprávnenia vrátane vlastného práva na svoju aktiváciu (`<kod>.aktivovat`). Správca ho má hneď, ostatní len po pridelení. Jadro sa nevypína, preto také právo nemá.
+- „pribudne sekcia sprava modulov, zatal tam daj len spravu hlavneho modulu“: stránka `moduly/index.php` s nastaveniami hlavného modulu (zobrazenie `nastavenia.zobrazit`, zmena `nastavenia.spravovat` a kód 2FA). Texty: SQL 028.
+- „ukladaj si metadata zvlast premoduly“: každý modul má vlastný súbor `HRAME_STOLOVE_HRY_modul_<kod>.md` (časti, práva, roly, nastavenia, texty, tabuľky, procedúry). Po každej zmene databázy obnoviť: `php SQL\metadata_modulov.php`.

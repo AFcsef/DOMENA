@@ -295,3 +295,8 @@
 - Súbeh 4/4. Web: roly a kombinácie 100/100 (účty a roly zmazané), hranice nesprávcu 4/4, útoky 35/35.
 - web_022 a web_role po 026 neoverené (skúšobný účet nie je správca), rieši sa.
 - Dodatok: web_022 32/32 a web_role 4/4 (s dočasnou rolou správcu pre t_test_2fa, po skúške zmazanou). Všetky skúšky po 026 prešli. Predchádzajúce zlyhania boli kódovaním skúšobných skriptov.
+
+## 23. 12. 2026 (AFCSEF-PC) – po SQL 027
+- Všetky test_*.php prešli (roly a kombinácie 40/40, pribudla kontrola, že jadro sa nedá vypnúť), súbeh 4/4.
+- Web: web_022 32/32, útoky 35/35, roly a kombinácie 100/100, hranice nesprávcu 4/4, web_role 4/4 na druhý pokus (prvý beh 2/4: nevytvorila sa skúšobná rola, príčina nezistená).
+- Skúšobné dáta zmazané.

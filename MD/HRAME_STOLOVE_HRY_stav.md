@@ -1,5 +1,5 @@
 # HRAME_STOLOVE_HRY – stav a pokračovanie
-Aktualizované: 23. 12. 2026 11:11 (AFCSEF-PC)
+Aktualizované: 23. 12. 2026 11:29 (AFCSEF-PC)
 
 ## Kde sme
 - Lokálny web (správa používateľov, prihlásenie, roly, pozvánky, 2FA, profil). Na hosting sa nič nenahralo, len databáza beží na hostingu.
@@ -24,7 +24,9 @@ Aktualizované: 23. 12. 2026 11:11 (AFCSEF-PC)
 Žiadne skúšobné dáta: 2 účty (správca a trvalý `t_test_2fa` bez roly), 3 roly (admin, používateľ, Martinova `test`), 0 pozvánok. V zázname zmien ostali záznamy zo skúšok.
 
 ## Teraz (23. 12.)
-- Príprava jadra na odoberateľné moduly: rozbor v `plan.md` (Jadro a odoberateľné moduly), návrh `SQL\027_navrh_jadro_pre_moduly.sql` **nespustený**, čaká na súhlas. V rozbore sú aj roly a práva modulov (web zatiaľ nevie dať viac rolí).
+- **SQL 027 spustené** (Martin "spust"): verzia modulu, jadro sa nedá vypnúť, modul pri nastaveniach a rolách. Záloha `*_uplna_pred_027.sql`. Po ňom prešli všetky databázové aj webové skúšky (web_role až na druhý pokus).
+- Sekcia Správa modulov je v kóde; čaká na spustenie `SQL\028_navrh_sprava_modulov_texty.sql` (12 textov, **nespustené**).
+- Metadáta modulov: `HRAME_STOLOVE_HRY_modul_*.md`.
 
 ## Otvorené a ďalšie kroky
 1. Ručné skúšky: `HRAME_STOLOVE_HRY_skusky_rucne.md` (robí Martin).

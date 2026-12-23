@@ -30,6 +30,9 @@ use Hsh\Jadro\Texty as T;
       <?php if (!empty($d['moze_pozyvat'])): ?>
       <li><a href="/HRAME_STOLOVE_HRY/pouzivatelia/pozvanky.php"><?= T::t('jadro.menu.pozvanky') ?></a></li>
       <?php endif; ?>
+      <?php if (!empty($d['moze_nastavenia'])): ?>
+      <li><a href="/HRAME_STOLOVE_HRY/moduly/index.php"><?= T::t('jadro.menu.moduly') ?></a></li>
+      <?php endif; ?>
       <?php if (empty($d['len_2fa'])): ?>
       <li><a href="/HRAME_STOLOVE_HRY/profil.php"><?= T::t('profil.nadpis') ?></a></li>
       <?php endif; ?>

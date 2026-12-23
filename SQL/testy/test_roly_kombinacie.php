@@ -48,9 +48,10 @@ try {
     // deaktivovana rola a komponent, neaktivny ucet
     $p->exec("UPDATE role SET aktivna=0 WHERE id={$R['s']}");
     t('deaktivovana rola nedava prava ani nevyzaduje overenie', !pravo($u, 'pouzivatelia.zobrazit') && $vyz($u) === 'ziadne');
-    $p->exec("UPDATE komponenty SET aktivny=0 WHERE kod='nastavenia'");
+    t('modul jadra sa neda vypnut', ch("UPDATE komponenty SET aktivny=0 WHERE kod='nastavenia'") !== '');
+    $p->exec("UPDATE komponenty SET systemovy=0, aktivny=0 WHERE kod='nastavenia'");
     t('vypnuty modul: pravo neplati', pravo($u, 'nastavenia.zobrazit') === 0);
-    $p->exec("UPDATE komponenty SET aktivny=1 WHERE kod='nastavenia'");
+    $p->exec("UPDATE komponenty SET aktivny=1, systemovy=1 WHERE kod='nastavenia'");
     $p->exec("UPDATE pouzivatelia SET aktivny=0 WHERE id=$u");
     t('neaktivny ucet nema nic', !pravo($u, 'texty.vidi') && !pravo($u, 'texty.upravit'));
     // spravca

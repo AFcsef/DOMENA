@@ -44,6 +44,8 @@ final class Db
         'sp_profil_zmen',
         'sp_dvojfaktor_vypni',
         'sp_role_overenie_nastav',
+        'sp_nastavenia_zoznam',
+        'sp_nastavenia_zmen',
     ];
 
     /** Procedúry s výstupnými parametrami na konci: názov => počet OUT parametrov. */

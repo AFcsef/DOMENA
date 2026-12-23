@@ -27,6 +27,7 @@ final class Sablona
                 $prava = [];
             }
             $d['moze_zobrazit'] = \in_array('pouzivatelia.zobrazit', $prava, true);
+            $d['moze_nastavenia'] = \in_array('nastavenia.zobrazit', $prava, true);
             $d['moze_pozyvat'] = \array_intersect(['pouzivatelia.pozyvat', 'pouzivatelia.spravovat'], $prava) !== [];
         }
         $d['csrf_pole'] = \session_status() === PHP_SESSION_ACTIVE ? Csrf::pole() : '';

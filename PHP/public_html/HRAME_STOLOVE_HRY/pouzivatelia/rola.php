@@ -81,4 +81,6 @@ Sablona::vykresli('role_formular', [
     'hodnoty' => $hodnoty,
     'chyba' => $chyba,
     'hlaska' => Hlaska::vezmi(),
+    'otvorene' => $chyba !== null && \is_string($_POST['akcia'] ?? null) ? $_POST['akcia'] . (isset($_POST['pole']) && $_POST['pole'] === 'popis' ? '_popis' : '') : '',
+    'moze_spravovat' => \in_array('pouzivatelia.spravovat', Prava::moje($id), true),
 ], $stav);

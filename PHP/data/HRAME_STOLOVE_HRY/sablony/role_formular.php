@@ -1,5 +1,6 @@
 <?php
 declare(strict_types=1);
+use Hsh\Jadro\Riadok as R;
 use Hsh\Jadro\Sablona as S;
 use Hsh\Jadro\Texty as T;
 /** @var array<string,mixed> $d */
@@ -15,27 +16,23 @@ $akcia = '/HRAME_STOLOVE_HRY/pouzivatelia/rola.php' . ($nova ? '' : '?id=' . (in
 <?php if (!empty($d['chyba'])): ?>
 <p class="chyba" role="alert"><?= S::e($d['chyba']) ?></p>
 <?php endif; ?>
+<?php if ($nova): ?>
 <section class="blok">
 <form method="post" action="<?= S::e($akcia) ?>" autocomplete="off">
   <?= $d['csrf_pole'] ?>
   <input type="hidden" name="akcia" value="uloz">
-  <?php if (!$nova): ?><input type="hidden" name="verzia" value="<?= S::e($r['verzia']) ?>"><?php endif; ?>
   <div class="pole">
     <label for="kod"><?= T::t('role.kod') ?></label>
-    <?php if ($nova): ?>
     <input id="kod" name="kod" type="text" maxlength="40" required pattern="[a-z][a-z0-9_]{2,39}" value="<?= S::e($d['hodnoty']['kod'] ?? '') ?>" autocapitalize="none" spellcheck="false">
     <details class="bublina"><summary aria-label="?">?</summary><p><?= T::t('role.kod_napoveda') ?></p></details>
-    <?php else: ?>
-    <code><?= S::e($r['kod']) ?></code>
-    <?php endif; ?>
   </div>
   <p>
     <label for="nazov"><?= T::t('role.nazov') ?></label>
-    <input id="nazov" name="nazov" type="text" maxlength="80" required value="<?= S::e($d['hodnoty']['nazov'] ?? ($r['nazov'] ?? '')) ?>">
+    <input id="nazov" name="nazov" type="text" maxlength="80" required value="<?= S::e($d['hodnoty']['nazov'] ?? '') ?>">
   </p>
   <p>
     <label for="popis"><?= T::t('role.popis') ?></label>
-    <input id="popis" name="popis" type="text" maxlength="255" value="<?= S::e($d['hodnoty']['popis'] ?? ($r['popis'] ?? '')) ?>">
+    <input id="popis" name="popis" type="text" maxlength="255" value="<?= S::e($d['hodnoty']['popis'] ?? '') ?>">
   </p>
   <p>
     <button type="submit"><?= T::t('jadro.tlacidlo.ulozit') ?></button>
@@ -43,25 +40,64 @@ $akcia = '/HRAME_STOLOVE_HRY/pouzivatelia/rola.php' . ($nova ? '' : '?id=' . (in
   </p>
 </form>
 </section>
-<?php if (!$nova && $r['kod'] !== 'admin'): ?>
+<?php else:
+    $moze = !empty($d['moze_spravovat']);
+    $zaciatok = static fn(string $co): string => '<form method="post" action="' . S::e($akcia) . '" autocomplete="off">' . $d['csrf_pole']
+        . '<input type="hidden" name="akcia" value="' . $co . '"><input type="hidden" name="verzia" value="' . (int)$r['verzia'] . '">';
+    $overenia = ['ziadne' => 'role.overenie_ziadne', 'aplikacia' => 'role.overenie_aplikacia'];
+?>
+<section class="blok">
+<div class="riadky">
+  <div class="riadok">
+    <div class="riadok-nazov"><?= T::t('role.kod') ?></div>
+    <div class="riadok-hodnota"><code><?= S::e($r['kod']) ?></code></div>
+  </div>
+<?php foreach (['nazov' => ['role.nazov', 'uloz', 80], 'popis' => ['role.popis', 'uloz_popis', 255]] as $pole => [$kluc, $otvor, $dlzka]): $iny = $pole === 'nazov' ? 'popis' : 'nazov'; ?>
+  <div class="riadok">
+    <div class="riadok-nazov"><?= T::t($kluc) ?></div>
+    <div class="riadok-hodnota"><?= S::e($r[$pole]) ?></div>
+    <?= R::ceruzka(T::t($kluc), $moze, $d['otvorene'] === $otvor) ?>
+<?php if ($moze): ?>
+      <?= $zaciatok('uloz') ?>
+        <input type="hidden" name="pole" value="<?= $pole ?>">
+        <input type="hidden" name="<?= $iny ?>" value="<?= S::e($r[$iny]) ?>">
+        <input name="<?= $pole ?>" type="text" maxlength="<?= $dlzka ?>"<?= $pole === 'nazov' ? ' required' : '' ?> value="<?= S::e($d['otvorene'] === $otvor ? $d['hodnoty'][$pole] : $r[$pole]) ?>" aria-label="<?= T::t($kluc) ?>">
+        <?= R::tlacidla($akcia) ?>
+      </form>
+    <?= R::koniec() ?>
+<?php endif; ?>
+  </div>
+<?php endforeach; ?>
+  <div class="riadok">
+    <div class="riadok-nazov"><?= T::t('role.overenie') ?></div>
+    <div class="riadok-hodnota"><?= T::t($overenia[$r['overenie']] ?? 'role.overenie_ziadne') ?></div>
+<?php $mozeOverenie = $moze && $r['kod'] !== 'admin'; ?>
+    <?= R::ceruzka(T::t('role.overenie'), $mozeOverenie, $d['otvorene'] === 'overenie') ?>
+<?php if ($mozeOverenie): ?>
+      <?= $zaciatok('overenie') ?>
+        <select name="overenie" aria-label="<?= T::t('role.overenie') ?>">
+<?php foreach ($overenia as $o => $kluc): ?>
+          <option value="<?= $o ?>"<?= $r['overenie'] === $o ? ' selected' : '' ?>><?= T::t($kluc) ?></option>
+<?php endforeach; ?>
+        </select>
+        <input name="kod2fa" type="text" inputmode="numeric" maxlength="7" autocomplete="one-time-code" placeholder="<?= T::t('nastavenie_2fa.pole_kod') ?>" aria-label="<?= T::t('nastavenie_2fa.pole_kod') ?>">
+        <?= R::tlacidla($akcia) ?>
+      </form>
+    <?= R::koniec() ?>
+<?php endif; ?>
+  </div>
+</div>
+</section>
+<?php if ($moze && $r['kod'] !== 'admin'): ?>
 <section class="blok">
 <form method="post" action="<?= S::e($akcia) ?>" autocomplete="off">
   <?= $d['csrf_pole'] ?>
-  <input type="hidden" name="verzia" value="<?= S::e($r['verzia']) ?>">
+  <input type="hidden" name="verzia" value="<?= (int)$r['verzia'] ?>">
   <div class="pole">
     <label for="kod2fa"><?= T::t('nastavenie_2fa.pole_kod') ?></label>
     <input id="kod2fa" name="kod2fa" type="text" inputmode="numeric" maxlength="7" autocomplete="one-time-code">
     <details class="bublina"><summary aria-label="?">?</summary><p><?= T::t('matica.2fa_napoveda') ?></p></details>
   </div>
-  <p>
-    <label for="overenie"><?= T::t('role.overenie') ?></label>
-    <select id="overenie" name="overenie">
-<?php foreach (['ziadne' => 'role.overenie_ziadne', 'aplikacia' => 'role.overenie_aplikacia'] as $o => $kluc): ?>
-      <option value="<?= $o ?>"<?= $r['overenie'] === $o ? ' selected' : '' ?>><?= T::t($kluc) ?></option>
-<?php endforeach; ?>
-    </select>
-    <button type="submit" name="akcia" value="overenie"><?= T::t('jadro.tlacidlo.ulozit') ?></button>
-  </p>
   <?php if ((int)$r['aktivna'] === 1): ?>
   <p><button type="submit" name="akcia" value="deaktivuj"><?= T::t('role.deaktivovat') ?></button></p>
   <?php else: ?>
@@ -73,4 +109,5 @@ $akcia = '/HRAME_STOLOVE_HRY/pouzivatelia/rola.php' . ($nova ? '' : '?id=' . (in
   <?php endif; ?>
 </form>
 </section>
+<?php endif; ?>
 <?php endif; ?>

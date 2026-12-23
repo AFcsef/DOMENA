@@ -99,3 +99,10 @@ Vzhľad webu a osobný vzhľad (jedno pole = POST s `pole`, ostatné sa doplnia 
 - Bubliny: `ponuka.js` + `.bublinka`; názov z `title`, vysvetlenie z `data-vysvetlenie` (text z tabuľky `texty`, typ `bublina`).
 - Texty a bubliny: `public_html/texty/index.php`, `sablony/texty.php`; procedúry `sp_texty_zoznam`, `sp_texty_pocty`, `sp_texty_uloz`, `sp_texty_obnov_predvoleny`. E-mailové texty vyžadujú čerstvý kód 2FA.
 - Pozor na názvy tried CSS: `.karty` patrí tabuľkám na telefóne, `.znacka` hlavičke.
+
+## Simulácia roly (SQL 041)
+- Stav drží len relácia webu ($_SESSION['simulacia']); Db ho po pripojení ohlási databáze v @hsh_sim_kto a @hsh_sim_rola. Odhlásenie alebo vypršanie relácie simuláciu zruší.
+- fn_simulacia: platí len pre toho istého skutočného správcu (rola admin + 2FA) a nie pre rolu admin. fn_ma_pravo potom dáva presne práva simulovanej roly, fn_je_admin vracia 0. Vie iba ubrať.
+- Zmeny sa ukladajú naozaj; sp_audit_zapis ich označí „[simulacia roly N]“. Spustenie a koniec sú v audite (simulacia.zacni, simulacia.ukonci).
+- Vlastné 2FA a relácia správcu sa riadia skutočnými rolami.
+- Ďalšie moduly: práva overovať cez fn_ma_pravo, inak sa na ne simulácia nevzťahuje.

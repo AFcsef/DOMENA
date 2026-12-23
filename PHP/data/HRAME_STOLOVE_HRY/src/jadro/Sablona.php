@@ -38,6 +38,10 @@ final class Sablona
                 $d['rola_text'] = \implode(', ', \array_column(\array_filter($roly, static fn(array $r): bool => (int)$r['aktivna'] === 1 && (int)$r['obmedzena'] === 0), 'nazov'));
             } catch (\Throwable) {
             }
+            $d['simulacia'] = \Hsh\Pouzivatelia\Simulacia::aktualna();
+            if ($d['simulacia'] !== null) {
+                $d['rola_text'] = $d['simulacia']['nazov'];
+            }
             $d['moze_zobrazit'] = \in_array('pouzivatelia.zobrazit', $prava, true);
             $d['moze_nastavenia'] = \in_array('nastavenia.zobrazit', $prava, true);
             $d['moze_texty'] = \in_array('texty.vidi', $prava, true);

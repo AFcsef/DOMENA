@@ -26,13 +26,20 @@ $logo = $v['ma_logo'] ? '/HRAME_STOLOVE_HRY/logo.php?v=' . (int)$v['verzia'] : n
 </head>
 <body class="<?= $sprava || $profil ? 'sprava' : (\in_array($d['sablona'], ['prihlasenie', 'dvojfaktor', 'registracia', 'zabudnute_heslo', 'overenie', 'nove_heslo', 'chyba', 'nastavenie_2fa', 'zalozne_kody'], true) ? 'uzke' : '') ?>">
 <a class="preskocit" href="#obsah"><?= T::t('jadro.zaklad.preskocit') ?></a>
-<header class="hlavicka">
+<header class="hlavicka<?= empty($d['simulacia']) ? '' : ' simuluje' ?>">
   <p class="znacka"><a href="/HRAME_STOLOVE_HRY/index.php"><?php if ($logo !== null): ?><img class="logo" src="<?= S::e($logo) ?>" alt=""><?php else: ?><span aria-hidden="true">&#127922;</span><?php endif; ?> <?= T::t('jadro.web.nazov') ?></a></p>
 <?php if (empty($d['prihlaseny'])): ?>
 <?php if ($d['sablona'] !== 'prihlasenie'): ?>
   <a class="tlacidlo" href="/HRAME_STOLOVE_HRY/prihlasenie.php"><?= T::t('prihlasenie.tlacidlo') ?></a>
 <?php endif; ?>
 <?php else: ?>
+<?php if (!empty($d['simulacia'])): ?>
+  <form method="post" action="/HRAME_STOLOVE_HRY/pouzivatelia/simulacia.php" class="simulacia">
+    <?= $d['csrf_pole'] ?>
+    <input type="hidden" name="akcia" value="ukonci">
+    <button type="submit" title="<?= T::t('simulacia.ukoncit') ?>" data-vysvetlenie="<?= T::t('simulacia.bublina_ukoncit') ?>" aria-label="<?= T::t('simulacia.stitok', ['rola' => $d['simulacia']['nazov']]) ?> – <?= T::t('simulacia.ukoncit') ?>"><?php require __DIR__ . '/maska.php'; ?><span class="nazov"><?= T::t('simulacia.stitok', ['rola' => $d['simulacia']['nazov']]) ?></span><span class="krizik" aria-hidden="true">&#10005;</span></button>
+  </form>
+<?php endif; ?>
   <details class="ponuka">
     <summary title="<?= T::t('jadro.zaklad.menu_popis') ?>" data-vysvetlenie="<?= T::t('jadro.bublina.menu') ?>"><span class="znak" aria-hidden="true"><?= S::e(mb_strtoupper(mb_substr((string)$d['meno'], 0, 1))) ?></span><span class="meno"><?= S::e($d['meno']) ?></span></summary>
     <nav aria-label="<?= T::t('jadro.zaklad.menu_popis') ?>">

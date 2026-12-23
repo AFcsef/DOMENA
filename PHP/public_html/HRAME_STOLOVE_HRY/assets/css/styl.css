@@ -433,3 +433,20 @@ html[data-rezim="tmavy"] .bublinka { background: color-mix(in srgb, var(--pozadi
   .riadok.text-riadok { grid-template-columns: minmax(0, 1fr) auto; }
   .riadok.text-riadok > .uprava[open] { grid-column: 1 / -1; grid-row: 3; }
 }
+/* simulácia roly: jantárová lišta so štítkom, maska pri roli */
+.hlavicka.simuluje { background: color-mix(in srgb, #f59e0b 14%, var(--pozadie)); border-bottom: 3px solid #f59e0b; }
+.simulacia { margin: 0 0 0 auto; padding-right: .75rem; min-width: 0; }
+.simulacia button { display: inline-flex; align-items: center; gap: .4rem; max-width: 100%; margin: 0; min-height: 2.25rem; padding: .25rem .75rem; border-radius: 2rem; border: 1px solid #f59e0b; background: #fef3c7; color: #92400e; font-size: .9rem; }
+.simulacia button:hover { background: #fde68a; color: #92400e; }
+.simulacia .nazov { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.maska-form { margin: 0; }
+button.maska { display: inline-flex; align-items: center; justify-content: center; width: 2.5rem; height: 2.5rem; min-height: 0; padding: 0; border-radius: 50%; border: 0; background: color-mix(in srgb, #f59e0b 14%, var(--pozadie)); color: #b45309; }
+button.maska:hover { background: #fde68a; color: #92400e; }
+html[data-rezim="tmavy"] button.maska { color: #fbbf24; }
+tr.simulovana { background: color-mix(in srgb, #f59e0b 12%, var(--pozadie)); }
+tr.simulovana button.maska { background: #fde68a; color: #92400e; box-shadow: 0 0 0 3px #f59e0b; }
+@media (max-width: 40rem) {
+  .simulacia { flex: none; padding-right: .25rem; }
+  .simulacia .nazov { display: none; }
+  .simulacia button { gap: .25rem; padding: .25rem .5rem; }
+}

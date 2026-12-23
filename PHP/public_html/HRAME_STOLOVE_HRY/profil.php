@@ -57,7 +57,8 @@ Sablona::vykresli('profil', [
     'otvorene' => $chyba !== null && \is_string($_POST['akcia'] ?? null) ? $_POST['akcia'] : '',
     'cakajuce_roly' => StavOverenia::cakajuceRoly($id),
     'prava_rady' => $pravaRady,
-    'role_nazvy' => \implode(', ', \array_column(Db::vola('sp_pouzivatelia_role_zoznam', [$id, $id]), 'nazov')),
+    'role_nazvy' => \Hsh\Pouzivatelia\Simulacia::aktualna()['nazov']
+        ?? \implode(', ', \array_column(Db::vola('sp_pouzivatelia_role_zoznam', [$id, $id]), 'nazov')),
     'zalozny' => Email::zalozny($id),
     'moze_zalozny' => \in_array('pouzivatelia.zalozny_email', $prava, true),
     'chyba' => $chyba,

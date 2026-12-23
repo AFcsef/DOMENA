@@ -31,7 +31,7 @@ use Hsh\Jadro\Texty as T;
   </tr></thead>
   <tbody>
 <?php foreach ($d['role'] as $r): ?>
-    <tr>
+    <tr<?= !empty($d['simulovana']) && $d['simulovana'] === (int)$r['id'] ? ' class="simulovana"' : '' ?>>
       <td data-label="<?= T::t('role.nazov') ?>"><a href="/HRAME_STOLOVE_HRY/pouzivatelia/rola.php?id=<?= (int)$r['id'] ?>"><?= S::e($r['nazov']) ?></a></td>
       <td data-label="<?= T::t('role.kod') ?>"><code><?= S::e($r['kod']) ?></code></td>
       <td data-label="<?= T::t('role.popis') ?>"><?= S::e($r['popis']) ?></td>
@@ -56,6 +56,14 @@ use Hsh\Jadro\Texty as T;
           <?= R::koniec() ?>
 <?php endif; ?>
           <a class="tlacidlo druhe" href="/HRAME_STOLOVE_HRY/pouzivatelia/rola_prava.php?id=<?= S::e($r['id']) ?>"><?= T::t('role.prava_odkaz') ?></a>
+<?php if (!empty($d['moze_simulovat'])): ?>
+          <form method="post" action="/HRAME_STOLOVE_HRY/pouzivatelia/simulacia.php" class="maska-form">
+            <?= $d['csrf_pole'] ?>
+            <input type="hidden" name="akcia" value="zacni">
+            <input type="hidden" name="rola" value="<?= (int)$r['id'] ?>">
+            <button type="submit" class="maska" title="<?= T::t('simulacia.simulovat') ?>" data-vysvetlenie="<?= T::t('simulacia.bublina_simulovat') ?>" aria-label="<?= T::t('simulacia.simulovat') ?>: <?= S::e($r['nazov']) ?>"><?php require __DIR__ . '/maska.php'; ?></button>
+          </form>
+<?php endif; ?>
         </div>
       </td>
     </tr>

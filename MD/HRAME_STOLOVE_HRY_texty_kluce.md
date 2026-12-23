@@ -447,3 +447,10 @@ Ak o účte neviete, tento e-mail ignorujte. | odkaz |
 | `sprava_textov.znakov` | text | Najviac {pocet} znakov | pocet |
 | `profil.menu_udaje` | text | Osobné údaje |  |
 | `profil.menu_zabezpecenie` | text | Heslo a overenie |  |
+| `simulacia.bublina_simulovat` | bublina | Uvidíte web ako táto rola. |  |
+| `simulacia.bublina_ukoncit` | bublina | Vrátite sa k svojim plným právam. |  |
+| `simulacia.simulovat` | text | Simulovať rolu |  |
+| `simulacia.stitok` | text | Simulácia: {rola} | rola |
+| `simulacia.ukoncena` | hlaska | Simulácia je ukončená. |  |
+| `simulacia.ukoncit` | text | Ukončiť simuláciu |  |
+| `simulacia.zapnuta` | hlaska | Simulácia je zapnutá. Ukončíte ju kliknutím na štítok v hornej lište. |  |

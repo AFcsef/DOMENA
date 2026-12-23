@@ -52,6 +52,9 @@ final class Db
         'sp_nastavenia_zmen',
         'sp_vzhlad_nacitaj',
         'sp_bublina_nacitaj',
+        'sp_simulacia_zacni',
+        'sp_simulacia_ukonci',
+        'sp_simulacia_smie',
         'sp_vzhlad_zmen',
         'sp_vzhlad_logo',
         'sp_vzhlad_farby_povol',
@@ -90,6 +93,11 @@ final class Db
                 PDO::ATTR_EMULATE_PREPARES   => false,
                 PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
             ]);
+            // simulácia roly: databáza o nej musí vedieť od prvého volania (vie iba ubrať práva)
+            $s = $_SESSION['simulacia'] ?? null;
+            if (\is_array($s) && isset($s['kto'], $s['rola']) && ($_SESSION['id_pouzivatelia'] ?? null) === $s['kto']) {
+                self::$pdo->prepare('SET @hsh_sim_kto = ?, @hsh_sim_rola = ?')->execute([(int)$s['kto'], (int)$s['rola']]);
+            }
         }
         return self::$pdo;
     }

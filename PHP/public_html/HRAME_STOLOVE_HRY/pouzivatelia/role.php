@@ -24,5 +24,7 @@ Sablona::vykresli('role_zoznam', [
     'nadpis' => Texty::text('jadro.menu.roly'),
     'role' => $role,
     'hlaska' => Hlaska::vezmi(),
+    'moze_simulovat' => \Hsh\Pouzivatelia\Simulacia::smie($id),
+    'simulovana' => \Hsh\Pouzivatelia\Simulacia::aktualna()['rola'] ?? 0,
     'moze_spravovat' => \in_array('pouzivatelia.spravovat', Prava::moje($id), true),
 ]);

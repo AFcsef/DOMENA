@@ -66,3 +66,7 @@ Hotové a lokálne overené: úprava priamo v riadku ceruzkou na celom webe (bez
 - Nič nie je nahraté na hosting.
 - Otvorené: ručné skúšky Martina (skusky_rucne §14); ikonky práv a rolí ešte nevybral.
 - SQL 040: ľavá lišta profilu (Osobné údaje, Heslo a overenie, Vzhľad, Vaše oprávnenia); na telefóne je skrytá ako doteraz bočné menu.
+
+## Simulácia roly (SQL 041, 23. 12.)
+- Hotové lokálne: ikonka masky v zozname rolí (len správca), štítok „Simulácia: rola ✕“ v hornej lište, kliknutím sa ukončí. Nič na hostingu.
+- Ďalej: Martinova ručná skúška.

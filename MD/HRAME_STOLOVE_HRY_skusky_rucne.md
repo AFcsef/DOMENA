@@ -88,3 +88,9 @@ Správcovské kroky rob svojím účtom, ostatné skúšobným účtom. Ku každ
 - [ ] Texty a bubliny: nájdite text, upravte ho, vráťte pôvodný.
 - [ ] E-mailový text sa bez kódu 2FA neuloží.
 - [ ] Môj profil: oprávnenia rozdelené po komponentoch.
+
+## 15. Simulácia roly
+- V Rolách kliknite na masku pri roli: v lište sa objaví štítok a menu zodpovedá roli.
+- Skúste otvoriť stránku, na ktorú rola nemá právo: má byť zamietnutá.
+- Kliknite na štítok: vrátia sa plné práva.
+- Na telefóne je štítok len ikonka masky s krížikom.

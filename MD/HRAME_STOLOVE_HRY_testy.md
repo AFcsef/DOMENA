@@ -339,3 +339,6 @@ Všetky testy PHP a SQL bez chýb; web: dizajn 54/54, e-mail 24/24 (nové: zmena
 
 ## 23. 12. 2026 (noc) – heslá, oprávnenia, bubliny, obrazovka Texty a bubliny
 - PHP a SQL skúšky bez chyby; nový web_039 (obrazovka textov) 16/16; meranie vzhľadu 612 meraní, 0 nálezov.
+
+## 23. 12. 2026 – simulácia roly (SQL 041)
+- web_041 19/19; PHP a SQL testy bez chýb; audit v zálohe po 041 obsahuje značku simulácie.

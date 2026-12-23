@@ -1,11 +1,12 @@
 <?php
 declare(strict_types=1);
+use Hsh\Jadro\Jednotka as J;
 use Hsh\Jadro\Sablona as S;
 use Hsh\Jadro\Texty as T;
 /** @var array<string,mixed> $d */
 $hodnota = static fn(array $r, int $h): string => $r['jednotka'] === 'áno/nie'
     ? T::t($h === 1 ? 'jadro.hodnota.ano' : 'jadro.hodnota.nie')
-    : S::e($h) . ' ' . S::e($r['jednotka']);
+    : S::e($h) . ' ' . S::e(J::tvar($h, (string)$r['jednotka']));
 ?>
 <h1><?= T::t('jadro.menu.moduly') ?></h1>
 <?php if (!empty($d['hlaska'])): ?>

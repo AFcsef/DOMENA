@@ -1,5 +1,6 @@
 <?php
 declare(strict_types=1);
+use Hsh\Jadro\Jednotka as J;
 use Hsh\Jadro\Sablona as S;
 use Hsh\Jadro\Texty as T;
 /** @var array<string,mixed> $d */
@@ -27,7 +28,7 @@ $ano_nie = $r['jednotka'] === 'áno/nie';
     </select>
 <?php else: ?>
     <input id="hodnota" name="hodnota" type="number" required min="<?= (int)$r['min_hodnota'] ?>" max="<?= (int)$r['max_hodnota'] ?>" value="<?= (int)$r['hodnota'] ?>">
-    <?= S::e($r['jednotka']) ?>
+    <?= S::e(J::tvar((int)$r['hodnota'], (string)$r['jednotka'])) ?>
 <?php endif; ?>
   </p>
 <?php if (!$ano_nie): ?>

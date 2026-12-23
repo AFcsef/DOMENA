@@ -26,6 +26,7 @@ Aktualizované: 23. 12. 2026 11:37 (AFCSEF-PC)
 ## Teraz (23. 12.)
 - **SQL 027 a 028 spustené** (Martin "spust"): jadro pripravené na moduly, texty Správy modulov. Zálohy `*_uplna_pred_027.sql`, `*_uplna_pred_028.sql`.
 - Sekcia **Správa modulov** (`moduly/index.php`, `moduly/nastavenie.php`): nastavenia hlavného modulu. Neoverené: odoslanie formulára zmeny cez web (antivírus zablokoval skúšobný skript `web_028.ps1`); treba vyskúšať ručne.
+- Jednotky nastavení (skloňovanie): kód hotový, `SQL\029_navrh_jednotky.sql` **nespustený**, čaká na súhlas.
 - Metadáta modulov: `HRAME_STOLOVE_HRY_modul_*.md`.
 
 ## Otvorené a ďalšie kroky

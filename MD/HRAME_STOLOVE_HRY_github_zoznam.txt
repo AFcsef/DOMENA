@@ -127,3 +127,5 @@ PHP\data\HRAME_STOLOVE_HRY\sablony\moduly.php
 PHP\data\HRAME_STOLOVE_HRY\sablony\nastavenie.php
 PHP\public_html\HRAME_STOLOVE_HRY\moduly\*
 PHP\testy\test_moduly_stranky.php
+SQL\029_navrh_jednotky.sql
+PHP\data\HRAME_STOLOVE_HRY\src\jadro\Jednotka.php

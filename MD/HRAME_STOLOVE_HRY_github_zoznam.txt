@@ -133,3 +133,7 @@ SQL\nastroje\db.php
 SQL\nastroje\obnova.ps1
 SQL\nastroje\obnova_porovnaj.php
 MD\HRAME_STOLOVE_HRY_obnova_zo_zalohy.md
+SQL\030_dizajn_texty.sql
+PHP\data\HRAME_STOLOVE_HRY\sablony\menu_odkazy.php
+PHP\public_html\HRAME_STOLOVE_HRY\assets\js\ponuka.js
+PHP\testy\web\web_dizajn.ps1

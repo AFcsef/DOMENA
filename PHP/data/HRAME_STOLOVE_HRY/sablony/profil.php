@@ -81,3 +81,11 @@ $adresa = '/HRAME_STOLOVE_HRY/profil.php';
 <?php endif; ?>
   <p><button type="submit"><?= T::t('profil.email_zmenit') ?></button></p>
 </form>
+<?php if (!empty($d['prava'])): ?>
+<h2><?= T::t('uvod.prava_nadpis') ?></h2>
+<ul>
+<?php foreach ($d['prava'] as $pravo): ?>
+  <li><?= S::e($pravo) ?></li>
+<?php endforeach; ?>
+</ul>
+<?php endif; ?>

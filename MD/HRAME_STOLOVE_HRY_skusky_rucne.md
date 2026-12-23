@@ -51,3 +51,10 @@ Správcovské kroky rob svojím účtom, ostatné skúšobným účtom. Ku každ
 - [ ] 8.2 Uprav „Najviac pozvánok za 24 hodín“ (s kódom z aplikácie), skontroluj hlášku a vráť pôvodnú hodnotu 20.
 - [ ] 8.3 Hodnota mimo rozsahu alebo zlý kód: zmena sa neuloží a je zrozumiteľná hláška.
 - [ ] 8.4 Účet bez práva „Zobraziť nastavenia“ položku v ponuke nevidí.
+
+## 9. Nový dizajn
+- [ ] 9.1 Neprihlásený: čistá hlavná stránka, vpravo hore „Prihlásiť“.
+- [ ] 9.2 Po prihlásení: vpravo hore meno; klik otvorí menu, klik mimo ho zatvorí.
+- [ ] 9.3 Položky menu vedú na správne stránky; v správe je na PC bočný panel.
+- [ ] 9.4 Práva roly: zelený prepínač = zapnuté, sivý = vypnuté; uloženie funguje.
+- [ ] 9.5 To isté na telefóne alebo v úzkom okne.

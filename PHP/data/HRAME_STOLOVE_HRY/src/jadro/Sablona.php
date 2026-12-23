@@ -19,12 +19,24 @@ final class Sablona
         }
         \http_response_code($stav);
         $d['prihlaseny'] = Relacia::id() !== null;
+        $d['sablona'] = $nazov;
         if ($d['prihlaseny']) {
             try {
                 $prava = \Hsh\Pouzivatelia\Prava::moje((int)Relacia::id());
                 $d['len_2fa'] = \Hsh\Pouzivatelia\StavOverenia::zablokovany((int)Relacia::id());
             } catch (\Throwable) {
                 $prava = [];
+            }
+            // meno a roly prihláseného do lišty; pri chybe ostane lišta bez nich
+            $d['meno'] = '';
+            $d['rola_text'] = '';
+            try {
+                $ja = (int)Relacia::id();
+                $u = Db::vola('sp_pouzivatelia_vyber_podla_id', [$ja, $ja])[0] ?? [];
+                $d['meno'] = (string)(($u['zobrazene_meno'] ?? '') ?: ($u['prihlasovacie_meno'] ?? ''));
+                $roly = Db::vola('sp_pouzivatelia_role_zoznam', [$ja, $ja]);
+                $d['rola_text'] = \implode(', ', \array_column(\array_filter($roly, static fn(array $r): bool => (int)$r['aktivna'] === 1 && (int)$r['obmedzena'] === 0), 'nazov'));
+            } catch (\Throwable) {
             }
             $d['moze_zobrazit'] = \in_array('pouzivatelia.zobrazit', $prava, true);
             $d['moze_nastavenia'] = \in_array('nastavenia.zobrazit', $prava, true);

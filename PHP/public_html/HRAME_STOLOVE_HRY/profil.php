@@ -49,6 +49,7 @@ Sablona::vykresli('profil', [
     'nadpis' => Texty::text('profil.nadpis'),
     'profil' => $profil,
     'cakajuce_roly' => StavOverenia::cakajuceRoly($id),
+    'prava' => \Hsh\Pouzivatelia\Prava::moje($id),
     'chyba' => $chyba,
     'hlaska' => Hlaska::vezmi(),
 ], $stav);

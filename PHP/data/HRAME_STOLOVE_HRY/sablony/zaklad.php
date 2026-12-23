@@ -4,6 +4,8 @@ use Hsh\Jadro\Sablona as S;
 use Hsh\Jadro\Texty as T;
 /** @var array<string,mixed> $d */
 /** @var string $obsah */
+$sprava = !empty($d['prihlaseny']) && empty($d['len_2fa'])
+    && \in_array($d['sablona'], ['zoznam', 'detail', 'pozvanky', 'role_zoznam', 'role_formular', 'matica', 'moduly', 'nastavenie'], true);
 ?><!DOCTYPE html>
 <html lang="sk">
 <head>
@@ -12,43 +14,46 @@ use Hsh\Jadro\Texty as T;
 <meta name="robots" content="noindex, nofollow">
 <title><?= S::e(($d['nadpis'] ?? '') !== '' ? $d['nadpis'] . ' – ' : '') ?><?= T::t('jadro.web.nazov') ?></title>
 <link rel="stylesheet" href="/HRAME_STOLOVE_HRY/assets/css/styl.css">
+<script src="/HRAME_STOLOVE_HRY/assets/js/ponuka.js" defer></script>
 </head>
-<body>
+<body<?= $sprava ? ' class="sprava"' : '' ?>>
 <a class="preskocit" href="#obsah"><?= T::t('jadro.zaklad.preskocit') ?></a>
 <header class="hlavicka">
-  <p class="znacka"><a href="/HRAME_STOLOVE_HRY/index.php"><?= T::t('jadro.web.nazov') ?></a></p>
-  <?php if (!empty($d['prihlaseny'])): ?>
-  <nav aria-label="<?= T::t('jadro.zaklad.menu_popis') ?>">
-    <ul>
-      <?php if (empty($d['len_2fa'])): ?>
-      <li><a href="/HRAME_STOLOVE_HRY/index.php"><?= T::t('jadro.menu.uvod') ?></a></li>
-      <?php endif; ?>
-      <?php if (!empty($d['moze_zobrazit'])): ?>
-      <li><a href="/HRAME_STOLOVE_HRY/pouzivatelia/zoznam.php"><?= T::t('jadro.menu.pouzivatelia') ?></a></li>
-      <li><a href="/HRAME_STOLOVE_HRY/pouzivatelia/role.php"><?= T::t('jadro.menu.roly') ?></a></li>
-      <?php endif; ?>
-      <?php if (!empty($d['moze_pozyvat'])): ?>
-      <li><a href="/HRAME_STOLOVE_HRY/pouzivatelia/pozvanky.php"><?= T::t('jadro.menu.pozvanky') ?></a></li>
-      <?php endif; ?>
-      <?php if (!empty($d['moze_nastavenia'])): ?>
-      <li><a href="/HRAME_STOLOVE_HRY/moduly/index.php"><?= T::t('jadro.menu.moduly') ?></a></li>
-      <?php endif; ?>
-      <?php if (empty($d['len_2fa'])): ?>
-      <li><a href="/HRAME_STOLOVE_HRY/profil.php"><?= T::t('profil.nadpis') ?></a></li>
-      <?php endif; ?>
-      <li>
-        <form method="post" action="/HRAME_STOLOVE_HRY/odhlasenie.php" class="v-riadku">
-          <?= $d['csrf_pole'] ?>
-          <button type="submit" class="odkaz"><?= T::t('jadro.menu.odhlasit') ?></button>
-        </form>
-      </li>
-    </ul>
-  </nav>
-  <?php endif; ?>
+  <p class="znacka"><a href="/HRAME_STOLOVE_HRY/index.php"><span aria-hidden="true">&#127922;</span> <?= T::t('jadro.web.nazov') ?></a></p>
+<?php if (empty($d['prihlaseny'])): ?>
+<?php if ($d['sablona'] !== 'prihlasenie'): ?>
+  <a class="tlacidlo" href="/HRAME_STOLOVE_HRY/prihlasenie.php"><?= T::t('prihlasenie.tlacidlo') ?></a>
+<?php endif; ?>
+<?php else: ?>
+  <details class="ponuka">
+    <summary><span class="znak" aria-hidden="true"><?= S::e(mb_strtoupper(mb_substr((string)$d['meno'], 0, 1))) ?></span><span class="meno"><?= S::e($d['meno']) ?></span></summary>
+    <nav aria-label="<?= T::t('jadro.zaklad.menu_popis') ?>">
+      <p class="kto"><strong><?= S::e($d['meno']) ?></strong><?php if ($d['rola_text'] !== ''): ?><br><span><?= S::e($d['rola_text']) ?></span><?php endif; ?></p>
+<?php if (empty($d['len_2fa'])): ?>
+      <ul>
+        <li><a href="/HRAME_STOLOVE_HRY/index.php"><?= T::t('jadro.menu.uvod') ?></a></li>
+        <li><a href="/HRAME_STOLOVE_HRY/profil.php"><?= T::t('profil.nadpis') ?></a></li>
+      </ul>
+<?php endif; ?>
+<?php require HSH_DATA . '/sablony/menu_odkazy.php'; ?>
+      <form method="post" action="/HRAME_STOLOVE_HRY/odhlasenie.php" class="odhlasit">
+        <?= $d['csrf_pole'] ?>
+        <button type="submit" class="polozka"><?= T::t('jadro.menu.odhlasit') ?></button>
+      </form>
+    </nav>
+  </details>
+<?php endif; ?>
 </header>
+<div class="obal">
+<?php if ($sprava): ?>
+<aside class="bok"><nav aria-label="<?= T::t('jadro.menu.sprava') ?>">
+<?php require HSH_DATA . '/sablony/menu_odkazy.php'; ?>
+</nav></aside>
+<?php endif; ?>
 <main id="obsah">
 <?= $obsah ?>
 </main>
+</div>
 <footer class="pata">
   <p><?= T::t('jadro.zaklad.pata') ?></p>
 </footer>

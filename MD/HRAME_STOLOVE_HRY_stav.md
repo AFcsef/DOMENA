@@ -1,5 +1,5 @@
 # HRAME_STOLOVE_HRY – stav a pokračovanie
-Aktualizované: 23. 12. 2026 12:13 (AFCSEF-PC)
+Aktualizované: 23. 12. 2026 15:11 (AFCSEF-PC)
 
 ## Kde sme
 - Lokálny web (správa používateľov, prihlásenie, roly, pozvánky, 2FA, profil). Na hosting sa nič nenahralo, len databáza beží na hostingu.
@@ -29,6 +29,8 @@ Aktualizované: 23. 12. 2026 12:13 (AFCSEF-PC)
 - **SQL 029 spustené** (Martin "Spust"): jednotky nastavení sa skloňujú. Záloha `*_uplna_pred_029.sql`.
 - **Skúška obnovy zo zálohy úspešná** (23. 12.), pozri `HRAME_STOLOVE_HRY_obnova_zo_zalohy.md`; pred mazaním po zálohe sa už netreba pýtať.
 - Nové pravidlo: po dohodnutí návrhu SQL a zálohu spúšťať bez otázky (`pravidla_programovania.md`).
+- **Nový dizajn nasadený lokálne** (23. 12., SQL 030): lišta s menom a menu, čistá verejná hlavná stránka, svetlý vzhľad, bočný panel v správe, prepínače v právach. **Martin ide testovať.**
+- Neskôr (Martin): zmena grafiky webu pre toho, kto na to má právo (modul vzhľadu); odkazy Hry a Rozšírenia v lište až po potvrdení.
 - Metadáta modulov: `HRAME_STOLOVE_HRY_modul_*.md`.
 
 ## Otvorené a ďalšie kroky

@@ -51,8 +51,8 @@ Stav: NÁVRH, nič nespustené. Stĺpce: kľúč · typ · text (predvolená hod
 | `zalozne_kody.dolezite` | text | Uložte si tieto záložné kódy na bezpečné miesto. |  |
 | `zalozne_kody.popis` | text | Každý sa dá použiť raz, keď nemáte telefón. Zobrazia sa len teraz a potom ich už nikto nevie zistiť (v databáze je len ich odtlačok). |  |
 | `zalozne_kody.pokracovat` | text | Pokračovať na úvod |  |
-| `uvod.nadpis` | text | Vitajte |  |
-| `uvod.text` | text | Ste prihlásený. Toto je úvodná stránka internej vývojovej verzie. |  |
+| `uvod.nadpis` | text | Vitajte medzi stolovými hrami |  |
+| `uvod.text` | text | Obsah hlavnej stránky pribudne neskôr. |  |
 | `uvod.naposledy` | text | Naposledy ste sa prihlásili: {cas} (čas servera). Ak to nebolo vaše prihlásenie, ihneď zmeňte heslo a upovedomte správcu. | cas |
 | `uvod.prve_prihlasenie` | text | Toto je vaše prvé prihlásenie. |  |
 | `uvod.upozornenie_2fa` | text | Váš účet zatiaľ nemá zapnuté dvojfaktorové overenie. |  |
@@ -306,3 +306,4 @@ Ak ste o zmenu nežiadali, tento e-mail ignorujte. | odkaz |
 | `jednotka.znaky.jedna` | text | znak |  |
 | `jednotka.znaky.malo` | text | znaky |  |
 | `jednotka.znaky.vela` | text | znakov |  |
+| `jadro.menu.sprava` | text | Správa |  |

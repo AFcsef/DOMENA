@@ -1,0 +1,29 @@
+<?php
+declare(strict_types=1);
+use Hsh\Jadro\Texty as T;
+/** @var array<string,mixed> $d */
+// jeden zoznam odkazov správy pre rozbaľovacie menu aj bočný panel
+$odkazy = [];
+if (!empty($d['moze_zobrazit'])) {
+    $odkazy['zoznam'] = ['pouzivatelia/zoznam.php', 'jadro.menu.pouzivatelia'];
+}
+if (!empty($d['moze_pozyvat'])) {
+    $odkazy['pozvanky'] = ['pouzivatelia/pozvanky.php', 'jadro.menu.pozvanky'];
+}
+if (!empty($d['moze_zobrazit'])) {
+    $odkazy['role_zoznam'] = ['pouzivatelia/role.php', 'jadro.menu.roly'];
+}
+if (!empty($d['moze_nastavenia'])) {
+    $odkazy['moduly'] = ['moduly/index.php', 'jadro.menu.moduly'];
+}
+// podstránky zvýraznia svoju sekciu
+$aktivna = ['detail' => 'zoznam', 'role_formular' => 'role_zoznam', 'matica' => 'role_zoznam', 'nastavenie' => 'moduly'][$d['sablona']] ?? $d['sablona'];
+?>
+<?php if ($odkazy !== []): ?>
+<p class="skupina"><?= T::t('jadro.menu.sprava') ?></p>
+<ul>
+<?php foreach ($odkazy as $kod => [$cesta, $kluc]): ?>
+  <li><a href="/HRAME_STOLOVE_HRY/<?= $cesta ?>"<?= $kod === $aktivna ? ' aria-current="page"' : '' ?>><?= T::t($kluc) ?></a></li>
+<?php endforeach; ?>
+</ul>
+<?php endif; ?>

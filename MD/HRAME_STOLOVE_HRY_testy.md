@@ -312,3 +312,7 @@
 
 ## 23. 12. 2026 13:24 (AFCSEF-PC) – záloha a obnova
 - Obnova 0 rozdielov, 19/19 súborov skúšok nad obnovenou kópiou bez chyby.
+
+## 23. 12. 2026 (AFCSEF-PC) – nový dizajn (SQL 030)
+- test_*.php všetko bez chyby (test_015: 273 textov); web_022 32/32, web_komb 100/100, web_utoky 35/35, web_role 4/4, web_026 4/4, web_dizajn 6/6; skúšobné dáta zmazané.
+- Vzhľad overený v Edge: PC 1366 px a telefón 390 px (hlavná stránka, menu, zoznam, matica práv s prepínačmi).

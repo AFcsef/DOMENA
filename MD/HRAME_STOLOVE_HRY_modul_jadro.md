@@ -106,3 +106,6 @@ Vzhľad webu a osobný vzhľad (jedno pole = POST s `pole`, ostatné sa doplnia 
 - Zmeny sa ukladajú naozaj; sp_audit_zapis ich označí „[simulacia roly N]“. Spustenie a koniec sú v audite (simulacia.zacni, simulacia.ukonci).
 - Vlastné 2FA a relácia správcu sa riadia skutočnými rolami.
 - Ďalšie moduly: práva overovať cez fn_ma_pravo, inak sa na ne simulácia nevzťahuje.
+
+## Stránkovanie (24. 12.)
+Spoločné pre všetky moduly: trieda Hsh\Jadro\Strankovanie a šablóna sablony/strankovanie.php. Nový zoznam zavolá Strankovanie::spracuj a naStranu a pred šablónou nastaví $str.

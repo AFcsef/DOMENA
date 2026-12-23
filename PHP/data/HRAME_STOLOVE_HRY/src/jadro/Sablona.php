@@ -68,7 +68,7 @@ final class Sablona
     public static function presmeruj(string $cesta): never
     {
         // len interné cesty
-        if (\preg_match('#^/HRAME_STOLOVE_HRY/[A-Za-z0-9_./-]*(\?(id=[0-9]{1,10}|cast=[a-z]{1,20}))?$#', $cesta) !== 1) {
+        if (\preg_match('#^/HRAME_STOLOVE_HRY/[A-Za-z0-9_./-]*(\?[A-Za-z0-9_=&%+.*-]{0,900})?$#', $cesta) !== 1) {
             $cesta = '/HRAME_STOLOVE_HRY/index.php';
         }
         \header('Location: ' . $cesta, true, 303);

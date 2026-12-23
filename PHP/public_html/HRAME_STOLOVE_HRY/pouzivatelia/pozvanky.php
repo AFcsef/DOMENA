@@ -15,10 +15,12 @@ use Hsh\Pouzivatelia\Prava;
 
 $id = Relacia::vyzadujPrihlasenie();
 $strana = \max(1, \min(100000, (int)($_GET['strana'] ?? 1)));
-$naStranu = 20;
+$naStranu = \Hsh\Jadro\Strankovanie::naStranu($id);
+$adresa = '/HRAME_STOLOVE_HRY/pouzivatelia/pozvanky.php';
+\Hsh\Jadro\Strankovanie::spracuj($id, $adresa);
 $chyba = null;
 $stav = 200;
-$hodnoty = ['email' => '', 'meno' => ''];
+$hodnoty = ['email' => '', 'meno' => '', 'uvod' => null];
 
 if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
     if (!Csrf::over()) {
@@ -32,8 +34,9 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
                 Db::zmena('sp_pozvanky_zrus', [$id, $idPozvanky]);
                 Hlaska::nastav('pozvanky.zrusena');
             } else {
-                $hodnoty = ['email' => $text('email'), 'meno' => $text('meno')];
-                Pozvanky::posli($id, $hodnoty['email'], $hodnoty['meno']);
+                // text pozvánky ostáva len v tejto požiadavke (pri chybe sa vráti do formulára)
+                $hodnoty = ['email' => $text('email'), 'meno' => $text('meno'), 'uvod' => $text('uvod')];
+                Pozvanky::posli($id, $hodnoty['email'], $hodnoty['meno'], $hodnoty['uvod']);
                 Hlaska::nastav('pozvanky.odoslana');
             }
             Sablona::presmeruj('/HRAME_STOLOVE_HRY/pouzivatelia/pozvanky.php');
@@ -48,7 +51,11 @@ try {
     Sablona::vykresli('chyba', ['nadpis' => Texty::text('jadro.chyba.bez_opravnenia_nadpis'), 'sprava' => Texty::text('jadro.chyba.bez_opravnenia_sprava')], 403);
     exit;
 }
+if ($riadky === [] && $strana > 1) {
+    Sablona::presmeruj($adresa);
+}
 Sablona::vykresli('pozvanky', [
+    'str' => ['celkom' => $riadky === [] ? 0 : (int)$riadky[0]['celkom'], 'strana' => $strana, 'na_stranu' => $naStranu, 'adresa' => $adresa, 'filter' => [], 'param' => 'strana'],
     'nadpis' => Texty::text('jadro.menu.pozvanky'),
     'riadky' => $riadky,
     'celkom' => $riadky === [] ? 0 : (int)$riadky[0]['celkom'],

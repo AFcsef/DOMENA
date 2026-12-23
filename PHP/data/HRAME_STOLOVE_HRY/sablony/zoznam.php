@@ -5,12 +5,11 @@ use Hsh\Jadro\Texty as T;
 /** @var array<string,mixed> $d */
 $riadky = $d['riadky'];
 $celkom = $d['celkom'];
-$strana = $d['strana'];
-$naStranu = $d['na_stranu'];
-$poslednaStrana = \max(1, (int)\ceil($celkom / $naStranu));
-$dopyt = static fn(int $s): string => \http_build_query(['hladaj' => $d['hladaj'], 'aktivny' => $d['aktivny_text'], 'strana' => $s]);
 ?>
 <h1><?= T::t('jadro.menu.pouzivatelia') ?></h1>
+<?php if (!empty($d['hlaska'])): ?>
+<p class="hlaska" role="status"><?= S::e($d['hlaska']) ?></p>
+<?php endif; ?>
 <form method="get" action="/HRAME_STOLOVE_HRY/pouzivatelia/zoznam.php" class="filter blok">
   <p>
     <label for="hladaj"><?= T::t('zoznam.hladat') ?></label>
@@ -33,7 +32,7 @@ $dopyt = static fn(int $s): string => \http_build_query(['hladaj' => $d['hladaj'
 <div class="tabulka karty">
 <table>
   <caption class="skryte"><?= T::t('zoznam.popis_tabulky') ?></caption>
-  <thead><tr><th scope="col"><?= T::t('zoznam.stlpec_meno') ?></th><th scope="col"><?= T::t('zoznam.stlpec_email') ?></th><th scope="col"><?= T::t('zoznam.stlpec_zobrazene') ?></th><th scope="col"><?= T::t('zoznam.stlpec_aktivny') ?></th><th scope="col"><?= T::t('zoznam.stlpec_2fa') ?></th><th scope="col"><?= T::t('zoznam.stlpec_posledne') ?></th></tr></thead>
+  <thead><tr><th scope="col"><?= T::t('zoznam.stlpec_meno') ?></th><th scope="col"><?= T::t('zoznam.stlpec_email') ?></th><th scope="col"><?= T::t('zoznam.stlpec_zobrazene') ?></th><th scope="col"><?= T::t('zoznam.stlpec_aktivny') ?></th><th scope="col"><?= T::t('zoznam.stlpec_2fa') ?></th><th scope="col"><?= T::t('zoznam.stlpec_posledne') ?></th><th></th></tr></thead>
   <tbody>
 <?php foreach ($riadky as $r): ?>
     <tr class="klik">
@@ -43,14 +42,11 @@ $dopyt = static fn(int $s): string => \http_build_query(['hladaj' => $d['hladaj'
       <td data-label="<?= T::t('zoznam.stlpec_aktivny') ?>"><?= T::t((int)$r['aktivny'] === 1 ? 'jadro.hodnota.ano' : 'jadro.hodnota.nie') ?></td>
       <td data-label="<?= T::t('zoznam.stlpec_2fa') ?>"><?= T::t((int)$r['dvojfaktor_zapnuty'] === 1 ? 'jadro.hodnota.ano' : 'jadro.hodnota.nie') ?></td>
       <td data-label="<?= T::t('zoznam.stlpec_posledne') ?>"><?= S::e($r['posledne_prihlasenie']) ?></td>
+      <?php require __DIR__ . '/sipka.php'; ?>
     </tr>
 <?php endforeach; ?>
   </tbody>
 </table>
 </div>
-<nav aria-label="<?= T::t('zoznam.strankovanie') ?>" class="strankovanie">
-<?php if ($strana > 1): ?><a href="?<?= S::e($dopyt($strana - 1)) ?>"><?= T::t('zoznam.predchadzajuca') ?></a><?php endif; ?>
-  <span><?= T::t('zoznam.strana', ['strana' => $strana, 'spolu' => $poslednaStrana]) ?></span>
-<?php if ($strana < $poslednaStrana): ?><a href="?<?= S::e($dopyt($strana + 1)) ?>"><?= T::t('zoznam.dalsia') ?></a><?php endif; ?>
-</nav>
+<?php $str = $d['str']; require __DIR__ . '/strankovanie.php'; ?>
 <?php endif; ?>

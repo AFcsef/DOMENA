@@ -455,3 +455,22 @@ Ak o účte neviete, tento e-mail ignorujte. | odkaz |
 | `simulacia.ukoncit` | text | Ukončiť simuláciu |  |
 | `simulacia.zapnuta` | hlaska | Simulácia je zapnutá. Ukončíte ju kliknutím na štítok v hornej lište. |  |
 | `profil.menu_vzhlad` | text | Môj vzhľad |  |
+| `email.pozvanka.uvod` | email_telo | Dobrý deň,
+
+pozývame vás na web Hráme stolové hry. |  |
+| `pozvanky.chyba_text` | chyba | Text pozvánky je pridlhý alebo obsahuje nepovolené znaky. |  |
+| `pozvanky.pole_text` | text | Text pozvánky |  |
+| `pozvanky.text_popis` | text | Upravený text sa pošle len v tejto pozvánke a nikde sa neuloží. Odkaz na registráciu sa pridá za neho. |  |
+| `role.bublina_prava` | bublina | Zoznam toho, čo táto rola smie robiť. |  |
+| `role.stitok_aplikacia` | text | Aplikácia |  |
+| `role.stitok_neaktivna` | text | Neaktívna |  |
+| `role.stlpec_opravnenia` | text | Oprávnenia |  |
+| `role.stlpec_pouz` | text | Použ. |  |
+| `sprava_textov.modul` | text | Modul: {nazov} | nazov |
+| `strankovanie.chyba_rozsah` | chyba | Zadajte počet od 1 do 200. |  |
+| `strankovanie.na_stranu` | text | Na stranu |  |
+| `strankovanie.nadpis` | text | Záznamov na stranu |  |
+| `strankovanie.napoveda` | text | Zapamätá sa pre vás pri všetkých zoznamoch. |  |
+| `strankovanie.pouzit` | text | Použiť |  |
+| `strankovanie.vlastny` | text | Vlastný počet (1 – 200) |  |
+| `strankovanie.zobrazene` | text | Zobrazené {od}–{do} z {spolu} | od,do,spolu |

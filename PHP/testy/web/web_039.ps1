@@ -16,13 +16,13 @@ $g=Get-Str $jA "$tx`?q=zzzz_nic"; Test-Str 'hladanie bez vysledku' ($g -match 'N
 $g=Get-Str $jA "$tx`?q=%3Cscript%3Ealert(1)%3C%2Fscript%3E&k=%22%3E%3Cb&t=zle&s=-1"; Test-Str 'filter: nebezpecny vstup je escapovany, neplatne hodnoty zahodene' ($g -match '200 OK' -and $g -notmatch '<script>alert' -and $g -notmatch '"><b')
 $e=Get-Str $jA "$tx`?t=email"; if($e -match 'typ-email'){ Save-Str 'texty_email' $e -otvorene; Test-Str 'e-mailovy text: zamok a pole kodu' ($e -match 'name="kod2fa"') } else { 'INFO: ziadne e-mailove texty' }
 $g=Get-Str $jA "$tx`?q=jadro.web.nazov"; $u="$tx`?q=jadro.web.nazov"
-$id=Get-Pole $g 'id'; $ver=Get-Pole $g 'verzia'; $orig=Get-Pole $g 'hodnota'; $c=Get-Csrf $g
+$id=Get-Pole $g 'id'; $ver=Get-Pole $g 'verzia'; $orig=[Net.WebUtility]::HtmlDecode([regex]::Match($g,'(?s)<textarea name="hodnota"[^>]*>(.*?)</textarea>').Groups[1].Value); $c=Get-Csrf $g
 $r=Send-Str $jA $u @{csrf='zle';id=$id;verzia=$ver;hodnota='Pokus'}; Test-Str 'zly csrf odmietnuty' ($r -match ' 400 ')
 $r=Send-Str $jA $u @{csrf=$c;id=$id;verzia=$ver;hodnota='<b>x</b>'}; Test-Str 'HTML v texte odmietnute' ($r -match 'Text sa nepodarilo ulo')
 $r=Send-Str $jA $u @{csrf=$c;id=$id;verzia=$ver;hodnota='Skusobny nazov 039'}; Test-Str 'ulozenie textu' ($r -match ' 303 ')
 $g=Get-Str $jA $u; Test-Str 'zmeneny text sa ukaze a da sa vratit' ($g -match 'Skusobny nazov 039' -and ($orig -eq 'Hráme stolové hry' -and $g -match 'value="obnov"' -or $orig -ne 'Hráme stolové hry'))
 $r=Send-Str $jA $u @{csrf=$c;id=$id;verzia=$ver;hodnota='Iny'}; Test-Str 'subezna zmena: konflikt verzie' ($r -match 'medzitým zmenil')
-$g=Get-Str $jA $u; $ver=Get-Pole $g 'verzia'; $r=Send-Str $jA $u @{csrf=(Get-Csrf $g);id=$id;verzia=$ver;hodnota=$orig}; Test-Str 'povodna hodnota vratena' ($r -match ' 303 ' -and (Get-Str $jA $u).Contains($orig))
+$g=Get-Str $jA $u; $ver=Get-Pole $g 'verzia'; $r=Send-Str $jA $u @{csrf=(Get-Csrf $g);id=$id;verzia=$ver;hodnota='Hráme stolové hry'}; Test-Str 'povodna hodnota vratena' ($r -match ' 303 ' -and (Get-Str $jA $u).Contains('Hráme stolové hry'))
 $h1=New-Heslo; New-Ucet $h1; $z=Get-Str $jB "$base/registracia.php?t=$(Get-Tok 'registracia.php')"
 $null=Confirm-Ucet; $null=Enter-Str $jB 't_test_reg' $h1
 $g=Get-Str $jB $tx; Test-Str 'bez prava: 403 a ziadne texty' ($g -match ' 403 ' -and $g -notmatch 'text-riadok')

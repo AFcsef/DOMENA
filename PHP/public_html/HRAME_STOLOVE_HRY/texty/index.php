@@ -29,6 +29,10 @@ $adresa = '/HRAME_STOLOVE_HRY/texty/index.php';
 $dotaz = \http_build_query(\array_filter($filter, static fn(string $v): bool => $v !== '') + ($strana > 1 ? ['s' => $strana] : []));
 $spat = $adresa . ($dotaz !== '' ? '?' . $dotaz : '');
 
+$naStranu = \Hsh\Jadro\Strankovanie::naStranu($id);
+$zaklad = \http_build_query(\array_filter($filter, static fn(string $v): bool => $v !== ''));
+\Hsh\Jadro\Strankovanie::spracuj($id, $adresa . ($zaklad !== '' ? '?' . $zaklad : ''));
+
 $chyba = null;
 $stav = 200;
 $otvorene = 0;
@@ -37,6 +41,9 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
     $otvorene = \preg_match('/^[0-9]{1,10}$/', $post('id')) === 1 ? (int)$post('id') : 0;
     $verzia = \preg_match('/^[0-9]{1,10}$/', $post('verzia')) === 1 ? (int)$post('verzia') : 0;
     $zadane = \trim(\str_replace("\r\n", "\n", $post('hodnota')));
+    if ($post('jeden') === '1') { // jednoriadkový text v roztiahnuteľnom poli: konce riadkov sa zmenia na medzery
+        $zadane = (string)\preg_replace('/[ \t]*\n\s*/', ' ', $zadane);
+    }
     if (!Csrf::over()) {
         $chyba = Texty::text('jadro.chyba.csrf');
         $stav = 400;
@@ -76,10 +83,14 @@ try {
         $filter['q'] !== '' ? $filter['q'] : null,
         $filter['z'] === '1' ? 1 : 0,
         $strana,
+        $naStranu,
     ]);
 } catch (DbChyba) {
     Sablona::vykresli('chyba', ['nadpis' => Texty::text('jadro.chyba.bez_opravnenia_nadpis'), 'sprava' => Texty::text('jadro.chyba.bez_opravnenia_sprava')], 403);
     exit;
+}
+if ($texty === [] && $strana > 1) {
+    Sablona::presmeruj($adresa . ($zaklad !== '' ? '?' . $zaklad : ''));
 }
 $prava = Prava::moje($id);
 Sablona::vykresli('texty', [
@@ -88,6 +99,7 @@ Sablona::vykresli('texty', [
     'pocty' => $pocty,
     'filter' => $filter,
     'strana' => $strana,
+    'str' => ['celkom' => (int)($texty[0]['celkom'] ?? 0), 'strana' => $strana, 'na_stranu' => $naStranu, 'adresa' => $adresa, 'filter' => $filter, 'param' => 's'],
     'adresa' => $adresa,
     'spat' => $spat,
     'moze_upravit' => \in_array('texty.upravit', $prava, true),

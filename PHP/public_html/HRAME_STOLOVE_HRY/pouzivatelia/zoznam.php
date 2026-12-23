@@ -15,7 +15,10 @@ $id = Relacia::vyzadujPrihlasenie();
 $hladaj = \is_string($_GET['hladaj'] ?? null) ? \mb_substr(\trim($_GET['hladaj']), 0, 100) : '';
 $aktivnyText = ($_GET['aktivny'] ?? '') === '1' ? '1' : (($_GET['aktivny'] ?? '') === '0' ? '0' : '');
 $strana = \max(1, \min(100000, (int)($_GET['strana'] ?? 1)));
-$naStranu = 20;
+$naStranu = \Hsh\Jadro\Strankovanie::naStranu($id);
+$adresa = '/HRAME_STOLOVE_HRY/pouzivatelia/zoznam.php';
+$filter = \array_filter(['hladaj' => $hladaj, 'aktivny' => $aktivnyText], static fn(string $v): bool => $v !== '');
+\Hsh\Jadro\Strankovanie::spracuj($id, $adresa . ($filter !== [] ? '?' . \http_build_query($filter) : ''));
 
 try {
     $riadky = Db::vola('sp_pouzivatelia_zoznam', [$id, $hladaj, $aktivnyText === '' ? null : (int)$aktivnyText, $strana, $naStranu]);
@@ -23,7 +26,13 @@ try {
     Sablona::vykresli('chyba', ['nadpis' => Texty::text('jadro.chyba.bez_opravnenia_nadpis'), 'sprava' => Texty::text('jadro.chyba.bez_opravnenia_sprava')], 403);
     exit;
 }
+// strana za koncom (napr. po zmene filtra) vedie na prvú
+if ($riadky === [] && $strana > 1) {
+    Sablona::presmeruj($adresa . ($filter !== [] ? '?' . \http_build_query($filter) : ''));
+}
 Sablona::vykresli('zoznam', [
+    'str' => ['celkom' => $riadky === [] ? 0 : (int)$riadky[0]['celkom'], 'strana' => $strana, 'na_stranu' => $naStranu, 'adresa' => $adresa, 'filter' => $filter, 'param' => 'strana'],
+    'hlaska' => \Hsh\Jadro\Hlaska::vezmi(),
     'nadpis' => Texty::text('jadro.menu.pouzivatelia'),
     'riadky' => $riadky,
     'celkom' => $riadky === [] ? 0 : (int)$riadky[0]['celkom'],

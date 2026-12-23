@@ -94,3 +94,8 @@ Správcovské kroky rob svojím účtom, ostatné skúšobným účtom. Ku každ
 - Skúste otvoriť stránku, na ktorú rola nemá právo: má byť zamietnutá.
 - Kliknite na štítok: vrátia sa plné práva.
 - Na telefóne je štítok len ikonka masky s krížikom.
+
+## Pozvánka, roly, stránkovanie (24. 12.)
+1. Pozvánky: uprav text, odošli pozvánku sebe; v e-maile je tvoj text a odkaz; po odoslaní je v poli znova pôvodný.
+2. Roly: skontroluj ikonky (ceruzka, štít, maska) a bubliny na PC aj telefóne.
+3. Texty a bubliny: stránkovanie, „Na stranu“, vlastný počet (skús aj 350), ťahanie textového poľa.

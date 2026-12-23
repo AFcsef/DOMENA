@@ -65,12 +65,12 @@ try {
     $p->exec("UPDATE texty SET aktivny=1 WHERE id=$a");
 
     // --- zoznam
-    t('zoznam: bez prava zamietnuty + audit', str_contains(ch($p, "CALL sp_texty_zoznam($bez,NULL,NULL,NULL,0,1)"), 'PRISTUP_ZAMIETNUTY') && (int)z($p, "SELECT COUNT(*) FROM audit_zmien WHERE akcia='texty.zoznam' AND uspesne=0") >= 1);
-    $zz = rows($p, "CALL sp_texty_zoznam($adm,NULL,NULL,'t014.',0,1)");
+    t('zoznam: bez prava zamietnuty + audit', str_contains(ch($p, "CALL sp_texty_zoznam($bez,NULL,NULL,NULL,0,1,100)"), 'PRISTUP_ZAMIETNUTY') && (int)z($p, "SELECT COUNT(*) FROM audit_zmien WHERE akcia='texty.zoznam' AND uspesne=0") >= 1);
+    $zz = rows($p, "CALL sp_texty_zoznam($adm,NULL,NULL,'t014.',0,1,100)");
     t('zoznam: admin vidi 5, celkom 5', count($zz) === 5 && (int)$zz[0]['celkom'] === 5 && $zz[0]['komponent'] === 'jadro');
-    t('zoznam: filter typ bublina', count(rows($p, "CALL sp_texty_zoznam($tx,NULL,'bublina','t014.',0,1)")) === 1);
-    t('zoznam: nikto nema zmeneny text', count(rows($p, "CALL sp_texty_zoznam($adm,NULL,NULL,'t014.',1,1)")) === 0);
-    t('zoznam: neplatny typ', str_contains(ch($p, "CALL sp_texty_zoznam($adm,NULL,'html',NULL,0,1)"), 'NEPLATNA_HODNOTA'));
+    t('zoznam: filter typ bublina', count(rows($p, "CALL sp_texty_zoznam($tx,NULL,'bublina','t014.',0,1,100)")) === 1);
+    t('zoznam: nikto nema zmeneny text', count(rows($p, "CALL sp_texty_zoznam($adm,NULL,NULL,'t014.',1,1,100)")) === 0);
+    t('zoznam: neplatny typ', str_contains(ch($p, "CALL sp_texty_zoznam($adm,NULL,'html',NULL,0,1,100)"), 'NEPLATNA_HODNOTA'));
 
     // --- uloz: prava
     t('uloz: bez prava zamietnuty', str_contains(ch($p, "CALL sp_texty_uloz($bez,$a," . $q('Ahoj') . ",1,NULL)"), 'PRISTUP_ZAMIETNUTY'));
@@ -103,7 +103,7 @@ try {
         && (int)z($p, "SELECT verzia FROM texty WHERE id=$a") === 2 && (int)z($p, "SELECT COUNT(*) FROM audit_zmien WHERE akcia='texty.uloz' AND uspesne=1") === $audPred + 1);
     t('uloz: zastarana verzia po zmene', str_contains(ch($p, "CALL sp_texty_uloz($tx,$a," . $q('Ine') . ",1,NULL)"), 'KONFLIKT_ZMENY'));
     t('nacitaj vrati novy text', rows($p, "CALL sp_texty_nacitaj('sk','t014.stranka.nadpis')")[0]['text'] === 'Vitajte na webe');
-    t('zoznam: zmeneny text sa objavi vo filtri', count(rows($p, "CALL sp_texty_zoznam($adm,NULL,NULL,'t014.',1,1)")) === 2);
+    t('zoznam: zmeneny text sa objavi vo filtri', count(rows($p, "CALL sp_texty_zoznam($adm,NULL,NULL,'t014.',1,1,100)")) === 2);
 
     // --- e-mailove texty a 2FA
     t('email: bez 2FA u konajuceho = DVOJFAKTOR_POTREBNY', (function () use ($p, $ml, $m1, $q, $krok) {

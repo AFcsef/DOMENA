@@ -12,7 +12,7 @@ $ru="$base/pouzivatelia/rola.php"; $g=Get-Str $jA $ru; $r=Send-Str $jA $ru @{csr
 $idR=[regex]::Match($r,'rola\.php\?id=(\d+)').Groups[1].Value; $g=Get-Str $jA "${ru}?id=$idR"; $ver=[regex]::Match($g,'name="verzia" value="(\d+)"').Groups[1].Value
 Test-Str 'rola: vyber druheho overenia' ($g -match 'Povinné overenie' -and $g -match 'Nevyžaduje sa' -and $g -match 'Kód z overovacej aplikácie')
 $null=Send-Str $jA "${ru}?id=$idR" @{csrf=(Get-Csrf $g);akcia='overenie';overenie='aplikacia';verzia=$ver;kod2fa=(Get-Kod $taj)}; $g=Get-Str $jA "${ru}?id=$idR"; Test-Str 'rola: ulozene' ($g -match 'Zmeny boli uložené' -and $g -match 'value="aplikacia" selected')
-Test-Str 'zoznam roli ukazuje overenie' ((Get-Str $jA "$base/pouzivatelia/role.php") -match 'Kód z overovacej aplikácie')
+Test-Str 'zoznam roli ukazuje overenie' ((Get-Str $jA "$base/pouzivatelia/role.php") -match 'class="stitok caka">Aplikácia')
 $zo=Get-Str $jA "$base/pouzivatelia/zoznam.php"; $idU=[regex]::Match($zo,'(?s)detail\.php\?id=(\d+)"[^>]*>t_test_reg<').Groups[1].Value; $du="$base/pouzivatelia/detail.php?id=$idU"
 $g=Get-Str $jA $du; $idP=[regex]::Match($g,'<option value="(\d+)">Používateľ</option>').Groups[1].Value; $idAd=[regex]::Match($g,'<option value="(\d+)">Správca</option>').Groups[1].Value
 function Switch-Rola($z,$na,$oz){ $g=Get-Str $jA $du; $k=Get-Kod $taj; $null=Send-Str $jA $du @{csrf=(Get-Csrf $g);akcia='vyber';stara=$z;nova=$na;kod2fa=$k}; $null=Send-Str $jA $du @{csrf=(Get-Csrf $g);akcia='vymen';stara=$z;nova=$na;kod2fa=$k;oznamit=$oz}; Get-Str $jA $du }

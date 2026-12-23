@@ -215,3 +215,13 @@ Koreň: `PHP\` → na serveri `/public_html/HRAME_STOLOVE_HRY/` (verejné), `/da
 - (022) `StavOverenia` ← `Relacia`, `Sablona`, `Prihlasenie`, `index.php`, `nastavenie_2fa.php`, `profil.php`. `Profil` ← `profil.php` → `sp_profil_zmen`, `sp_pouzivatelia_email_zmen_ziadost`, `sp_dvojfaktor_vypni`. `rola.php` → `sp_role_overenie_nastav`.
 - (023) `nastavenie_2fa.php` + šablóny `nastavenie_2fa`, `zalozne_kody` = sprievodca 4 krokov; texty `sprievodca.*`, `nastavenie_2fa.*`, `zalozne_kody.*`.
 - `QrKod` (src/jadro) → `Sablona::e`; použije ho šablóna `nastavenie_2fa` po SQL 024. Test `PHP/testy/test_qr.php`.
+
+## SQL 044 a 045 (24. 12. 2026)
+| Objekt | Druh | Používa ho | Závisí od |
+|---|---|---|---|
+| pouzivatelia_zoznamy | tabuľka | sp_strankovanie_nacitaj, sp_strankovanie_uloz | pouzivatelia |
+| sp_strankovanie_nacitaj, sp_strankovanie_uloz | procedúry | src/jadro/Strankovanie.php | pouzivatelia_zoznamy |
+| sp_pouzivatelia_zoznam, sp_pozvanky_zoznam | procedúry (limit 200) | zoznam.php, pozvanky.php | ako doteraz |
+| sp_texty_zoznam (nový parameter počtu), sp_texty_pocty (systemovy) | procedúry | texty/index.php | texty, komponenty |
+| email.pozvanka.uvod | text | src/pouzivatelia/Pozvanky.php | texty |
+| sablony/strankovanie.php, sablony/ikona.php, sablony/sipka.php | šablóny | zoznamy | styl.css, ponuka.js |

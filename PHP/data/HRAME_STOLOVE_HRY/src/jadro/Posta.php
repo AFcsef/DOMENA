@@ -10,10 +10,11 @@ namespace Hsh\Jadro;
  */
 final class Posta
 {
-    public static function posli(string $komu, string $predmet, string $text): void
+    /** $doZaznamu: čo sa smie zapísať do lokálneho súboru namiesto textu (keď text obsahuje neukladanú časť). */
+    public static function posli(string $komu, string $predmet, string $text, ?string $doZaznamu = null): void
     {
         if (Konfiguracia::lokalnyVyvoj()) {
-            $zaznam = '--- ' . \gmdate('c') . "\nKomu: {$komu}\nPredmet: {$predmet}\n{$text}\n\n";
+            $zaznam = '--- ' . \gmdate('c') . "\nKomu: {$komu}\nPredmet: {$predmet}\n" . ($doZaznamu ?? $text) . "\n\n";
             @\file_put_contents(HSH_DATA . '/logy/posta_lokalna.log', $zaznam, FILE_APPEND | LOCK_EX);
             return;
         }

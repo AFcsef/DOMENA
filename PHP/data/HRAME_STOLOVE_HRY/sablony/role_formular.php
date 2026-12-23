@@ -32,7 +32,7 @@ $akcia = '/HRAME_STOLOVE_HRY/pouzivatelia/rola.php' . ($nova ? '' : '?id=' . (in
   </p>
   <p>
     <label for="popis"><?= T::t('role.popis') ?></label>
-    <input id="popis" name="popis" type="text" maxlength="255" value="<?= S::e($d['hodnoty']['popis'] ?? '') ?>">
+    <textarea id="popis" name="popis" rows="2" maxlength="255" data-jeden-riadok><?= S::e($d['hodnoty']['popis'] ?? '') ?></textarea>
   </p>
   <p>
     <button type="submit"><?= T::t('jadro.tlacidlo.ulozit') ?></button>
@@ -61,7 +61,11 @@ $akcia = '/HRAME_STOLOVE_HRY/pouzivatelia/rola.php' . ($nova ? '' : '?id=' . (in
       <?= $zaciatok('uloz') ?>
         <input type="hidden" name="pole" value="<?= $pole ?>">
         <input type="hidden" name="<?= $iny ?>" value="<?= S::e($r[$iny]) ?>">
-        <input name="<?= $pole ?>" type="text" maxlength="<?= $dlzka ?>"<?= $pole === 'nazov' ? ' required' : '' ?> value="<?= S::e($d['otvorene'] === $otvor ? $d['hodnoty'][$pole] : $r[$pole]) ?>" aria-label="<?= T::t($kluc) ?>">
+<?php if ($pole === 'popis'): ?>
+        <textarea name="popis" rows="2" maxlength="<?= $dlzka ?>" data-jeden-riadok aria-label="<?= T::t($kluc) ?>"><?= S::e($d['otvorene'] === $otvor ? $d['hodnoty'][$pole] : $r[$pole]) ?></textarea>
+<?php else: ?>
+        <input name="nazov" type="text" maxlength="<?= $dlzka ?>" required value="<?= S::e($d['otvorene'] === $otvor ? $d['hodnoty'][$pole] : $r[$pole]) ?>" aria-label="<?= T::t($kluc) ?>">
+<?php endif; ?>
         <?= R::tlacidla($akcia) ?>
       </form>
     <?= R::koniec() ?>

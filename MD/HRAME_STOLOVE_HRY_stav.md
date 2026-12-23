@@ -76,3 +76,17 @@ Hotové a lokálne overené: úprava priamo v riadku ceruzkou na celom webe (bez
 - Pojmy zjednotené podľa HRAME_STOLOVE_HRY_slovnik_pojmov.md.
 - Celý riadok v zozname Používateľov a Rolí vedie na detail (trieda tr.klik, odkaz a.riadok-odkaz).
 - Grafické upozornenie na odkaz navrhuje iné vlákno. Nič nie je na hostingu.
+
+## 24. 12. 2026 (po polnoci) – pozvánka, ikonky rolí, stránkovanie (SQL 044, 045)
+- Šípka na konci klikateľného riadku (Používatelia, Roly) a rovný pásik vľavo.
+- Pozvánka: upraviteľný úvod textu; upravený text sa nikde neukladá (ani do lokálneho logu pošty). Odkaz na registráciu sa pridáva vždy.
+- Zoznam rolí: štítky namiesto áno/nie, skrytý kód roly, v riadku ceruzka, štít (oprávnenia), maska (simulácia).
+- Textové polia: výška podľa textu, dajú sa ťahať nadol.
+- Stránkovanie vo všetkých zoznamoch (Používatelia, Pozvánky, Roly, Texty): 10/20/50/100 alebo vlastný počet 1–200, pamätá sa pre používateľa.
+- Texty: „Modul: …“ sa ukáže, až keď pribudne ďalší modul okrem základu.
+- Opravené: po úprave textu s filtrom stránka skončila na úvode (presmerovanie nepustilo parametre).
+- Na hosting sa nič nenahralo (databáza beží na hostingu, SQL 044 a 045 sú v nej spustené).
+
+### Čo ostáva
+- Martinova ručná skúška (skusky_rucne).
+- Neskôr: Hry a Rozšírenia v lište, veci k nahratiu na hosting, na konci projektu zmazať t_test_2fa.

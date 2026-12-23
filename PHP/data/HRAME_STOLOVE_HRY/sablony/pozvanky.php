@@ -4,7 +4,6 @@ use Hsh\Jadro\Sablona as S;
 use Hsh\Jadro\Texty as T;
 /** @var array<string,mixed> $d */
 $stavy = ['odoslana' => 'pozvanky.stav_odoslana', 'prijata' => 'pozvanky.stav_prijata', 'zrusena' => 'pozvanky.stav_zrusena', 'vyprsana' => 'pozvanky.stav_vyprsana'];
-$poslednaStrana = \max(1, (int)\ceil($d['celkom'] / $d['na_stranu']));
 $strana = $d['strana'];
 ?>
 <h1><?= T::t('jadro.menu.pozvanky') ?></h1>
@@ -27,6 +26,11 @@ $strana = $d['strana'];
   <p>
     <label for="meno"><?= T::t('pozvanky.pole_meno') ?></label>
     <input id="meno" name="meno" type="text" maxlength="80" value="<?= S::e($d['hodnoty']['meno']) ?>">
+  </p>
+  <p>
+    <label for="uvod"><?= T::t('pozvanky.pole_text') ?></label>
+    <textarea id="uvod" name="uvod" rows="6" maxlength="1000" aria-describedby="uvod-popis"><?= S::e($d['hodnoty']['uvod'] ?? T::text('email.pozvanka.uvod')) ?></textarea>
+    <span id="uvod-popis" class="drobne"><?= T::t('pozvanky.text_popis') ?></span>
   </p>
   <p><button type="submit"><?= T::t('pozvanky.odoslat') ?></button></p>
 </form>
@@ -62,9 +66,5 @@ $strana = $d['strana'];
   </tbody>
 </table>
 </div>
-<nav aria-label="<?= T::t('zoznam.strankovanie') ?>" class="strankovanie">
-<?php if ($strana > 1): ?><a href="?strana=<?= $strana - 1 ?>"><?= T::t('zoznam.predchadzajuca') ?></a><?php endif; ?>
-  <span><?= T::t('zoznam.strana', ['strana' => $strana, 'spolu' => $poslednaStrana]) ?></span>
-<?php if ($strana < $poslednaStrana): ?><a href="?strana=<?= $strana + 1 ?>"><?= T::t('zoznam.dalsia') ?></a><?php endif; ?>
-</nav>
+<?php $str = $d['str']; require __DIR__ . '/strankovanie.php'; ?>
 <?php endif; ?>

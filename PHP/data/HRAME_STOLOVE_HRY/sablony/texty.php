@@ -26,8 +26,8 @@ if ($d['moze_upravit']) {
 if ($d['moze_email']) {
     $prava[] = T::text('sprava_textov.pravo_email');
 }
-$celkom = (int)($d['texty'][0]['celkom'] ?? 0);
-$strana = (int)$d['strana'];
+// názov modulu sa výslovne uvádza, až keď pribudne ďalší modul okrem základu
+$viacModulov = \array_filter($d['pocty'], static fn(array $p): bool => (int)$p['systemovy'] === 0) !== [];
 ?>
 <h1><?= T::t('jadro.menu.texty') ?></h1>
 <p class="drobne"><?= T::t('sprava_textov.prava', ['prava' => \implode(' · ', $prava)]) ?></p>
@@ -74,7 +74,7 @@ $strana = (int)$d['strana'];
     $hodnota = $otvorene && $d['zadane'] !== null ? $d['zadane'] : (string)$r['text'];
 ?>
     <div class="riadok text-riadok<?= $email ? ' email' : '' ?>">
-      <div class="riadok-nazov"><span class="stitok typ-<?= S::e($typ) ?>"><?= T::t($typy[$typ] ?? 'sprava_textov.typ_text') ?></span> <span class="drobne"><?= S::e($r['komponent_nazov']) ?></span><br><strong><?= S::e($nazov) ?></strong></div>
+      <div class="riadok-nazov"><span class="stitok typ-<?= S::e($typ) ?>"><?= T::t($typy[$typ] ?? 'sprava_textov.typ_text') ?></span> <span class="drobne"><?= $viacModulov ? T::t('sprava_textov.modul', ['nazov' => $r['komponent_nazov']]) : S::e($r['komponent_nazov']) ?></span><br><strong><?= S::e($nazov) ?></strong></div>
       <div class="riadok-hodnota"><?= S::e($r['text']) ?></div>
       <?= R::ceruzka(S::e($nazov), $moze, $otvorene) ?>
 <?php if ($moze): ?>
@@ -82,11 +82,10 @@ $strana = (int)$d['strana'];
           <?= $d['csrf_pole'] ?>
           <input type="hidden" name="id" value="<?= (int)$r['id'] ?>">
           <input type="hidden" name="verzia" value="<?= (int)$r['verzia'] ?>">
-<?php if ($r['typ'] === 'email_telo'): ?>
-          <textarea name="hodnota" rows="6" required maxlength="<?= (int)$r['max_dlzka'] ?>" data-pocitadlo aria-label="<?= S::e($nazov) ?>"><?= S::e($hodnota) ?></textarea>
-<?php else: ?>
-          <input type="text" name="hodnota" required maxlength="<?= (int)$r['max_dlzka'] ?>" value="<?= S::e($hodnota) ?>" data-pocitadlo aria-label="<?= S::e($nazov) ?>">
+<?php if ($r['typ'] !== 'email_telo'): ?>
+          <input type="hidden" name="jeden" value="1">
 <?php endif; ?>
+          <textarea name="hodnota" rows="<?= $r['typ'] === 'email_telo' ? 6 : 2 ?>" required maxlength="<?= (int)$r['max_dlzka'] ?>" data-pocitadlo<?= $r['typ'] === 'email_telo' ? '' : ' data-jeden-riadok' ?> aria-label="<?= S::e($nazov) ?>"><?= S::e($hodnota) ?></textarea>
           <p class="drobne"><span data-limit><?= T::t('sprava_textov.znakov', ['pocet' => $r['max_dlzka']]) ?>.</span><?php if ((string)$r['povinne_parametre'] !== '' || (string)$r['parametre'] !== ''): ?> <?= T::t('sprava_textov.nechat_symboly', ['zatvorky' => '{' . \str_replace(',', '} {', (string)($r['parametre'] ?: $r['povinne_parametre'])) . '}']) ?><?php endif; ?></p>
 <?php if ((int)$r['zmeneny'] === 1): ?>
           <p class="drobne"><?= T::t('sprava_textov.povodny', ['text' => $r['predvoleny_text']]) ?></p>
@@ -102,17 +101,6 @@ $strana = (int)$d['strana'];
 <?php endif; ?>
     </div>
 <?php endforeach; ?>
-<?php if ($strana > 1 || $celkom > $strana * 100):
-    $dalsia = static fn(int $s): string => S::e($d['adresa'] . '?' . \http_build_query(\array_filter($filter, static fn(string $v): bool => $v !== '') + ['s' => $s]));
-?>
-    <p class="strankovanie">
-<?php if ($strana > 1): ?>
-      <a class="tlacidlo" href="<?= $dalsia($strana - 1) ?>"><?= T::t('sprava_textov.predosla') ?></a>
-<?php endif; ?>
-<?php if ($celkom > $strana * 100): ?>
-      <a class="tlacidlo" href="<?= $dalsia($strana + 1) ?>"><?= T::t('sprava_textov.dalsia') ?></a>
-<?php endif; ?>
-    </p>
-<?php endif; ?>
+<?php $str = $d['str']; require __DIR__ . '/strankovanie.php'; ?>
   </div>
 </div>

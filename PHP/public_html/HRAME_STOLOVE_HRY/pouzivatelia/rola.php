@@ -41,7 +41,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
     } else {
         $akcia = $text('akcia');
         $verzia = \preg_match('/^[0-9]{1,10}$/', $text('verzia')) === 1 ? (int)$text('verzia') : 0;
-        $hodnoty = ['kod' => $text('kod'), 'nazov' => $text('nazov'), 'popis' => $text('popis')];
+        $hodnoty = ['kod' => $text('kod'), 'nazov' => $text('nazov'), 'popis' => (string)\preg_replace('/\s*[\r\n]+\s*/', ' ', $text('popis'))];
         try {
             if ($rola === null && $akcia === 'uloz') {
                 $novy = Db::zmena('sp_role_pridaj', [$id, $hodnoty['kod'], $hodnoty['nazov'], $hodnoty['popis'] === '' ? null : $hodnoty['popis']]);

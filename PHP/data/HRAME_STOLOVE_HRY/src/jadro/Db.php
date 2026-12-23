@@ -29,6 +29,8 @@ final class Db
         'sp_dovercive_zariadenia_zrus',
         'sp_texty_nacitaj',
         'sp_texty_zoznam',
+        'sp_strankovanie_nacitaj',
+        'sp_strankovanie_uloz',
         'sp_texty_pocty',
         'sp_texty_uloz',
         'sp_texty_obnov_predvoleny',

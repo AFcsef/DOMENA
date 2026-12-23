@@ -253,3 +253,50 @@
     if (a) { window.open(a.href, '_blank', 'noopener'); }
   });
 })();
+
+// Viacriadkové polia sa prispôsobia dĺžke textu; jednoriadkové texty sa len zalamujú (Enter nevloží nový riadok).
+(function () {
+  'use strict';
+  var vlastna = window.CSS && CSS.supports && CSS.supports('field-sizing', 'content');
+  function uprav(pole) {
+    if (vlastna || !pole.offsetParent || pole.dataset.rucne) { return; }
+    pole.style.height = 'auto';
+    pole.style.height = (pole.scrollHeight + 2) + 'px';
+  }
+  var polia = document.querySelectorAll('textarea');
+  polia.forEach(function (pole) {
+    uprav(pole);
+    pole.addEventListener('input', function () { uprav(pole); });
+    var vyska = 0;
+    pole.addEventListener('pointerdown', function () { vyska = pole.offsetHeight; });
+    pole.addEventListener('pointerup', function () { if (vyska && pole.offsetHeight !== vyska) { pole.dataset.rucne = '1'; } });
+    if (pole.hasAttribute('data-jeden-riadok')) {
+      pole.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter') { e.preventDefault(); if (pole.form) { pole.form.requestSubmit(); } }
+      });
+    }
+  });
+  document.addEventListener('toggle', function (e) {
+    if (e.target.open) { e.target.querySelectorAll('textarea').forEach(uprav); }
+  }, true);
+}());
+
+// Ponuka počtu záznamov na stranu: hláška pri čísle mimo 1 – 200, zatvorenie klávesou Esc a klikom mimo.
+(function () {
+  'use strict';
+  document.querySelectorAll('.str-vlastny').forEach(function (formular) {
+    var pole = formular.querySelector('input[type=number]');
+    var tlacidlo = formular.querySelector('button');
+    var chyba = formular.querySelector('.str-chyba');
+    pole.addEventListener('input', function () {
+      var zle = !pole.checkValidity();
+      chyba.hidden = !zle;
+      tlacidlo.disabled = zle;
+    });
+  });
+  function zatvor(okrem) {
+    document.querySelectorAll('.str-volba[open]').forEach(function (d) { if (d !== okrem) { d.open = false; } });
+  }
+  document.addEventListener('click', function (e) { zatvor(e.target.closest('.str-volba')); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { zatvor(null); } });
+}());

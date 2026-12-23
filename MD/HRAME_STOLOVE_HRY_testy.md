@@ -342,3 +342,9 @@ Všetky testy PHP a SQL bez chýb; web: dizajn 54/54, e-mail 24/24 (nové: zmena
 
 ## 23. 12. 2026 – simulácia roly (SQL 041)
 - web_041 19/19; PHP a SQL testy bez chýb; audit v zálohe po 041 obsahuje značku simulácie.
+
+## 24. 12. 2026 – po SQL 044 a 045
+- SQL skúšky test_*.php a súbeh: prešli (test_015: 420 textov).
+- Web: nové web_044 (pozvánka, šípky) 9/9, web_045 (stránkovanie, ikonky rolí, dvojité odoslanie, 150 náhodných požiadaviek s nezmyselnými vstupmi, rovnaký vzhľad na stránkach) 27/27.
+- Meranie vzhľadu: 702 meraní (320–1920 px, aj dlhé texty), bez nálezu; snímky PC a telefón skontrolované.
+- Pri skúškach našlo a opravené: skúška web_039 nechala názov webu „Skusobny nazov 039“ (vrátený na „Hráme stolové hry“); zoznam rolí a lišta stránkovania presahovali.

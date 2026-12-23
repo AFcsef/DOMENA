@@ -64,4 +64,4 @@ Zdroj overený 22. 12. 2026: NIST SP 800-63B-4, OWASP Authentication, Password S
 ## Spúšťanie SQL (Martin 23. 12. 2026: „Navrhy konzultujeme spustenie sql prikazov a zalohu sa ma uz nedopituj“)
 - Návrh (čo sa zmení a prečo) sa s Martinom konzultuje.
 - Po dohode sa bez ďalšej otázky urobí úplná záloha DB, spustí SQL, otestuje a oznámi výsledok.
-- Pred mazaním údajov, tabuliek alebo stĺpcov sa zatiaľ stále pýtať: či Martinovo "Po zalohe sa pytat nemusis" platí aj pre mazanie, sa overuje (obnova zo zálohy ešte nebola vyskúšaná). Pravidlo neplatí pre nahrávanie na hosting.
+- Po zálohe sa netreba pýtať ani pri mazaní, ktoré patrí k dohodnutému návrhu (Martin 23. 12. 2026; podmienka - úspešná skúška obnovy zo zálohy - splnená v ten istý deň). Mazanie mimo návrhu alebo nečakane veľké sa potvrdzuje. Zálohovať vždy cez `SQL\nastroje\db.php`. Pravidlo neplatí pre nahrávanie na hosting.

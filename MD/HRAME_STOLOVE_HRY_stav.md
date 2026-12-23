@@ -27,7 +27,7 @@ Aktualizované: 23. 12. 2026 12:13 (AFCSEF-PC)
 - **SQL 027 a 028 spustené** (Martin "spust"): jadro pripravené na moduly, texty Správy modulov. Zálohy `*_uplna_pred_027.sql`, `*_uplna_pred_028.sql`.
 - Sekcia **Správa modulov** (`moduly/index.php`, `moduly/nastavenie.php`): nastavenia hlavného modulu. Neoverené: odoslanie formulára zmeny cez web (antivírus zablokoval skúšobný skript `web_028.ps1`); treba vyskúšať ručne.
 - **SQL 029 spustené** (Martin "Spust"): jednotky nastavení sa skloňujú. Záloha `*_uplna_pred_029.sql`.
-- Skúška obnovy zo zálohy (Martin "Ano"): hosting dovoľuje len ostrú databázu; navrhnutý je prenosný MariaDB 11.4.13 na tomto PC, čaká na súhlas so stiahnutím. Kým obnova neprejde, pred mazaním sa pýtať.
+- **Skúška obnovy zo zálohy úspešná** (23. 12.), pozri `HRAME_STOLOVE_HRY_obnova_zo_zalohy.md`; pred mazaním po zálohe sa už netreba pýtať.
 - Nové pravidlo: po dohodnutí návrhu SQL a zálohu spúšťať bez otázky (`pravidla_programovania.md`).
 - Metadáta modulov: `HRAME_STOLOVE_HRY_modul_*.md`.
 

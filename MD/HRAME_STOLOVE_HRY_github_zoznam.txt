@@ -129,3 +129,7 @@ PHP\public_html\HRAME_STOLOVE_HRY\moduly\*
 PHP\testy\test_moduly_stranky.php
 SQL\029_navrh_jednotky.sql
 PHP\data\HRAME_STOLOVE_HRY\src\jadro\Jednotka.php
+SQL\nastroje\db.php
+SQL\nastroje\obnova.ps1
+SQL\nastroje\obnova_porovnaj.php
+MD\HRAME_STOLOVE_HRY_obnova_zo_zalohy.md

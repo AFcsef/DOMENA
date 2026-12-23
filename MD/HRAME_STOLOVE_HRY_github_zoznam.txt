@@ -120,3 +120,4 @@ MD\HRAME_STOLOVE_HRY_skusky_rucne.md
 SQL\026_navrh_prava_v_rolach.sql
 MD\HRAME_STOLOVE_HRY_stav.md
 PHP\testy\web\*
+SQL\027_navrh_jadro_pre_moduly.sql

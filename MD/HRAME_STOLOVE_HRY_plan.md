@@ -723,3 +723,29 @@ Zaradené do plánu, v databáze ani v kóde zatiaľ nič nie je:
 - Server ukladá len verejný kľúč, identifikátor a počítadlo; nová tabuľka a procedúry. Biometria neopustí zariadenie.
 - **Podmienky:** HTTPS a pevná doména (lokálne funguje `localhost`, nie `127.0.0.1`); kľúč z lokálneho testu nebude platiť na hostingu. Overenie podpisu v PHP potrebuje overenú knižnicu alebo vlastný kód, rozhodne sa pri návrhu (stiahnutie knižnice sa schvaľuje zvlášť).
 - Záložné kódy ostávajú pre stratu zariadenia. Zmeny databázy najprv ukázať.
+
+## Jadro a odoberateľné moduly (Martin 23. 12. 2026: „tento modul je zaklad jadro systemu… dalsie moduly budu zavysle od tohto modulu a budu odoberatelne“; „ano zapracuj zanalizuj“)
+**Záväzné:** správa používateľov je jadro. Ostatné moduly závisia od jadra, jadro nezávisí od žiadneho modulu a modul sa dá odobrať.
+**Schválené:** jedna spoločná tabuľka textov s id modulu. V databáze to už je (`texty.id_komponenty`, cudzí kľúč na `komponenty`; modul = riadok v `komponenty`).
+
+### Pravidlá pre modul
+- Kód modulu `<kod>`: tabuľky `<kod>_*`, procedúry `sp_<kod>_*`, práva `<kod>.*`, kľúče textov `<kod>.*`, priečinky `src\moduly\<kod>` a `public_html\...\<kod>`.
+- Cudzie kľúče smú ísť len z modulu do jadra (napr. na `pouzivatelia`), nikdy z jadra do modulu a nie medzi modulmi.
+- Modul nepoužíva texty iných modulov okrem spoločných (`jadro.*`). Kľúč ostáva jedinečný v celej tabuľke, takže je jedinečný aj v module.
+
+### Čo jadru chýba
+| Č. | Oblasť | Dnes | Treba |
+|---|---|---|---|
+| 1 | Databáza | `komponenty` bez verzie, `nastavenia` bez modulu, jadro sa dá vypnúť | SQL 027 (návrh) |
+| 2 | Menu a úvodná stránka | odkazy napevno v `zaklad.php` | popis modulu (manifest), jadro z neho poskladá menu |
+| 3 | Povolené procedúry | zoznam napevno v `Db.php` | jadro si ho doplní z manifestov nainštalovaných modulov |
+| 4 | Priečinky a načítanie tried | len `jadro` a `pouzivatelia` | miesto pre moduly, vlastné šablóny, CSS a JS |
+| 5 | Stránky modulu | – | jedna spoločná kontrola: modul je zapnutý a používateľ má právo |
+| 6 | Inštalácia a odobratie | – | pre každý modul skript „pridaj“ a „odober“ (odober: práva, texty, nastavenia, tabuľky, procedúry, riadok modulu); záloha pred odobratím |
+| 7 | Osobné údaje (export, anonymizácia) | poznajú len tabuľky jadra | modul ohlási svoje procedúry, jadro ich zavolá |
+| 8 | Plánované úlohy | navrhnuté, nezačaté | registrácia úlohy modulu |
+| 9 | Správa modulov vo webe | – | neskôr: zoznam, zapnúť a vypnúť (len správca) |
+| 10 | Overenie | – | skúšobný modul: pridať, skontrolovať, odobrať a porovnať, že po ňom v databáze ani v súboroch nič neostalo |
+
+Poradie: 1 → 2 až 5 → 6 a 10 → 7 až 9. Zmeny databázy najprv ukázať.
+V databáze je aj tabuľka `test` (jeden stĺpec, prázdna, nepatrí k webu); zmazanie len so súhlasom.

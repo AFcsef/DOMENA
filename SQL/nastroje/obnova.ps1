@@ -34,6 +34,24 @@ try {
     "vlastnikov procedur doplnenych: " + @($def).Count
     & $php "$s\obnova_porovnaj.php"
     "porovnanie: navratovy kod $LASTEXITCODE"
+    # skusky webu nad obnovenou kopiou: docasna kopia kodu, ktora cita docasny .env smerujuci na skusobny server
+    $tmp="$env:TEMP\hsh_obnova_testy"
+    if(Test-Path $tmp){ Remove-Item -LiteralPath $tmp -Recurse -Force }
+    robocopy "$b\PHP" "$tmp\PHP" /E /NFL /NDL /NJH /NJS | Out-Null; robocopy "$b\SQL" "$tmp\SQL" /E /XD zalohy /NFL /NDL /NJH /NJS | Out-Null; robocopy "$b\MD" "$tmp\MD" /E /NFL /NDL /NJH /NJS | Out-Null
+    $envT="$tmp\skusobny.env"; [IO.File]::WriteAllText($envT,"DB_HOST=127.0.0.1`nDB_PORT=$port`nDB_NAME=obnova`nDB_USER=root`nDB_PASSWORD=$heslo`n")
+    $cesta=$envT -replace '\\','/'
+    $vzor='D:[\\/]+\.env[\\/]+\.env'
+    foreach($p in Get-ChildItem $tmp -Recurse -Filter *.php){ $k=[IO.File]::ReadAllText($p.FullName); if($k -match $vzor){ [IO.File]::WriteAllText($p.FullName,($k -replace $vzor,$cesta)) } }
+    $zvysok=@(Get-ChildItem $tmp -Recurse -Filter *.php | Select-String -Pattern $vzor).Count
+    if($zvysok -gt 0){ "skusky NESPUSTENE: $zvysok odkazov na ostre pripojenie ostalo" }
+    else {
+        $env:HRAME_KONFIGURACIA="$tmp\PHP\conf\HRAME_STOLOVE_HRY\konfiguracia.lokalna_db.php"
+        $zlyhali=0; $spolu=0
+        foreach($x in (Get-ChildItem "$tmp\SQL\testy","$tmp\PHP\testy" -Filter 'test_*.php')){ $r=(& $php $x.FullName | Out-String).Trim() -split "`n"; $kod=$LASTEXITCODE; $spolu++; if($kod -ne 0 -or ($r -cmatch '^\s*(CHYBA|VYNIMKA)')){ $zlyhali++; $r -cmatch '^\s*(CHYBA|VYNIMKA)|Fatal' | Select-Object -First 4 }; "$($x.Name): $($r[-1].Trim())" }
+        "skusky nad obnovenou kopiou: suborov $spolu, s chybou $zlyhali"
+    }
+    Remove-Item -LiteralPath $tmp -Recurse -Force
+    "docasna kopia kodu zmazana: " + (-not (Test-Path $tmp))
 }
 finally {
     & "$bin\mariadb-admin.exe" -h 127.0.0.1 -P $port -u root shutdown 2>$null

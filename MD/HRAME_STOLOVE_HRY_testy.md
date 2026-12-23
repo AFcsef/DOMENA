@@ -309,3 +309,6 @@
 
 ## 23. 12. 2026 (AFCSEF-PC) – po SQL 029
 - Všetky test_*.php prešli (test_015: 272 textov, test_moduly_stranky 24/24 vrátane skloňovania).
+
+## 23. 12. 2026 13:24 (AFCSEF-PC) – záloha a obnova
+- Obnova 0 rozdielov, 19/19 súborov skúšok nad obnovenou kópiou bez chyby.

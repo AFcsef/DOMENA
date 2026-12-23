@@ -14,7 +14,7 @@ $hodnota = static fn(array $r, int $h): string => $r['jednotka'] === 'áno/nie'
 <?php endif; ?>
 <?php // každý modul je malá zbalená karta; po uložení nastavenia ostane otvorená ?>
 <details class="modul blok"<?= empty($d['hlaska']) ? '' : ' open' ?>>
-<summary><span class="modul-nazov"><?= T::t('moduly.hlavny') ?></span> <span class="drobne"><?= T::t('moduly.hlavny_popis') ?></span></summary>
+<summary><h2><?= T::t('moduly.hlavny') ?></h2> <span class="drobne"><?= T::t('moduly.hlavny_popis') ?></span></summary>
 <div class="tabulka karty">
 <table>
   <caption class="skryte"><?= T::t('nastavenia.popis_tabulky') ?></caption>

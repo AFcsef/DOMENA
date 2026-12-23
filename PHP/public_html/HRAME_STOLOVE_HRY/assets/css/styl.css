@@ -274,7 +274,7 @@ details.modul > summary { cursor: pointer; display: flex; flex-wrap: wrap; align
 details.modul > summary::-webkit-details-marker { display: none; }
 details.modul > summary::before { content: "\25B8"; color: var(--akcent-text); }
 details.modul[open] > summary::before { content: "\25BE"; }
-details.modul > summary:hover .modul-nazov { color: var(--akcent-text); }
-.modul-nazov { font-weight: 700; font-size: 1.1rem; }
+details.modul > summary:hover h2 { color: var(--akcent-text); }
+details.modul > summary h2 { display: inline; font-size: 1.1rem; margin: 0; }
 details.modul > summary .drobne { flex: 1 1 14rem; min-width: 0; margin: 0; }
 details.modul[open] > summary { margin-bottom: calc(1rem * var(--h, 1)); }

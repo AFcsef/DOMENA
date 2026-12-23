@@ -25,7 +25,7 @@ function Get-Html($j,$u){ [regex]::Match((Get-Str $j "$base/$u"),'<html[^>]*>').
 $r=Get-Str $jC "$base/vzhlad/index.php"; Test-Str 'vzhlad: neprihlaseny presmerovany' ($r -match 'Location: .*prihlasenie.php')
 $r=Get-Str $jC "$base/vzhlad/moj.php"; Test-Str 'osobny vzhlad: neprihlaseny presmerovany' ($r -match 'Location: .*prihlasenie.php')
 $r=Get-Css; Test-Str 'farby.php: povodne farby, bez cookie' ($r -match 'Content-Type: text/css' -and $r.Contains('--akcent: #4f46e5') -and $r.Contains('--pozadie-stranky: #f6f7f9') -and $r -notmatch 'Set-Cookie')
-$r=Get-Str $jA "$base/vzhlad/index.php"; Test-Str 'zobrazenie bez formulara, s tlacidlom Upravit' ($r -notmatch 'id="vzhlad-formular"' -and $r -match 'index.php\?upravit=1')
+$r=Get-Str $jA "$base/vzhlad/index.php"; Test-Str 'zobrazenie s ceruzkami, ziadny riadok nie je otvoreny' ($r -match 'class="ceruzka"' -and $r -notmatch '<details class="uprava" open')
 $r=Send-Vzhlad @{farba='#ffff00'}; Test-Str 'svetla farba odmietnuta' ($r -match 'class="chyba"' -and (Get-Css).Contains('#4f46e5'))
 $r=Send-Vzhlad @{pozadie='#333333'}; Test-Str 'tmave pozadie odmietnute' ($r -match 'class="chyba"' -and (Get-Css).Contains('#f6f7f9'))
 $r=Send-Vzhlad @{rezim='x'}; Test-Str 'neplatna volba odmietnuta' ($r -match 'class="chyba"')
@@ -52,5 +52,14 @@ $m=Get-Str $jA "$base/vzhlad/moj.php?upravit=1"; $r=Send-Str $jA "$base/vzhlad/m
 $r=Send-Vzhlad @{logo_odstranit='1'}; Test-Str 'logo odstranene' ($r -match '303 ' -and (Get-Str $jC "$base/logo.php") -match '404 ')
 $r=Send-Vzhlad @{povodne='1'}; $c=Get-Css; $h=Get-Html $jC 'index.php'
 Test-Str 'obnovit predvolene' ($r -match '303 ' -and $c.Contains('#4f46e5') -and $c.Contains('#f6f7f9') -and $h -match 'data-rezim="svetly" data-pismo="system" data-velkost="bezna" data-zaoblenie="stredne" data-hustota="bezna"')
+# úprava po jednom riadku
+function Send-Riadok($pole,$zmeny){ $v=Get-Str $jA "$base/vzhlad/index.php"; $h=@{csrf=(Get-Csrf $v);verzia=[regex]::Match($v,'name="verzia" value="(\d+)"').Groups[1].Value;pole=$pole}; foreach($k in $zmeny.Keys){$h[$k]=$zmeny[$k]}; Send-Str $jA "$base/vzhlad/index.php" $h }
+$r=Send-Riadok 'farba' @{farba='#0f766e';pismo='patkove'}; $h=Get-Html $jC 'index.php'; Test-Str 'riadok: ulozi sa len farba' ($r -match '303 ' -and (Get-Css).Contains('#0f766e') -and $h -match 'data-pismo="system"' -and (Get-Str $jC "$base/index.php").Contains('Hráme stolové hry'))
+$r=Send-Riadok 'rezim' @{rezim='x'}; Test-Str 'riadok: neplatna hodnota ostane otvorena s chybou' ($r -match 'class="chyba"' -and $r -match '<details class="uprava" open')
+$r=Send-Riadok 'farba' @{farba='#4f46e5'}; Test-Str 'riadok: farba spat' ($r -match '303 ')
+$m=Get-Str $jA "$base/vzhlad/moj.php"; $r=Send-Str $jA "$base/vzhlad/moj.php" @{csrf=(Get-Csrf $m);pole='hustota';hustota='vzdusna';rezim='tmavy'}; $h=Get-Html $jA 'index.php'; Test-Str 'osobny riadok: len hustota' ($r -match '303 ' -and $h -match 'data-rezim="svetly".*data-hustota="vzdusna"')
+$m=Get-Str $jA "$base/vzhlad/moj.php"; $null=Send-Str $jA "$base/vzhlad/moj.php" @{csrf=(Get-Csrf $m);povodne='1'}
+$mm=Get-Str $jA "$base/moduly/index.php"; $idN=[regex]::Match($mm,'nastavenie\.php\?id=(\d+)').Groups[1].Value
+$r=Send-Str $jA "$base/moduly/nastavenie.php?id=$idN" @{csrf=(Get-Csrf $mm);vriadku='1';verzia='1';hodnota='999999'}; Test-Str 'moduly riadok: chyba na zozname' ($r -match 'class="chyba"' -and $r -match '<details class="modul blok" open' -and $r -match '<details class="uprava" open')
 [IO.File]::WriteAllLines("$s\d_mena.txt",[string[]]$script:mena)
 } catch { "VYNIMKA: $($_.Exception.Message)" } finally { Stop-Str }

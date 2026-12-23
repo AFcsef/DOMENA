@@ -1,4 +1,4 @@
-﻿<!-- Aktualizované: 21. 12. 2026 · PC: AFCSEF-PC -->
+<!-- Aktualizované: 21. 12. 2026 · PC: AFCSEF-PC -->
 # HRAME_STOLOVE_HRY – výsledky testov
 
 ## 21. 12. 2026 (AFCSEF-PC)
@@ -333,3 +333,6 @@
 
 ## 23. 12. 2026 – e-mail správcom, záložný e-mail (SQL 034), karty modulov
 - SQL test_034_email 19/19; web_034 22/22; web_022, komb, utoky, role, 026, dizajn bez chyby; meranie_vzhladu 630 meraní, 0 nálezov; všetky test_*.php bez chyby (338 textov, admin 15 práv).
+
+## 23. 12. 2026 – úprava priamo v riadku
+Všetky testy PHP a SQL bez chýb; web: dizajn 54/54, e-mail 24/24 (nové: zmena hesla v profile), prihlásenie 32/32, kombinácie 100/100, útoky 35/35, role 4/4, moduly 4/4. Meranie vzhľadu 630 meraní, 0 nálezov (meranie už neráta obsah zatvorených `<details>`). Skript v prehliadači: ✕ aj Esc zavrú riadok a vrátia hodnotu aj náhľad.

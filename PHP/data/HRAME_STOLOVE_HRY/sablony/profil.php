@@ -1,11 +1,22 @@
 <?php
 declare(strict_types=1);
+use Hsh\Jadro\Riadok as R;
 use Hsh\Jadro\Sablona as S;
 use Hsh\Jadro\Texty as T;
 /** @var array<string,mixed> $d */
 $p = $d['profil'];
 $ma2fa = (int)$p['dvojfaktor_zapnuty'] === 1;
 $adresa = '/HRAME_STOLOVE_HRY/profil.php';
+$o = $d['otvorene'];
+$zaciatok = static fn(string $akcia): string => '<form method="post" action="' . $adresa . '">' . $d['csrf_pole']
+    . '<input type="hidden" name="akcia" value="' . $akcia . '">';
+// súčasné heslo a pri zapnutej 2FA aj kód z aplikácie
+$overenie = static function (string $pripona, bool $sKodom): void { ?>
+        <input id="heslo_<?= $pripona ?>" name="sucasne" type="password" maxlength="1024" required autocomplete="current-password" placeholder="<?= T::t('heslo.pole_sucasne') ?>" aria-label="<?= T::t('heslo.pole_sucasne') ?>">
+<?php if ($sKodom): ?>
+        <input id="kod_<?= $pripona ?>" name="kod" type="text" inputmode="numeric" maxlength="7" required autocomplete="one-time-code" placeholder="<?= T::t('nastavenie_2fa.pole_kod') ?>" aria-label="<?= T::t('nastavenie_2fa.pole_kod') ?>">
+<?php endif;
+};
 ?>
 <h1><?= T::t('profil.nadpis') ?></h1>
 <?php if (!empty($d['hlaska'])): ?>
@@ -15,134 +26,97 @@ $adresa = '/HRAME_STOLOVE_HRY/profil.php';
 <p class="chyba" role="alert"><?= S::e($d['chyba']) ?></p>
 <?php endif; ?>
 <section class="blok">
-<dl class="udaje">
-  <dt><?= T::t('registracia.pole_meno') ?></dt><dd><?= S::e($p['prihlasovacie_meno']) ?></dd>
-  <dt><?= T::t('zoznam.stlpec_email') ?></dt><dd><?= S::e($p['email']) ?></dd>
-</dl>
-<form method="post" action="<?= $adresa ?>">
-  <?= $d['csrf_pole'] ?>
-  <input type="hidden" name="akcia" value="meno">
-  <p>
-    <label for="zobrazene_meno"><?= T::t('zoznam.stlpec_zobrazene') ?></label>
-    <input id="zobrazene_meno" name="zobrazene_meno" type="text" maxlength="80" autocomplete="nickname" value="<?= S::e($p['zobrazene_meno']) ?>" aria-describedby="meno_napoveda">
-  </p>
-  <p class="drobne" id="meno_napoveda"><?= T::t('profil.meno_napoveda') ?></p>
-  <p><button type="submit"><?= T::t('jadro.tlacidlo.ulozit') ?></button></p>
-</form>
-
-</section>
-<section class="blok">
-<h2><?= T::t('prihlasenie.pole_heslo') ?></h2>
-<p><a href="/HRAME_STOLOVE_HRY/zmena_hesla.php"><?= T::t('heslo.zmenit') ?></a></p>
-
-</section>
-<section class="blok">
-<h2><?= T::t('nastavenie_2fa.nadpis_uz_zapnute') ?></h2>
+<div class="riadky">
+  <div class="riadok">
+    <div class="riadok-nazov"><?= T::t('registracia.pole_meno') ?></div>
+    <div class="riadok-hodnota"><?= S::e($p['prihlasovacie_meno']) ?></div>
+  </div>
+  <div class="riadok">
+    <div class="riadok-nazov"><?= T::t('zoznam.stlpec_zobrazene') ?></div>
+    <div class="riadok-hodnota"><?= S::e($p['zobrazene_meno']) ?></div>
+    <?= R::ceruzka(T::t('zoznam.stlpec_zobrazene'), true, $o === 'meno') ?>
+      <?= $zaciatok('meno') ?>
+        <input id="zobrazene_meno" name="zobrazene_meno" type="text" maxlength="80" autocomplete="nickname" value="<?= S::e($p['zobrazene_meno']) ?>" aria-label="<?= T::t('zoznam.stlpec_zobrazene') ?>">
+        <?= R::tlacidla($adresa) ?>
+        <p class="drobne"><?= T::t('profil.meno_napoveda') ?></p>
+      </form>
+    <?= R::koniec() ?>
+  </div>
+  <div class="riadok">
+    <div class="riadok-nazov"><?= T::t('zoznam.stlpec_email') ?></div>
+    <div class="riadok-hodnota"><?= S::e($p['email']) ?></div>
+    <?= R::ceruzka(T::t('zoznam.stlpec_email'), true, $o === 'email') ?>
+      <?= $zaciatok('email') ?>
+        <input id="email" name="email" type="email" maxlength="190" required autocomplete="email" placeholder="<?= T::t('profil.email_novy') ?>" aria-label="<?= T::t('profil.email_novy') ?>">
+<?php $overenie('email', $ma2fa); ?>
+        <?= R::tlacidla($adresa) ?>
+      </form>
+    <?= R::koniec() ?>
+  </div>
+<?php if (!empty($d['moze_zalozny']) || $d['zalozny'] !== ''): ?>
+  <div class="riadok">
+    <div class="riadok-nazov"><?= T::t('profil.zalozny_nadpis') ?></div>
+    <div class="riadok-hodnota"><?= S::e($d['zalozny']) ?></div>
+    <?= R::ceruzka(T::t('profil.zalozny_nadpis'), true, $o === 'zalozny' || $o === 'zalozny_odstran') ?>
+<?php if (!empty($d['moze_zalozny'])): ?>
+      <?= $zaciatok('zalozny') ?>
+        <p class="drobne"><?= T::t('profil.zalozny_popis') ?></p>
+        <input id="zalozny" name="email" type="email" maxlength="190" required autocomplete="email" placeholder="<?= T::t('profil.zalozny_pole') ?>" aria-label="<?= T::t('profil.zalozny_pole') ?>">
+<?php $overenie('zalozny', $ma2fa); ?>
+        <?= R::tlacidla($adresa) ?>
+      </form>
+<?php endif; ?>
+<?php if ($d['zalozny'] !== ''): ?>
+      <details<?= $o === 'zalozny_odstran' || empty($d['moze_zalozny']) ? ' open' : '' ?>>
+        <summary><?= T::t('profil.zalozny_odstranit') ?></summary>
+        <?= $zaciatok('zalozny_odstran') ?>
+<?php $overenie('zalozny_o', $ma2fa); ?>
+          <button type="submit" class="druhe"><?= T::t('profil.zalozny_odstranit') ?></button>
+        </form>
+      </details>
+<?php endif; ?>
+    <?= R::koniec() ?>
+  </div>
+<?php endif; ?>
+  <div class="riadok">
+    <div class="riadok-nazov"><?= T::t('prihlasenie.pole_heslo') ?></div>
+    <div class="riadok-hodnota" aria-hidden="true">&#8226;&#8226;&#8226;&#8226;&#8226;&#8226;&#8226;&#8226;</div>
+    <?= R::ceruzka(T::t('prihlasenie.pole_heslo'), true, $o === 'heslo') ?>
+      <?= $zaciatok('heslo') ?>
+<?php $overenie('nove', false); ?>
+<?php require __DIR__ . '/polia_hesla.php'; ?>
+        <?= R::tlacidla($adresa) ?>
+      </form>
+    <?= R::koniec() ?>
+  </div>
+  <div class="riadok">
+    <div class="riadok-nazov"><?= T::t('nastavenie_2fa.nadpis_uz_zapnute') ?></div>
+    <div class="riadok-hodnota"><?= T::t($ma2fa ? 'jadro.hodnota.ano' : 'jadro.hodnota.nie') ?><?php if ($ma2fa && $p['vyzadovane_overenie'] === 'aplikacia'): ?> <span class="drobne"><?= T::t('nastavenie_2fa.chyba_povinne') ?></span><?php endif; ?></div>
 <?php if (!$ma2fa): ?>
-<?php if ($d['cakajuce_roly'] !== ''): ?>
+    <a class="ceruzka" href="/HRAME_STOLOVE_HRY/nastavenie_2fa.php" title="<?= T::t('nastavenie_2fa.tlacidlo') ?>" aria-label="<?= T::t('nastavenie_2fa.tlacidlo') ?>"><svg class="ikona" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 20h16M14.5 4.5l4 4L9 18l-5 1 1-5z"/></svg></a>
+<?php elseif ($p['vyzadovane_overenie'] === 'aplikacia'): ?>
+    <?= R::ceruzka(T::t('nastavenie_2fa.nadpis_uz_zapnute'), false) ?>
+<?php else: ?>
+    <?= R::ceruzka(T::t('nastavenie_2fa.nadpis_uz_zapnute'), true, $o === 'vypni2fa') ?>
+      <?= $zaciatok('vypni2fa') ?>
+        <p class="upozornenie"><?= T::t('nastavenie_2fa.vypnut_upozornenie') ?></p>
+        <input id="heslo_2fa" name="sucasne" type="password" maxlength="1024" required autocomplete="current-password" placeholder="<?= T::t('heslo.pole_sucasne') ?>" aria-label="<?= T::t('heslo.pole_sucasne') ?>">
+        <input id="kod_2fa" name="kod" type="text" maxlength="20" required autocomplete="one-time-code" placeholder="<?= T::t('dvojfaktor.pole_kod') ?>" aria-label="<?= T::t('dvojfaktor.pole_kod') ?>">
+        <button type="submit"><?= T::t('nastavenie_2fa.vypnut') ?></button>
+        <?= R::tlacidla($adresa) ?>
+      </form>
+    <?= R::koniec() ?>
+<?php endif; ?>
+  </div>
+  <div class="riadok">
+    <div class="riadok-nazov"><?= T::t('jadro.menu.vzhlad') ?></div>
+    <div class="riadok-hodnota"><?= T::t('vzhlad.osobny_popis') ?></div>
+    <a class="ceruzka" href="/HRAME_STOLOVE_HRY/vzhlad/moj.php" title="<?= T::t('jadro.akcia.upravit') ?>" aria-label="<?= T::t('jadro.akcia.upravit') ?>: <?= T::t('jadro.menu.vzhlad') ?>"><svg class="ikona" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 20h16M14.5 4.5l4 4L9 18l-5 1 1-5z"/></svg></a>
+  </div>
+</div>
+<?php if (!$ma2fa && $d['cakajuce_roly'] !== ''): ?>
 <p class="upozornenie"><?= T::t('profil.rola_obmedzena', ['rola' => $d['cakajuce_roly']]) ?></p>
 <?php endif; ?>
-<p><a href="/HRAME_STOLOVE_HRY/nastavenie_2fa.php"><?= T::t('nastavenie_2fa.tlacidlo') ?></a></p>
-<?php elseif ($p['vyzadovane_overenie'] === 'aplikacia'): ?>
-<p><?= T::t('zalozne_kody.nadpis') ?>. <?= T::t('nastavenie_2fa.chyba_povinne') ?></p>
-<?php else: ?>
-<p><?= T::t('zalozne_kody.nadpis') ?>.</p>
-<details>
-  <summary><?= T::t('nastavenie_2fa.vypnut') ?></summary>
-  <form method="post" action="<?= $adresa ?>" autocomplete="off">
-    <?= $d['csrf_pole'] ?>
-    <input type="hidden" name="akcia" value="vypni2fa">
-    <p class="upozornenie"><?= T::t('nastavenie_2fa.vypnut_upozornenie') ?></p>
-    <p>
-      <label for="heslo_2fa"><?= T::t('heslo.pole_sucasne') ?></label>
-      <input id="heslo_2fa" name="sucasne" type="password" maxlength="1024" required autocomplete="current-password">
-    </p>
-    <p>
-      <label for="kod_2fa"><?= T::t('dvojfaktor.pole_kod') ?></label>
-      <input id="kod_2fa" name="kod" type="text" maxlength="20" required autocomplete="one-time-code">
-    </p>
-    <p><button type="submit"><?= T::t('nastavenie_2fa.vypnut') ?></button></p>
-  </form>
-</details>
-<?php endif; ?>
-
-</section>
-<section class="blok">
-<h2><?= T::t('profil.email_zmenit') ?></h2>
-<form method="post" action="<?= $adresa ?>">
-  <?= $d['csrf_pole'] ?>
-  <input type="hidden" name="akcia" value="email">
-  <p>
-    <label for="email"><?= T::t('profil.email_novy') ?></label>
-    <input id="email" name="email" type="email" maxlength="190" required autocomplete="email">
-  </p>
-  <p>
-    <label for="heslo_email"><?= T::t('heslo.pole_sucasne') ?></label>
-    <input id="heslo_email" name="sucasne" type="password" maxlength="1024" required autocomplete="current-password">
-  </p>
-<?php if ($ma2fa): ?>
-  <p>
-    <label for="kod_email"><?= T::t('nastavenie_2fa.pole_kod') ?></label>
-    <input id="kod_email" name="kod" type="text" inputmode="numeric" maxlength="7" required autocomplete="one-time-code">
-  </p>
-<?php endif; ?>
-  <p><button type="submit"><?= T::t('profil.email_zmenit') ?></button></p>
-</form>
-</section>
-<?php if (!empty($d['moze_zalozny']) || $d['zalozny'] !== ''): ?>
-<section class="blok">
-<h2><?= T::t('profil.zalozny_nadpis') ?></h2>
-<p><?= T::t('profil.zalozny_popis') ?></p>
-<?php if ($d['zalozny'] !== ''): ?>
-<p><strong><?= S::e($d['zalozny']) ?></strong></p>
-<?php endif; ?>
-<?php if (!empty($d['moze_zalozny'])): ?>
-<form method="post" action="<?= $adresa ?>">
-  <?= $d['csrf_pole'] ?>
-  <input type="hidden" name="akcia" value="zalozny">
-  <p>
-    <label for="zalozny"><?= T::t('profil.zalozny_pole') ?></label>
-    <input id="zalozny" name="email" type="email" maxlength="190" required autocomplete="email">
-  </p>
-  <p>
-    <label for="heslo_zalozny"><?= T::t('heslo.pole_sucasne') ?></label>
-    <input id="heslo_zalozny" name="sucasne" type="password" maxlength="1024" required autocomplete="current-password">
-  </p>
-<?php if ($ma2fa): ?>
-  <p>
-    <label for="kod_zalozny"><?= T::t('nastavenie_2fa.pole_kod') ?></label>
-    <input id="kod_zalozny" name="kod" type="text" inputmode="numeric" maxlength="7" required autocomplete="one-time-code">
-  </p>
-<?php endif; ?>
-  <p><button type="submit"><?= T::t('profil.zalozny_poslat') ?></button></p>
-</form>
-<?php endif; ?>
-<?php if ($d['zalozny'] !== ''): ?>
-<details>
-  <summary><?= T::t('profil.zalozny_odstranit') ?></summary>
-  <form method="post" action="<?= $adresa ?>" autocomplete="off">
-    <?= $d['csrf_pole'] ?>
-    <input type="hidden" name="akcia" value="zalozny_odstran">
-    <p>
-      <label for="heslo_zalozny_o"><?= T::t('heslo.pole_sucasne') ?></label>
-      <input id="heslo_zalozny_o" name="sucasne" type="password" maxlength="1024" required autocomplete="current-password">
-    </p>
-<?php if ($ma2fa): ?>
-    <p>
-      <label for="kod_zalozny_o"><?= T::t('nastavenie_2fa.pole_kod') ?></label>
-      <input id="kod_zalozny_o" name="kod" type="text" inputmode="numeric" maxlength="7" required autocomplete="one-time-code">
-    </p>
-<?php endif; ?>
-    <p><button type="submit"><?= T::t('profil.zalozny_odstranit') ?></button></p>
-  </form>
-</details>
-<?php endif; ?>
-</section>
-<?php endif; ?>
-<section class="blok">
-<h2><?= T::t('jadro.menu.vzhlad') ?></h2>
-<p><?= T::t('vzhlad.osobny_popis') ?></p>
-<p><a href="/HRAME_STOLOVE_HRY/vzhlad/moj.php"><?= T::t('jadro.akcia.upravit') ?></a></p>
 </section>
 <?php if (!empty($d['prava'])): ?>
 <section class="blok">

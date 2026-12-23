@@ -50,7 +50,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
             } elseif ($rola !== null && $akcia === 'uloz') {
                 Db::zmena('sp_role_zmen', [$id, $idRole, $hodnoty['nazov'], $hodnoty['popis'] === '' ? null : $hodnoty['popis'], $verzia]);
                 Hlaska::nastav('role.ulozene');
-                Sablona::presmeruj('/HRAME_STOLOVE_HRY/pouzivatelia/rola.php?id=' . $idRole);
+                Sablona::presmeruj(isset($_POST['vriadku']) ? '/HRAME_STOLOVE_HRY/pouzivatelia/role.php' : '/HRAME_STOLOVE_HRY/pouzivatelia/rola.php?id=' . $idRole);
             } elseif ($rola !== null && $akcia === 'overenie') {
                 Db::zmena('sp_role_overenie_nastav', [$id, $idRole, $text('overenie'), $verzia, Cerstve2fa::krok($id, $text('kod2fa'))]);
                 Hlaska::nastav('role.ulozene');

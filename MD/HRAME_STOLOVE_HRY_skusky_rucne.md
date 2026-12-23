@@ -75,3 +75,8 @@ Správcovské kroky rob svojím účtom, ostatné skúšobným účtom. Ku každ
 1. Používatelia → detail iného účtu → Zmeniť e-mail (kód z aplikácie); odkaz je v miestnom logu pošty; adresa sa zmení až po potvrdení.
 2. Môj profil → Záložný e-mail: pridať, potvrdiť, potom „Zabudnuté heslo“ na záložnú adresu; odstrániť.
 3. Správa modulov: kliknutím sa karta modulu rozbalí.
+
+## 13. Úprava v riadku
+1. Vzhľad: ceruzka pri farbe, zmeňte farbu, ✕ vráti pôvodnú; zelená ✓ uloží a krátko sa ukáže potvrdenie.
+2. Profil a Správa modulov: to isté, na PC aj telefóne.
+3. Profil: ceruzka pri 2FA je pri povinnom overení sivá.

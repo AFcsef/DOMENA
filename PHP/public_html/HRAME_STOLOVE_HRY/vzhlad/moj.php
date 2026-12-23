@@ -17,11 +17,23 @@ $id = Relacia::vyzadujPrihlasenie();
 
 $chyba = null;
 $stav = 200;
-$upravit = ($_GET['upravit'] ?? '') === '1';
+$otvorene = '';
 $text = static fn(string $k): string => \is_string($_POST[$k] ?? null) ? \trim($_POST[$k]) : '';
 
 if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
-    $upravit = true;
+    // úprava jedného riadku: ostatné voľby sa doplnia z uložených
+    $otvorene = $text('pole');
+    if ($otvorene !== '') {
+        $akt = Vzhlad::osobne($id);
+        foreach ([...Vzhlad::OSOBNE, 'farba'] as $pole) {
+            if ($pole !== $otvorene) {
+                $_POST[$pole] = (string)$akt[$pole];
+            }
+        }
+        if ($otvorene !== 'animacie') {
+            $_POST['animacie'] = $akt['animacie'] ? '1' : '0';
+        }
+    }
     $predvolene = isset($_POST['povodne']);
     $hodnota = static fn(string $k): ?string => $predvolene || $text($k) === '' ? null : $text($k);
     if (!Csrf::over()) {
@@ -48,7 +60,7 @@ Sablona::vykresli('vzhlad_moj', [
     'nadpis' => Texty::text('jadro.menu.vzhlad'),
     'osobne' => Vzhlad::osobne($id),
     'web' => Vzhlad::nacitaj(),
-    'upravit' => $upravit,
+    'otvorene' => $chyba !== null ? $otvorene : '',
     'chyba' => $chyba,
     'hlaska' => Hlaska::vezmi(),
 ], $stav);

@@ -90,3 +90,6 @@ Hlavný modul (jadro): nedá sa vypnúť ani odobrať, ostatné moduly na ňom s
 - Zmena správcom (detail používateľa): kód 2FA správcu, platí až po potvrdení z odkazu (24 h), oznam na starú adresu; nespráv­ca nesmie meniť účet s právom, ktoré sám nemá.
 - Záložný e-mail (`pouzivatelia_zalozny_email`, profil): heslo (+2FA), overenie odkazom; slúži na obnovu hesla; 2FA pri prihlásení ostáva.
 - Správa modulov: každý modul je zbalená karta `details.modul`.
+
+## Úprava v riadku (23. 12. 2026)
+Vzhľad webu a osobný vzhľad (jedno pole = POST s `pole`, ostatné sa doplnia z uložených), Správa modulov (POST s `vriadku`), zoznam rolí (názov a popis), detail používateľa (e-mail, rola), profil (meno, e-mail, záložný e-mail, heslo, vypnutie 2FA).

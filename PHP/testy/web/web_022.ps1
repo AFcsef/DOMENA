@@ -25,14 +25,14 @@ $r=Enter-Str $jB 't_test_reg' $h1; $n="$base/nastavenie_2fa.php"; $g=Get-Str $jB
 Test-Str 'po prihlaseni vyzva na 2FA s odlozenim' ($r -match 'Location: .*nastavenie_2fa.php' -and $g -match 'Oprávnenia roly Skusobna rola' -and $g -match 'Teraz nie')
 $i=Get-Str $jB "$base/index.php"; Test-Str 'odlozenie pusti na uvod' ($i -match 'HTTP/1.1 200' -and $i -match 'profil.php">Môj profil' -and $i -match 'Oprávnenia roly')
 # profil
-$pu="$base/profil.php"; $g=Get-Str $jB $pu; $c=Get-Csrf $g; Test-Str 'profil' ($g -match 'HTTP/1.1 200' -and $g -match 'Zapnúť dvojfaktorové' -and $g -match 'Zmeniť e-mail' -and $g -match 'zmena_hesla.php')
+$pu="$base/profil.php"; $g=Get-Str $jB $pu; $c=Get-Csrf $g; Test-Str 'profil' ($g -match 'HTTP/1.1 200' -and $g -match 'Zapnúť dvojfaktorové' -and $g -match 'value="email"' -and $g -match 'value="heslo"')
 $null=Send-Str $jB $pu @{csrf=$c;akcia='meno';zobrazene_meno='Janka <b>Ž</b>'}; $g=Get-Str $jB $pu; Test-Str 'meno ulozene a escapovane' ($g -match 'Zmeny boli uložené' -and $g -match 'Janka &lt;b&gt;Ž')
 Test-Str 'dlhe meno' ((Send-Str $jB $pu @{csrf=$c;akcia='meno';zobrazene_meno=('x'*81)}) -match 'najviac 80 znakov')
 Test-Str 'bez CSRF 400' ((Send-Str $jB $pu @{csrf='x';akcia='meno';zobrazene_meno='y'}) -match 'HTTP/1.1 400')
 Test-Str 'e-mail: zle heslo' ((Send-Str $jB $pu @{csrf=$c;akcia='email';email='t_test_reg2@test.invalid';sucasne='zle'}) -match 'Súčasné heslo nie je správne')
 $n0=(Read-Log).Length; $null=Send-Str $jB $pu @{csrf=$c;akcia='email';email='t_test_reg2@test.invalid';sucasne=$h1}; $g=Get-Str $jB $pu; $nove=(Read-Log).Substring($n0)
 Test-Str 'e-mail: odkaz na novu, upozornenie na staru' ($g -match 'Ak sa nová adresa dá použiť' -and $nove -match 't_test_reg2@test.invalid' -and $nove -match 'Žiadosť o zmenu e-mailu')
-$v=Get-Tok 'overenie.php'; $o=Get-Str $jB "$base/overenie.php?t=$v"; $r=Send-Str $jB "$base/overenie.php" @{csrf=(Get-Csrf $o);akcia='potvrd';t=$v}; $g=Get-Str $jB $pu; Test-Str 'e-mail zmeneny' ($r -match 'Location: .*profil.php' -and $g -match '<dd>t_test_reg2@test.invalid')
+$v=Get-Tok 'overenie.php'; $o=Get-Str $jB "$base/overenie.php?t=$v"; $r=Send-Str $jB "$base/overenie.php" @{csrf=(Get-Csrf $o);akcia='potvrd';t=$v}; $g=Get-Str $jB $pu; Test-Str 'e-mail zmeneny' ($r -match 'Location: .*profil.php' -and $g -match 'riadok-hodnota">t_test_reg2@test.invalid<')
 # sprievodca
 $k1=Get-Str $jB $n; $k2=Get-Str $jB "${n}?krok=2"; $k3=Get-Str $jB "${n}?krok=3"; $zl=Get-Str $jB "${n}?krok=9"
 Test-Str 'sprievodca 1: instalacia a 4 odkazy' ($k1 -match 'Krok 1 z 4' -and $k1 -match 'Google Authenticator \(vydavateľ Google LLC' -and ([regex]::Matches($k1,'href="https://(play\.google\.com|apps\.apple\.com)/[^"]+" target="_blank" rel="noopener noreferrer"').Count -eq 4) -and $k1 -notmatch 'class="kluc"' -and $k1 -notmatch 'name="kod"')

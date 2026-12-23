@@ -1,5 +1,6 @@
 <?php
 declare(strict_types=1);
+use Hsh\Jadro\Riadok as R;
 use Hsh\Jadro\Sablona as S;
 use Hsh\Jadro\Texty as T;
 use Hsh\Jadro\Vzhlad;
@@ -9,6 +10,9 @@ $web = $d['web'];
 $volby = ['rezim' => 'vzhlad.pole_rezim', 'velkost' => 'vzhlad.pole_velkost', 'hustota' => 'vzhlad.pole_hustota'];
 $farba = in_array($o['farba'], $web['povolene_farby'], true) ? $o['farba'] : null;
 $animacie = [1 => 'vzhlad.animacie.zapnute', 0 => 'vzhlad.animacie.vypnute'];
+$adresa = '/HRAME_STOLOVE_HRY/vzhlad/moj.php';
+$zaciatok = static fn(string $pole): string => '<form method="post" action="' . $adresa . '" autocomplete="off">'
+    . $d['csrf_pole'] . '<input type="hidden" name="pole" value="' . $pole . '">';
 ?>
 <h1><?= T::t('jadro.menu.vzhlad') ?></h1>
 <p><a href="/HRAME_STOLOVE_HRY/profil.php"><?= T::t('profil.nadpis') ?></a></p>
@@ -18,52 +22,59 @@ $animacie = [1 => 'vzhlad.animacie.zapnute', 0 => 'vzhlad.animacie.vypnute'];
 <?php if (!empty($d['chyba'])): ?>
 <p class="chyba" role="alert"><?= S::e($d['chyba']) ?></p>
 <?php endif; ?>
-<section class="blok">
+<section class="blok" data-nahlad="osobny" data-rezim="<?= S::e($web['rezim']) ?>" data-velkost="<?= S::e($web['velkost']) ?>" data-hustota="<?= S::e($web['hustota']) ?>">
 <p><?= T::t('vzhlad.osobny_popis') ?></p>
-<?php if (!$d['upravit']): ?>
-<dl class="udaje">
+<div class="riadky">
 <?php foreach ($volby as $pole => $kluc): ?>
-  <dt><?= T::t($kluc) ?></dt><dd><?= T::t($o[$pole] === null ? 'vzhlad.podla_webu' : Vzhlad::VOLBY[$pole][$o[$pole]]) ?></dd>
-<?php endforeach; ?>
-  <dt><?= T::t('vzhlad.pole_farba') ?></dt>
-  <dd><?php if ($farba === null): ?><?= T::t('vzhlad.podla_webu') ?><?php else: ?><span class="vzorka vzorka-<?= $farba ?>"><?= T::t(Vzhlad::PALETA_TEXT[$farba]) ?></span><?php endif; ?></dd>
-  <dt><?= T::t('vzhlad.pole_animacie') ?></dt><dd><?= T::t($animacie[(int)$o['animacie']]) ?></dd>
-</dl>
-<p><a class="tlacidlo" href="/HRAME_STOLOVE_HRY/vzhlad/moj.php?upravit=1"><?= T::t('jadro.akcia.upravit') ?></a></p>
-<?php else: ?>
-<form id="vzhlad-osobny" method="post" action="/HRAME_STOLOVE_HRY/vzhlad/moj.php" autocomplete="off" data-rezim="<?= S::e($web['rezim']) ?>" data-velkost="<?= S::e($web['velkost']) ?>" data-hustota="<?= S::e($web['hustota']) ?>">
-  <?= $d['csrf_pole'] ?>
-<?php foreach ($volby as $pole => $kluc): ?>
-  <p>
-    <label for="<?= $pole ?>"><?= T::t($kluc) ?></label>
-    <select id="<?= $pole ?>" name="<?= $pole ?>">
-      <option value=""><?= T::t('vzhlad.podla_webu') ?></option>
+  <div class="riadok">
+    <div class="riadok-nazov"><?= T::t($kluc) ?></div>
+    <div class="riadok-hodnota"><?= T::t($o[$pole] === null ? 'vzhlad.podla_webu' : Vzhlad::VOLBY[$pole][$o[$pole]]) ?></div>
+    <?= R::ceruzka(T::t($kluc), true, $d['otvorene'] === $pole) ?>
+      <?= $zaciatok($pole) ?>
+        <select name="<?= $pole ?>" aria-label="<?= T::t($kluc) ?>">
+          <option value=""><?= T::t('vzhlad.podla_webu') ?></option>
 <?php foreach (Vzhlad::VOLBY[$pole] as $hodnota => $text): ?>
-      <option value="<?= $hodnota ?>"<?= $o[$pole] === $hodnota ? ' selected' : '' ?>><?= T::t($text) ?></option>
+          <option value="<?= $hodnota ?>"<?= $o[$pole] === $hodnota ? ' selected' : '' ?>><?= T::t($text) ?></option>
 <?php endforeach; ?>
-    </select>
-  </p>
+        </select>
+        <?= R::tlacidla($adresa) ?>
+      </form>
+    <?= R::koniec() ?>
+  </div>
 <?php endforeach; ?>
-  <fieldset class="farby">
-    <legend><?= T::t('vzhlad.pole_farba') ?></legend>
-    <label class="volba"><input type="radio" name="farba" value=""<?= $farba === null ? ' checked' : '' ?>> <?= T::t('vzhlad.podla_webu') ?></label>
+  <div class="riadok">
+    <div class="riadok-nazov"><?= T::t('vzhlad.pole_farba') ?></div>
+    <div class="riadok-hodnota"><?php if ($farba === null): ?><?= T::t('vzhlad.podla_webu') ?><?php else: ?><span class="vzorka vzorka-<?= $farba ?>"><?= T::t(Vzhlad::PALETA_TEXT[$farba]) ?></span><?php endif; ?></div>
+    <?= R::ceruzka(T::t('vzhlad.pole_farba'), true, $d['otvorene'] === 'farba') ?>
+      <?= $zaciatok('farba') ?>
+        <fieldset class="farby">
+          <legend class="skryte"><?= T::t('vzhlad.pole_farba') ?></legend>
+          <label class="volba"><input type="radio" name="farba" value=""<?= $farba === null ? ' checked' : '' ?>> <?= T::t('vzhlad.podla_webu') ?></label>
 <?php foreach ($web['povolene_farby'] as $kod): ?>
-    <label class="volba"><input type="radio" name="farba" value="<?= $kod ?>"<?= $farba === $kod ? ' checked' : '' ?>> <span class="vzorka vzorka-<?= $kod ?>"><?= T::t(Vzhlad::PALETA_TEXT[$kod]) ?></span></label>
+          <label class="volba"><input type="radio" name="farba" value="<?= $kod ?>"<?= $farba === $kod ? ' checked' : '' ?>> <span class="vzorka vzorka-<?= $kod ?>"><?= T::t(Vzhlad::PALETA_TEXT[$kod]) ?></span></label>
 <?php endforeach; ?>
-  </fieldset>
-  <p>
-    <label for="animacie"><?= T::t('vzhlad.pole_animacie') ?></label>
-    <select id="animacie" name="animacie">
+        </fieldset>
+        <?= R::tlacidla($adresa) ?>
+      </form>
+    <?= R::koniec() ?>
+  </div>
+  <div class="riadok">
+    <div class="riadok-nazov"><?= T::t('vzhlad.pole_animacie') ?></div>
+    <div class="riadok-hodnota"><?= T::t($animacie[(int)$o['animacie']]) ?></div>
+    <?= R::ceruzka(T::t('vzhlad.pole_animacie'), true, $d['otvorene'] === 'animacie') ?>
+      <?= $zaciatok('animacie') ?>
+        <select name="animacie" aria-label="<?= T::t('vzhlad.pole_animacie') ?>">
 <?php foreach ($animacie as $hodnota => $text): ?>
-      <option value="<?= $hodnota ?>"<?= (int)$o['animacie'] === $hodnota ? ' selected' : '' ?>><?= T::t($text) ?></option>
+          <option value="<?= $hodnota ?>"<?= (int)$o['animacie'] === $hodnota ? ' selected' : '' ?>><?= T::t($text) ?></option>
 <?php endforeach; ?>
-    </select>
-  </p>
-  <p class="akcie-formulara">
-    <button type="submit"><?= T::t('jadro.tlacidlo.ulozit') ?></button>
-    <a class="tlacidlo druhe" href="/HRAME_STOLOVE_HRY/vzhlad/moj.php"><?= T::t('jadro.tlacidlo.zrusit') ?></a>
-    <button type="submit" name="povodne" value="1" class="druhe"><?= T::t('vzhlad.povodna') ?></button>
-  </p>
+        </select>
+        <?= R::tlacidla($adresa) ?>
+      </form>
+    <?= R::koniec() ?>
+  </div>
+</div>
+<form method="post" action="<?= $adresa ?>">
+  <?= $d['csrf_pole'] ?>
+  <p><button type="submit" name="povodne" value="1" class="druhe"><?= T::t('vzhlad.povodna') ?></button></p>
 </form>
-<?php endif; ?>
 </section>

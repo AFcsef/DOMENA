@@ -16,7 +16,7 @@ function Show-Str($u){ $g=Get-Str $jB $u; "=== $($u.Replace($base,'')) $([regex]
 Show-Str "$pz/role.php"; foreach($r in $idAd,$idP){ Show-Str "$pz/rola.php?id=$r"; Show-Str "$pz/rola_prava.php?id=$r" }
 $g=Get-Str $jB "$pz/role.php"; Test-Str 'stlpec Aktivna v zozname roli' ($g -match '>Aktívna</th>' -and $g -notmatch '>Aktívny</th>')
 [IO.File]::WriteAllText("$s\str_role.html",[regex]::Match($g,'(?s)<!DOCTYPE.*</html>').Value)
-Test-Str 'dve samostatne tlacidla pri roli' ([regex]::Matches($g,'class="tlacidlo druhe"').Count -ge 4)
+Test-Str 'dve samostatne tlacidla pri roli' ([regex]::Matches($g,'class="tlacidlo druhe"').Count -ge 2 -and [regex]::Matches($g,'class="ceruzka"').Count -ge 2)
 foreach($pg in @(@('str_zoznam',"$pz/zoznam.php"),@('str_pozvanky',"$pz/pozvanky.php"),@('str_matica',"$pz/rola_prava.php?id=$idP"))){ [IO.File]::WriteAllText("$s\$($pg[0]).html",[regex]::Match((Get-Str $jB $pg[1]),'(?s)<!DOCTYPE.*</html>').Value) }
 # uprava skusobnej roly
 $ru="$pz/rola.php"; $g=Get-Str $jB $ru; $r=Send-Str $jB $ru @{csrf=(Get-Csrf $g);akcia='uloz';kod='t_test_rola3';nazov='Skusobna rola';popis=''}; $idR=[regex]::Match($r,'rola\.php\?id=(\d+)').Groups[1].Value

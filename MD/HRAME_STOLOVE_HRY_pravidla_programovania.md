@@ -70,3 +70,9 @@ Zdroj overený 22. 12. 2026: NIST SP 800-63B-4, OWASP Authentication, Password S
 - Po každej zmene, ktorá sa prejaví na webe, urobiť aj vizuálnu kontrolu na PC aj telefóne: žiadne orezania, presahy mimo bloku ani vodorovné posúvanie.
 - Postup: `PHP\testy\web\web_dizajn.ps1` (uloží všetky stránky), potom `meranie_vzhladu.ps1` (šírky 320–1920 px, otvorené menu, dlhé texty) a pozrieť snímky obrazovky.
 - Novú stránku pridať do `web_dizajn.ps1`.
+
+## Úprava údajov na stránke (záväzné, 23. 12. 2026)
+- Upravuje sa priamo v riadku: okrúhla ceruzka → na mieste formulár so zelenou ✓ (Uložiť) a ✕ (Zrušiť, aj Esc). Neotvára sa nová stránka ani karta.
+- Bez práva je ceruzka sivá a neaktívna. Právo vždy stráži aj server a databáza.
+- Použiť spoločný prvok `src/jadro/Riadok.php` (`Riadok::ceruzka`, `tlacidla`, `koniec`) a triedy `riadky/riadok`; platí aj pre ďalšie moduly.
+- Formulár musí fungovať aj bez JavaScriptu; `ponuka.js` pridáva len pohodlie (Esc, zrušenie, náhľad, stav ukladá sa/uložené).

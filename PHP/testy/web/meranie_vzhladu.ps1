@@ -24,9 +24,9 @@ window.addEventListener('load', function () {
   var sirka = document.documentElement.clientWidth;
   if (document.documentElement.scrollWidth > sirka + 1) { nalez.push('stranka sa posuva do strany o ' + (document.documentElement.scrollWidth - sirka) + ' px'); }
   document.querySelectorAll('body *').forEach(function (e) {
-    if (e.closest('.skryte, .preskocit, thead, script, style, svg, option') || e.classList.contains('meno') || !e.getClientRects().length) { return; }
+    if (e.closest('.skryte, .preskocit, thead, script, style, svg, option') || e.classList.contains('meno') || !e.getClientRects().length || !e.checkVisibility()) { return; }  // bez obsahu zavretych <details>
     var r = e.getBoundingClientRect(), s = getComputedStyle(e);
-    if (r.width === 0) { return; }
+    if (r.width <= 1) { return; }  // aj texty len pre citacku obrazovky
     var blok = e.parentElement.closest('.blok, .tabulka, .ponuka > nav');
     if (blok) {
       var b = blok.getBoundingClientRect();

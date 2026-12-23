@@ -23,5 +23,7 @@ Sablona::vykresli('moduly', [
     'nadpis' => Texty::text('jadro.menu.moduly'),
     'nastavenia' => $nastavenia,
     'hlaska' => Hlaska::vezmi(),
+    'chyba' => null,
+    'otvorene' => 0,
     'moze_menit' => \in_array('nastavenia.spravovat', Prava::moje($id), true),
 ]);

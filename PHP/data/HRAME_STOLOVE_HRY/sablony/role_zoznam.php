@@ -1,5 +1,6 @@
 <?php
 declare(strict_types=1);
+use Hsh\Jadro\Riadok as R;
 use Hsh\Jadro\Sablona as S;
 use Hsh\Jadro\Texty as T;
 /** @var array<string,mixed> $d */
@@ -31,7 +32,7 @@ use Hsh\Jadro\Texty as T;
   <tbody>
 <?php foreach ($d['role'] as $r): ?>
     <tr>
-      <td data-label="<?= T::t('role.nazov') ?>"><?= S::e($r['nazov']) ?></td>
+      <td data-label="<?= T::t('role.nazov') ?>"><a href="/HRAME_STOLOVE_HRY/pouzivatelia/rola.php?id=<?= (int)$r['id'] ?>"><?= S::e($r['nazov']) ?></a></td>
       <td data-label="<?= T::t('role.kod') ?>"><code><?= S::e($r['kod']) ?></code></td>
       <td data-label="<?= T::t('role.popis') ?>"><?= S::e($r['popis']) ?></td>
       <td data-label="<?= T::t('role.stlpec_pocet_pouzivatelov') ?>"><?= S::e($r['pocet_pouzivatelov']) ?></td>
@@ -41,7 +42,19 @@ use Hsh\Jadro\Texty as T;
       <td data-label="<?= T::t('role.stlpec_aktivna') ?>"><?= T::t((int)$r['aktivna'] === 1 ? 'jadro.hodnota.ano' : 'jadro.hodnota.nie') ?></td>
       <td class="bez-popisu">
         <div class="akcie">
-          <a class="tlacidlo druhe" href="/HRAME_STOLOVE_HRY/pouzivatelia/rola.php?id=<?= S::e($r['id']) ?>"><?= T::t('jadro.akcia.upravit') ?></a>
+          <?= R::ceruzka(S::e($r['nazov']), !empty($d['moze_spravovat'])) ?>
+<?php if (!empty($d['moze_spravovat'])): ?>
+            <form method="post" action="/HRAME_STOLOVE_HRY/pouzivatelia/rola.php?id=<?= (int)$r['id'] ?>" autocomplete="off">
+              <?= $d['csrf_pole'] ?>
+              <input type="hidden" name="akcia" value="uloz">
+              <input type="hidden" name="vriadku" value="1">
+              <input type="hidden" name="verzia" value="<?= S::e($r['verzia']) ?>">
+              <input name="nazov" type="text" maxlength="80" required value="<?= S::e($r['nazov']) ?>" aria-label="<?= T::t('role.nazov') ?>">
+              <input name="popis" type="text" maxlength="255" value="<?= S::e($r['popis']) ?>" aria-label="<?= T::t('role.popis') ?>">
+              <?= R::tlacidla('/HRAME_STOLOVE_HRY/pouzivatelia/role.php') ?>
+            </form>
+          <?= R::koniec() ?>
+<?php endif; ?>
           <a class="tlacidlo druhe" href="/HRAME_STOLOVE_HRY/pouzivatelia/rola_prava.php?id=<?= S::e($r['id']) ?>"><?= T::t('role.prava_odkaz') ?></a>
         </div>
       </td>

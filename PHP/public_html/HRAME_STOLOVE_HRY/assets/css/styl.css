@@ -278,3 +278,50 @@ details.modul > summary:hover h2 { color: var(--akcent-text); }
 details.modul > summary h2 { display: inline; font-size: 1.1rem; margin: 0; }
 details.modul > summary .drobne { flex: 1 1 14rem; min-width: 0; margin: 0; }
 details.modul[open] > summary { margin-bottom: calc(1rem * var(--h, 1)); }
+/* úprava priamo v riadku: ceruzka, ✓, ✕ */
+.riadky { margin-bottom: calc(1rem * var(--h, 1)); }
+.riadok { display: grid; grid-template-columns: minmax(0, 15rem) minmax(0, 1fr) auto; gap: .25rem 1rem; align-items: center; padding: calc(.6rem * var(--h, 1)) .5rem; border-bottom: 1px solid var(--okraj); }
+.riadok-nazov { color: var(--jemny); }
+.riadok-hodnota { min-width: 0; overflow-wrap: anywhere; }
+.riadok > .ceruzka, .riadok > .uprava { grid-column: 3; grid-row: 1; justify-self: end; }
+.riadok:has(> .uprava[open]) { background: color-mix(in srgb, var(--akcent) 6%, var(--pozadie)); box-shadow: inset 3px 0 0 var(--akcent); }
+.riadok:has(> .uprava[open]) > .riadok-hodnota { display: none; }
+.riadok > .uprava[open] { grid-column: 2 / -1; justify-self: stretch; min-width: 0; }
+.ceruzka { display: inline-flex; align-items: center; justify-content: center; width: 2.5rem; height: 2.5rem; border-radius: 50%; background: color-mix(in srgb, var(--akcent) 10%, var(--pozadie)); color: var(--akcent-text); cursor: pointer; list-style: none; flex: none; }
+summary.ceruzka::-webkit-details-marker { display: none; }
+summary.ceruzka:hover { background: color-mix(in srgb, var(--akcent) 22%, var(--pozadie)); }
+.ceruzka.neaktivna { background: var(--okraj); color: var(--jemny); opacity: .6; cursor: not-allowed; }
+.ikona { width: 1.2rem; height: 1.2rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.uprava[open] > summary.ceruzka { display: none; }
+.uprava-obsah form { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .75rem; margin: 0; }
+.uprava-obsah form > p, .uprava-obsah form > div, .uprava-obsah fieldset.farby { margin: 0; }
+.uprava-obsah input[type=text], .uprava-obsah input[type=email], .uprava-obsah input[type=password], .uprava-obsah input[type=number], .uprava-obsah select { width: 16rem; max-width: 100%; margin: 0; }
+.uprava-obsah .uprava-tlacidla { display: flex; gap: .5rem; margin: 0; }
+.uprava-obsah .uprava-tlacidla { margin-left: auto; }
+.uprava-tlacidla .potvrd, .uprava-tlacidla .zrus { display: inline-flex; align-items: center; justify-content: center; width: 2.75rem; height: 2.75rem; min-height: 0; padding: 0; border-radius: 50%; flex: none; }
+.uprava-tlacidla .potvrd, .uprava-tlacidla .potvrd:hover { background: #15803d; border: 1px solid #15803d; color: #fff; box-shadow: 0 2px 8px rgba(21, 128, 61, .35); }
+.uprava-tlacidla .zrus { border: 1px solid var(--pole-okraj); color: var(--text); background: var(--pozadie); }
+.uprava-tlacidla .zrus:hover { background: var(--okraj); }
+.uprava-tlacidla .popis { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.potvrd.uklada { opacity: .85; cursor: progress; }
+.potvrd.uklada .ikona { display: none; }
+.potvrd.uklada::after { content: ""; width: 1.1rem; height: 1.1rem; border: 2px solid #fff; border-right-color: transparent; border-radius: 50%; animation: tocenie .7s linear infinite; }
+@keyframes tocenie { to { transform: rotate(360deg); } }
+summary.ceruzka.ulozene, summary.ceruzka.ulozene:hover { background: #dcfce7; color: #15803d; }
+.paleta { display: inline-flex; flex-wrap: wrap; gap: .4rem; }
+.paleta[hidden] { display: none; }
+.paleta .bodka, .paleta .bodka:hover { width: 1.75rem; height: 1.75rem; min-height: 0; padding: 0; border: 2px solid var(--pozadie); outline: 1px solid var(--pole-okraj); border-radius: 50%; background: var(--vzorka); }
+.vzorka-pole { vertical-align: middle; }
+td .uprava[open] .uprava-obsah { min-width: 12rem; }
+@media (max-width: 40rem) {
+  .riadok { grid-template-columns: minmax(0, 1fr) auto; }
+  .riadok-nazov { grid-column: 1; grid-row: 1; font-size: .9rem; }
+  .riadok-hodnota { grid-column: 1; grid-row: 2; }
+  .riadok > .ceruzka, .riadok > .uprava { grid-column: 2; grid-row: 1 / span 2; }
+  .riadok > .uprava[open] { grid-column: 1 / -1; grid-row: 2; }
+  .uprava-obsah form { flex-direction: column; align-items: stretch; }
+  .uprava-obsah input[type=text], .uprava-obsah input[type=email], .uprava-obsah input[type=password], .uprava-obsah input[type=number], .uprava-obsah select { width: 100%; }
+  .uprava-obsah .uprava-tlacidla { align-self: flex-end; }
+}
+td .uprava ~ .tlacidlo, td .ceruzka ~ .tlacidlo { align-self: center; }
+td:has(> .uprava[open]) .tlacidlo { align-self: flex-start; flex: none; }

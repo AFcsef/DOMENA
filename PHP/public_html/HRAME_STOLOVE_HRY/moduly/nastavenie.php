@@ -70,6 +70,18 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
         }
     }
 }
+// úprava priamo v riadku: chyba sa ukáže na zozname s otvoreným riadkom
+if ($chyba !== null && isset($_POST['vriadku'])) {
+    Sablona::vykresli('moduly', [
+        'nadpis' => Texty::text('jadro.menu.moduly'),
+        'nastavenia' => Db::vola('sp_nastavenia_zoznam', [$id]),
+        'hlaska' => null,
+        'chyba' => $chyba,
+        'otvorene' => $idNastavenia,
+        'moze_menit' => true,
+    ], $stav);
+    exit;
+}
 Sablona::vykresli('nastavenie', [
     'nadpis' => (string)$nastavenie['nazov'],
     'nastavenie' => $nastavenie,

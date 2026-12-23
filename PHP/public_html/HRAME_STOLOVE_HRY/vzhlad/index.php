@@ -21,12 +21,30 @@ if (!\in_array('vzhlad.upravit', Prava::moje($id), true)) {
 
 $chyba = null;
 $stav = 200;
-$upravit = ($_GET['upravit'] ?? '') === '1';
 $zadane = null; // pri chybe ostanú vo formulári vybrané hodnoty
 $text = static fn(string $k): string => \is_string($_POST[$k] ?? null) ? \trim($_POST[$k]) : '';
 
+$otvorene = '';
 if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
-    $upravit = true;
+    // úprava jedného riadku: ostatné hodnoty sa doplnia z uložených
+    $otvorene = $text('pole');
+    if ($otvorene !== '') {
+        $akt = Vzhlad::nacitaj();
+        foreach (\array_keys(Vzhlad::PREDVOLENE) as $pole) {
+            if ($pole !== $otvorene) {
+                $_POST[$pole] = $akt[$pole];
+            }
+        }
+        if ($otvorene !== 'nazov') {
+            $_POST['nazov'] = Texty::text('jadro.web.nazov');
+        }
+        if ($otvorene !== 'povolene') {
+            $_POST['povolene'] = $akt['povolene_farby'];
+        }
+        if ($otvorene !== 'logo') {
+            unset($_FILES['logo'], $_POST['logo_odstranit']);
+        }
+    }
     $predvolene = isset($_POST['povodne']);
     $zadane = [];
     foreach (Vzhlad::PREDVOLENE as $pole => $hodnota) {
@@ -101,10 +119,12 @@ if ($zadane !== null) {
     $hodnoty['povolene_farby'] = $povolene === '' ? [] : \explode(',', $povolene);
 }
 Sablona::vykresli('vzhlad', [
+    'ulozene' => $vzhlad,
+    'nazov_zadany' => $zadane !== null ? $nazov : Texty::text('jadro.web.nazov'),
+    'otvorene' => $chyba !== null ? $otvorene : '',
     'nadpis' => Texty::text('jadro.menu.vzhlad'),
     'hodnoty' => $hodnoty,
-    'nazov_webu' => $zadane !== null ? $nazov : Texty::text('jadro.web.nazov'),
-    'upravit' => $upravit,
+    'nazov_webu' => Texty::text('jadro.web.nazov'),
     'chyba' => $chyba,
     'hlaska' => Hlaska::vezmi(),
 ], $stav);

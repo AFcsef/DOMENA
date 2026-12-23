@@ -57,3 +57,6 @@ Aktualizované: 23. 12. 2026 15:11 (AFCSEF-PC)
 
 ## Teraz (23. 12. večer)
 - Hotové lokálne: vzhľad, zmena e-mailu správcom, záložný e-mail (SQL 034), Správa modulov ako zbalené karty. Čaká na Martinovo vyskúšanie.
+
+## 23. 12. 2026 (večer)
+Hotové a lokálne overené: úprava priamo v riadku ceruzkou na celom webe (bez práva sivá). Na hosting sa nič nenahrávalo. Ďalej: Martinova ručná skúška.

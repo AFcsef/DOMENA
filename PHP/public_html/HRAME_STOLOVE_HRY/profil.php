@@ -27,13 +27,14 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
     } elseif (Prihlasenie::prekrocenyLimit($ip)) {
         $chyba = Texty::text('jadro.chyba.prilis_pokusov');
         $stav = 429;
-    } elseif (!\in_array($akcia, ['meno', 'email', 'vypni2fa', 'zalozny', 'zalozny_odstran'], true)) {
+    } elseif (!\in_array($akcia, ['meno', 'email', 'vypni2fa', 'heslo', 'zalozny', 'zalozny_odstran'], true)) {
         $chyba = Texty::text('heslo.chyba_zmena_zlyhala');
         $stav = 400;
     } else {
         [$chyba, $hlaska] = match ($akcia) {
             'meno' => [Profil::zmenMeno($id, $text('zobrazene_meno')), 'role.ulozene'],
             'email' => [Profil::zmenEmail($id, $text('sucasne'), $text('email'), $text('kod'), $ip), 'profil.email_hotovo'],
+            'heslo' => [\Hsh\Pouzivatelia\Overenie::zmenHeslo($id, $text('sucasne'), $text('heslo'), $text('heslo2'), $ip), 'heslo.zmena_hotova'],
             'vypni2fa' => [Profil::vypni2fa($id, $text('sucasne'), $text('kod'), $ip), 'nastavenie_2fa.vypnute'],
             'zalozny' => [Email::pridajZalozny($id, $text('sucasne'), $text('email'), $text('kod'), $ip), 'profil.zalozny_hotovo'],
             'zalozny_odstran' => [Email::odstranZalozny($id, $text('sucasne'), $text('kod'), $ip), 'profil.zalozny_odstraneny'],
@@ -52,6 +53,7 @@ $prava = \Hsh\Pouzivatelia\Prava::moje($id);
 Sablona::vykresli('profil', [
     'nadpis' => Texty::text('profil.nadpis'),
     'profil' => $profil,
+    'otvorene' => $chyba !== null && \is_string($_POST['akcia'] ?? null) ? $_POST['akcia'] : '',
     'cakajuce_roly' => StavOverenia::cakajuceRoly($id),
     'prava' => $prava,
     'zalozny' => Email::zalozny($id),

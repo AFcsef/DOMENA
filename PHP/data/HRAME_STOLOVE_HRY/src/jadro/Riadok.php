@@ -1,0 +1,52 @@
+<?php
+declare(strict_types=1);
+
+namespace Hsh\Jadro;
+
+/**
+ * Spoločný prvok "úprava priamo v riadku": okrúhla ceruzka otvorí formulár na mieste, ✓ uloží, ✕ zruší.
+ * Bez práva je ceruzka sivá a neaktívna (právo vždy stráži aj server a databáza).
+ * Funguje bez JavaScriptu (<details>); ponuka.js pridáva len pohodlie (Esc, zrušenie bez načítania).
+ */
+final class Riadok
+{
+    private const CERUZKA = 'M4 20h16M14.5 4.5l4 4L9 18l-5 1 1-5z';
+    private const FAJKA = 'M5 12.5l4.5 4.5L19 7.5';
+    private const KRIZ = 'M6 6l12 12M18 6L6 18';
+
+    private static function ikona(string $cesta): string
+    {
+        return '<svg class="ikona" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="' . $cesta . '"/></svg>';
+    }
+
+    /**
+     * Ceruzka k položke. $co je už escapovaný názov položky.
+     * Ak $moze, otvorí <details> a za obsahom treba volať koniec(); inak vráti len sivú ceruzku.
+     */
+    public static function ceruzka(string $co, bool $moze = true, bool $otvorene = false): string
+    {
+        $popis = Texty::t('jadro.akcia.upravit') . ': ' . $co;
+        if (!$moze) {
+            return '<span class="ceruzka neaktivna" role="button" aria-disabled="true" aria-label="' . $popis . '" title="'
+                . Texty::t('jadro.chyba.bez_opravnenia_sprava') . '">' . self::ikona(self::CERUZKA) . '</span>';
+        }
+        return '<details class="uprava"' . ($otvorene ? ' open' : '') . '><summary class="ceruzka" aria-label="' . $popis . '" title="'
+            . Texty::t('jadro.akcia.upravit') . '">' . self::ikona(self::CERUZKA) . '</summary><div class="uprava-obsah">';
+    }
+
+    /** Tlačidlá ✓ a ✕, patria na koniec formulára. $spat je adresa stránky (zrušenie bez JavaScriptu). */
+    public static function tlacidla(string $spat): string
+    {
+        $ulozit = Texty::t('jadro.tlacidlo.ulozit');
+        $zrusit = Texty::t('jadro.tlacidlo.zrusit');
+        // okrúhle tlačidlá: ✕ vľavo, zelená ✓ na mieste ceruzky
+        return '<p class="uprava-tlacidla"><a class="zrus" href="' . Sablona::e($spat) . '" title="' . $zrusit . '">' . self::ikona(self::KRIZ)
+            . '<span class="popis">' . $zrusit . '</span></a> <button type="submit" class="potvrd" title="' . $ulozit . '">' . self::ikona(self::FAJKA)
+            . '<span class="popis">' . $ulozit . '</span></button></p>';
+    }
+
+    public static function koniec(): string
+    {
+        return '</div></details>';
+    }
+}

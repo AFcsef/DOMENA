@@ -106,6 +106,8 @@ Sablona::vykresli('detail', [
     'moze_spravovat' => $mozeSpravovat,
     'moze_email' => $mozeEmail && (int)$profil['aktivny'] === 1,
     'potvrdenie' => $potvrdenie,
+    'vlastny' => $idPouz === $id,
+    'otvorene' => $chyba !== null && \is_string($_POST['akcia'] ?? null) ? $_POST['akcia'] : '',
     'chyba' => $chyba,
     'hlaska' => Hlaska::vezmi(),
 ], $stav);

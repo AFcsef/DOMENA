@@ -326,3 +326,7 @@
 - test_*.php bez chyby (279 textov, admin 13 práv); web_022 32/32, web_komb 100/100, web_utoky 35/35, web_role 4/4, web_026 4/4.
 - web_dizajn 34/34 vrátane stránky Vzhľad: neprihlásený, príliš svetlá a neplatná farba, zlý CSRF, stará verzia, uloženie, návrat na pôvodnú.
 - meranie_vzhladu: 624 meraní, 0 nálezov; snímky PC (zvýraznenia simulované triedou) a telefón. Skutočný pohyb myšou a ťuknutie treba pozrieť ručne.
+
+## 23. 12. 2026 (AFCSEF-PC) – nastavenia vzhľadu (SQL 032, 033)
+- web_dizajn 49/49 (vzhľad webu, logo, osobný vzhľad, odmietnuté vstupy); meranie_vzhladu 0 nálezov; všetky test_*.php bez chyby (321 textov).
+- Logo: prijíma sa len PNG; web ho poskladá nanovo z obrazových častí (GD v miestnom PHP nie je).

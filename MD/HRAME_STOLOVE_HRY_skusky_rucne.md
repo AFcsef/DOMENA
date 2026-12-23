@@ -64,3 +64,9 @@ Správcovské kroky rob svojím účtom, ostatné skúšobným účtom. Ku každ
 2. Na telefóne pri ťuknutí sa tlačidlo a riadok na chvíľu zafarbia.
 3. Správa → Vzhľad: vyberte farbu a Uložiť; zmení sa celý web, aj prihlásenie.
 4. Vyberte veľmi svetlú (žltú): má sa odmietnuť. Potom „Vrátiť pôvodnú farbu“.
+
+## 11. Nastavenia vzhľadu
+1. Správa → Vzhľad → Upraviť: menite voľby, náhľad sa mení hneď; Zrušiť nič neuloží.
+2. Uložte tmavý režim, iné písmo, názov a logo (PNG); skontrolujte aj prihlasovaciu stránku.
+3. „Obnoviť predvolené“ vráti farby, písmo a tvary (názov a logo ostanú).
+4. Môj profil → Vzhľad: svoje voľby platia len pre váš účet.

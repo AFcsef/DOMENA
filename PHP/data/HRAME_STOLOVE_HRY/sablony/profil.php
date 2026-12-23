@@ -89,6 +89,11 @@ $adresa = '/HRAME_STOLOVE_HRY/profil.php';
   <p><button type="submit"><?= T::t('profil.email_zmenit') ?></button></p>
 </form>
 </section>
+<section class="blok">
+<h2><?= T::t('jadro.menu.vzhlad') ?></h2>
+<p><?= T::t('vzhlad.osobny_popis') ?></p>
+<p><a href="/HRAME_STOLOVE_HRY/vzhlad/moj.php"><?= T::t('jadro.akcia.upravit') ?></a></p>
+</section>
 <?php if (!empty($d['prava'])): ?>
 <section class="blok">
 <h2><?= T::t('uvod.prava_nadpis') ?></h2>

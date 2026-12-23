@@ -43,7 +43,12 @@ final class Sablona
             $d['moze_vzhlad'] = \in_array('vzhlad.upravit', $prava, true);
             $d['moze_pozyvat'] =\array_intersect(['pouzivatelia.pozyvat', 'pouzivatelia.spravovat'], $prava) !== [];
         }
-        $d['csrf_pole'] = \session_status() === PHP_SESSION_ACTIVE ? Csrf::pole() : '';
+        try {
+            $d['vzhlad'] = Vzhlad::platny($d['prihlaseny'] ? (int)Relacia::id() : null);
+        } catch (\Throwable) {
+            $d['vzhlad'] = Vzhlad::PREDVOLENE + ['ma_logo' => false, 'verzia' => 0, 'osobna_farba' => null, 'animacie' => true];
+        }
+        $d['csrf_pole'] =\session_status() === PHP_SESSION_ACTIVE ? Csrf::pole() : '';
         \ob_start();
         require HSH_DATA . '/sablony/' . $nazov . '.php';
         $obsah = (string)\ob_get_clean();

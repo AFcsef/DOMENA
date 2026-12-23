@@ -78,3 +78,9 @@ Hlavný modul (jadro): nedá sa vypnúť ani odobrať, ostatné moduly na ňom s
 ## Vzhľad (SQL 031)
 - Komponenta `vzhlad` (súčasť jadra), tabuľka `vzhlad` (1 riadok), procedúry `sp_vzhlad_nacitaj` (verejná, vracia len farbu) a `sp_vzhlad_zmen` (právo `vzhlad.upravit`, audit, verzia).
 - Farba musí mať kontrast aspoň 4,5 voči bielej (overuje PHP `Jadro\Vzhlad`), tvar `#rrggbb` stráži aj databáza.
+
+## Vzhľad – voľby (SQL 032, 033)
+- `vzhlad`: farba, pozadie, rezim, pismo, velkost, zaoblenie, hustota, logo (PNG ako base64), povolene_farby. Názov webu je text `jadro.web.nazov`.
+- `pouzivatelia_vzhlad`: osobné voľby (NULL = podľa webu), animácie.
+- Procedúry: `sp_vzhlad_nacitaj`, `sp_vzhlad_logo` (verejné), `sp_vzhlad_zmen`, `sp_vzhlad_farby_povol` (právo `vzhlad.upravit`), `sp_vzhlad_osobny_nacitaj`, `sp_vzhlad_osobny_zmen` (len vlastné).
+- Stránky: `vzhlad/index.php`, `vzhlad/moj.php`, `farby.php`, `logo.php`. Voľby sú atribúty na `<html>`, pravidlá v `styl.css`.

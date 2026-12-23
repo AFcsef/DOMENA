@@ -145,3 +145,10 @@ PHP/data/HRAME_STOLOVE_HRY/src/jadro/Vzhlad.php
 PHP/data/HRAME_STOLOVE_HRY/sablony/vzhlad.php
 PHP/public_html/HRAME_STOLOVE_HRY/farby.php
 PHP/public_html/HRAME_STOLOVE_HRY/vzhlad/index.php
+
+SQL/032_vzhlad_volby.sql
+SQL/033_vzhlad_osobny.sql
+PHP/public_html/HRAME_STOLOVE_HRY/logo.php
+PHP/public_html/HRAME_STOLOVE_HRY/vzhlad/moj.php
+PHP/data/HRAME_STOLOVE_HRY/sablony/vzhlad_moj.php
+PHP/testy/web/png_gen.php

@@ -48,6 +48,10 @@ final class Db
         'sp_nastavenia_zmen',
         'sp_vzhlad_nacitaj',
         'sp_vzhlad_zmen',
+        'sp_vzhlad_logo',
+        'sp_vzhlad_farby_povol',
+        'sp_vzhlad_osobny_nacitaj',
+        'sp_vzhlad_osobny_zmen',
     ];
 
     /** Procedúry s výstupnými parametrami na konci: názov => počet OUT parametrov. */

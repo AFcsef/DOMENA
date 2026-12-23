@@ -6,8 +6,10 @@ use Hsh\Jadro\Texty as T;
 /** @var string $obsah */
 $sprava = !empty($d['prihlaseny']) && empty($d['len_2fa'])
     && \in_array($d['sablona'], ['zoznam', 'detail', 'pozvanky', 'role_zoznam', 'role_formular', 'matica', 'moduly', 'nastavenie', 'vzhlad'], true);
+$v = $d['vzhlad'];
+$logo = $v['ma_logo'] ? '/HRAME_STOLOVE_HRY/logo.php?v=' . (int)$v['verzia'] : null;
 ?><!DOCTYPE html>
-<html lang="sk">
+<html lang="sk" data-rezim="<?= S::e($v['rezim']) ?>" data-pismo="<?= S::e($v['pismo']) ?>" data-velkost="<?= S::e($v['velkost']) ?>" data-zaoblenie="<?= S::e($v['zaoblenie']) ?>" data-hustota="<?= S::e($v['hustota']) ?>"<?= $v['osobna_farba'] !== null ? ' data-farba="' . S::e($v['osobna_farba']) . '"' : '' ?><?= $v['animacie'] ? '' : ' data-animacie="nie"' ?>>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -15,12 +17,15 @@ $sprava = !empty($d['prihlaseny']) && empty($d['len_2fa'])
 <title><?= S::e(($d['nadpis'] ?? '') !== '' ? $d['nadpis'] . ' – ' : '') ?><?= T::t('jadro.web.nazov') ?></title>
 <link rel="stylesheet" href="/HRAME_STOLOVE_HRY/assets/css/styl.css">
 <link rel="stylesheet" href="/HRAME_STOLOVE_HRY/farby.php">
+<?php if ($logo !== null): ?>
+<link rel="icon" type="image/png" href="<?= S::e($logo) ?>">
+<?php endif; ?>
 <script src="/HRAME_STOLOVE_HRY/assets/js/ponuka.js" defer></script>
 </head>
 <body class="<?= $sprava ? 'sprava' : (\in_array($d['sablona'], ['prihlasenie', 'dvojfaktor', 'registracia', 'zabudnute_heslo', 'overenie', 'nove_heslo', 'chyba', 'nastavenie_2fa', 'zalozne_kody'], true) ? 'uzke' : '') ?>">
 <a class="preskocit" href="#obsah"><?= T::t('jadro.zaklad.preskocit') ?></a>
 <header class="hlavicka">
-  <p class="znacka"><a href="/HRAME_STOLOVE_HRY/index.php"><span aria-hidden="true">&#127922;</span> <?= T::t('jadro.web.nazov') ?></a></p>
+  <p class="znacka"><a href="/HRAME_STOLOVE_HRY/index.php"><?php if ($logo !== null): ?><img class="logo" src="<?= S::e($logo) ?>" alt=""><?php else: ?><span aria-hidden="true">&#127922;</span><?php endif; ?> <?= T::t('jadro.web.nazov') ?></a></p>
 <?php if (empty($d['prihlaseny'])): ?>
 <?php if ($d['sablona'] !== 'prihlasenie'): ?>
   <a class="tlacidlo" href="/HRAME_STOLOVE_HRY/prihlasenie.php"><?= T::t('prihlasenie.tlacidlo') ?></a>

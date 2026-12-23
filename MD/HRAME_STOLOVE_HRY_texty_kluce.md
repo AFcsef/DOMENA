@@ -313,3 +313,45 @@ Ak ste o zmenu nežiadali, tento e-mail ignorujte. | odkaz |
 | `vzhlad.pole_farba` | text | Farba zvýraznenia |  |
 | `vzhlad.popis` | text | Farba tlačidiel, odkazov a zvýraznení na celom webe. |  |
 | `vzhlad.povodna` | text | Vrátiť pôvodnú farbu |  |
+| `vzhlad.animacie.vypnute` | text | Vypnuté |  |
+| `vzhlad.animacie.zapnute` | text | Zapnuté |  |
+| `vzhlad.bezna` | text | Bežná |  |
+| `vzhlad.chyba_logo` | chyba | Logo sa nepodarilo prijať. Použite obrázok PNG do 200 kB a 512 × 512 bodov. |  |
+| `vzhlad.chyba_nazov` | chyba | Názov musí mať 2 až 60 znakov a nesmie obsahovať zložené ani špicaté zátvorky. |  |
+| `vzhlad.chyba_pozadie` | chyba | Pozadie je príliš tmavé, text by sa nedal čítať. Vyberte svetlejšie. |  |
+| `vzhlad.farba.cervena` | text | Červená |  |
+| `vzhlad.farba.fialova` | text | Fialová |  |
+| `vzhlad.farba.hneda` | text | Hnedá |  |
+| `vzhlad.farba.indigova` | text | Indigová |  |
+| `vzhlad.farba.modra` | text | Modrá |  |
+| `vzhlad.farba.tyrkysova` | text | Tyrkysová |  |
+| `vzhlad.farba.vinova` | text | Vínová |  |
+| `vzhlad.farba.zelena` | text | Zelená |  |
+| `vzhlad.hustota.kompaktna` | text | Kompaktná |  |
+| `vzhlad.hustota.vzdusna` | text | Vzdušná |  |
+| `vzhlad.logo_odstranit` | text | Odstrániť logo |  |
+| `vzhlad.logo_ziadne` | text | Bez loga |  |
+| `vzhlad.osobny_popis` | text | Platí len pre váš účet, na počítači aj na telefóne. |  |
+| `vzhlad.pismo.patkove` | text | Pätkové |  |
+| `vzhlad.pismo.siroke` | text | Široké |  |
+| `vzhlad.pismo.system` | text | Systémové |  |
+| `vzhlad.podla_webu` | text | Podľa webu |  |
+| `vzhlad.pole_animacie` | text | Animácie |  |
+| `vzhlad.pole_hustota` | text | Hustota |  |
+| `vzhlad.pole_logo` | text | Logo (PNG, najviac 200 kB a 512 × 512 bodov) |  |
+| `vzhlad.pole_nazov` | text | Názov webu |  |
+| `vzhlad.pole_pismo` | text | Typ písma |  |
+| `vzhlad.pole_povolene` | text | Farby, z ktorých si môžu vyberať používatelia |  |
+| `vzhlad.pole_pozadie` | text | Pozadie stránky (svetlý režim) |  |
+| `vzhlad.pole_rezim` | text | Režim |  |
+| `vzhlad.pole_velkost` | text | Veľkosť písma |  |
+| `vzhlad.pole_zaoblenie` | text | Zaoblenie rohov |  |
+| `vzhlad.rezim.svetly` | text | Svetlý |  |
+| `vzhlad.rezim.system` | text | Podľa zariadenia |  |
+| `vzhlad.rezim.tmavy` | text | Tmavý |  |
+| `vzhlad.velkost.mala` | text | Menšia |  |
+| `vzhlad.velkost.velka` | text | Väčšia |  |
+| `vzhlad.zaoblenie.male` | text | Malé |  |
+| `vzhlad.zaoblenie.stredne` | text | Stredné |  |
+| `vzhlad.zaoblenie.velke` | text | Veľké |  |
+| `vzhlad.zaoblenie.ziadne` | text | Žiadne |  |

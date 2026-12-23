@@ -49,13 +49,15 @@ $profil = Db::vola('sp_pouzivatelia_vyber_podla_id', [$id, $id])[0] ?? null;
 if (!\is_array($profil)) {
     Sablona::presmeruj('/HRAME_STOLOVE_HRY/prihlasenie.php');
 }
-$prava = \Hsh\Pouzivatelia\Prava::moje($id);
+$pravaRady = Db::vola('sp_pouzivatelia_efektivne_prava', [$id, $id]);
+$prava = \array_column($pravaRady, 'kod');
 Sablona::vykresli('profil', [
     'nadpis' => Texty::text('profil.nadpis'),
     'profil' => $profil,
     'otvorene' => $chyba !== null && \is_string($_POST['akcia'] ?? null) ? $_POST['akcia'] : '',
     'cakajuce_roly' => StavOverenia::cakajuceRoly($id),
-    'prava' => $prava,
+    'prava_rady' => $pravaRady,
+    'role_nazvy' => \implode(', ', \array_column(Db::vola('sp_pouzivatelia_role_zoznam', [$id, $id]), 'nazov')),
     'zalozny' => Email::zalozny($id),
     'moze_zalozny' => \in_array('pouzivatelia.zalozny_email', $prava, true),
     'chyba' => $chyba,

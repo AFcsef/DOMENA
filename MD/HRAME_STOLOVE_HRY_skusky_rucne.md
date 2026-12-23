@@ -80,3 +80,11 @@ Správcovské kroky rob svojím účtom, ostatné skúšobným účtom. Ku každ
 1. Vzhľad: ceruzka pri farbe, zmeňte farbu, ✕ vráti pôvodnú; zelená ✓ uloží a krátko sa ukáže potvrdenie.
 2. Profil a Správa modulov: to isté, na PC aj telefóne.
 3. Profil: ceruzka pri 2FA je pri povinnom overení sivá.
+
+## 14. Heslá, bubliny, texty (23. 12.)
+- [ ] Registrácia: oko ukáže heslo, kocka ho vygeneruje, body sa fajkajú pri písaní.
+- [ ] Podržte myš na ceruzke: po 0,7 s sa ukáže bublina; na telefóne podržte prst.
+- [ ] Správa modulov: zmeňte čas bubliny.
+- [ ] Texty a bubliny: nájdite text, upravte ho, vráťte pôvodný.
+- [ ] E-mailový text sa bez kódu 2FA neuloží.
+- [ ] Môj profil: oprávnenia rozdelené po komponentoch.

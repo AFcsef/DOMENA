@@ -16,6 +16,9 @@ if (!empty($d['moze_zobrazit'])) {
 if (!empty($d['moze_nastavenia'])) {
     $odkazy['moduly'] = ['moduly/index.php', 'jadro.menu.moduly'];
 }
+if (!empty($d['moze_texty'])) {
+    $odkazy['texty'] = ['texty/index.php', 'jadro.menu.texty'];
+}
 if (!empty($d['moze_vzhlad'])) {
     $odkazy['vzhlad'] = ['vzhlad/index.php', 'jadro.menu.vzhlad'];
 }

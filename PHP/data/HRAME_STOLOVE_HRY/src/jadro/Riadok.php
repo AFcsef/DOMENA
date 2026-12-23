@@ -31,7 +31,7 @@ final class Riadok
                 . Texty::t('jadro.chyba.bez_opravnenia_sprava') . '">' . self::ikona(self::CERUZKA) . '</span>';
         }
         return '<details class="uprava"' . ($otvorene ? ' open' : '') . '><summary class="ceruzka" aria-label="' . $popis . '" title="'
-            . Texty::t('jadro.akcia.upravit') . '">' . self::ikona(self::CERUZKA) . '</summary><div class="uprava-obsah">';
+            . Texty::t('jadro.akcia.upravit') . '" data-vysvetlenie="' . $co . '">' . self::ikona(self::CERUZKA) . '</summary><div class="uprava-obsah">';
     }
 
     /** Tlačidlá ✓ a ✕, patria na koniec formulára. $spat je adresa stránky (zrušenie bez JavaScriptu). */
@@ -40,8 +40,8 @@ final class Riadok
         $ulozit = Texty::t('jadro.tlacidlo.ulozit');
         $zrusit = Texty::t('jadro.tlacidlo.zrusit');
         // okrúhle tlačidlá: ✕ vľavo, zelená ✓ na mieste ceruzky
-        return '<p class="uprava-tlacidla"><a class="zrus" href="' . Sablona::e($spat) . '" title="' . $zrusit . '">' . self::ikona(self::KRIZ)
-            . '<span class="popis">' . $zrusit . '</span></a> <button type="submit" class="potvrd" title="' . $ulozit . '">' . self::ikona(self::FAJKA)
+        return '<p class="uprava-tlacidla"><a class="zrus" href="' . Sablona::e($spat) . '" title="' . $zrusit . '" data-vysvetlenie="' . Texty::t('jadro.bublina.zrusit') . '">' . self::ikona(self::KRIZ)
+            . '<span class="popis">' . $zrusit . '</span></a> <button type="submit" class="potvrd" title="' . $ulozit . '" data-vysvetlenie="' . Texty::t('jadro.bublina.ulozit') . '">' . self::ikona(self::FAJKA)
             . '<span class="popis">' . $ulozit . '</span></button></p>';
     }
 

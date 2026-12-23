@@ -93,3 +93,9 @@ Hlavný modul (jadro): nedá sa vypnúť ani odobrať, ostatné moduly na ňom s
 
 ## Úprava v riadku (23. 12. 2026)
 Vzhľad webu a osobný vzhľad (jedno pole = POST s `pole`, ostatné sa doplnia z uložených), Správa modulov (POST s `vriadku`), zoznam rolí (názov a popis), detail používateľa (e-mail, rola), profil (meno, e-mail, záložný e-mail, heslo, vypnutie 2FA).
+
+## 23. 12. 2026 (noc) – heslá, oprávnenia, bubliny, obrazovka Texty a bubliny
+- `HesloPole` – spoločné pole hesla (oko, generátor); pravidlá v `polia_hesla.php` (odporúčané znaky neblokujú).
+- Bubliny: `ponuka.js` + `.bublinka`; názov z `title`, vysvetlenie z `data-vysvetlenie` (text z tabuľky `texty`, typ `bublina`).
+- Texty a bubliny: `public_html/texty/index.php`, `sablony/texty.php`; procedúry `sp_texty_zoznam`, `sp_texty_pocty`, `sp_texty_uloz`, `sp_texty_obnov_predvoleny`. E-mailové texty vyžadujú čerstvý kód 2FA.
+- Pozor na názvy tried CSS: `.karty` patrí tabuľkám na telefóne, `.znacka` hlavičke.

@@ -60,3 +60,9 @@ Aktualizované: 23. 12. 2026 15:11 (AFCSEF-PC)
 
 ## 23. 12. 2026 (večer)
 Hotové a lokálne overené: úprava priamo v riadku ceruzkou na celom webe (bez práva sivá). Na hosting sa nič nenahrávalo. Ďalej: Martinova ručná skúška.
+
+## 23. 12. 2026 (noc) – heslá, oprávnenia, bubliny, obrazovka Texty a bubliny
+- Hotové lokálne (SQL 035–039b spustené po zálohách): ikonky hesla a zoznam pravidiel, „Vaše oprávnenia“ po komponentoch, zvýraznenie a zaoblenie riadkov, bubliny (názov + vysvetlenie, čas `bublina_oneskorenie_ms` v Správe modulov, na telefóne podržanie prsta), obrazovka `texty/index.php` s povoleniami texty.*.
+- Nič nie je nahraté na hosting.
+- Otvorené: ručné skúšky Martina (skusky_rucne §14); ikonky práv a rolí ešte nevybral.
+- SQL 040: ľavá lišta profilu (Osobné údaje, Heslo a overenie, Vzhľad, Vaše oprávnenia); na telefóne je skrytá ako doteraz bočné menu.

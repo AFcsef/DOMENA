@@ -99,3 +99,137 @@
     }
   });
 }());
+// bubliny pri ikonkách: názov a vysvetlenie; myšou po čase zo správy, na telefóne podržaním prsta.
+// Bez JavaScriptu ostane popis prehliadača.
+(function () {
+  'use strict';
+  var hodnota = document.documentElement.getAttribute('data-bublina');
+  var oneskorenie = Number(hodnota === null ? 700 : hodnota);
+  var bublina = document.createElement('div');
+  var nazov = document.createElement('strong');
+  var vysvetlenie = document.createElement('span');
+  var casovac = null;
+  var skryvanie = null;
+  var prvok = null;
+  var prst = false;
+  var podrzane = null;
+  var zaciatok = null;
+  bublina.className = 'bublinka';
+  bublina.setAttribute('role', 'tooltip');
+  bublina.hidden = true;
+  bublina.appendChild(nazov);
+  bublina.appendChild(vysvetlenie);
+  document.body.appendChild(bublina);
+
+  function najdi(cil) {
+    var el = cil && cil.closest ? cil.closest('[title], [data-popis]') : null;
+    if (!el) { return null; }
+    if (el.hasAttribute('title')) {
+      var popis = el.getAttribute('title');
+      var viac = el.getAttribute('data-vysvetlenie');
+      el.setAttribute('data-popis', popis);
+      el.setAttribute('aria-description', viac ? popis + '. ' + viac : popis);
+      el.removeAttribute('title');
+    }
+    el.classList.add('s-popisom');
+    return el;
+  }
+  function skry() {
+    window.clearTimeout(casovac);
+    window.clearTimeout(skryvanie);
+    if (prvok) { prvok.classList.remove('s-bublinou'); }
+    bublina.hidden = true;
+    prvok = null;
+  }
+  function ukaz(el) {
+    var viac = el.getAttribute('data-vysvetlenie');
+    nazov.textContent = el.getAttribute('data-popis');
+    vysvetlenie.textContent = viac || '';
+    vysvetlenie.hidden = !viac;
+    bublina.hidden = false;
+    el.classList.add('s-bublinou');
+    var r = el.getBoundingClientRect();
+    var sirka = document.documentElement.clientWidth;
+    var stred = r.left + r.width / 2;
+    var vlavo = Math.max(6, Math.min(sirka - bublina.offsetWidth - 6, stred - bublina.offsetWidth / 2));
+    var hore = r.top - bublina.offsetHeight - 10;
+    bublina.classList.toggle('pod', hore < 4);
+    bublina.style.left = vlavo + 'px';
+    bublina.style.top = (hore < 4 ? r.bottom + 10 : hore) + 'px';
+    bublina.style.setProperty('--hrot', Math.max(12, Math.min(bublina.offsetWidth - 12, stred - vlavo)) + 'px');
+  }
+
+  document.addEventListener('pointerdown', function (e) {
+    prst = e.pointerType === 'touch';
+    podrzane = null;
+    skry();
+    if (!prst) { return; }
+    var el = najdi(e.target);
+    if (!el) { return; }
+    prvok = el;
+    zaciatok = { x: e.clientX, y: e.clientY };
+    casovac = window.setTimeout(function () { podrzane = el; ukaz(el); }, 400);
+  });
+  document.addEventListener('pointermove', function (e) {
+    if (prst && zaciatok && !podrzane && Math.abs(e.clientX - zaciatok.x) + Math.abs(e.clientY - zaciatok.y) > 10) { skry(); }
+  });
+  function pust() {
+    if (!prst) { return; }
+    zaciatok = null;
+    if (podrzane) { skryvanie = window.setTimeout(skry, 2000); } else { window.clearTimeout(casovac); }
+  }
+  document.addEventListener('pointerup', pust);
+  document.addEventListener('pointercancel', pust);
+  document.addEventListener('contextmenu', function (e) { if (prst && najdi(e.target)) { e.preventDefault(); } });
+  // po podržaní sa ikonka nespustí, krátke ťuknutie funguje normálne
+  document.addEventListener('click', function (e) {
+    if (podrzane && podrzane.contains(e.target)) {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      podrzane = null;
+      return;
+    }
+    skry();
+  }, true);
+
+  document.addEventListener('mouseover', function (e) {
+    if (prst) { return; }
+    var el = najdi(e.target);
+    if (!el || el === prvok) { return; }
+    skry();
+    prvok = el;
+    casovac = window.setTimeout(function () { ukaz(el); }, oneskorenie);
+  });
+  document.addEventListener('mousemove', function () { if (prst && !zaciatok && !podrzane) { prst = false; } });
+  document.addEventListener('mouseout', function (e) {
+    if (!prst && prvok && !(e.relatedTarget && prvok.contains(e.relatedTarget))) { skry(); }
+  });
+  document.addEventListener('focusin', function (e) {
+    if (!e.target.matches(':focus-visible')) { return; }
+    var el = najdi(e.target);
+    if (!el) { return; }
+    skry();
+    prvok = el;
+    casovac = window.setTimeout(function () { ukaz(el); }, oneskorenie);
+  });
+  document.addEventListener('focusout', function () { if (!prst) { skry(); } });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { skry(); } });
+  window.addEventListener('scroll', skry, true);
+  // ikonky sa pripravia vopred, aby podržanie prsta neotvorilo ponuku prehliadača
+  document.querySelectorAll('[title]').forEach(najdi);
+}());
+
+// počet znakov pod poľom pri úprave textu
+(function () {
+  'use strict';
+  document.querySelectorAll('[data-pocitadlo]').forEach(function (pole) {
+    var pocet = document.createElement('span');
+    pocet.className = 'drobne pocitadlo';
+    function prepocitaj() { pocet.textContent = pole.value.length + ' / ' + pole.getAttribute('maxlength'); }
+    pole.addEventListener('input', prepocitaj);
+    prepocitaj();
+    pole.insertAdjacentElement('afterend', pocet);
+    var limit = pole.form && pole.form.querySelector('[data-limit]');
+    if (limit) { limit.hidden = true; }
+  });
+}());

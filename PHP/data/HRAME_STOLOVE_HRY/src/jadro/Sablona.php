@@ -40,6 +40,7 @@ final class Sablona
             }
             $d['moze_zobrazit'] = \in_array('pouzivatelia.zobrazit', $prava, true);
             $d['moze_nastavenia'] = \in_array('nastavenia.zobrazit', $prava, true);
+            $d['moze_texty'] = \in_array('texty.vidi', $prava, true);
             $d['moze_vzhlad'] = \in_array('vzhlad.upravit', $prava, true);
             $d['moze_pozyvat'] =\array_intersect(['pouzivatelia.pozyvat', 'pouzivatelia.spravovat'], $prava) !== [];
         }
@@ -47,6 +48,11 @@ final class Sablona
             $d['vzhlad'] = Vzhlad::platny($d['prihlaseny'] ? (int)Relacia::id() : null);
         } catch (\Throwable) {
             $d['vzhlad'] = Vzhlad::PREDVOLENE + ['ma_logo' => false, 'verzia' => 0, 'osobna_farba' => null, 'animacie' => true];
+        }
+        try {
+            $d['bublina_ms'] = (int)(Db::vola('sp_bublina_nacitaj')[0]['oneskorenie_ms'] ?? 700);
+        } catch (\Throwable) {
+            $d['bublina_ms'] = 700;
         }
         $d['csrf_pole'] =\session_status() === PHP_SESSION_ACTIVE ? Csrf::pole() : '';
         \ob_start();

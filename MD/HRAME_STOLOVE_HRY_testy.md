@@ -336,3 +336,6 @@
 
 ## 23. 12. 2026 – úprava priamo v riadku
 Všetky testy PHP a SQL bez chýb; web: dizajn 54/54, e-mail 24/24 (nové: zmena hesla v profile), prihlásenie 32/32, kombinácie 100/100, útoky 35/35, role 4/4, moduly 4/4. Meranie vzhľadu 630 meraní, 0 nálezov (meranie už neráta obsah zatvorených `<details>`). Skript v prehliadači: ✕ aj Esc zavrú riadok a vrátia hodnotu aj náhľad.
+
+## 23. 12. 2026 (noc) – heslá, oprávnenia, bubliny, obrazovka Texty a bubliny
+- PHP a SQL skúšky bez chyby; nový web_039 (obrazovka textov) 16/16; meranie vzhľadu 612 meraní, 0 nálezov.

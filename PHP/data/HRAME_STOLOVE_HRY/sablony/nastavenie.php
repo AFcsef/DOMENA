@@ -39,7 +39,7 @@ $ano_nie = $r['jednotka'] === 'áno/nie';
   <div class="pole">
     <label for="kod2fa"><?= T::t('nastavenie_2fa.pole_kod') ?></label>
     <input id="kod2fa" name="kod2fa" type="text" inputmode="numeric" maxlength="7" autocomplete="one-time-code">
-    <details class="bublina"><summary aria-label="?">?</summary><p><?= T::t('nastavenia.2fa_napoveda') ?></p></details>
+    <details class="bublina"><summary data-vysvetlenie="<?= T::t('jadro.bublina.napoveda') ?>" title="<?= T::t('jadro.napoveda') ?>" aria-label="<?= T::t('jadro.napoveda') ?>">?</summary><p><?= T::t('nastavenia.2fa_napoveda') ?></p></details>
   </div>
 <?php endif; ?>
   <p>

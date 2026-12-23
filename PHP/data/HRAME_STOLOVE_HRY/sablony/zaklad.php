@@ -5,11 +5,12 @@ use Hsh\Jadro\Texty as T;
 /** @var array<string,mixed> $d */
 /** @var string $obsah */
 $sprava = !empty($d['prihlaseny']) && empty($d['len_2fa'])
-    && \in_array($d['sablona'], ['zoznam', 'detail', 'pozvanky', 'role_zoznam', 'role_formular', 'matica', 'moduly', 'nastavenie', 'vzhlad'], true);
+    && \in_array($d['sablona'], ['zoznam', 'detail', 'pozvanky', 'role_zoznam', 'role_formular', 'matica', 'moduly', 'nastavenie', 'vzhlad', 'texty'], true);
+$profil = !empty($d['prihlaseny']) && empty($d['len_2fa']) && \in_array($d['sablona'], ['profil', 'vzhlad_moj'], true);
 $v = $d['vzhlad'];
 $logo = $v['ma_logo'] ? '/HRAME_STOLOVE_HRY/logo.php?v=' . (int)$v['verzia'] : null;
 ?><!DOCTYPE html>
-<html lang="sk" data-rezim="<?= S::e($v['rezim']) ?>" data-pismo="<?= S::e($v['pismo']) ?>" data-velkost="<?= S::e($v['velkost']) ?>" data-zaoblenie="<?= S::e($v['zaoblenie']) ?>" data-hustota="<?= S::e($v['hustota']) ?>"<?= $v['osobna_farba'] !== null ? ' data-farba="' . S::e($v['osobna_farba']) . '"' : '' ?><?= $v['animacie'] ? '' : ' data-animacie="nie"' ?>>
+<html lang="sk" data-rezim="<?= S::e($v['rezim']) ?>" data-pismo="<?= S::e($v['pismo']) ?>" data-velkost="<?= S::e($v['velkost']) ?>" data-zaoblenie="<?= S::e($v['zaoblenie']) ?>" data-hustota="<?= S::e($v['hustota']) ?>"<?= $v['osobna_farba'] !== null ? ' data-farba="' . S::e($v['osobna_farba']) . '"' : '' ?><?= $v['animacie'] ? '' : ' data-animacie="nie"' ?> data-bublina="<?= (int)$d['bublina_ms'] ?>">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -21,8 +22,9 @@ $logo = $v['ma_logo'] ? '/HRAME_STOLOVE_HRY/logo.php?v=' . (int)$v['verzia'] : n
 <link rel="icon" type="image/png" href="<?= S::e($logo) ?>">
 <?php endif; ?>
 <script src="/HRAME_STOLOVE_HRY/assets/js/ponuka.js" defer></script>
+<script src="/HRAME_STOLOVE_HRY/assets/js/heslo.js" defer></script>
 </head>
-<body class="<?= $sprava ? 'sprava' : (\in_array($d['sablona'], ['prihlasenie', 'dvojfaktor', 'registracia', 'zabudnute_heslo', 'overenie', 'nove_heslo', 'chyba', 'nastavenie_2fa', 'zalozne_kody'], true) ? 'uzke' : '') ?>">
+<body class="<?= $sprava || $profil ? 'sprava' : (\in_array($d['sablona'], ['prihlasenie', 'dvojfaktor', 'registracia', 'zabudnute_heslo', 'overenie', 'nove_heslo', 'chyba', 'nastavenie_2fa', 'zalozne_kody'], true) ? 'uzke' : '') ?>">
 <a class="preskocit" href="#obsah"><?= T::t('jadro.zaklad.preskocit') ?></a>
 <header class="hlavicka">
   <p class="znacka"><a href="/HRAME_STOLOVE_HRY/index.php"><?php if ($logo !== null): ?><img class="logo" src="<?= S::e($logo) ?>" alt=""><?php else: ?><span aria-hidden="true">&#127922;</span><?php endif; ?> <?= T::t('jadro.web.nazov') ?></a></p>
@@ -32,7 +34,7 @@ $logo = $v['ma_logo'] ? '/HRAME_STOLOVE_HRY/logo.php?v=' . (int)$v['verzia'] : n
 <?php endif; ?>
 <?php else: ?>
   <details class="ponuka">
-    <summary><span class="znak" aria-hidden="true"><?= S::e(mb_strtoupper(mb_substr((string)$d['meno'], 0, 1))) ?></span><span class="meno"><?= S::e($d['meno']) ?></span></summary>
+    <summary title="<?= T::t('jadro.zaklad.menu_popis') ?>" data-vysvetlenie="<?= T::t('jadro.bublina.menu') ?>"><span class="znak" aria-hidden="true"><?= S::e(mb_strtoupper(mb_substr((string)$d['meno'], 0, 1))) ?></span><span class="meno"><?= S::e($d['meno']) ?></span></summary>
     <nav aria-label="<?= T::t('jadro.zaklad.menu_popis') ?>">
       <p class="kto"><strong><?= S::e($d['meno']) ?></strong><?php if ($d['rola_text'] !== ''): ?><br><span><?= S::e($d['rola_text']) ?></span><?php endif; ?></p>
 <?php if (empty($d['len_2fa'])): ?>
@@ -51,8 +53,9 @@ $logo = $v['ma_logo'] ? '/HRAME_STOLOVE_HRY/logo.php?v=' . (int)$v['verzia'] : n
 <?php endif; ?>
 </header>
 <div class="obal">
-<?php if ($sprava): ?>
-<aside class="bok"><nav aria-label="<?= T::t('jadro.menu.sprava') ?>">
+<?php if ($sprava || $profil): ?>
+<aside class="bok"><nav aria-label="<?= T::t($profil ? 'profil.nadpis' : 'jadro.menu.sprava') ?>">
+<?php if ($profil) { require HSH_DATA . '/sablony/menu_profil.php'; } ?>
 <?php require HSH_DATA . '/sablony/menu_odkazy.php'; ?>
 </nav></aside>
 <?php endif; ?>

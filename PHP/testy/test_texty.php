@@ -22,7 +22,7 @@ $pdo = new PDO(sprintf('mysql:host=%s;port=%d;dbname=%s;charset=utf8mb4', $c['ho
 
 // --- zakladne citanie
 t('text: nadpis prihlasenia z DB', Texty::text('prihlasenie.nadpis') === 'Prihlásenie');
-t('t: escapovany text (apostrof a znaky)', Texty::t('prihlasenie.pole_meno') === 'Prihlasovacie meno alebo email');
+t('t: escapovany text (apostrof a znaky)', Texty::t('prihlasenie.pole_meno') === 'Prihlasovacie meno alebo e-mail');
 t('text: nazov webu', Texty::text('jadro.web.nazov') === 'Hráme stolové hry');
 t('chyba prihlasenia je z DB a jedina', Texty::text('prihlasenie.chyba_vseobecna') === 'Prihlásenie sa nepodarilo. Skontrolujte údaje a skúste to znova.');
 
@@ -64,8 +64,8 @@ $chybaju = array_diff(array_keys($pouzite), $kluceDb);
 t('vsetky kluce pouzite v kode existuju v tabulke texty' . ($chybaju ? ' (chybaju: ' . implode(', ', $chybaju) . ')' : ''), $chybaju === []);
 
 // --- zjednotenie: ziadne dva kluce s rovnakym textom (diakritika sa rozlisuje: "dni" a "dni s dlznom" su rozne slova)
-$dup = $pdo->query('SELECT COUNT(*) FROM (SELECT 1 FROM texty GROUP BY text COLLATE utf8mb4_uca1400_as_ci HAVING COUNT(*) > 1) x')->fetchColumn();
-t('v tabulke nie su dva kluce s rovnakym textom (pravidlo zjednotenia)', (int)$dup === 0);
+$dup = $pdo->query('SELECT GROUP_CONCAT(kluc SEPARATOR " = ") FROM texty GROUP BY text COLLATE utf8mb4_uca1400_as_ci HAVING COUNT(*) > 1')->fetchAll(PDO::FETCH_COLUMN);
+t('v tabulke nie su dva kluce s rovnakym textom (pravidlo zjednotenia)' . ($dup ? ' (' . implode('; ', $dup) . ')' : ''), $dup === []);
 
 // --- v prepisanych sablonach nezostal pevny text mimo PHP
 foreach (['prihlasenie', 'dvojfaktor', 'uvod', 'zaklad', 'nastavenie_2fa', 'zalozne_kody', 'zoznam'] as $s) {

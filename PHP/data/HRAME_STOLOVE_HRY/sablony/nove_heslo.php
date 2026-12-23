@@ -20,12 +20,12 @@ $nadpis = $obnova ? T::t('heslo.nove_nastavit') : T::t('heslo.zmenit');
 <?php if ($obnova): ?>
   <input type="hidden" name="t" value="<?= S::e($d['token']) ?>">
 <?php else: ?>
-  <p>
+  <p class="pole-s">
     <label for="sucasne"><?= T::t('heslo.pole_sucasne') ?></label>
-    <input id="sucasne" name="sucasne" type="password" maxlength="1024" required autocomplete="current-password">
+    <?= \Hsh\Jadro\HesloPole::vykresli('id="sucasne" name="sucasne" maxlength="1024" required autocomplete="current-password"') ?>
   </p>
 <?php endif; ?>
-<?php require __DIR__ . '/polia_hesla.php'; ?>
+<?php $hesloPopis = 'heslo.pole_nove'; require __DIR__ . '/polia_hesla.php'; ?>
   <p><button type="submit"><?= $nadpis ?></button></p>
 </form>
 </section>

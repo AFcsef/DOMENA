@@ -390,3 +390,60 @@ Ak o účte neviete, tento e-mail ignorujte. | odkaz |
 | `profil.zalozny_pole` | text | Nová záložná adresa |  |
 | `profil.zalozny_popis` | text | Ak hlavná adresa prestane fungovať, odkaz na obnovenie hesla si môžete dať poslať na záložnú. |  |
 | `profil.zalozny_poslat` | text | Poslať overovací odkaz |  |
+| `heslo.pole_nove` | text | Nové heslo |  |
+| `heslo.pravidlo_dlzka` | text | Aspoň {min} znakov | min |
+| `heslo.pravidlo_meno` | text | Iné ako prihlasovacie meno a e-mail |  |
+| `heslo.pravidlo_opakovanie` | text | Nie je to stále ten istý znak |  |
+| `heslo.pravidlo_zhoda` | text | Obe heslá sa zhodujú |  |
+| `heslo.pravidla_odporucane` | text | Odporúčané, uloženie neblokujú |  |
+| `heslo.pravidla_povinne` | text | Povinné |  |
+| `heslo.pravidlo_cislica` | text | Číslica (0–9) |  |
+| `heslo.pravidlo_male` | text | Malé písmeno (a–z) |  |
+| `heslo.pravidlo_uniknute` | text | Nie je bežné ani uniknuté (overí sa pri uložení) |  |
+| `heslo.pravidlo_velke` | text | Veľké písmeno (A–Z) |  |
+| `heslo.pravidlo_znak` | text | Špeciálny znak (! ? # …) |  |
+| `jadro.pripravujeme` | text | Pripravujeme |  |
+| `profil.prava_komponent` | text | Komponent: {komponent} | komponent |
+| `profil.prava_popis` | text | Zobrazujú sa len komponenty, v ktorých máte právo. Pri značke Pripravujeme obrazovka pribudne neskôr. |  |
+| `profil.prava_rola` | text | Rola: {rola} | rola |
+| `profil.prava_suhrn` | text | Počet oprávnení: {pocet}, počet komponentov: {komponenty}. | pocet,komponenty |
+| `heslo.skryt` | text | Skryť heslo |  |
+| `jadro.napoveda` | text | Nápoveda |  |
+| `profil.prava_povolene` | text | Povolené |  |
+| `heslo.bublina_generovat` | bublina | Vyplní obe polia a heslo zobrazí. |  |
+| `heslo.bublina_skryt` | bublina | Heslo sa zakryje bodkami. |  |
+| `heslo.bublina_zobrazit` | bublina | Ukáže, čo ste napísali. |  |
+| `jadro.bublina.menu` | bublina | Profil, vzhľad a odhlásenie. |  |
+| `jadro.bublina.napoveda` | bublina | Kliknutím zobrazíte vysvetlenie. |  |
+| `jadro.bublina.ulozit` | bublina | Uloží zmenu. |  |
+| `jadro.bublina.zrusit` | bublina | Vráti pôvodnú hodnotu, nič sa neuloží (aj klávesa Esc). |  |
+| `profil.bublina_povolene` | bublina | Toto oprávnenie máte. |  |
+| `jadro.menu.texty` | text | Texty a bubliny |  |
+| `sprava_textov.chyba_konflikt` | text | Text medzitým zmenil niekto iný. Skontrolujte aktuálnu hodnotu a uložte znova. |  |
+| `sprava_textov.chyba_neplatne` | text | Text sa nepodarilo uložiť: je prázdny, pridlhý, obsahuje nepovolené znaky alebo v ňom chýba premenná. |  |
+| `sprava_textov.dalsia` | text | Ďalšia strana |  |
+| `sprava_textov.emaily` | text | E-maily |  |
+| `sprava_textov.hladat` | text | Hľadať v textoch… |  |
+| `sprava_textov.komponenty` | text | Komponenty |  |
+| `sprava_textov.len_zmenene` | text | Len zmenené |  |
+| `sprava_textov.nechat_symboly` | text | Premenné v zátvorkách {zatvorky} nemeňte. | zatvorky |
+| `sprava_textov.nic` | text | Nič sa nenašlo. |  |
+| `sprava_textov.obnovit` | text | Vrátiť pôvodný text |  |
+| `sprava_textov.povodny` | text | Pôvodný text: {text} | text |
+| `sprava_textov.prava` | text | Máte právo: {prava} | prava |
+| `sprava_textov.pravo_email` | text | upraviť e-maily (2FA) |  |
+| `sprava_textov.pravo_upravit` | text | upraviť |  |
+| `sprava_textov.pravo_vidi` | text | zobraziť |  |
+| `sprava_textov.predosla` | text | Predošlá strana |  |
+| `sprava_textov.tlacidlo_hladat` | text | Hľadať |  |
+| `sprava_textov.typ_bublina` | text | Bublina |  |
+| `sprava_textov.typ_chyba` | text | Chyba |  |
+| `sprava_textov.typ_email` | text | E-mail |  |
+| `sprava_textov.typ_hlaska` | text | Hláška |  |
+| `sprava_textov.typ_text` | text | Stránka |  |
+| `sprava_textov.typ_vsetky` | text | Všetky typy |  |
+| `sprava_textov.vsetko` | text | Všetko |  |
+| `sprava_textov.zamok` | text | Pred uložením sa vyžaduje kód 2FA |  |
+| `sprava_textov.znakov` | text | Najviac {pocet} znakov | pocet |
+| `profil.menu_udaje` | text | Osobné údaje |  |
+| `profil.menu_zabezpecenie` | text | Heslo a overenie |  |

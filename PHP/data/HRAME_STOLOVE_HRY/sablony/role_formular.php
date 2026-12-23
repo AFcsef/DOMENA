@@ -24,7 +24,7 @@ $akcia = '/HRAME_STOLOVE_HRY/pouzivatelia/rola.php' . ($nova ? '' : '?id=' . (in
   <div class="pole">
     <label for="kod"><?= T::t('role.kod') ?></label>
     <input id="kod" name="kod" type="text" maxlength="40" required pattern="[a-z][a-z0-9_]{2,39}" value="<?= S::e($d['hodnoty']['kod'] ?? '') ?>" autocapitalize="none" spellcheck="false">
-    <details class="bublina"><summary aria-label="?">?</summary><p><?= T::t('role.kod_napoveda') ?></p></details>
+    <details class="bublina"><summary data-vysvetlenie="<?= T::t('jadro.bublina.napoveda') ?>" title="<?= T::t('jadro.napoveda') ?>" aria-label="<?= T::t('jadro.napoveda') ?>">?</summary><p><?= T::t('role.kod_napoveda') ?></p></details>
   </div>
   <p>
     <label for="nazov"><?= T::t('role.nazov') ?></label>
@@ -96,7 +96,7 @@ $akcia = '/HRAME_STOLOVE_HRY/pouzivatelia/rola.php' . ($nova ? '' : '?id=' . (in
   <div class="pole">
     <label for="kod2fa"><?= T::t('nastavenie_2fa.pole_kod') ?></label>
     <input id="kod2fa" name="kod2fa" type="text" inputmode="numeric" maxlength="7" autocomplete="one-time-code">
-    <details class="bublina"><summary aria-label="?">?</summary><p><?= T::t('matica.2fa_napoveda') ?></p></details>
+    <details class="bublina"><summary data-vysvetlenie="<?= T::t('jadro.bublina.napoveda') ?>" title="<?= T::t('jadro.napoveda') ?>" aria-label="<?= T::t('jadro.napoveda') ?>">?</summary><p><?= T::t('matica.2fa_napoveda') ?></p></details>
   </div>
   <?php if ((int)$r['aktivna'] === 1): ?>
   <p><button type="submit" name="akcia" value="deaktivuj"><?= T::t('role.deaktivovat') ?></button></p>

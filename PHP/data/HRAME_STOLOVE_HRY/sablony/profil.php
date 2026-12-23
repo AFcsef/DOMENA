@@ -1,5 +1,6 @@
 <?php
 declare(strict_types=1);
+use Hsh\Jadro\HesloPole as HP;
 use Hsh\Jadro\Riadok as R;
 use Hsh\Jadro\Sablona as S;
 use Hsh\Jadro\Texty as T;
@@ -10,10 +11,16 @@ $adresa = '/HRAME_STOLOVE_HRY/profil.php';
 $o = $d['otvorene'];
 $zaciatok = static fn(string $akcia): string => '<form method="post" action="' . $adresa . '">' . $d['csrf_pole']
     . '<input type="hidden" name="akcia" value="' . $akcia . '">';
-// súčasné heslo a pri zapnutej 2FA aj kód z aplikácie
-$overenie = static function (string $pripona, bool $sKodom): void { ?>
-        <input id="heslo_<?= $pripona ?>" name="sucasne" type="password" maxlength="1024" required autocomplete="current-password" placeholder="<?= T::t('heslo.pole_sucasne') ?>" aria-label="<?= T::t('heslo.pole_sucasne') ?>">
-<?php if ($sKodom): ?>
+// súčasné heslo a pri zapnutej 2FA aj kód z aplikácie; popis je nad poľom (automatické vyplnenie prehliadača ho nezakryje)
+$sucasne = static function (string $id): void { ?>
+        <div class="pole-s">
+          <label for="<?= $id ?>"><?= T::t('heslo.pole_sucasne') ?></label>
+          <?= HP::vykresli('id="' . $id . '" name="sucasne" maxlength="1024" required autocomplete="current-password"') ?>
+        </div>
+<?php };
+$overenie = static function (string $pripona, bool $sKodom) use ($sucasne): void {
+    $sucasne('heslo_' . $pripona);
+    if ($sKodom): ?>
         <input id="kod_<?= $pripona ?>" name="kod" type="text" inputmode="numeric" maxlength="7" required autocomplete="one-time-code" placeholder="<?= T::t('nastavenie_2fa.pole_kod') ?>" aria-label="<?= T::t('nastavenie_2fa.pole_kod') ?>">
 <?php endif;
 };
@@ -25,7 +32,7 @@ $overenie = static function (string $pripona, bool $sKodom): void { ?>
 <?php if (!empty($d['chyba'])): ?>
 <p class="chyba" role="alert"><?= S::e($d['chyba']) ?></p>
 <?php endif; ?>
-<section class="blok">
+<section class="blok" id="udaje">
 <div class="riadky">
   <div class="riadok">
     <div class="riadok-nazov"><?= T::t('registracia.pole_meno') ?></div>
@@ -78,13 +85,14 @@ $overenie = static function (string $pripona, bool $sKodom): void { ?>
     <?= R::koniec() ?>
   </div>
 <?php endif; ?>
-  <div class="riadok">
+  <div class="riadok" id="zabezpecenie">
     <div class="riadok-nazov"><?= T::t('prihlasenie.pole_heslo') ?></div>
     <div class="riadok-hodnota" aria-hidden="true">&#8226;&#8226;&#8226;&#8226;&#8226;&#8226;&#8226;&#8226;</div>
     <?= R::ceruzka(T::t('prihlasenie.pole_heslo'), true, $o === 'heslo') ?>
       <?= $zaciatok('heslo') ?>
-<?php $overenie('nove', false); ?>
-<?php require __DIR__ . '/polia_hesla.php'; ?>
+<?php $sucasne('heslo_nove');
+$hesloPopis = 'heslo.pole_nove'; $hesloMeno = $p['prihlasovacie_meno']; $hesloEmail = $p['email'];
+require __DIR__ . '/polia_hesla.php'; ?>
         <?= R::tlacidla($adresa) ?>
       </form>
     <?= R::koniec() ?>
@@ -100,7 +108,7 @@ $overenie = static function (string $pripona, bool $sKodom): void { ?>
     <?= R::ceruzka(T::t('nastavenie_2fa.nadpis_uz_zapnute'), true, $o === 'vypni2fa') ?>
       <?= $zaciatok('vypni2fa') ?>
         <p class="upozornenie"><?= T::t('nastavenie_2fa.vypnut_upozornenie') ?></p>
-        <input id="heslo_2fa" name="sucasne" type="password" maxlength="1024" required autocomplete="current-password" placeholder="<?= T::t('heslo.pole_sucasne') ?>" aria-label="<?= T::t('heslo.pole_sucasne') ?>">
+<?php $sucasne('heslo_2fa'); ?>
         <input id="kod_2fa" name="kod" type="text" maxlength="20" required autocomplete="one-time-code" placeholder="<?= T::t('dvojfaktor.pole_kod') ?>" aria-label="<?= T::t('dvojfaktor.pole_kod') ?>">
         <button type="submit"><?= T::t('nastavenie_2fa.vypnut') ?></button>
         <?= R::tlacidla($adresa) ?>
@@ -118,13 +126,4 @@ $overenie = static function (string $pripona, bool $sKodom): void { ?>
 <p class="upozornenie"><?= T::t('profil.rola_obmedzena', ['rola' => $d['cakajuce_roly']]) ?></p>
 <?php endif; ?>
 </section>
-<?php if (!empty($d['prava'])): ?>
-<section class="blok">
-<h2><?= T::t('uvod.prava_nadpis') ?></h2>
-<ul>
-<?php foreach ($d['prava'] as $pravo): ?>
-  <li><?= S::e($pravo) ?></li>
-<?php endforeach; ?>
-</ul>
-</section>
-<?php endif; ?>
+<?php require __DIR__ . '/opravnenia.php'; ?>

@@ -8,12 +8,12 @@ $null=Enter-Str $jA 't_test_2fa' $h; $df=Get-Str $jA "$base/dvojfaktor.php"; $nu
 $h1=New-Heslo; New-Ucet $h1; $null=Confirm-Ucet
 $pz="$base/pouzivatelia"
 $zo=Get-Str $jA "$pz/zoznam.php"; $idU=[regex]::Match($zo,'(?s)detail\.php\?id=(\d+)"[^>]*>t_test_reg<').Groups[1].Value; $du="$pz/detail.php?id=$idU"
-$g=Get-Str $jA $du; $idP=[regex]::Match($g,'<option value="(\d+)">Používateľ</option>').Groups[1].Value; $idAd=[regex]::Match($g,'<option value="(\d+)">Administrátor</option>').Groups[1].Value
+$g=Get-Str $jA $du; $idP=[regex]::Match($g,'<option value="(\d+)">Používateľ</option>').Groups[1].Value; $idAd=[regex]::Match($g,'<option value="(\d+)">Správca</option>').Groups[1].Value
 $k=Get-Kod $taj
 $a=Send-Str $jA $du @{csrf=(Get-Csrf $g);akcia='vyber';stara=$idP;nova=$idAd;kod2fa=$k}
 $b2=Send-Str $jA $du @{csrf=(Get-Csrf $g);akcia='vymen';stara=$idP;nova=$idAd;kod2fa=$k;oznamit='nie'}
 $po=Get-Str $jA $du
-Test-Str "ne-spravca neprideli Administratora (vyber $(Get-Stav $a), vymena $(Get-Stav $b2))" ((Get-Stav $b2) -notin '500','303' -and $po -notmatch 'Administrátor <code>')
+Test-Str "ne-spravca neprideli Administratora (vyber $(Get-Stav $a), vymena $(Get-Stav $b2))" ((Get-Stav $b2) -notin '500','303' -and $po -notmatch 'Správca <code>')
 Test-Str 'odmietnutie nie je chyba servera' ((Get-Stav $a) -ne '500' -and (Get-Stav $b2) -ne '500')
 $ru="$pz/rola.php"; $g=Get-Str $jA $ru; $r=Send-Str $jA $ru @{csrf=(Get-Csrf $g);akcia='uloz';kod='t_test_rola3';nazov='Skusobna rola';popis=''}; $idR=[regex]::Match($r,'rola\.php\?id=(\d+)').Groups[1].Value
 Test-Str 'ne-spravca vytvori prazdnu rolu' ($idR -ne '')

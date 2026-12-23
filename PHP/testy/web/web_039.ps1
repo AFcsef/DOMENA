@@ -29,7 +29,7 @@ $g=Get-Str $jB $tx; Test-Str 'bez prava: 403 a ziadne texty' ($g -match ' 403 ' 
 $g=Get-Str $jB "$base/profil.php"; Test-Str 'bez prava: odkaz v menu chyba' ($g -notmatch 'texty/index.php')
 $r=Send-Str $jB $u @{csrf=(Get-Csrf $g);id=$id;verzia='1';hodnota='Utok'}; Test-Str 'bez prava: ulozenie neprejde' ($r -match ' 403 ' -and (Get-Str $jA $u) -notmatch '>Utok<')
 Save-Str 'profil_bez_prav' $g -otvorene
-$g=Get-Str $jA "$base/profil.php"; Save-Str 'profil_heslo' ([regex]::Replace($g,'(<div class="riadok-nazov">Heslo</div>(?s:.*?))<details class="uprava">','$1<details class="uprava" open>'))
+$g=Get-Str $jA "$base/profil.php?cast=zabezpecenie"; Save-Str 'profil_heslo' ([regex]::Replace($g,'(<div class="riadok-nazov">Heslo</div>(?s:.*?))<details class="uprava">','$1<details class="uprava" open>'))
 $p=Get-Str $jA "$base/pouzivatelia/pozvanky.php"; $null=Send-Str $jA "$base/pouzivatelia/pozvanky.php" @{csrf=(Get-Csrf $p);akcia='vytvor';email='t_test_reg2@test.invalid';meno=''}
 Save-Str 'registracia' (Get-Str $jC "$base/registracia.php?t=$(Get-Tok 'registracia.php')")
 $m=@(Get-Content "$s\d_mena.txt" -ErrorAction SilentlyContinue) + $script:mena | Select-Object -Unique

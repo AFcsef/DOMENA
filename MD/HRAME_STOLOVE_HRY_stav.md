@@ -70,3 +70,9 @@ Hotové a lokálne overené: úprava priamo v riadku ceruzkou na celom webe (bez
 ## Simulácia roly (SQL 041, 23. 12.)
 - Hotové lokálne: ikonka masky v zozname rolí (len správca), štítok „Simulácia: rola ✕“ v hornej lište, kliknutím sa ukončí. Nič na hostingu.
 - Ďalej: Martinova ručná skúška.
+## 23. 12. 2026 – spoločná lišta, pojmy, klikací riadok (SQL 042, 043, 043a)
+- Jedna ľavá lišta (Môj profil + Správa) na všetkých stránkach profilu aj správy; na telefóne sú tie isté skupiny v menu.
+- Časti profilu sú samostatné pohľady: profil.php?cast=zabezpecenie | opravnenia (žiadne skrolovanie na kotvy).
+- Pojmy zjednotené podľa HRAME_STOLOVE_HRY_slovnik_pojmov.md.
+- Celý riadok v zozname Používateľov a Rolí vedie na detail (trieda tr.klik, odkaz a.riadok-odkaz).
+- Grafické upozornenie na odkaz navrhuje iné vlákno. Nič nie je na hostingu.

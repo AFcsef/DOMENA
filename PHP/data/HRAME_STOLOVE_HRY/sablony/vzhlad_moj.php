@@ -14,7 +14,7 @@ $adresa = '/HRAME_STOLOVE_HRY/vzhlad/moj.php';
 $zaciatok = static fn(string $pole): string => '<form method="post" action="' . $adresa . '" autocomplete="off">'
     . $d['csrf_pole'] . '<input type="hidden" name="pole" value="' . $pole . '">';
 ?>
-<h1><?= T::t('jadro.menu.vzhlad') ?></h1>
+<h1><?= T::t('profil.menu_vzhlad') ?></h1>
 <p><a href="/HRAME_STOLOVE_HRY/profil.php"><?= T::t('profil.nadpis') ?></a></p>
 <?php if (!empty($d['hlaska'])): ?>
 <p class="hlaska" role="status"><?= S::e($d['hlaska']) ?></p>

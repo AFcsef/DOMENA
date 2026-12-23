@@ -233,3 +233,23 @@
     if (limit) { limit.hidden = true; }
   });
 }());
+
+// V zoznamoch vedie na detail celý riadok. Klávesnicou sa používa odkaz v mene; ovládacie prvky v riadku fungujú samostatne.
+(function () {
+  'use strict';
+  function odkazRiadku(e) {
+    var riadok = e.target.closest('tr.klik');
+    if (!riadok || e.target.closest('a, button, input, select, textarea, label, summary, details, form, .bez-popisu')) { return null; }
+    if (riadok.querySelector('details[open]') || String(window.getSelection())) { return null; }
+    return riadok.querySelector('a.riadok-odkaz');
+  }
+  document.addEventListener('click', function (e) {
+    var a = odkazRiadku(e);
+    if (!a || e.button !== 0) { return; }
+    if (e.ctrlKey || e.metaKey || e.shiftKey) { window.open(a.href, '_blank', 'noopener'); } else { a.click(); }
+  });
+  document.addEventListener('auxclick', function (e) {
+    var a = e.button === 1 ? odkazRiadku(e) : null;
+    if (a) { window.open(a.href, '_blank', 'noopener'); }
+  });
+})();

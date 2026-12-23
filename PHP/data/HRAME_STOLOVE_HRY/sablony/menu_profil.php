@@ -2,21 +2,19 @@
 declare(strict_types=1);
 use Hsh\Jadro\Texty as T;
 /** @var array<string,mixed> $d */
-// ľavá lišta na stránkach profilu
+// sekcia „Môj profil“ spoločnej ponuky (ľavá lišta aj rozbaľovacie menu)
 $adresaProfilu = '/HRAME_STOLOVE_HRY/profil.php';
-$naProfile = $d['sablona'] === 'profil';
+$tu = $d['sablona'] === 'profil' ? $d['cast'] : $d['sablona'];
 $polozky = [
-    [$adresaProfilu . '#udaje', 'profil.menu_udaje', $naProfile],
-    [$adresaProfilu . '#zabezpecenie', 'profil.menu_zabezpecenie', false],
-    ['/HRAME_STOLOVE_HRY/vzhlad/moj.php', 'jadro.menu.vzhlad', !$naProfile],
+    'udaje' => [$adresaProfilu, 'profil.menu_udaje'],
+    'zabezpecenie' => [$adresaProfilu . '?cast=zabezpecenie', 'profil.menu_zabezpecenie'],
+    'vzhlad_moj' => ['/HRAME_STOLOVE_HRY/vzhlad/moj.php', 'profil.menu_vzhlad'],
+    'opravnenia' => [$adresaProfilu . '?cast=opravnenia', 'uvod.prava_nadpis'],
 ];
-if (!$naProfile || !empty($d['prava_rady'])) {
-    $polozky[] = [$adresaProfilu . '#opravnenia', 'uvod.prava_nadpis', false];
-}
 ?>
 <p class="skupina"><?= T::t('profil.nadpis') ?></p>
 <ul>
-<?php foreach ($polozky as [$cesta, $kluc, $aktivna]): ?>
-  <li><a href="<?= $cesta ?>"<?= $aktivna ? ' aria-current="page"' : '' ?>><?= T::t($kluc) ?></a></li>
+<?php foreach ($polozky as $kod => [$cesta, $kluc]): ?>
+  <li><a href="<?= $cesta ?>"<?= $kod === $tu ? ' aria-current="page"' : '' ?>><?= T::t($kluc) ?></a></li>
 <?php endforeach; ?>
 </ul>

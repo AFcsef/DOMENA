@@ -9,6 +9,8 @@ $p = $d['profil'];
 $ma2fa = (int)$p['dvojfaktor_zapnuty'] === 1;
 $adresa = '/HRAME_STOLOVE_HRY/profil.php';
 $o = $d['otvorene'];
+$cast = $d['cast'];
+$adresaCasti = $cast === 'udaje' ? $adresa : $adresa . '?cast=' . $cast;
 $zaciatok = static fn(string $akcia): string => '<form method="post" action="' . $adresa . '">' . $d['csrf_pole']
     . '<input type="hidden" name="akcia" value="' . $akcia . '">';
 // súčasné heslo a pri zapnutej 2FA aj kód z aplikácie; popis je nad poľom (automatické vyplnenie prehliadača ho nezakryje)
@@ -25,15 +27,17 @@ $overenie = static function (string $pripona, bool $sKodom) use ($sucasne): void
 <?php endif;
 };
 ?>
-<h1><?= T::t('profil.nadpis') ?></h1>
+<h1><?= S::e($d['nadpis']) ?></h1>
 <?php if (!empty($d['hlaska'])): ?>
 <p class="hlaska" role="status"><?= S::e($d['hlaska']) ?></p>
 <?php endif; ?>
 <?php if (!empty($d['chyba'])): ?>
 <p class="chyba" role="alert"><?= S::e($d['chyba']) ?></p>
 <?php endif; ?>
-<section class="blok" id="udaje">
+<?php if ($cast !== 'opravnenia'): ?>
+<section class="blok">
 <div class="riadky">
+<?php if ($cast === 'udaje'): ?>
   <div class="riadok">
     <div class="riadok-nazov"><?= T::t('registracia.pole_meno') ?></div>
     <div class="riadok-hodnota"><?= S::e($p['prihlasovacie_meno']) ?></div>
@@ -85,7 +89,8 @@ $overenie = static function (string $pripona, bool $sKodom) use ($sucasne): void
     <?= R::koniec() ?>
   </div>
 <?php endif; ?>
-  <div class="riadok" id="zabezpecenie">
+<?php else: ?>
+  <div class="riadok">
     <div class="riadok-nazov"><?= T::t('prihlasenie.pole_heslo') ?></div>
     <div class="riadok-hodnota" aria-hidden="true">&#8226;&#8226;&#8226;&#8226;&#8226;&#8226;&#8226;&#8226;</div>
     <?= R::ceruzka(T::t('prihlasenie.pole_heslo'), true, $o === 'heslo') ?>
@@ -93,7 +98,7 @@ $overenie = static function (string $pripona, bool $sKodom) use ($sucasne): void
 <?php $sucasne('heslo_nove');
 $hesloPopis = 'heslo.pole_nove'; $hesloMeno = $p['prihlasovacie_meno']; $hesloEmail = $p['email'];
 require __DIR__ . '/polia_hesla.php'; ?>
-        <?= R::tlacidla($adresa) ?>
+        <?= R::tlacidla($adresaCasti) ?>
       </form>
     <?= R::koniec() ?>
   </div>
@@ -111,19 +116,17 @@ require __DIR__ . '/polia_hesla.php'; ?>
 <?php $sucasne('heslo_2fa'); ?>
         <input id="kod_2fa" name="kod" type="text" maxlength="20" required autocomplete="one-time-code" placeholder="<?= T::t('dvojfaktor.pole_kod') ?>" aria-label="<?= T::t('dvojfaktor.pole_kod') ?>">
         <button type="submit"><?= T::t('nastavenie_2fa.vypnut') ?></button>
-        <?= R::tlacidla($adresa) ?>
+        <?= R::tlacidla($adresaCasti) ?>
       </form>
     <?= R::koniec() ?>
 <?php endif; ?>
   </div>
-  <div class="riadok">
-    <div class="riadok-nazov"><?= T::t('jadro.menu.vzhlad') ?></div>
-    <div class="riadok-hodnota"><?= T::t('vzhlad.osobny_popis') ?></div>
-    <a class="ceruzka" href="/HRAME_STOLOVE_HRY/vzhlad/moj.php" title="<?= T::t('jadro.akcia.upravit') ?>" aria-label="<?= T::t('jadro.akcia.upravit') ?>: <?= T::t('jadro.menu.vzhlad') ?>"><svg class="ikona" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 20h16M14.5 4.5l4 4L9 18l-5 1 1-5z"/></svg></a>
-  </div>
+<?php endif; ?>
 </div>
 <?php if (!$ma2fa && $d['cakajuce_roly'] !== ''): ?>
 <p class="upozornenie"><?= T::t('profil.rola_obmedzena', ['rola' => $d['cakajuce_roly']]) ?></p>
 <?php endif; ?>
 </section>
+<?php else: ?>
 <?php require __DIR__ . '/opravnenia.php'; ?>
+<?php endif; ?>

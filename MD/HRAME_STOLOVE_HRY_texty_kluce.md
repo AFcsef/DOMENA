@@ -454,3 +454,4 @@ Ak o účte neviete, tento e-mail ignorujte. | odkaz |
 | `simulacia.ukoncena` | hlaska | Simulácia je ukončená. |  |
 | `simulacia.ukoncit` | text | Ukončiť simuláciu |  |
 | `simulacia.zapnuta` | hlaska | Simulácia je zapnutá. Ukončíte ju kliknutím na štítok v hornej lište. |  |
+| `profil.menu_vzhlad` | text | Môj vzhľad |  |

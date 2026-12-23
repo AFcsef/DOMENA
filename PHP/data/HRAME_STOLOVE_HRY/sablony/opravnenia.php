@@ -11,12 +11,8 @@ $karty = [];
 foreach ($d['prava_rady'] as $r) {
     $karty[(string)$r['komponent_kod']][] = $r;
 }
-if ($karty === []) {
-    return;
-}
 ?>
-<section class="opravnenia" id="opravnenia">
-<h2><?= T::t('uvod.prava_nadpis') ?></h2>
+<section class="opravnenia">
 <?php if ($d['role_nazvy'] !== ''): ?>
 <p><span class="stitok"><?= T::t('profil.prava_rola', ['rola' => $d['role_nazvy']]) ?></span></p>
 <?php endif; ?>

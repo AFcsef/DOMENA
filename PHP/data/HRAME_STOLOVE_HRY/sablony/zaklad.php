@@ -47,8 +47,8 @@ $logo = $v['ma_logo'] ? '/HRAME_STOLOVE_HRY/logo.php?v=' . (int)$v['verzia'] : n
 <?php if (empty($d['len_2fa'])): ?>
       <ul>
         <li><a href="/HRAME_STOLOVE_HRY/index.php"><?= T::t('jadro.menu.uvod') ?></a></li>
-        <li><a href="/HRAME_STOLOVE_HRY/profil.php"><?= T::t('profil.nadpis') ?></a></li>
       </ul>
+<?php require HSH_DATA . '/sablony/menu_profil.php'; ?>
 <?php endif; ?>
 <?php require HSH_DATA . '/sablony/menu_odkazy.php'; ?>
       <form method="post" action="/HRAME_STOLOVE_HRY/odhlasenie.php" class="odhlasit">
@@ -61,8 +61,8 @@ $logo = $v['ma_logo'] ? '/HRAME_STOLOVE_HRY/logo.php?v=' . (int)$v['verzia'] : n
 </header>
 <div class="obal">
 <?php if ($sprava || $profil): ?>
-<aside class="bok"><nav aria-label="<?= T::t($profil ? 'profil.nadpis' : 'jadro.menu.sprava') ?>">
-<?php if ($profil) { require HSH_DATA . '/sablony/menu_profil.php'; } ?>
+<aside class="bok"><nav aria-label="<?= T::t('profil.nadpis') ?>">
+<?php require HSH_DATA . '/sablony/menu_profil.php'; ?>
 <?php require HSH_DATA . '/sablony/menu_odkazy.php'; ?>
 </nav></aside>
 <?php endif; ?>

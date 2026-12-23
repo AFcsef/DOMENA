@@ -18,6 +18,12 @@ $id = Relacia::vyzadujPrihlasenie();
 $chyba = null;
 $stav = 200;
 $text = static fn(string $k): string => \is_string($_POST[$k] ?? null) ? $_POST[$k] : '';
+// časti profilu sú samostatné pohľady (ako položky správy), nie kotvy na jednej stránke
+$casti = ['udaje' => 'profil.menu_udaje', 'zabezpecenie' => 'profil.menu_zabezpecenie', 'opravnenia' => 'uvod.prava_nadpis'];
+$cast = \is_string($_GET['cast'] ?? null) && isset($casti[$_GET['cast']]) ? $_GET['cast'] : 'udaje';
+if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
+    $cast = \in_array($text('akcia'), ['heslo', 'vypni2fa'], true) ? 'zabezpecenie' : 'udaje';
+}
 if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
     $ip = (string)($_SERVER['REMOTE_ADDR'] ?? '');
     $akcia = $text('akcia');
@@ -41,7 +47,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
         };
         if ($chyba === null) {
             Hlaska::nastav($hlaska);
-            Sablona::presmeruj('/HRAME_STOLOVE_HRY/profil.php');
+            Sablona::presmeruj('/HRAME_STOLOVE_HRY/profil.php' . ($cast === 'udaje' ? '' : '?cast=' . $cast));
         }
     }
 }
@@ -52,7 +58,8 @@ if (!\is_array($profil)) {
 $pravaRady = Db::vola('sp_pouzivatelia_efektivne_prava', [$id, $id]);
 $prava = \array_column($pravaRady, 'kod');
 Sablona::vykresli('profil', [
-    'nadpis' => Texty::text('profil.nadpis'),
+    'nadpis' => Texty::text($casti[$cast]),
+    'cast' => $cast,
     'profil' => $profil,
     'otvorene' => $chyba !== null && \is_string($_POST['akcia'] ?? null) ? $_POST['akcia'] : '',
     'cakajuce_roly' => StavOverenia::cakajuceRoly($id),

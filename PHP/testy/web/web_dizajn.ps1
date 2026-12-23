@@ -1,7 +1,7 @@
 ﻿. "$PSScriptRoot\web_spolocne.ps1"
 $pub="$b\PHP\public_html\HRAME_STOLOVE_HRY"
 function Save-Str($n,$pg,[switch]$otvorene){ $css=[IO.File]::ReadAllText("$pub\assets\css\styl.css",$u8); $h=$pg.Substring($pg.IndexOf('<!DOCTYPE')) -replace '<link rel="stylesheet"[^>]*>',"<style>$($css.Replace('$','$$'))</style>" -replace '<script[^>]*></script>',''; if($otvorene){ $h=$h.Replace('<details class="ponuka">','<details class="ponuka" open>') }; [IO.File]::WriteAllText("$s\d_$n.html",$h,$u8) }
-function Page-Str($j,$n,$u){ $g=Get-Str $j "$base/$u"; $kod=[regex]::Match($g,'HTTP/1.1 (\d+)').Groups[1].Value; if($g.Contains('<!DOCTYPE')){ Save-Str $n $g }; Test-Str "$n ($u): stav $kod, bloky $(([regex]::Matches($g,'class="(?:[a-z ]* )?blok"|class="tabulka')).Count)" ($g -match 'class="(?:[a-z ]* )?blok"|class="tabulka'); $script:mena+=$n }
+function Page-Str($j,$n,$u){ $g=Get-Str $j "$base/$u"; $kod=[regex]::Match($g,'HTTP/1.1 (\d+)').Groups[1].Value; if($g.Contains('<!DOCTYPE')){ Save-Str $n $g }; Test-Str "$n ($u): stav $kod, bloky $(([regex]::Matches($g,'class="(?:[a-z ]* )?blok"|class="tabulka')).Count)" ($g -match 'class="(?:[a-z ]* )?blok(?: [a-z]+)?"|class="tabulka'); $script:mena+=$n }
 $script:mena=@()
 try { Start-Str; & $php "$s\uklid018.php" spravca
 Page-Str $jC 'uvod_verejny' 'index.php'
@@ -14,7 +14,7 @@ Enter-Spravca
 $p=Get-Str $jA "$base/pouzivatelia/pozvanky.php"; $null=Send-Str $jA "$base/pouzivatelia/pozvanky.php" @{csrf=(Get-Csrf $p);akcia='vytvor';email='t_test_reg@test.invalid';meno='Skusobny Pozvany'}
 $tk=Get-Tok 'registracia.php'
 Page-Str $jC 'registracia' "registracia.php?t=$tk"
-foreach($x in @(@('uvod','index.php'),@('profil','profil.php'),@('zmena_hesla','zmena_hesla.php'),@('nastavenie_2fa','nastavenie_2fa.php'),@('zoznam','pouzivatelia/zoznam.php'),@('detail','pouzivatelia/detail.php?id=190'),@('detail_iny','pouzivatelia/detail.php?id=14'),@('pozvanky','pouzivatelia/pozvanky.php'),@('role','pouzivatelia/role.php'),@('rola_nova','pouzivatelia/rola.php'),@('moduly','moduly/index.php'),@('nastavenie','moduly/nastavenie.php?id=14'),@('vzhlad','vzhlad/index.php'),@('vzhlad_upravit','vzhlad/index.php?upravit=1'),@('vzhlad_moj','vzhlad/moj.php'),@('vzhlad_moj_upravit','vzhlad/moj.php?upravit=1'))){ Page-Str $jA $x[0] $x[1] }
+foreach($x in @(@('uvod','index.php'),@('profil','profil.php'),@('profil_zab','profil.php?cast=zabezpecenie'),@('profil_prava','profil.php?cast=opravnenia'),@('zmena_hesla','zmena_hesla.php'),@('nastavenie_2fa','nastavenie_2fa.php'),@('zoznam','pouzivatelia/zoznam.php'),@('detail','pouzivatelia/detail.php?id=190'),@('detail_iny','pouzivatelia/detail.php?id=14'),@('pozvanky','pouzivatelia/pozvanky.php'),@('role','pouzivatelia/role.php'),@('rola_nova','pouzivatelia/rola.php'),@('moduly','moduly/index.php'),@('nastavenie','moduly/nastavenie.php?id=14'),@('vzhlad','vzhlad/index.php'),@('vzhlad_upravit','vzhlad/index.php?upravit=1'),@('vzhlad_moj','vzhlad/moj.php'),@('vzhlad_moj_upravit','vzhlad/moj.php?upravit=1'))){ Page-Str $jA $x[0] $x[1] }
 $ro=Get-Str $jA "$base/pouzivatelia/role.php"; foreach($id in ([regex]::Matches($ro,'rola_prava\.php\?id=(\d+)') | % { $_.Groups[1].Value } | Select-Object -Unique)){ Page-Str $jA "prava_$id" "pouzivatelia/rola_prava.php?id=$id"; Page-Str $jA "rola_$id" "pouzivatelia/rola.php?id=$id" }
 # vzhľad webu a osobný vzhľad
 $web=@{nazov='Hráme stolové hry';farba='#4f46e5';pozadie='#f6f7f9';rezim='svetly';pismo='system';velkost='bezna';zaoblenie='stredne';hustota='bezna';'povolene[]'='indigova'}

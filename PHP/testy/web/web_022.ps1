@@ -10,11 +10,11 @@ $h1=New-Heslo; New-Ucet $h1; $null=Confirm-Ucet
 # rola vyzadujuca aplikaciu
 $ru="$base/pouzivatelia/rola.php"; $g=Get-Str $jA $ru; $r=Send-Str $jA $ru @{csrf=(Get-Csrf $g);akcia='uloz';kod='t_test_rola3';nazov='Skusobna rola';popis=''}
 $idR=[regex]::Match($r,'rola\.php\?id=(\d+)').Groups[1].Value; $g=Get-Str $jA "${ru}?id=$idR"; $ver=[regex]::Match($g,'name="verzia" value="(\d+)"').Groups[1].Value
-Test-Str 'rola: vyber druheho overenia' ($g -match 'Druhé overenie' -and $g -match 'Nevyžaduje sa' -and $g -match 'Kód z overovacej aplikácie')
+Test-Str 'rola: vyber druheho overenia' ($g -match 'Povinné overenie' -and $g -match 'Nevyžaduje sa' -and $g -match 'Kód z overovacej aplikácie')
 $null=Send-Str $jA "${ru}?id=$idR" @{csrf=(Get-Csrf $g);akcia='overenie';overenie='aplikacia';verzia=$ver;kod2fa=(Get-Kod $taj)}; $g=Get-Str $jA "${ru}?id=$idR"; Test-Str 'rola: ulozene' ($g -match 'Zmeny boli uložené' -and $g -match 'value="aplikacia" selected')
 Test-Str 'zoznam roli ukazuje overenie' ((Get-Str $jA "$base/pouzivatelia/role.php") -match 'Kód z overovacej aplikácie')
 $zo=Get-Str $jA "$base/pouzivatelia/zoznam.php"; $idU=[regex]::Match($zo,'(?s)detail\.php\?id=(\d+)"[^>]*>t_test_reg<').Groups[1].Value; $du="$base/pouzivatelia/detail.php?id=$idU"
-$g=Get-Str $jA $du; $idP=[regex]::Match($g,'<option value="(\d+)">Používateľ</option>').Groups[1].Value; $idAd=[regex]::Match($g,'<option value="(\d+)">Administrátor</option>').Groups[1].Value
+$g=Get-Str $jA $du; $idP=[regex]::Match($g,'<option value="(\d+)">Používateľ</option>').Groups[1].Value; $idAd=[regex]::Match($g,'<option value="(\d+)">Správca</option>').Groups[1].Value
 function Switch-Rola($z,$na,$oz){ $g=Get-Str $jA $du; $k=Get-Kod $taj; $null=Send-Str $jA $du @{csrf=(Get-Csrf $g);akcia='vyber';stara=$z;nova=$na;kod2fa=$k}; $null=Send-Str $jA $du @{csrf=(Get-Csrf $g);akcia='vymen';stara=$z;nova=$na;kod2fa=$k;oznamit=$oz}; Get-Str $jA $du }
 $g=Switch-Rola $idP $idR 'ano'; Test-Str 'zvysenie: rola caka, povodna ostava' ($g -match 'Nová rola začne platiť' -and $g -match 'Používateľ <code>' -and $g -match 'Skusobna rola <code>t_test_rola3</code> <span class="drobne">\(Čaká')
 Test-Str 'oznamenie hovori o cakani' ((Read-Log) -match 'Oprávnenia roly Skusobna rola začnú platiť')
@@ -23,9 +23,9 @@ $null=Switch-Rola $idP $idR 'nie'
 # pouzivatel: vyzva a odlozenie
 $r=Enter-Str $jB 't_test_reg' $h1; $n="$base/nastavenie_2fa.php"; $g=Get-Str $jB $n
 Test-Str 'po prihlaseni vyzva na 2FA s odlozenim' ($r -match 'Location: .*nastavenie_2fa.php' -and $g -match 'Oprávnenia roly Skusobna rola' -and $g -match 'Teraz nie')
-$i=Get-Str $jB "$base/index.php"; Test-Str 'odlozenie pusti na uvod' ($i -match 'HTTP/1.1 200' -and $i -match 'profil.php">Môj profil' -and $i -match 'Oprávnenia roly')
+$i=Get-Str $jB "$base/index.php"; Test-Str 'odlozenie pusti na uvod' ($i -match 'HTTP/1.1 200' -and $i -match 'profil.php">Moje údaje' -and $i -match 'Oprávnenia roly')
 # profil
-$pu="$base/profil.php"; $g=Get-Str $jB $pu; $c=Get-Csrf $g; Test-Str 'profil' ($g -match 'HTTP/1.1 200' -and $g -match 'Zapnúť dvojfaktorové' -and $g -match 'value="email"' -and $g -match 'value="heslo"')
+$pu="$base/profil.php"; $g=(Get-Str $jB $pu)+(Get-Str $jB "$pu`?cast=zabezpecenie"); $c=Get-Csrf (Get-Str $jB $pu); Test-Str 'profil' ($g -match 'HTTP/1.1 200' -and $g -match 'Zapnúť dvojfaktorové' -and $g -match 'value="email"' -and $g -match 'value="heslo"')
 $null=Send-Str $jB $pu @{csrf=$c;akcia='meno';zobrazene_meno='Janka <b>Ž</b>'}; $g=Get-Str $jB $pu; Test-Str 'meno ulozene a escapovane' ($g -match 'Zmeny boli uložené' -and $g -match 'Janka &lt;b&gt;Ž')
 Test-Str 'dlhe meno' ((Send-Str $jB $pu @{csrf=$c;akcia='meno';zobrazene_meno=('x'*81)}) -match 'najviac 80 znakov')
 Test-Str 'bez CSRF 400' ((Send-Str $jB $pu @{csrf='x';akcia='meno';zobrazene_meno='y'}) -match 'HTTP/1.1 400')
@@ -47,9 +47,9 @@ Test-Str 'sprievodca: neznamy krok = 1' ($zl -match 'Krok 1 z 4')
 function Enable-2fa($j){ $g=Get-Str $j "${n}?krok=2"; $script:t2=([regex]::Match($g,'(?s)class="kluc"><code>(.*?)</code>').Groups[1].Value -replace '\s',''); Send-Str $j $n @{csrf=(Get-Csrf $g);kod=(Get-Kod $script:t2)} }
 $z=Enable-2fa $jB; Test-Str 'sprievodca 4: kody a potvrdenie' ($z -match 'Krok 4 z 4' -and $z -match 'type="checkbox" required'); $zk=[regex]::Matches($z,'<li><code>([a-z2-7]{5}-[a-z2-7]{5})</code>') | % { $_.Groups[1].Value }; $g=Get-Str $jA $du
 Test-Str 'zapnutie 2FA: zalozne kody a dokoncena vymena' ($zk.Count -eq 10 -and $g -notmatch 'Používateľ <code>' -and $g -match 'Skusobna rola <code>' -and $g -notmatch '\(Čaká')
-$g=Get-Str $jB $pu; Test-Str 'povinne: vypnutie sa neponuka' ($g -match 'Pre vašu rolu je' -and $g -notmatch 'value="vypni2fa"')
+$g=Get-Str $jB "$pu`?cast=zabezpecenie"; Test-Str 'povinne: vypnutie sa neponuka' ($g -match 'Pre vašu rolu je' -and $g -notmatch 'value="vypni2fa"')
 Test-Str 'povinne: ani podvrhnute vypnutie neprejde' ((Send-Str $jB $pu @{csrf=(Get-Csrf $g);akcia='vypni2fa';sucasne=$h1;kod=$zk[0]}) -match 'preto sa nedá vypnúť')
-$null=Switch-Rola $idR $idP 'nie'; $g=Get-Str $jB $pu; $c=Get-Csrf $g; Test-Str 'znizenie: 2FA ostava, da sa vypnut' ($g -match 'value="vypni2fa"')
+$null=Switch-Rola $idR $idP 'nie'; $g=Get-Str $jB "$pu`?cast=zabezpecenie"; $c=Get-Csrf $g; Test-Str 'znizenie: 2FA ostava, da sa vypnut' ($g -match 'value="vypni2fa"')
 Test-Str 'vypnutie: zly kod' ((Send-Str $jB $pu @{csrf=$c;akcia='vypni2fa';sucasne=$h1;kod='aaaaa-bbbbb'}) -match 'Kód nie je správny')
 $null=Send-Str $jB $pu @{csrf=$c;akcia='vypni2fa';sucasne=$h1;kod=$zk[1]}; $g=Get-Str $jB $pu; Test-Str 'vypnutie zaloznym kodom + e-mail' ($g -match 'overenie je vypnuté' -and (Read-Log) -match 'Dvojfaktorové overenie bolo vypnuté')
 # spravca bez 2FA

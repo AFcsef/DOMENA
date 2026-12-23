@@ -31,8 +31,8 @@ use Hsh\Jadro\Texty as T;
   </tr></thead>
   <tbody>
 <?php foreach ($d['role'] as $r): ?>
-    <tr<?= !empty($d['simulovana']) && $d['simulovana'] === (int)$r['id'] ? ' class="simulovana"' : '' ?>>
-      <td data-label="<?= T::t('role.nazov') ?>"><a href="/HRAME_STOLOVE_HRY/pouzivatelia/rola.php?id=<?= (int)$r['id'] ?>"><?= S::e($r['nazov']) ?></a></td>
+    <tr class="klik<?= !empty($d['simulovana']) && $d['simulovana'] === (int)$r['id'] ? ' simulovana' : '' ?>">
+      <td data-label="<?= T::t('role.nazov') ?>"><a class="riadok-odkaz" href="/HRAME_STOLOVE_HRY/pouzivatelia/rola.php?id=<?= (int)$r['id'] ?>"><?= S::e($r['nazov']) ?></a></td>
       <td data-label="<?= T::t('role.kod') ?>"><code><?= S::e($r['kod']) ?></code></td>
       <td data-label="<?= T::t('role.popis') ?>"><?= S::e($r['popis']) ?></td>
       <td data-label="<?= T::t('role.stlpec_pocet_pouzivatelov') ?>"><?= S::e($r['pocet_pouzivatelov']) ?></td>

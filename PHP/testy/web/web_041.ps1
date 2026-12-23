@@ -7,18 +7,19 @@ try { Start-Str; & $php "$s\uklid018.php" spravca; Enter-Spravca
 $g=Get-Str $jA $role; $m=Get-Maska $g; Test-Str 'roly: maska pri kazdej role' ($m.Count -ge 2 -and $m.Count -eq ([regex]::Matches($g,'rola_prava.php\?id=')).Count)
 Save-Str 'sim_roly' $g
 $idB=($m | ? { $_.Groups[2].Value -match 'Pou' } | Select-Object -First 1).Groups[1].Value
-$idAdm=($m | ? { $_.Groups[2].Value -match 'Admin' } | Select-Object -First 1).Groups[1].Value
+$idAdm=($m | ? { $_.Groups[2].Value -match 'Správca' } | Select-Object -First 1).Groups[1].Value
 $c=Get-Csrf $g
 $r=Send-Str $jA $sim @{csrf='zle';akcia='zacni';rola=$idB}; Test-Str 'zly csrf: simulacia sa nezapne' ($r -match ' 400 ' -and (Get-Str $jA $role) -notmatch 'class="simulacia"')
 $r=Send-Str $jA $sim @{csrf=$c;akcia='zacni';rola='999999'}; Test-Str 'neexistujuca rola: odmietnuta' ($r -match ' 403 ' -and (Get-Str $jA $role) -notmatch 'class="simulacia"')
 $r=Send-Str $jA $sim @{csrf=$c;akcia='zacni';rola=$idB}; Test-Str 'zapnutie simulacie: presmerovanie na profil' ($r -match 'Location: /HRAME_STOLOVE_HRY/profil.php')
 $p=Get-Str $jA "$base/profil.php"; Test-Str 'stitok v liste s nazvom roly, bez odkazov spravy' ($p -match 'class="hlavicka simuluje"' -and $p -match 'Simulácia: Pou' -and $p -notmatch 'pouzivatelia/zoznam.php' -and $p -notmatch 'texty/index.php' -and $p -notmatch 'moduly/index.php' -and $p -notmatch 'href="/HRAME_STOLOVE_HRY/vzhlad/index.php"')
-Test-Str 'profil ukazuje simulovanu rolu, nie spravcu' ($p -match 'Rola: Pou' -and $p -notmatch 'Rola: Admin')
+$p=Get-Str $jA "$base/profil.php?cast=opravnenia"; Test-Str 'profil ukazuje simulovanu rolu, nie spravcu' ($p -match 'Rola: Pou' -and $p -notmatch 'Rola: Správca')
 Save-Str 'sim_profil' $p
+Test-Str 'casti profilu su samostatne, bez kotiev' ($p -notmatch 'profil.php#' -and (Get-Str $jA "$base/profil.php") -notmatch 'value="heslo"' -and (Get-Str $jA "$base/profil.php?cast=zabezpecenie") -match 'value="heslo"' -and (Get-Str $jA "$base/profil.php?cast=zle") -match '<h1>Moje údaje</h1>')
 foreach($u in 'pouzivatelia/role.php','pouzivatelia/zoznam.php','texty/index.php','moduly/index.php','vzhlad/index.php','pouzivatelia/pozvanky.php'){ $r=Get-Str $jA "$base/$u"; Test-Str "simulacia: $u zamietnute, stitok ostava" ($r -match ' 403 ' -and $r -match 'class="simulacia"') }
 $r=Send-Str $jA "$base/texty/index.php" @{csrf=(Get-Csrf $p);id='1';verzia='1';hodnota='Utok'}; Test-Str 'simulacia: ulozenie textu zamietnute' ($r -match ' 403 ')
 $r=Send-Str $jA $sim @{csrf=(Get-Csrf $p);akcia='ukonci'}; $g=Get-Str $jA $role; Test-Str 'ukoncenie vrati spravcu' ($r -match ' 303 ' -and $g -match ' 200 OK' -and $g -notmatch 'class="simulacia"' -and $g -match 'texty/index.php')
-$r=Send-Str $jA $sim @{csrf=(Get-Csrf $g);akcia='zacni';rola=$idAdm}; $g=Get-Str $jA $role; Test-Str 'simulacia roly spravcu: stitok, roly viditelne, riadok zvyrazneny' ($r -match 'Location: .*role.php' -and $g -match 'class="simulacia"' -and $g -match 'class="simulovana"')
+$r=Send-Str $jA $sim @{csrf=(Get-Csrf $g);akcia='zacni';rola=$idAdm}; $g=Get-Str $jA $role; Test-Str 'simulacia roly spravcu: stitok, roly viditelne, riadok zvyrazneny' ($r -match 'Location: .*role.php' -and $g -match 'class="simulacia"' -and $g -match 'class="klik simulovana"')
 Save-Str 'sim_aktivna' $g
 $r=Send-Str $jA $sim @{csrf=(Get-Csrf $g);akcia='zacni';rola=$idB}; Test-Str 'prepnutie z jednej simulacie do druhej' ($r -match 'Location: .*profil.php')
 $p=Get-Str $jA "$base/profil.php"; $r=Send-Str $jA "$base/odhlasenie.php" @{csrf=(Get-Csrf $p)}; Start-Sleep 35; Enter-Spravca; $g=Get-Str $jA $role; Test-Str 'odhlasenie simulaciu ukonci' ($g -match ' 200 OK' -and $g -notmatch 'class="simulacia"')

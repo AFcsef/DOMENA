@@ -57,7 +57,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
 }
 
 Sablona::vykresli('vzhlad_moj', [
-    'nadpis' => Texty::text('jadro.menu.vzhlad'),
+    'nadpis' => Texty::text('profil.menu_vzhlad'),
     'osobne' => Vzhlad::osobne($id),
     'web' => Vzhlad::nacitaj(),
     'otvorene' => $chyba !== null ? $otvorene : '',

@@ -88,9 +88,9 @@ try {
         count($q('CALL sp_pouzivatelia_vyber_podla_id(?,?)', [$usr, $usr])) === 1
         && $call('CALL sp_pouzivatelia_vyber_podla_id(?,?)', [$usr, $adm]) === 'PRISTUP_ZAMIETNUTY'
         && count($q('CALL sp_pouzivatelia_vyber_podla_id(?,?)', [$adm, $usr])) === 1);
-    $t('efektivne_prava: admin ma 13 (5 pouzivatelia + 2 nastavenia + 3 texty + 2 hry + 1 vzhlad), bezny 0, cudzie bez prava zamietnute',
-        count($q('CALL sp_pouzivatelia_efektivne_prava(?,?)', [$adm, $adm])) === 13
-        && count($q('CALL sp_pouzivatelia_efektivne_prava(?,?)', [$usr, $usr])) === 0
+    $t('efektivne_prava: admin ma 15 (7 pouzivatelia + 2 nastavenia + 3 texty + 2 hry + 1 vzhlad), bezny len zalozny e-mail, cudzie bez prava zamietnute',
+        count($q('CALL sp_pouzivatelia_efektivne_prava(?,?)', [$adm, $adm])) === 15
+        && count($q('CALL sp_pouzivatelia_efektivne_prava(?,?)', [$usr, $usr])) === 1
         && $call('CALL sp_pouzivatelia_efektivne_prava(?,?)', [$usr, $adm]) === 'PRISTUP_ZAMIETNUTY');
     $t('vyber_podla_mena: kratky vstup a neexistujuci = prazdny; meno aj email = 1',
         count($q('CALL sp_pouzivatelia_vyber_podla_mena(?)', ['ab'])) === 0 && count($q('CALL sp_pouzivatelia_vyber_podla_mena(?)', ['neexistuje'])) === 0

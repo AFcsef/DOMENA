@@ -330,3 +330,6 @@
 ## 23. 12. 2026 (AFCSEF-PC) – nastavenia vzhľadu (SQL 032, 033)
 - web_dizajn 49/49 (vzhľad webu, logo, osobný vzhľad, odmietnuté vstupy); meranie_vzhladu 0 nálezov; všetky test_*.php bez chyby (321 textov).
 - Logo: prijíma sa len PNG; web ho poskladá nanovo z obrazových častí (GD v miestnom PHP nie je).
+
+## 23. 12. 2026 – e-mail správcom, záložný e-mail (SQL 034), karty modulov
+- SQL test_034_email 19/19; web_034 22/22; web_022, komb, utoky, role, 026, dizajn bez chyby; meranie_vzhladu 630 meraní, 0 nálezov; všetky test_*.php bez chyby (338 textov, admin 15 práv).

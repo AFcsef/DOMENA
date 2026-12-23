@@ -52,6 +52,9 @@ final class Db
         'sp_vzhlad_farby_povol',
         'sp_vzhlad_osobny_nacitaj',
         'sp_vzhlad_osobny_zmen',
+        'sp_pouzivatelia_email_zmen_spravca',
+        'sp_zalozny_email_nacitaj',
+        'sp_zalozny_email_odstran',
     ];
 
     /** Procedúry s výstupnými parametrami na konci: názov => počet OUT parametrov. */
@@ -64,6 +67,7 @@ final class Db
         'sp_dvojfaktor_zalozny_kod_pouzi' => 1,
         'sp_dovercive_zariadenie_over' => 1,
         'sp_pouzivatelia_email_zmen_ziadost' => 1,
+        'sp_zalozny_email_ziadost' => 1,
     ];
 
     private static ?PDO $pdo = null;

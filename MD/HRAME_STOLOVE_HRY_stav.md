@@ -54,3 +54,6 @@ Aktualizované: 23. 12. 2026 15:11 (AFCSEF-PC)
 ## Teraz (23. 12.) – vzhľad hotový, nasleduje e-mail
 - SQL 032 a 033 spustené. Správa → Vzhľad (pre právo `vzhlad.upravit`) a Môj profil → Vzhľad (každý). Lokálne.
 - Ďalej: zmena e-mailu správcom (nové právo) a záložný e-mail s overením (Martin: "ano daj doplnit...").
+
+## Teraz (23. 12. večer)
+- Hotové lokálne: vzhľad, zmena e-mailu správcom, záložný e-mail (SQL 034), Správa modulov ako zbalené karty. Čaká na Martinovo vyskúšanie.

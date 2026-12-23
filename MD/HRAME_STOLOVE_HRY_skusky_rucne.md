@@ -70,3 +70,8 @@ Správcovské kroky rob svojím účtom, ostatné skúšobným účtom. Ku každ
 2. Uložte tmavý režim, iné písmo, názov a logo (PNG); skontrolujte aj prihlasovaciu stránku.
 3. „Obnoviť predvolené“ vráti farby, písmo a tvary (názov a logo ostanú).
 4. Môj profil → Vzhľad: svoje voľby platia len pre váš účet.
+
+## 12. E-mail a moduly
+1. Používatelia → detail iného účtu → Zmeniť e-mail (kód z aplikácie); odkaz je v miestnom logu pošty; adresa sa zmení až po potvrdení.
+2. Môj profil → Záložný e-mail: pridať, potvrdiť, potom „Zabudnuté heslo“ na záložnú adresu; odstrániť.
+3. Správa modulov: kliknutím sa karta modulu rozbalí.

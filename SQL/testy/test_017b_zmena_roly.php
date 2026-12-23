@@ -85,7 +85,7 @@ try {
     $efA = rows($p, "CALL sp_pouzivatelia_efektivne_prava($a2,$a2)");
     t('efektivne prava admina: vsetky aktivne prava', count($efA) === (int)z($p, 'SELECT COUNT(*) FROM prava WHERE aktivne=1'));
     t('efektivne prava: cudzie bez prava zamietnute', str_contains(ch($p, "CALL sp_pouzivatelia_efektivne_prava($c2,$ci)"), 'PRISTUP_ZAMIETNUTY'));
-    t('texty 017b-d: 20 (18 + 2 z 022), e-mail telo ma povinne symboly', (int)z($p, "SELECT COUNT(*) FROM texty WHERE kluc LIKE 'detail.%' OR kluc LIKE 'email.zmena_roly.%'") === 20 && z($p, "SELECT povinne_parametre FROM texty WHERE kluc='email.zmena_roly.telo'") === 'rola,opravnenia');
+    t('texty 017b-d: 24 (18 + 2 z 022 + 4 z 034), e-mail telo ma povinne symboly', (int)z($p, "SELECT COUNT(*) FROM texty WHERE kluc LIKE 'detail.%' OR kluc LIKE 'email.zmena_roly.%'") === 24 && z($p, "SELECT povinne_parametre FROM texty WHERE kluc='email.zmena_roly.telo'") === 'rola,opravnenia');
 } catch (Throwable $x) {
     $zle++; echo 'VYNIMKA: ' . $x->getMessage() . "\n";
 }

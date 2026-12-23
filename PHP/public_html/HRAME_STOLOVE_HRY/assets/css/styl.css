@@ -268,3 +268,13 @@ fieldset.farby .volba { display: inline-flex; align-items: center; gap: .35rem; 
 .vzorka-cervena { --vzorka: #b91c1c; }
 .vzorka-fialova { --vzorka: #7e22ce; }
 .vzorka-hneda { --vzorka: #92400e; }
+/* Správa modulov: zbalená karta modulu */
+details.modul { padding-top: calc(.9rem * var(--h, 1)); padding-bottom: calc(.9rem * var(--h, 1)); margin-bottom: calc(.75rem * var(--h, 1)); }
+details.modul > summary { cursor: pointer; display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem .75rem; list-style: none; }
+details.modul > summary::-webkit-details-marker { display: none; }
+details.modul > summary::before { content: "\25B8"; color: var(--akcent-text); }
+details.modul[open] > summary::before { content: "\25BE"; }
+details.modul > summary:hover .modul-nazov { color: var(--akcent-text); }
+.modul-nazov { font-weight: 700; font-size: 1.1rem; }
+details.modul > summary .drobne { flex: 1 1 14rem; min-width: 0; margin: 0; }
+details.modul[open] > summary { margin-bottom: calc(1rem * var(--h, 1)); }

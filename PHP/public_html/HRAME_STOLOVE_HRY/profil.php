@@ -9,6 +9,7 @@ use Hsh\Jadro\Hlaska;
 use Hsh\Jadro\Relacia;
 use Hsh\Jadro\Sablona;
 use Hsh\Jadro\Texty;
+use Hsh\Pouzivatelia\Email;
 use Hsh\Pouzivatelia\Prihlasenie;
 use Hsh\Pouzivatelia\Profil;
 use Hsh\Pouzivatelia\StavOverenia;
@@ -26,7 +27,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
     } elseif (Prihlasenie::prekrocenyLimit($ip)) {
         $chyba = Texty::text('jadro.chyba.prilis_pokusov');
         $stav = 429;
-    } elseif (!\in_array($akcia, ['meno', 'email', 'vypni2fa'], true)) {
+    } elseif (!\in_array($akcia, ['meno', 'email', 'vypni2fa', 'zalozny', 'zalozny_odstran'], true)) {
         $chyba = Texty::text('heslo.chyba_zmena_zlyhala');
         $stav = 400;
     } else {
@@ -34,6 +35,8 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
             'meno' => [Profil::zmenMeno($id, $text('zobrazene_meno')), 'role.ulozene'],
             'email' => [Profil::zmenEmail($id, $text('sucasne'), $text('email'), $text('kod'), $ip), 'profil.email_hotovo'],
             'vypni2fa' => [Profil::vypni2fa($id, $text('sucasne'), $text('kod'), $ip), 'nastavenie_2fa.vypnute'],
+            'zalozny' => [Email::pridajZalozny($id, $text('sucasne'), $text('email'), $text('kod'), $ip), 'profil.zalozny_hotovo'],
+            'zalozny_odstran' => [Email::odstranZalozny($id, $text('sucasne'), $text('kod'), $ip), 'profil.zalozny_odstraneny'],
         };
         if ($chyba === null) {
             Hlaska::nastav($hlaska);
@@ -45,11 +48,14 @@ $profil = Db::vola('sp_pouzivatelia_vyber_podla_id', [$id, $id])[0] ?? null;
 if (!\is_array($profil)) {
     Sablona::presmeruj('/HRAME_STOLOVE_HRY/prihlasenie.php');
 }
+$prava = \Hsh\Pouzivatelia\Prava::moje($id);
 Sablona::vykresli('profil', [
     'nadpis' => Texty::text('profil.nadpis'),
     'profil' => $profil,
     'cakajuce_roly' => StavOverenia::cakajuceRoly($id),
-    'prava' => \Hsh\Pouzivatelia\Prava::moje($id),
+    'prava' => $prava,
+    'zalozny' => Email::zalozny($id),
+    'moze_zalozny' => \in_array('pouzivatelia.zalozny_email', $prava, true),
     'chyba' => $chyba,
     'hlaska' => Hlaska::vezmi(),
 ], $stav);

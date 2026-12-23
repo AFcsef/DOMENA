@@ -84,3 +84,9 @@ Hlavný modul (jadro): nedá sa vypnúť ani odobrať, ostatné moduly na ňom s
 - `pouzivatelia_vzhlad`: osobné voľby (NULL = podľa webu), animácie.
 - Procedúry: `sp_vzhlad_nacitaj`, `sp_vzhlad_logo` (verejné), `sp_vzhlad_zmen`, `sp_vzhlad_farby_povol` (právo `vzhlad.upravit`), `sp_vzhlad_osobny_nacitaj`, `sp_vzhlad_osobny_zmen` (len vlastné).
 - Stránky: `vzhlad/index.php`, `vzhlad/moj.php`, `farby.php`, `logo.php`. Voľby sú atribúty na `<html>`, pravidlá v `styl.css`.
+
+## E-mail (SQL 034)
+- Práva `pouzivatelia.email_zmenit` (admin) a `pouzivatelia.zalozny_email` (admin, pouzivatel).
+- Zmena správcom (detail používateľa): kód 2FA správcu, platí až po potvrdení z odkazu (24 h), oznam na starú adresu; nespráv­ca nesmie meniť účet s právom, ktoré sám nemá.
+- Záložný e-mail (`pouzivatelia_zalozny_email`, profil): heslo (+2FA), overenie odkazom; slúži na obnovu hesla; 2FA pri prihlásení ostáva.
+- Správa modulov: každý modul je zbalená karta `details.modul`.

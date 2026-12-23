@@ -11,6 +11,7 @@ use Hsh\Jadro\Relacia;
 use Hsh\Jadro\Sablona;
 use Hsh\Jadro\Texty;
 use Hsh\Pouzivatelia\Cerstve2fa;
+use Hsh\Pouzivatelia\Email;
 use Hsh\Pouzivatelia\OznamenieRoly;
 use Hsh\Pouzivatelia\Prava;
 use Hsh\Pouzivatelia\Role;
@@ -35,10 +36,24 @@ $nazvy = [];
 foreach ($vsetkyRole as $r) {
     $nazvy[(int)$r['id']] = (string)$r['nazov'];
 }
+// vlastnú adresu si každý mení v profile; ďalšie obmedzenia stráži databáza
+$mozeEmail = $idPouz !== $id && \in_array('pouzivatelia.email_zmenit', Prava::moje($id), true);
 $chyba = null;
 $stav = 200;
 $potvrdenie = null;
-if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST' && $mozeSpravovat) {
+if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST' && $mozeEmail && ($_POST['akcia'] ?? '') === 'email') {
+    if (!Csrf::over()) {
+        $chyba = Texty::text('jadro.chyba.csrf');
+        $stav = 400;
+    } else {
+        $chyba = Email::zmenSpravcom($id, $idPouz, \is_string($_POST['email'] ?? null) ? $_POST['email'] : '',
+            \is_string($_POST['kod2fa'] ?? null) ? \trim($_POST['kod2fa']) : '');
+        if ($chyba === null) {
+            Hlaska::nastav('detail.email_hotovo');
+            Sablona::presmeruj('/HRAME_STOLOVE_HRY/pouzivatelia/detail.php?id=' . $idPouz);
+        }
+    }
+} elseif (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST' && $mozeSpravovat) {
     if (!Csrf::over()) {
         $chyba = Texty::text('jadro.chyba.csrf');
         $stav = 400;
@@ -89,6 +104,7 @@ Sablona::vykresli('detail', [
     'volne_role' => $volne,
     'prava' => Db::vola('sp_pouzivatelia_efektivne_prava', [$id, $idPouz]),
     'moze_spravovat' => $mozeSpravovat,
+    'moze_email' => $mozeEmail && (int)$profil['aktivny'] === 1,
     'potvrdenie' => $potvrdenie,
     'chyba' => $chyba,
     'hlaska' => Hlaska::vezmi(),

@@ -89,6 +89,56 @@ $adresa = '/HRAME_STOLOVE_HRY/profil.php';
   <p><button type="submit"><?= T::t('profil.email_zmenit') ?></button></p>
 </form>
 </section>
+<?php if (!empty($d['moze_zalozny']) || $d['zalozny'] !== ''): ?>
+<section class="blok">
+<h2><?= T::t('profil.zalozny_nadpis') ?></h2>
+<p><?= T::t('profil.zalozny_popis') ?></p>
+<?php if ($d['zalozny'] !== ''): ?>
+<p><strong><?= S::e($d['zalozny']) ?></strong></p>
+<?php endif; ?>
+<?php if (!empty($d['moze_zalozny'])): ?>
+<form method="post" action="<?= $adresa ?>">
+  <?= $d['csrf_pole'] ?>
+  <input type="hidden" name="akcia" value="zalozny">
+  <p>
+    <label for="zalozny"><?= T::t('profil.zalozny_pole') ?></label>
+    <input id="zalozny" name="email" type="email" maxlength="190" required autocomplete="email">
+  </p>
+  <p>
+    <label for="heslo_zalozny"><?= T::t('heslo.pole_sucasne') ?></label>
+    <input id="heslo_zalozny" name="sucasne" type="password" maxlength="1024" required autocomplete="current-password">
+  </p>
+<?php if ($ma2fa): ?>
+  <p>
+    <label for="kod_zalozny"><?= T::t('nastavenie_2fa.pole_kod') ?></label>
+    <input id="kod_zalozny" name="kod" type="text" inputmode="numeric" maxlength="7" required autocomplete="one-time-code">
+  </p>
+<?php endif; ?>
+  <p><button type="submit"><?= T::t('profil.zalozny_poslat') ?></button></p>
+</form>
+<?php endif; ?>
+<?php if ($d['zalozny'] !== ''): ?>
+<details>
+  <summary><?= T::t('profil.zalozny_odstranit') ?></summary>
+  <form method="post" action="<?= $adresa ?>" autocomplete="off">
+    <?= $d['csrf_pole'] ?>
+    <input type="hidden" name="akcia" value="zalozny_odstran">
+    <p>
+      <label for="heslo_zalozny_o"><?= T::t('heslo.pole_sucasne') ?></label>
+      <input id="heslo_zalozny_o" name="sucasne" type="password" maxlength="1024" required autocomplete="current-password">
+    </p>
+<?php if ($ma2fa): ?>
+    <p>
+      <label for="kod_zalozny_o"><?= T::t('nastavenie_2fa.pole_kod') ?></label>
+      <input id="kod_zalozny_o" name="kod" type="text" inputmode="numeric" maxlength="7" required autocomplete="one-time-code">
+    </p>
+<?php endif; ?>
+    <p><button type="submit"><?= T::t('profil.zalozny_odstranit') ?></button></p>
+  </form>
+</details>
+<?php endif; ?>
+</section>
+<?php endif; ?>
 <section class="blok">
 <h2><?= T::t('jadro.menu.vzhlad') ?></h2>
 <p><?= T::t('vzhlad.osobny_popis') ?></p>

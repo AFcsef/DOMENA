@@ -152,3 +152,8 @@ PHP/public_html/HRAME_STOLOVE_HRY/logo.php
 PHP/public_html/HRAME_STOLOVE_HRY/vzhlad/moj.php
 PHP/data/HRAME_STOLOVE_HRY/sablony/vzhlad_moj.php
 PHP/testy/web/png_gen.php
+
+SQL/034_email_spravcom_a_zalozny.sql
+SQL/testy/test_034_email.php
+PHP/data/HRAME_STOLOVE_HRY/src/pouzivatelia/Email.php
+PHP/testy/web/web_034.ps1

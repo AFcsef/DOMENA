@@ -27,6 +27,25 @@ foreach ($d['prava'] as $r) {
   <dt><?= T::t('zoznam.stlpec_posledne') ?></dt><dd><?= S::e($p['posledne_prihlasenie']) ?></dd>
 </dl>
 </section>
+<?php if (!empty($d['moze_email'])): ?>
+<section class="blok">
+<h2><?= T::t('profil.email_zmenit') ?></h2>
+<p><?= T::t('detail.email_popis') ?></p>
+<form method="post" action="<?= S::e($akcia) ?>" autocomplete="off">
+  <?= $d['csrf_pole'] ?>
+  <input type="hidden" name="akcia" value="email">
+  <p>
+    <label for="email"><?= T::t('profil.email_novy') ?></label>
+    <input id="email" name="email" type="email" maxlength="190" required autocomplete="off">
+  </p>
+  <p>
+    <label for="kod_email"><?= T::t('nastavenie_2fa.pole_kod') ?></label>
+    <input id="kod_email" name="kod2fa" type="text" inputmode="numeric" maxlength="7" required autocomplete="one-time-code">
+  </p>
+  <p><button type="submit"><?= T::t('profil.email_zmenit') ?></button></p>
+</form>
+</section>
+<?php endif; ?>
 <section class="blok">
 <h2><?= T::t('detail.roly_nadpis') ?></h2>
 <ul>

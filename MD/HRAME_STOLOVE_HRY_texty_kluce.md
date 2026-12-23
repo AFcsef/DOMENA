@@ -355,3 +355,38 @@ Ak ste o zmenu nežiadali, tento e-mail ignorujte. | odkaz |
 | `vzhlad.zaoblenie.stredne` | text | Stredné |  |
 | `vzhlad.zaoblenie.velke` | text | Veľké |  |
 | `vzhlad.zaoblenie.ziadne` | text | Žiadne |  |
+| `detail.chyba_email_limit` | chyba | Pre tento účet bolo za poslednú hodinu priveľa žiadostí. Skúste to neskôr. |  |
+| `detail.chyba_email_obsadeny` | chyba | Túto adresu už používa iný účet. |  |
+| `detail.email_hotovo` | hlaska | Na novú adresu sme poslali odkaz na potvrdenie. |  |
+| `detail.email_popis` | text | Nová adresa začne platiť, až keď ju používateľ potvrdí z odkazu. Vopred si overte, že o zmenu žiada naozaj on. |  |
+| `email.zalozny_email_oznam.predmet` | email_predmet | Zmena záložného e-mailu |  |
+| `email.zalozny_email_oznam.telo` | email_telo | Dobrý deň,
+
+k vášmu účtu sa nastavuje alebo mení záložný e-mail.
+
+Ak ste to neboli vy, hneď si zmeňte heslo a dajte vedieť správcovi. |  |
+| `email.zalozny_email.telo` | email_telo | Dobrý deň,
+
+túto adresu si niekto zadal ako záložnú. Potvrdíte ju na tomto odkaze (platí 24 hodín):
+{odkaz}
+
+Ak ste to neboli vy, tento e-mail ignorujte. | odkaz |
+| `email.zmena_emailu_spravca_oznam.telo` | email_telo | Dobrý deň,
+
+správca zadal k vášmu účtu novú e-mailovú adresu. Zmena platí až po jej potvrdení.
+
+Ak ste o to nežiadali, hneď sa obráťte na správcu. |  |
+| `email.zmena_emailu_spravca.telo` | email_telo | Dobrý deň,
+
+správca zadal túto adresu k vášmu účtu. Potvrdíte ju na tomto odkaze (platí 24 hodín):
+{odkaz}
+
+Ak o účte neviete, tento e-mail ignorujte. | odkaz |
+| `profil.chyba_zalozny_rovnaky` | chyba | Záložná adresa musí byť iná ako hlavná. |  |
+| `profil.zalozny_hotovo` | hlaska | Ak sa adresa dá použiť, poslali sme na ňu overovací odkaz. |  |
+| `profil.zalozny_nadpis` | text | Záložný e-mail |  |
+| `profil.zalozny_odstraneny` | hlaska | Záložný e-mail je odstránený. |  |
+| `profil.zalozny_odstranit` | text | Odstrániť záložný e-mail |  |
+| `profil.zalozny_pole` | text | Nová záložná adresa |  |
+| `profil.zalozny_popis` | text | Ak hlavná adresa prestane fungovať, odkaz na obnovenie hesla si môžete dať poslať na záložnú. |  |
+| `profil.zalozny_poslat` | text | Poslať overovací odkaz |  |

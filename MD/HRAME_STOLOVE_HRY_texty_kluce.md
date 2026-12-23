@@ -291,3 +291,18 @@ Ak ste o zmenu nežiadali, tento e-mail ignorujte. | odkaz |
 | `nastavenia.rozsah` | text | Povolený rozsah je {min} až {max}, predvolená hodnota {predvolena}. | min,max,predvolena |
 | `nastavenia.stlpec_hodnota` | text | Hodnota |  |
 | `nastavenia.stlpec_nazov` | text | Nastavenie |  |
+| `jednotka.dni.jedna` | text | deň |  |
+| `jednotka.dni.malo` | text | dni |  |
+| `jednotka.dni.vela` | text | dní |  |
+| `jednotka.hodiny.jedna` | text | hodina |  |
+| `jednotka.hodiny.malo` | text | hodiny |  |
+| `jednotka.hodiny.vela` | text | hodín |  |
+| `jednotka.minuty.jedna` | text | minúta |  |
+| `jednotka.minuty.malo` | text | minúty |  |
+| `jednotka.minuty.vela` | text | minút |  |
+| `jednotka.pokusy.jedna` | text | pokus |  |
+| `jednotka.pokusy.malo` | text | pokusy |  |
+| `jednotka.pokusy.vela` | text | pokusov |  |
+| `jednotka.znaky.jedna` | text | znak |  |
+| `jednotka.znaky.malo` | text | znaky |  |
+| `jednotka.znaky.vela` | text | znakov |  |

@@ -1,5 +1,5 @@
 # HRAME_STOLOVE_HRY – metadáta modulu `hry`
-Aktualizované: 23. 12. 2026 10:37 (AFcsef-PC). Vytvorené automaticky z databázy (`SQL\metadata_modulov.php`), neupravovať ručne.
+Aktualizované: 23. 12. 2026 11:13 (AFcsef-PC). Vytvorené automaticky z databázy (`SQL\metadata_modulov.php`), neupravovať ručne.
 
 Odoberateľný modul, závisí od jadra.
 

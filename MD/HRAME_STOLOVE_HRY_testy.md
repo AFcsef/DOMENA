@@ -306,3 +306,6 @@
 - Web po úprave ponuky: web_022 32/32, roly a kombinácie 100/100, skúšobné dáta zmazané.
 - Vzhľad Správy modulov na PC a 390 px; karty na úzkom telefóne opravené (platí pre všetky zoznamy).
 - **Neoverené cez web:** odoslanie zmeny nastavenia (mimo rozsah, zlý kód, konflikt, úspešná zmena). Antivírus zablokoval skúšobný skript ako škodlivý; blokovanie sa neobchádzalo. Pravidlá overuje test_012 priamo v databáze.
+
+## 23. 12. 2026 (AFCSEF-PC) – po SQL 029
+- Všetky test_*.php prešli (test_015: 272 textov, test_moduly_stranky 24/24 vrátane skloňovania).

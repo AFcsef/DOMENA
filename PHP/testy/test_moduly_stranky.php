@@ -51,6 +51,12 @@ foreach ($nastavenia as $n) {
 $zly = ['nazov' => '<script>a</script>', 'popis' => '"><b>'] + $nastavenia[0];
 $s = $vykresli('nastavenie', ['nadpis' => 'x', 'nastavenie' => $zly, 'chyba' => '<i>']);
 t('udaje z databazy su escapovane', !str_contains($s, '<script>') && !str_contains($s, '<b>') && !str_contains($s, '<i>'));
+use Hsh\Jadro\Jednotka;
+
+t('sklonovanie: 1 / 2 az 4 / 0 a 5+', Jednotka::tvar(1, 'dni') === 'deň' && Jednotka::tvar(4, 'dni') === 'dni' && Jednotka::tvar(5, 'dni') === 'dní' && Jednotka::tvar(0, 'hodiny') === 'hodín');
+t('sklonovanie: vsetky skupiny', Jednotka::tvar(15, 'minúty') === 'minút' && Jednotka::tvar(20, 'pokusy') === 'pokusov' && Jednotka::tvar(15, 'znaky') === 'znakov' && Jednotka::tvar(24, 'hodiny') === 'hodín' && Jednotka::tvar(2, 'minúty') === 'minúty');
+t('neznama jednotka a skratka ostavaju', Jednotka::tvar(5, 'ks') === 'ks' && Jednotka::tvar(5, 'xy') === 'xy');
+t('zoznam pouziva spravne tvary', !preg_match('/>(1[0-9]|[5-9]|[2-9][0-9]) (minúty|pokusy|znaky|hodiny|dni)</u', $zoznam));
 file_put_contents(sys_get_temp_dir() . '/hsh_moduly.html', $zoznam);
 echo "Vysledok: $ok OK, $zle chyb\n";
 exit($zle > 0 ? 1 : 0);

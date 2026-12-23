@@ -60,3 +60,8 @@ Zdroj overený 22. 12. 2026: NIST SP 800-63B-4, OWASP Authentication, Password S
 - Všetky texty (stránky, e-maily, JavaScript) sú v tabuľke `texty`.
 - **Jediná výnimka (Martin: „suhlas“):** záložné vety pre výpadok databázy, teda `Texty::ZALOHA` a chybová stránka v `src/zaklad.php`. Ďalšie sa nepridávajú.
 - **Pridanie druhého overenia má vždy sprievodcu krok za krokom**, pre každý jeho druh a na každom mieste, kde sa pridáva.
+
+## Spúšťanie SQL (Martin 23. 12. 2026: „Navrhy konzultujeme spustenie sql prikazov a zalohu sa ma uz nedopituj“)
+- Návrh (čo sa zmení a prečo) sa s Martinom konzultuje.
+- Po dohode sa bez ďalšej otázky urobí úplná záloha DB, spustí SQL, otestuje a oznámi výsledok.
+- Pred mazaním údajov, tabuliek alebo stĺpcov sa stále pýtať. Pravidlo neplatí pre nahrávanie na hosting.

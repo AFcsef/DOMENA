@@ -45,3 +45,9 @@ Správcovské kroky rob svojím účtom, ostatné skúšobným účtom. Ku každ
 - [ ] 7.1 PC: úzke aj široké okno, nič sa neposúva do strany.
 - [ ] 7.2 Telefón: dá sa až po nahratí na hosting (lokálny web beží len na tomto PC).
 - [ ] 7.3 Pravopis a zrozumiteľnosť textov, svetlý aj tmavý režim.
+
+## 8. Správa modulov
+- [ ] 8.1 Ponuka „Správa modulov“: vidno 13 nastavení hlavného modulu.
+- [ ] 8.2 Uprav „Najviac pozvánok za 24 hodín“ (s kódom z aplikácie), skontroluj hlášku a vráť pôvodnú hodnotu 20.
+- [ ] 8.3 Hodnota mimo rozsahu alebo zlý kód: zmena sa neuloží a je zrozumiteľná hláška.
+- [ ] 8.4 Účet bez práva „Zobraziť nastavenia“ položku v ponuke nevidí.

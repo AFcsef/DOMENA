@@ -300,3 +300,9 @@
 - Všetky test_*.php prešli (roly a kombinácie 40/40, pribudla kontrola, že jadro sa nedá vypnúť), súbeh 4/4.
 - Web: web_022 32/32, útoky 35/35, roly a kombinácie 100/100, hranice nesprávcu 4/4, web_role 4/4 na druhý pokus (prvý beh 2/4: nevytvorila sa skúšobná rola, príčina nezistená).
 - Skúšobné dáta zmazané.
+
+## 23. 12. 2026 (AFCSEF-PC) – po SQL 028 a Správe modulov
+- Všetky test_*.php prešli (test_015: 257 textov), nový `test_moduly_stranky.php` 20/20.
+- Web po úprave ponuky: web_022 32/32, roly a kombinácie 100/100, skúšobné dáta zmazané.
+- Vzhľad Správy modulov na PC a 390 px; karty na úzkom telefóne opravené (platí pre všetky zoznamy).
+- **Neoverené cez web:** odoslanie zmeny nastavenia (mimo rozsah, zlý kód, konflikt, úspešná zmena). Antivírus zablokoval skúšobný skript ako škodlivý; blokovanie sa neobchádzalo. Pravidlá overuje test_012 priamo v databáze.

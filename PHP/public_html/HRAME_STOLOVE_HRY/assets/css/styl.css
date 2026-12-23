@@ -77,3 +77,5 @@ td { overflow-wrap: break-word; }
   .karty td.bez-popisu { display: block; padding-top: .5rem; }
   .karty .akcie { flex-direction: row; flex-wrap: wrap; }
 }
+/* úzky telefón: užší stĺpec popisiek, aby sa slová nelámali po písmenách */
+@media (max-width: 32rem) { .karty td { grid-template-columns: 7rem minmax(0, 1fr); } }

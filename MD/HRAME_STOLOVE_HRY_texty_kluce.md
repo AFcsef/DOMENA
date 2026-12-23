@@ -279,3 +279,15 @@ Ak ste o zmenu nežiadali, tento e-mail ignorujte. | odkaz |
 | `nastavenie_2fa.qr_popis` | text | QR kód na pridanie účtu do overovacej aplikácie |  |
 | `nastavenie_2fa.qr_rucne` | text | Ak sa QR kód nedá naskenovať, pridajte účet ručne: |  |
 | `role.stlpec_aktivna` | text | Aktívna |  |
+| `jadro.menu.moduly` | text | Správa modulov |  |
+| `moduly.hlavny` | text | Hlavný modul |  |
+| `moduly.hlavny_popis` | text | Používatelia, roly, prihlásenie, texty a nastavenia webu. Ostatné moduly na ňom stoja, preto sa nedá vypnúť. |  |
+| `nastavenia.2fa_napoveda` | bublina | Zmena nastavenia vyžaduje čerstvý kód z overovacej aplikácie. Kód platí len raz. |  |
+| `nastavenia.chyba_konflikt` | chyba | Nastavenie medzitým zmenil niekto iný. Skontrolujte hodnotu a zopakujte zmenu. |  |
+| `nastavenia.chyba_neexistuje` | chyba | Toto nastavenie neexistuje. |  |
+| `nastavenia.chyba_neplatne` | chyba | Zadajte celé číslo v povolenom rozsahu. |  |
+| `nastavenia.nova_hodnota` | text | Nová hodnota |  |
+| `nastavenia.popis_tabulky` | text | Nastavenia modulu |  |
+| `nastavenia.rozsah` | text | Povolený rozsah je {min} až {max}, predvolená hodnota {predvolena}. | min,max,predvolena |
+| `nastavenia.stlpec_hodnota` | text | Hodnota |  |
+| `nastavenia.stlpec_nazov` | text | Nastavenie |  |

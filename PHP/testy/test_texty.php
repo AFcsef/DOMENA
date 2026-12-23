@@ -63,8 +63,8 @@ t('kod pouziva aspon 60 kluckov (prihlasenie, 2FA, uvod, zaklad, zoznam)', count
 $chybaju = array_diff(array_keys($pouzite), $kluceDb);
 t('vsetky kluce pouzite v kode existuju v tabulke texty' . ($chybaju ? ' (chybaju: ' . implode(', ', $chybaju) . ')' : ''), $chybaju === []);
 
-// --- zjednotenie: ziadne dva kluce s rovnakym textom
-$dup = $pdo->query('SELECT COUNT(*) FROM (SELECT text FROM texty GROUP BY text HAVING COUNT(*) > 1) x')->fetchColumn();
+// --- zjednotenie: ziadne dva kluce s rovnakym textom (diakritika sa rozlisuje: "dni" a "dni s dlznom" su rozne slova)
+$dup = $pdo->query('SELECT COUNT(*) FROM (SELECT 1 FROM texty GROUP BY text COLLATE utf8mb4_uca1400_as_ci HAVING COUNT(*) > 1) x')->fetchColumn();
 t('v tabulke nie su dva kluce s rovnakym textom (pravidlo zjednotenia)', (int)$dup === 0);
 
 // --- v prepisanych sablonach nezostal pevny text mimo PHP

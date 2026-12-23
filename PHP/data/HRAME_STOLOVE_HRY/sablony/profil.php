@@ -14,6 +14,7 @@ $adresa = '/HRAME_STOLOVE_HRY/profil.php';
 <?php if (!empty($d['chyba'])): ?>
 <p class="chyba" role="alert"><?= S::e($d['chyba']) ?></p>
 <?php endif; ?>
+<section class="blok">
 <dl class="udaje">
   <dt><?= T::t('registracia.pole_meno') ?></dt><dd><?= S::e($p['prihlasovacie_meno']) ?></dd>
   <dt><?= T::t('zoznam.stlpec_email') ?></dt><dd><?= S::e($p['email']) ?></dd>
@@ -29,9 +30,13 @@ $adresa = '/HRAME_STOLOVE_HRY/profil.php';
   <p><button type="submit"><?= T::t('jadro.tlacidlo.ulozit') ?></button></p>
 </form>
 
+</section>
+<section class="blok">
 <h2><?= T::t('prihlasenie.pole_heslo') ?></h2>
 <p><a href="/HRAME_STOLOVE_HRY/zmena_hesla.php"><?= T::t('heslo.zmenit') ?></a></p>
 
+</section>
+<section class="blok">
 <h2><?= T::t('nastavenie_2fa.nadpis_uz_zapnute') ?></h2>
 <?php if (!$ma2fa): ?>
 <?php if ($d['cakajuce_roly'] !== ''): ?>
@@ -61,6 +66,8 @@ $adresa = '/HRAME_STOLOVE_HRY/profil.php';
 </details>
 <?php endif; ?>
 
+</section>
+<section class="blok">
 <h2><?= T::t('profil.email_zmenit') ?></h2>
 <form method="post" action="<?= $adresa ?>">
   <?= $d['csrf_pole'] ?>
@@ -81,11 +88,14 @@ $adresa = '/HRAME_STOLOVE_HRY/profil.php';
 <?php endif; ?>
   <p><button type="submit"><?= T::t('profil.email_zmenit') ?></button></p>
 </form>
+</section>
 <?php if (!empty($d['prava'])): ?>
+<section class="blok">
 <h2><?= T::t('uvod.prava_nadpis') ?></h2>
 <ul>
 <?php foreach ($d['prava'] as $pravo): ?>
   <li><?= S::e($pravo) ?></li>
 <?php endforeach; ?>
 </ul>
+</section>
 <?php endif; ?>

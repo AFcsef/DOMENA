@@ -23,6 +23,7 @@ $odkaz = static function (string $klucAdresy, string $klucTextu): string {
 <?php if (!empty($d['chyba'])): ?>
 <p class="chyba" role="alert"><?= S::e($d['chyba']) ?></p>
 <?php endif; ?>
+<section class="blok">
 <?php if ($krok === 1): ?>
 <h2><?= T::t('nastavenie_2fa.krok_aplikacia') ?></h2>
 <p><?= T::t('nastavenie_2fa.uvod') ?></p>
@@ -69,3 +70,4 @@ $odkaz = static function (string $klucAdresy, string $klucTextu): string {
 <?php if (!empty($d['mozno_odlozit'])): ?>
 <p><a href="/HRAME_STOLOVE_HRY/index.php"><?= T::t('nastavenie_2fa.neskor') ?></a></p>
 <?php endif; ?>
+</section>

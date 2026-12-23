@@ -137,3 +137,5 @@ SQL\030_dizajn_texty.sql
 PHP\data\HRAME_STOLOVE_HRY\sablony\menu_odkazy.php
 PHP\public_html\HRAME_STOLOVE_HRY\assets\js\ponuka.js
 PHP\testy\web\web_dizajn.ps1
+
+PHP/testy/web/meranie_vzhladu.ps1

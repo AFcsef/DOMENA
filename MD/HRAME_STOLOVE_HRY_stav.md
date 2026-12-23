@@ -44,3 +44,6 @@ Aktualizované: 23. 12. 2026 15:11 (AFCSEF-PC)
 - Web: `spusti_lokalny_web.cmd`.
 - Kód: vetva `zaloha-kod` na GitHube a `Z:\Zálohy\DOMENA\Zaloha_KOD_AI\`.
 - Skúšobné webové skripty sú v dočasnom priečinku relácie; ich kópia je v `PHP\testy\web\`.
+
+## Teraz (23. 12., poobede)
+- Všetky stránky majú biele zaoblené bloky zoskupené podľa obsahu; vizuálna kontrola presahov a orezaní hotová (`testy.md`). Lokálne, na hosting nič. **Martin ide pozrieť.**

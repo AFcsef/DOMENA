@@ -11,6 +11,7 @@ use Hsh\Jadro\Texty as T;
 <?php if (!empty($d['chyba'])): ?>
 <p class="chyba" role="alert"><?= S::e($d['chyba']) ?></p>
 <?php endif; ?>
+<section class="blok">
 <?php if ($d['token'] !== ''): ?>
 <form method="post" action="/HRAME_STOLOVE_HRY/overenie.php">
   <?= $d['csrf_pole'] ?>
@@ -30,3 +31,4 @@ use Hsh\Jadro\Texty as T;
 </form>
 <?php endif; ?>
 <p><a href="/HRAME_STOLOVE_HRY/prihlasenie.php"><?= T::t('prihlasenie.nadpis') ?></a></p>
+</section>

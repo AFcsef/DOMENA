@@ -14,6 +14,7 @@ $nadpis = $obnova ? T::t('heslo.nove_nastavit') : T::t('heslo.zmenit');
 <?php if (!empty($d['chyba'])): ?>
 <p class="chyba" role="alert"><?= S::e($d['chyba']) ?></p>
 <?php endif; ?>
+<section class="blok">
 <form method="post" action="/HRAME_STOLOVE_HRY/<?= $obnova ? 'reset_hesla' : 'zmena_hesla' ?>.php">
   <?= $d['csrf_pole'] ?>
 <?php if ($obnova): ?>
@@ -27,3 +28,4 @@ $nadpis = $obnova ? T::t('heslo.nove_nastavit') : T::t('heslo.zmenit');
 <?php require __DIR__ . '/polia_hesla.php'; ?>
   <p><button type="submit"><?= $nadpis ?></button></p>
 </form>
+</section>

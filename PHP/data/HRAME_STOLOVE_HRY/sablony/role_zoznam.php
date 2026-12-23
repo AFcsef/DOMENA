@@ -14,7 +14,7 @@ use Hsh\Jadro\Texty as T;
 <?php if ($d['role'] === []): ?>
 <p><?= T::t('role.ziadne') ?></p>
 <?php else: ?>
-<div class="tabulka karty">
+<div class="tabulka karty siroka">
 <table>
   <caption class="skryte"><?= T::t('role.popis_tabulky') ?></caption>
   <thead><tr>

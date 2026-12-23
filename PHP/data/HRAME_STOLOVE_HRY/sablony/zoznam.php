@@ -11,7 +11,7 @@ $poslednaStrana = \max(1, (int)\ceil($celkom / $naStranu));
 $dopyt = static fn(int $s): string => \http_build_query(['hladaj' => $d['hladaj'], 'aktivny' => $d['aktivny_text'], 'strana' => $s]);
 ?>
 <h1><?= T::t('jadro.menu.pouzivatelia') ?></h1>
-<form method="get" action="/HRAME_STOLOVE_HRY/pouzivatelia/zoznam.php" class="filter">
+<form method="get" action="/HRAME_STOLOVE_HRY/pouzivatelia/zoznam.php" class="filter blok">
   <p>
     <label for="hladaj"><?= T::t('zoznam.hladat') ?></label>
     <input id="hladaj" name="hladaj" type="search" maxlength="100" value="<?= S::e($d['hladaj']) ?>">

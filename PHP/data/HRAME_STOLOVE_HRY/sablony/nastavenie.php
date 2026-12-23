@@ -12,6 +12,7 @@ $ano_nie = $r['jednotka'] === 'áno/nie';
 <?php if (!empty($d['chyba'])): ?>
 <p class="chyba" role="alert"><?= S::e($d['chyba']) ?></p>
 <?php endif; ?>
+<section class="blok">
 <?php if ($r['popis'] !== null): ?>
 <p><?= S::e($r['popis']) ?></p>
 <?php endif; ?>
@@ -35,14 +36,15 @@ $ano_nie = $r['jednotka'] === 'áno/nie';
   <p class="drobne"><?= T::t('nastavenia.rozsah', ['min' => $r['min_hodnota'], 'max' => $r['max_hodnota'], 'predvolena' => $r['predvolena']]) ?></p>
 <?php endif; ?>
 <?php if ((int)$r['citlive'] === 1): ?>
-  <p>
+  <div class="pole">
     <label for="kod2fa"><?= T::t('nastavenie_2fa.pole_kod') ?></label>
     <input id="kod2fa" name="kod2fa" type="text" inputmode="numeric" maxlength="7" autocomplete="one-time-code">
     <details class="bublina"><summary aria-label="?">?</summary><p><?= T::t('nastavenia.2fa_napoveda') ?></p></details>
-  </p>
+  </div>
 <?php endif; ?>
   <p>
     <button type="submit"><?= T::t('jadro.tlacidlo.ulozit') ?></button>
     <a href="/HRAME_STOLOVE_HRY/moduly/index.php"><?= T::t('jadro.tlacidlo.zrusit') ?></a>
   </p>
 </form>
+</section>

@@ -18,6 +18,7 @@ foreach ($d['prava'] as $r) {
 <?php if (!empty($d['chyba'])): ?>
 <p class="chyba" role="alert"><?= S::e($d['chyba']) ?></p>
 <?php endif; ?>
+<section class="blok">
 <dl class="udaje">
   <dt><?= T::t('zoznam.stlpec_email') ?></dt><dd><?= S::e($p['email']) ?></dd>
   <dt><?= T::t('zoznam.stlpec_zobrazene') ?></dt><dd><?= S::e($p['zobrazene_meno']) ?></dd>
@@ -25,6 +26,8 @@ foreach ($d['prava'] as $r) {
   <dt><?= T::t('zoznam.stlpec_2fa') ?></dt><dd><?= T::t((int)$p['dvojfaktor_zapnuty'] === 1 ? 'jadro.hodnota.ano' : 'jadro.hodnota.nie') ?></dd>
   <dt><?= T::t('zoznam.stlpec_posledne') ?></dt><dd><?= S::e($p['posledne_prihlasenie']) ?></dd>
 </dl>
+</section>
+<section class="blok">
 <h2><?= T::t('detail.roly_nadpis') ?></h2>
 <ul>
 <?php foreach ($d['role_pouzivatela'] as $r): ?>
@@ -65,14 +68,16 @@ foreach ($d['prava'] as $r) {
 <?php endforeach; ?>
     </select>
   </p>
-  <p>
+  <div class="pole">
     <label for="kod2fa"><?= T::t('nastavenie_2fa.pole_kod') ?></label>
     <input id="kod2fa" name="kod2fa" type="text" inputmode="numeric" maxlength="7" required autocomplete="one-time-code">
     <details class="bublina"><summary aria-label="?">?</summary><p><?= T::t('matica.2fa_napoveda') ?></p></details>
-  </p>
+  </div>
   <p><button type="submit"><?= T::t('detail.vymenit') ?></button></p>
 </form>
 <?php endif; ?>
+</section>
+<section class="blok">
 <h2><?= T::t('detail.opravnenia_nadpis') ?></h2>
 <?php if ($moduly === []): ?>
 <p><?= T::t('detail.ziadne_opravnenia') ?></p>
@@ -80,3 +85,4 @@ foreach ($d['prava'] as $r) {
 <?php foreach ($moduly as $modul => $prava): ?>
 <p><strong><?= S::e($modul) ?></strong>: <?= S::e(\implode(', ', $prava)) ?></p>
 <?php endforeach; ?>
+</section>

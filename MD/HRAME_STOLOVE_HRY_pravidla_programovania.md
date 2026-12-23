@@ -65,3 +65,8 @@ Zdroj overený 22. 12. 2026: NIST SP 800-63B-4, OWASP Authentication, Password S
 - Návrh (čo sa zmení a prečo) sa s Martinom konzultuje.
 - Po dohode sa bez ďalšej otázky urobí úplná záloha DB, spustí SQL, otestuje a oznámi výsledok.
 - Po zálohe sa netreba pýtať ani pri mazaní, ktoré patrí k dohodnutému návrhu (Martin 23. 12. 2026; podmienka - úspešná skúška obnovy zo zálohy - splnená v ten istý deň). Mazanie mimo návrhu alebo nečakane veľké sa potvrdzuje. Zálohovať vždy cez `SQL\nastroje\db.php`. Pravidlo neplatí pre nahrávanie na hosting.
+
+## Vizuálna kontrola (záväzné, Martin 23. 12.)
+- Po každej zmene, ktorá sa prejaví na webe, urobiť aj vizuálnu kontrolu na PC aj telefóne: žiadne orezania, presahy mimo bloku ani vodorovné posúvanie.
+- Postup: `PHP\testy\web\web_dizajn.ps1` (uloží všetky stránky), potom `meranie_vzhladu.ps1` (šírky 320–1920 px, otvorené menu, dlhé texty) a pozrieť snímky obrazovky.
+- Novú stránku pridať do `web_dizajn.ps1`.

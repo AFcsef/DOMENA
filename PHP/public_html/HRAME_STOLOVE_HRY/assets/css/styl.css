@@ -107,10 +107,6 @@ input[type=number] { padding: .5rem; border: 1px solid #d1d5db; }
 /* stránky správy: na PC bočný panel, na telefóne stačí rozbaľovacie menu */
 .obal { min-height: calc(100vh - 8rem); }
 .bok { display: none; }
-.sprava { background: var(--plocha); }
-.sprava .hlavicka { background: var(--pozadie); }
-.sprava main .tabulka:not(.karty), .sprava main form.filter { background: var(--pozadie); border: 1px solid var(--okraj); border-radius: .75rem; padding: .5rem .75rem; }
-.sprava .karty tr { background: var(--pozadie); }
 @media (min-width: 60rem) {
   .sprava .obal { display: grid; grid-template-columns: 15rem minmax(0, 1fr); }
   .bok { display: block; background: var(--pozadie); border-right: 1px solid var(--okraj); padding: 1rem .75rem; }
@@ -120,7 +116,6 @@ input[type=number] { padding: .5rem; border: 1px solid #d1d5db; }
   .bok .skupina { padding: 0 1rem; }
   .sprava main { width: 100%; }
 }
-@media (min-width: 69rem) { .sprava .karty table { background: var(--pozadie); border-radius: .75rem; } }
 
 /* čistá hlavná stránka */
 .uvitanie { text-align: center; padding: 4rem 0 3rem; }
@@ -137,3 +132,65 @@ input[type=number] { padding: .5rem; border: 1px solid #d1d5db; }
 .matica input[type=checkbox]:disabled { opacity: .5; cursor: default; }
 .pravo { margin-bottom: .5rem; }
 @media (forced-colors: active) { .matica input[type=checkbox] { appearance: auto; -webkit-appearance: auto; width: auto; height: auto; } .matica input[type=checkbox]::after { display: none; } }
+/* oddelené bloky: sivé pozadie, biele zaoblené karty, väčšie medzery (všetky stránky) */
+body { background: var(--plocha); }
+.hlavicka { background: var(--pozadie); }
+main { width: 100%; padding: 1.5rem 1rem; }
+@media (min-width: 40rem) { main { padding: 2.25rem 2rem; } }
+.uzke main { max-width: 34rem; }
+h1 { margin-bottom: 1.25rem; }
+h2 { font-size: 1.2rem; margin: 0 0 1rem; }
+.blok, main .tabulka { background: var(--pozadie); border: 1px solid var(--okraj); border-radius: .9rem; margin: 0 0 1.5rem; box-shadow: 0 1px 3px rgba(17, 24, 39, .05); }
+.blok { padding: 1.5rem; }
+main .tabulka { padding: .5rem .75rem; }
+main .blok .tabulka { border: 0; border-radius: 0; margin: 0; padding: 0; box-shadow: none; }
+.blok > :first-child, .blok form > :first-child, .blok > form > input[type=hidden] + p { margin-top: 0; }
+.blok > :last-child, .blok > form:last-child > p:last-child, .blok > details:last-child { margin-bottom: 0; }
+main p { margin: 0 0 1rem; }
+label { margin-bottom: .4rem; }
+th, td { padding: .75rem .6rem; }
+tbody tr:last-child td, tbody tr:last-child th { border-bottom: 0; }
+dl.udaje { display: grid; grid-template-columns: minmax(9rem, 14rem) minmax(0, 1fr); gap: .6rem 1rem; margin: 0 0 1.5rem; }
+dl.udaje:last-child { margin-bottom: 0; }
+dl.udaje dt { color: var(--jemny); }
+dl.udaje dd { margin: 0; overflow-wrap: anywhere; }
+@media (max-width: 32rem) { dl.udaje { grid-template-columns: 1fr; gap: 0; } dl.udaje dd { margin-bottom: .75rem; } .blok { padding: 1.15rem; } }
+/* úzke okno: záznamy ostávajú spolu v jednom bloku, oddeľuje ich len čiara */
+@media (max-width: 68rem) {
+  main .tabulka.karty { padding: .25rem 1.15rem; }
+  main .blok .tabulka.karty { padding: 0; }
+  .karty tr { margin: 0; border: 0; border-bottom: 1px solid var(--okraj); border-radius: 0; padding: 1rem 0; }
+  .karty tbody tr:last-child { border-bottom: 0; }
+  .karty td { padding: .3rem 0; }
+}
+@media (max-width: 40rem) {
+  main .tabulka:has(.matica) { padding: .25rem 1rem; }
+  .matica tr { margin: 0; border: 0; border-bottom: 1px solid var(--okraj); border-radius: 0; padding: 1rem 0; }
+  .matica tbody tr:last-child { border-bottom: 0; }
+}
+.uvitanie.blok { padding: 4rem 1.5rem; }
+.pata { text-align: center; }/* pole s otáznikom: nápoveda ostáva v riadku s poľom */
+.pole { margin: 0 0 1rem; }
+.pole input:has(+ .bublina), .pole select:has(+ .bublina) { width: calc(100% - 2.75rem); }
+.pole .bublina { vertical-align: middle; }
+.pole select + button { margin: .5rem 0 0; }
+/* dlhé mená, e-maily a popisy sa zalomia, nič nepretŕča z bloku ani z menu */
+h1, h2, p, li, dd, .ponuka > nav, .skupina { overflow-wrap: anywhere; }
+td { overflow-wrap: anywhere; }
+th[scope=col] { overflow-wrap: normal; }
+.karty td::before, .matica td::before { overflow-wrap: normal; }
+.blok, .tabulka, main { min-width: 0; }
+.matica th[scope=row] { width: 10rem; min-width: 10rem; overflow-wrap: anywhere; }
+/* zoznam rolí má veľa stĺpcov: karty už skôr, aby sa slová nelámali po písmenách */
+@media (max-width: 80rem) {
+  main .tabulka.siroka { padding: .25rem 1.15rem; }
+  .siroka table, .siroka tbody, .siroka tr, .siroka td { display: block; width: 100%; }
+  .siroka thead { position: absolute; left: -999px; }
+  .siroka tr { border-bottom: 1px solid var(--okraj); padding: 1rem 0; }
+  .siroka tbody tr:last-child { border-bottom: 0; }
+  .siroka td { display: grid; grid-template-columns: minmax(7rem, 14rem) minmax(0, 1fr); gap: .75rem; justify-items: start; border: 0; padding: .3rem 0; }
+  .siroka td::before { content: attr(data-label); font-weight: 700; color: var(--jemny); }
+  .siroka td.bez-popisu { display: block; padding-top: .5rem; }
+  .siroka .akcie { flex-direction: row; flex-wrap: wrap; }
+}
+@media (max-width: 32rem) { .siroka td { grid-template-columns: 7rem minmax(0, 1fr); } }

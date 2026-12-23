@@ -316,3 +316,8 @@
 ## 23. 12. 2026 (AFCSEF-PC) – nový dizajn (SQL 030)
 - test_*.php všetko bez chyby (test_015: 273 textov); web_022 32/32, web_komb 100/100, web_utoky 35/35, web_role 4/4, web_026 4/4, web_dizajn 6/6; skúšobné dáta zmazané.
 - Vzhľad overený v Edge: PC 1366 px a telefón 390 px (hlavná stránka, menu, zoznam, matica práv s prepínačmi).
+
+## 23. 12. 2026 (AFCSEF-PC) – oddelené bloky a vizuálna kontrola
+- test_*.php bez chyby; web_022 32/32, web_komb 100/100, web_utoky 35/35, web_role 4/4, web_dizajn 25/25 stránok; skúšobné dáta zmazané.
+- `PHP\testy\web\meranie_vzhladu.ps1` (po web_dizajn.ps1): každá stránka na šírkach 320–1920 px, s otvoreným menu a s dlhými textami; 600 meraní, 0 presahov a orezaní.
+- Opravené: nápoveda „?“ rozbíjala riadok s poľom; dlhé meno, e-mail alebo popis preťahoval blok a menu; zoznam rolí sa na užšej obrazovke lámal po písmenách (pod 1280 px sú teraz karty).

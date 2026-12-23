@@ -15,11 +15,12 @@ $akcia = '/HRAME_STOLOVE_HRY/pouzivatelia/rola.php' . ($nova ? '' : '?id=' . (in
 <?php if (!empty($d['chyba'])): ?>
 <p class="chyba" role="alert"><?= S::e($d['chyba']) ?></p>
 <?php endif; ?>
+<section class="blok">
 <form method="post" action="<?= S::e($akcia) ?>" autocomplete="off">
   <?= $d['csrf_pole'] ?>
   <input type="hidden" name="akcia" value="uloz">
   <?php if (!$nova): ?><input type="hidden" name="verzia" value="<?= S::e($r['verzia']) ?>"><?php endif; ?>
-  <p>
+  <div class="pole">
     <label for="kod"><?= T::t('role.kod') ?></label>
     <?php if ($nova): ?>
     <input id="kod" name="kod" type="text" maxlength="40" required pattern="[a-z][a-z0-9_]{2,39}" value="<?= S::e($d['hodnoty']['kod'] ?? '') ?>" autocapitalize="none" spellcheck="false">
@@ -27,7 +28,7 @@ $akcia = '/HRAME_STOLOVE_HRY/pouzivatelia/rola.php' . ($nova ? '' : '?id=' . (in
     <?php else: ?>
     <code><?= S::e($r['kod']) ?></code>
     <?php endif; ?>
-  </p>
+  </div>
   <p>
     <label for="nazov"><?= T::t('role.nazov') ?></label>
     <input id="nazov" name="nazov" type="text" maxlength="80" required value="<?= S::e($d['hodnoty']['nazov'] ?? ($r['nazov'] ?? '')) ?>">
@@ -41,16 +42,17 @@ $akcia = '/HRAME_STOLOVE_HRY/pouzivatelia/rola.php' . ($nova ? '' : '?id=' . (in
     <a href="/HRAME_STOLOVE_HRY/pouzivatelia/role.php"><?= T::t('jadro.tlacidlo.zrusit') ?></a>
   </p>
 </form>
+</section>
 <?php if (!$nova && $r['kod'] !== 'admin'): ?>
-<hr>
+<section class="blok">
 <form method="post" action="<?= S::e($akcia) ?>" autocomplete="off">
   <?= $d['csrf_pole'] ?>
   <input type="hidden" name="verzia" value="<?= S::e($r['verzia']) ?>">
-  <p>
+  <div class="pole">
     <label for="kod2fa"><?= T::t('nastavenie_2fa.pole_kod') ?></label>
     <input id="kod2fa" name="kod2fa" type="text" inputmode="numeric" maxlength="7" autocomplete="one-time-code">
     <details class="bublina"><summary aria-label="?">?</summary><p><?= T::t('matica.2fa_napoveda') ?></p></details>
-  </p>
+  </div>
   <p>
     <label for="overenie"><?= T::t('role.overenie') ?></label>
     <select id="overenie" name="overenie">
@@ -70,4 +72,5 @@ $akcia = '/HRAME_STOLOVE_HRY/pouzivatelia/rola.php' . ($nova ? '' : '?id=' . (in
   <p><button type="submit" name="akcia" value="zmaz"><?= T::t('jadro.akcia.zmazat') ?></button></p>
   <?php endif; ?>
 </form>
+</section>
 <?php endif; ?>

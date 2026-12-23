@@ -5,6 +5,7 @@ use Hsh\Jadro\Texty as T;
 /** @var array<string,mixed> $d */
 ?>
 <h1><?= T::t('dvojfaktor.nadpis') ?></h1>
+<section class="blok">
 <p><?= T::t('dvojfaktor.popis') ?></p>
 <?php if (!empty($d['chyba'])): ?>
 <p class="chyba" role="alert"><?= S::e($d['chyba']) ?></p>
@@ -20,3 +21,4 @@ use Hsh\Jadro\Texty as T;
   </p>
   <p><button type="submit"><?= T::t('dvojfaktor.tlacidlo') ?></button></p>
 </form>
+</section>

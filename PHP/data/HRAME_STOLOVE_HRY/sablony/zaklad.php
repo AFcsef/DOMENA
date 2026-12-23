@@ -16,7 +16,7 @@ $sprava = !empty($d['prihlaseny']) && empty($d['len_2fa'])
 <link rel="stylesheet" href="/HRAME_STOLOVE_HRY/assets/css/styl.css">
 <script src="/HRAME_STOLOVE_HRY/assets/js/ponuka.js" defer></script>
 </head>
-<body<?= $sprava ? ' class="sprava"' : '' ?>>
+<body class="<?= $sprava ? 'sprava' : (\in_array($d['sablona'], ['prihlasenie', 'dvojfaktor', 'registracia', 'zabudnute_heslo', 'overenie', 'nove_heslo', 'chyba', 'nastavenie_2fa', 'zalozne_kody'], true) ? 'uzke' : '') ?>">
 <a class="preskocit" href="#obsah"><?= T::t('jadro.zaklad.preskocit') ?></a>
 <header class="hlavicka">
   <p class="znacka"><a href="/HRAME_STOLOVE_HRY/index.php"><span aria-hidden="true">&#127922;</span> <?= T::t('jadro.web.nazov') ?></a></p>

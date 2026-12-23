@@ -5,11 +5,11 @@ use Hsh\Jadro\Texty as T;
 use Hsh\Pouzivatelia\Heslo;
 ?>
 <div data-hesla>
-  <p>
+  <div class="pole">
     <label for="heslo"><?= T::t('prihlasenie.pole_heslo') ?></label>
     <input id="heslo" name="heslo" type="password" data-heslo minlength="<?= Heslo::minDlzka() ?>" maxlength="<?= Heslo::MAX_DLZKA ?>" required autocomplete="new-password" autocapitalize="none" spellcheck="false">
     <details class="bublina"><summary aria-label="?">?</summary><p><?= T::t('heslo.chyba_kratke', ['min' => Heslo::minDlzka()]) ?> <?= T::t('heslo.napoveda') ?></p></details>
-  </p>
+  </div>
   <p>
     <label for="heslo2"><?= T::t('registracia.pole_heslo_znova') ?></label>
     <input id="heslo2" name="heslo2" type="password" data-heslo maxlength="<?= Heslo::MAX_DLZKA ?>" required autocomplete="new-password" autocapitalize="none" spellcheck="false">

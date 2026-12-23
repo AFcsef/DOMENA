@@ -11,6 +11,7 @@ use Hsh\Jadro\Texty as T;
 <?php if (!empty($d['chyba'])): ?>
 <p class="chyba" role="alert"><?= S::e($d['chyba']) ?></p>
 <?php endif; ?>
+<section class="blok">
 <form method="post" action="/HRAME_STOLOVE_HRY/prihlasenie.php" autocomplete="on">
   <?= $d['csrf_pole'] ?>
   <p>
@@ -24,3 +25,4 @@ use Hsh\Jadro\Texty as T;
   <p><button type="submit"><?= T::t('prihlasenie.tlacidlo') ?></button></p>
 </form>
 <p><a href="/HRAME_STOLOVE_HRY/zabudnute_heslo.php"><?= T::t('heslo.zabudnute') ?></a></p>
+</section>

@@ -15,6 +15,7 @@ $strana = $d['strana'];
 <p class="chyba" role="alert"><?= S::e($d['chyba']) ?></p>
 <?php endif; ?>
 <?php if (!empty($d['moze_vytvorit'])): ?>
+<section class="blok">
 <h2><?= T::t('pozvanky.nova_nadpis') ?></h2>
 <form method="post" action="/HRAME_STOLOVE_HRY/pouzivatelia/pozvanky.php" autocomplete="off">
   <?= $d['csrf_pole'] ?>
@@ -29,6 +30,7 @@ $strana = $d['strana'];
   </p>
   <p><button type="submit"><?= T::t('pozvanky.odoslat') ?></button></p>
 </form>
+</section>
 <?php endif; ?>
 <?php if ($d['riadky'] === []): ?>
 <p><?= T::t('pozvanky.ziadne') ?></p>

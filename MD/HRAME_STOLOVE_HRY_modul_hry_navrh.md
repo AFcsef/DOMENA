@@ -30,6 +30,11 @@
 - **„Vložiť zoznam“ (schválené):** skopírovaný text sa rozdelí na riadky: číslo na začiatku = počet, odsadený riadok = podriadená položka, riadok s dvojbodkou = nadpis, „+“ = viac než. Pred uložením je náhľad s možnosťou opravy.
 - **Súvislý text bez riadkov (Martin: „treba pocitat aj z neosadenym textom bez enterov“):** web ho delí podľa čiarok, bodkočiariek, odrážok a čísel. V náhľade sa dajú riadky rozdeliť, spojiť a odsadiť; bez potvrdenia sa nič neuloží a žiadna časť textu sa nezahodí.
 
+## Náhľad v editore (Martin: „treba pridat nahlad v editore ako to bude vyzerat“)
+- Editor ukazuje, ako bude výsledok vyzerať na stránke, na PC aj na telefóne.
+- Pri obsahu balenia sa náhľad mení priebežne pri písaní a úpravách.
+- Rovnako je náhľad celej hry (sekcie, prílohy) pred uložením.
+
 ## Pomenovanie odkazov
 Cudzí kľúč = `id_` + presný názov odkazovanej tabuľky; druhý odkaz na tú istú tabuľku má príponu (`id_stolove_hry_rozsirenie`). Martin vybral predponu `stolove_hry` (24. 12. 2026).
 

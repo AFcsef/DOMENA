@@ -26,6 +26,13 @@ $overenie = static function (string $pripona, bool $sKodom) use ($sucasne): void
         <input id="kod_<?= $pripona ?>" name="kod" type="text" inputmode="numeric" maxlength="7" required autocomplete="one-time-code" placeholder="<?= T::t('nastavenie_2fa.pole_kod') ?>" aria-label="<?= T::t('nastavenie_2fa.pole_kod') ?>">
 <?php endif;
 };
+// po potvrdení odkazom sa adresa zhoduje s uloženou a pripomienka zmizne
+$caka = static function (string $pole, string $ulozena) use ($d): void {
+    $adresa = (string)($d['caka'][$pole] ?? '');
+    if ($adresa !== '' && $adresa !== \strtolower($ulozena)): ?>
+<span class="drobne caka-overenie" role="status"><?= T::t('profil.caka_overenie', ['adresa' => $adresa]) ?></span>
+<?php endif;
+};
 ?>
 <h1><?= S::e($d['nadpis']) ?></h1>
 <?php if (!empty($d['hlaska'])): ?>
@@ -55,7 +62,7 @@ $overenie = static function (string $pripona, bool $sKodom) use ($sucasne): void
   </div>
   <div class="riadok">
     <div class="riadok-nazov"><?= T::t('zoznam.stlpec_email') ?></div>
-    <div class="riadok-hodnota"><?= S::e($p['email']) ?></div>
+    <div class="riadok-hodnota"><?= S::e($p['email']) ?><?php $caka('email', (string)$p['email']); ?></div>
     <?= R::ceruzka(T::t('zoznam.stlpec_email'), true, $o === 'email') ?>
       <?= $zaciatok('email') ?>
         <input id="email" name="email" type="email" maxlength="190" required autocomplete="email" placeholder="<?= T::t('profil.email_novy') ?>" aria-label="<?= T::t('profil.email_novy') ?>">
@@ -67,7 +74,7 @@ $overenie = static function (string $pripona, bool $sKodom) use ($sucasne): void
 <?php if (!empty($d['moze_zalozny']) || $d['zalozny'] !== ''): ?>
   <div class="riadok">
     <div class="riadok-nazov"><?= T::t('profil.zalozny_nadpis') ?></div>
-    <div class="riadok-hodnota"><?= S::e($d['zalozny']) ?></div>
+    <div class="riadok-hodnota"><?= S::e($d['zalozny']) ?><?php $caka('zalozny', (string)$d['zalozny']); ?></div>
     <?= R::ceruzka(T::t('profil.zalozny_nadpis'), true, $o === 'zalozny' || $o === 'zalozny_odstran') ?>
 <?php if (!empty($d['moze_zalozny'])): ?>
       <?= $zaciatok('zalozny') ?>

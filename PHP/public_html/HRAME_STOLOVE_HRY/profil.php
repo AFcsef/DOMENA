@@ -46,6 +46,12 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
             'zalozny_odstran' => [Email::odstranZalozny($id, $text('sucasne'), $text('kod'), $ip), 'profil.zalozny_odstraneny'],
         };
         if ($chyba === null) {
+            // pripomienka v riadku, že žiadosť o overenie odišla; adresu zadal sám prihlásený, nič tým neprezradíme
+            if ($akcia === 'email' || $akcia === 'zalozny') {
+                $_SESSION['caka_email'][$akcia] = \strtolower(\trim($text('email')));
+            } elseif ($akcia === 'zalozny_odstran') {
+                unset($_SESSION['caka_email']['zalozny']);
+            }
             Hlaska::nastav($hlaska);
             Sablona::presmeruj('/HRAME_STOLOVE_HRY/profil.php' . ($cast === 'udaje' ? '' : '?cast=' . $cast));
         }
@@ -67,7 +73,7 @@ Sablona::vykresli('profil', [
     'role_nazvy' => \Hsh\Pouzivatelia\Simulacia::aktualna()['nazov']
         ?? \implode(', ', \array_column(Db::vola('sp_pouzivatelia_role_zoznam', [$id, $id]), 'nazov')),
     'zalozny' => Email::zalozny($id),
-    'moze_zalozny' => \in_array('pouzivatelia.zalozny_email', $prava, true),
+    'caka' => (array)($_SESSION['caka_email'] ?? []),    'moze_zalozny' => \in_array('pouzivatelia.zalozny_email', $prava, true),
     'chyba' => $chyba,
     'hlaska' => Hlaska::vezmi(),
 ], $stav);

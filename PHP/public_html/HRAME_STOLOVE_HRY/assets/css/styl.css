@@ -421,6 +421,8 @@ html[data-rezim="tmavy"] .bublinka { background: color-mix(in srgb, var(--pozadi
 .text-riadok > .uprava[open] input[type=text], .text-riadok > .uprava[open] textarea { width: 100%; max-width: none; margin: 0; flex: 1 1 100%; }
 .text-riadok > .uprava[open] textarea { box-sizing: border-box; font: inherit; padding: .5rem; border: 1px solid var(--pole-okraj); border-radius: calc(.5rem * var(--r, 1)); background: var(--pozadie); color: var(--text); }
 .text-riadok > .uprava[open] p { flex: 1 1 100%; }
+.caka-overenie { display: block; color: #b45309; }
+html[data-rezim="tmavy"] .caka-overenie { color: #fbbf24; }
 .pocitadlo { display: inline-block; margin-left: .5rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .typ-hlaska { background: #cffafe; color: #155e75; }
 .typ-chyba { background: #fee2e2; color: #991b1b; }

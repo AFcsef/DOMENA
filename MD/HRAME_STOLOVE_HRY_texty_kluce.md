@@ -388,6 +388,7 @@ správca zadal túto adresu k vášmu účtu. Potvrdíte ju na tomto odkaze (pla
 Ak o účte neviete, tento e-mail ignorujte. | odkaz |
 | `profil.chyba_zalozny_rovnaky` | chyba | Záložná adresa musí byť iná ako hlavná. |  |
 | `profil.zalozny_hotovo` | hlaska | Ak sa adresa dá použiť, poslali sme na ňu overovací odkaz. |  |
+| `profil.caka_overenie` | text | Žiadosť o overenie adresy {adresa} je prijatá. Ak e-mail nepríde, adresu nemožno použiť (napríklad ju už má iný účet) alebo ste poslali priveľa žiadostí. | adresa |
 | `profil.zalozny_nadpis` | text | Záložný e-mail |  |
 | `profil.zalozny_odstraneny` | hlaska | Záložný e-mail je odstránený. |  |
 | `profil.zalozny_odstranit` | text | Odstrániť záložný e-mail |  |

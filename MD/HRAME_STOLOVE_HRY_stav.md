@@ -100,3 +100,5 @@ Hotové a lokálne overené: úprava priamo v riadku ceruzkou na celom webe (bez
 - Webové skúšky menia spoločný vzhľad a dáta: nespúšťať, kým Martin ručne testuje (24. 12. mu ukázali tmavú tému a skúšobný názov).
 
 - 24. 12.: počítadlo znakov pri textových poliach (ponuka.js), tabuľka rolí sa pod 1280 px skladá pod seba, SQL 049 hláška pri registrácii v prihlásenom okne.
+
+- 24. 12.: SQL 050/051 – v profile pripomienka pri e-maile po žiadosti o overenie (aj keď sa adresa nedá použiť, web to neprezradí).

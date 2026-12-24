@@ -1,4 +1,4 @@
-<!-- Aktualizované: 24. 12. 2026, 16:05 · PC: AFCSEF-PC -->
+<!-- Aktualizované: 24. 12. 2026, 16:10 · PC: AFCSEF-PC -->
 # HRAME_STOLOVE_HRY – návrh údajov modulu Hry
 
 **Stav: len návrh** dohodnutý s Martinom (24. 12. 2026) v projektovom chate. V databáze ani v kóde nič z toho nie je. SQL sa pred spustením ukáže a pred zmenou sa zálohuje.
@@ -15,13 +15,18 @@
 | `stolove_hry_druhy` | id, nazov VARCHAR(60), popis, aktivny, vytvorene, upravene | popis sa ukazuje v bubline; na začiatku 25 typov zo starého webu (bod 6 návodu) |
 | `stolove_hry_hry_druhy` | id, id_stolove_hry, id_stolove_hry_druhy | prepojenie hry a druhu |
 | `stolove_hry_prilohy` | id, id_stolove_hry, druh, nazov, cesta VARCHAR(500), ulozisko, velkost, jazyk, poradie, hlavny, id_pouzivatelia_vytvoril, vytvorene, upravene | druh: obrázok / súbor / odkaz / video (YouTube); odkazy sa zobrazujú v skupinách web, video, na stiahnutie, počítačová verzia; ulozisko: server / odkaz |
-| `stolove_hry_komponenty` | id, id_stolove_hry, nazov VARCHAR(150), pocet, poradie, vytvorene, upravene | obsah krabice; zatiaľ len navrhnutá, aj jej názov (`komponenty` v jadre sú moduly webu) |
+| `stolove_hry_komponenty` | id, id_stolove_hry, id_stolove_hry_komponenty, druh, nazov VARCHAR(150), pocet, viac_nez, poradie, vytvorene, upravene | obsah krabice (odsúhlasené); id_stolove_hry_komponenty = nadradený riadok, nepovinný; druh položka / nadpis; viac_nez áno / nie; pocet nepovinný |
 | `stolove_hry_autori` | id, nazov, aktivny, vytvorene, upravene | číselník autorov |
 | `stolove_hry_hry_autori` | id, id_stolove_hry, id_stolove_hry_autori | prepojenie hry a autora |
 | `stolove_hry_sekcie` | id, id_stolove_hry, nadpis, uvod, stlpce, poradie, vytvorene, upravene | napr. príprava, priebeh, koniec hry; stlpce 1 alebo 2, na telefóne vždy 1 |
 | `stolove_hry_sekcie_polozky` | id, id_stolove_hry_sekcie, nazov, text, id_stolove_hry_prilohy, poradie, vytvorene, upravene | obrázok (príloha) je nepovinný |
 
-## Pomenovanie odkazov
+## Obsah balenia na stránke (odsúhlasené)
+- Podriadené položky sú odsadené a majú vľavo čiaru.
+- Úprava ceruzkou priamo v riadku (✓ uloží, ✕ zruší), ako inde na webe.
+- Šípky menia poradie; tlačidlom sa pridá podriadená položka pod riadok.
+- Pri zmazaní nadradeného riadku sa web opýta, či zmazať aj položky pod ním.
+- Martin: 
 Cudzí kľúč = `id_` + presný názov odkazovanej tabuľky; druhý odkaz na tú istú tabuľku má príponu (`id_stolove_hry_rozsirenie`). Martin vybral predponu `stolove_hry` (24. 12. 2026).
 
 ## Súbory a prílohy

@@ -65,7 +65,7 @@ Cudzí kľúč = `id_` + presný názov odkazovanej tabuľky; druhý odkaz na t�
 - Zoznam hier sa dá filtrovať podľa toho, kto hru má, aj viacerých naraz. Ponúkajú sa len tí, ktorí nejakú hru majú.
 - Predvolene stačí, že hru má aspoň jeden z vybraných; prepínač „Len hry, ktoré majú všetci vybraní“ to sprísni.
 - Rozbaľovací výber s hľadaním mena a prepínačmi; v lište najviac dve mená a „+N“ (kvôli veľkému počtu vlastníkov).
-- Mená vlastníkov vidí každý prihlásený s právom zobraziť hry.
+- Filtrovať podľa iných vlastníkov (a vidieť ich mená vo filtri) smie len ten, kto má povolenie „Filtrovať hry podľa vlastníka“ (predvolene len administrátor). Ostatní majú len prepínač „Len moje hry“. Kontroluje to aj databáza (SQL 071).
 
 ## AI konektor (Martin: „nezabudni na ai konektor ktory predpripravy edit automaticky“)
 - Samostatný odoberateľný modul, **zatiaľ sa neprogramuje** a nič sa nepripája na externé služby.

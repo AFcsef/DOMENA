@@ -118,3 +118,4 @@ Hotové a lokálne overené: úprava priamo v riadku ceruzkou na celom webe (bez
 - SQL 064 (skupiny odkazov) a 065 (tlačidlá Späť) spustené 24. 12.
 - SQL 066 (rozšírenia a duplicity), 067 (ponuka komponentov), 068 (kto a kedy) spustené 24. 12.
 - SQL 069, 070 (filter Vlastník) spustené 24. 12.
+- SQL 071 (povolenie na filter vlastníkov) spustené 24. 12.

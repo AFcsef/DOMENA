@@ -20,7 +20,7 @@ $b = uzivatel('t_sh_bezny', 'pouzivatel');
 $n = uzivatel('t_sh_navrh', 'pouzivatel');
 $p->exec("INSERT INTO pouzivatelia_prava (id_pouzivatelia, id_prava, povolene) SELECT $n, id, 1 FROM prava WHERE kod = 'stolove_hry.navrhnut'");
 
-t('modul premenovany, prava maju predponu', (int)z("SELECT COUNT(*) FROM prava p JOIN komponenty k ON k.id = p.id_komponenty WHERE k.kod = 'stolove_hry' AND p.kod LIKE 'stolove\\_hry.%'") === 5);
+t('modul premenovany, prava maju predponu', (int)z("SELECT COUNT(*) FROM prava p JOIN komponenty k ON k.id = p.id_komponenty WHERE k.kod = 'stolove_hry' AND p.kod LIKE 'stolove\\_hry.%'") === 6);
 t('admin ma vsetky prava modulu', pravo($a, 'stolove_hry.zmazat') + pravo($a, 'stolove_hry.upravit') + pravo($a, 'stolove_hry.schvalit') === 3);
 t('bezny len zobrazit', pravo($b, 'stolove_hry.zobrazit') === 1 && pravo($b, 'stolove_hry.upravit') + pravo($b, 'stolove_hry.navrhnut') === 0);
 t('25 druhov', (int)z('SELECT COUNT(*) FROM stolove_hry_druhy') === 25);
@@ -103,6 +103,9 @@ $vl = fn(string $ids, int $vsetci): array => array_column(rows("CALL sp_stolove_
 t('ponuka vlastnikov: len ti co hru maju', array_column(rows("CALL sp_stolove_hry_vlastnici($a)"), 'meno') === ['t_sh_bezny', 't_sh_navrh']);
 t('vlastnik: aspon jeden z vybranych', $vl("[$b,$n]", 0) === ['T Duna', 'T Navrh 2'] && $vl("[$b]", 0) === ['T Duna']);
 t('vlastnik: vsetci vybrani', $vl("[$b,$n]", 1) === ['T Duna']);
+$moj = fn(string $ids): string => ch("CALL sp_stolove_hry_zoznam($b,'',NULL,NULL,'',1,20,'$ids',0)");
+t('bez prava: svoje hry ano, cudzie nie', $moj("[$b]") === '' && $moj("[$n]") === 'PRISTUP_ZAMIETNUTY' && $moj("[$b,$n]") === 'PRISTUP_ZAMIETNUTY');
+t('bez prava: mena vlastnikov nedostane', ch("CALL sp_stolove_hry_vlastnici($b)") === 'PRISTUP_ZAMIETNUTY');
 t('vlastnik: nikto taky', $vl("[$a]", 0) === []);
 foreach (['komponenty', 'sekcie', 'polozky', 'prilohy', 'vazby', 'druhy'] as $cast) {
     t("casti $cast", ch("CALL sp_stolove_hry_casti($b,$h,'$cast')") === '');

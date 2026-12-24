@@ -30,6 +30,9 @@ use Hsh\StoloveHry\Hra;
       <option value="<?= $v ?>"<?= $d['vyber'] === $v ? ' selected' : '' ?>><?= T::t($kluc) ?></option>
 <?php endforeach; ?>
     </select></p>
+<?php if (!$d['smie_vlastnikov']): ?>
+  <p class="sh-moje"><label class="sh-volba"><input type="checkbox" class="sh-vypinac" name="vlastnik[]" value="<?= (int)$d['ja'] ?>"<?= $d['vlastnici'] !== [] ? ' checked' : '' ?>><span><?= T::t('stolove_hry.len_moje') ?></span></label></p>
+<?php endif; ?>
 <?php if ($d['ponuka_vlastnikov'] !== []):
     // v lište najviac dve vybrané mená, ostatné ako +N
     $mena = [];

@@ -92,3 +92,5 @@ details.blok > summary h2 { display: inline; font-size: 1.15rem; }
 }
 .sh-vlastnik [hidden] { display: none; }
 .sh-volba .drobne { white-space: nowrap; }
+.sh-moje { align-self: end; }
+.sh-moje .sh-volba { min-height: 2.6rem; }

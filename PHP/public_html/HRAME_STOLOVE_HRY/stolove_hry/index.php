@@ -26,6 +26,12 @@ foreach (\array_slice((array)($_GET['vlastnik'] ?? []), 0, 100) as $v) {
     }
 }
 $vlastnici = \array_values($vlastnici);
+$prava = Prava::moje($id);
+// bez práva na filter vlastníkov ostane len voľba „Len moje hry“ (kontroluje to aj databáza)
+$smieVlastnikov = \in_array('stolove_hry.filter_vlastnikov', $prava, true);
+if (!$smieVlastnikov) {
+    $vlastnici = \in_array($id, $vlastnici, true) ? [$id] : [];
+}
 $vsetci = $vlastnici !== [] && ($_GET['vsetci'] ?? '') === '1' ? 1 : 0;
 $strana = \max(1, \min(100000, (int)($_GET['strana'] ?? 1)));
 $filter = \array_filter(['hladaj' => $hladaj, 'druh' => $druh ?: '', 'hraci' => $hraci ?: '', 'vyber' => $vyber, 'vsetci' => $vsetci ?: ''], static fn($v): bool => (string)$v !== '');
@@ -38,7 +44,7 @@ $naStranu = Strankovanie::naStranu($id);
 
 try {
     $hry = Db::vola('sp_stolove_hry_zoznam', [$id, $hladaj, $druh ?: null, $hraci ?: null, $vyber, $strana, $naStranu, $vlastnici === [] ? null : \json_encode($vlastnici), $vsetci]);
-    $ponukaVlastnikov = Db::vola('sp_stolove_hry_vlastnici', [$id]);
+    $ponukaVlastnikov = $smieVlastnikov ? Db::vola('sp_stolove_hry_vlastnici', [$id]) : [];
     $druhy = Db::vola('sp_stolove_hry_druhy', [$id]);
 } catch (DbChyba) {
     Sablona::vykresli('chyba', ['nadpis' => Texty::text('jadro.chyba.bez_opravnenia_nadpis'), 'sprava' => Texty::text('jadro.chyba.bez_opravnenia_sprava')], 403);
@@ -47,11 +53,10 @@ try {
 if ($hry === [] && $strana > 1) {
     Sablona::presmeruj($spat);
 }
-$prava = Prava::moje($id);
 Sablona::vykresli('stolove_hry_zoznam', [
     'nadpis' => Texty::text('stolove_hry.menu'),
     'hry' => $hry, 'druhy' => $druhy, 'hladaj' => $hladaj, 'druh' => $druh, 'hraci' => $hraci, 'vyber' => $vyber,
-    'vlastnici' => $vlastnici, 'vsetci' => $vsetci, 'ponuka_vlastnikov' => $ponukaVlastnikov,
+    'vlastnici' => $vlastnici, 'vsetci' => $vsetci, 'ponuka_vlastnikov' => $ponukaVlastnikov, 'smie_vlastnikov' => $smieVlastnikov, 'ja' => $id,
     'moze_pridat' => \array_intersect(['stolove_hry.navrhnut', 'stolove_hry.upravit'], $prava) !== [],
     'str' => ['celkom' => $hry === [] ? 0 : (int)$hry[0]['celkom'], 'strana' => $strana, 'na_stranu' => $naStranu, 'adresa' => $adresa, 'filter' => $filter, 'param' => 'strana'],
     'oznamenia' => Db::vola('sp_stolove_hry_oznamenia', [$id]),

@@ -1,4 +1,4 @@
-<!-- Aktualizované: 22. 12. 2026, 09:57 SEČ · PC: AFCSEF-PC (priečinok Z:\OneDrive - corageo.sk\CLAUDE\DOMENA, v ktorom je D:\CLAUDE\DOMENA) -->
+<!-- Aktualizované: 24. 12. 2026, 11:33 · PC: AFCSEF-PC -->
 # HRAME_STOLOVE_HRY – prehľad objektov a závislostí
 
 Zdroj: súbory `SQL\001–012`, `PHP\…` a MD súbory v `HRAME_STOLOVE_HRY\MD` (stav k hlavičke). Nič nebolo overované priamo v databáze ani na serveri; „spustené" znamená podľa záznamu v `HRAME_STOLOVE_HRY_testy.md`. Heslá a kľúče sa tu neuvádzajú (konfigurácia sa nečítala, použitý bol len `konfiguracia.priklad.php`).
@@ -225,3 +225,10 @@ Koreň: `PHP\` → na serveri `/public_html/HRAME_STOLOVE_HRY/` (verejné), `/da
 | sp_texty_zoznam (nový parameter počtu), sp_texty_pocty (systemovy) | procedúry | texty/index.php | texty, komponenty |
 | email.pozvanka.uvod | text | src/pouzivatelia/Pozvanky.php | texty |
 | sablony/strankovanie.php, sablony/ikona.php, sablony/sipka.php | šablóny | zoznamy | styl.css, ponuka.js |
+
+## SQL 054–057 (24. 12. 2026) – strata telefónu, matica oprávnení
+- Právo `pouzivatelia.reset_2fa` (054). Texty: 054 (strata telefónu), 055–056 (matica).
+- `sp_dvojfaktor_over_udaje` (057) ← `sp_dvojfaktor_zapni`, `sp_dvojfaktor_zmen`. `sp_dvojfaktor_uloz_udaje` ← tie isté dve. `sp_dvojfaktor_zrus_udaje` ← `sp_dvojfaktor_vypni`, `sp_dvojfaktor_zrus_spravcom`, `sp_dvojfaktor_zrus_nudzovo`.
+- `sp_dvojfaktor_zmen_over` ← `Profil::zmenTelefon` (`profil.php`). `sp_dvojfaktor_zmen` ← `Nastavenie2fa::potvrd`. `sp_dvojfaktor_zrus_spravcom` ← `Nastavenie2fa::zrusSpravcom` (`pouzivatelia\detail.php`). `sp_dvojfaktor_zrus_nudzovo` ← iba `nudzove\zrus_2fa.php` (mimo webu, nenahráva sa).
+- Zoznam oprávnení: `sablony\opravnenia.php` ← `profil.php`, `sablony\detail.php`, `sablony\role_formular.php` (`rola.php` → `sp_matica_nacitaj`).
+- Matica: `sablony\matica.php` (moduly `<details>`), `ponuka.js` (počet zapnutých, Rozbaliť/Zbaliť všetko, ľavá lišta v úzkom okne).

@@ -37,6 +37,7 @@ Platia pre všetky terajšie aj budúce stránky a moduly. Pred návrhom alebo �
 
 ## 6. Polia a formuláre
 - Heslo: tlačidlo zobraziť priamo v poli a ikonka generátora hesiel; pod heslom podmienky, ktoré sa pri písaní odfajkávajú. Odporúčania nie sú povinné, ale sú v kontrole. Platí pre všetky polia hesla vrátane registrácie.
+- Pod poľom nového hesla je rada nepoužívať heslo z iného účtu; kontrola hesla voči iným účtom sa nerobí.
 - Textové polia ukazujú počet napísaných a najviac dovolených znakov.
 - Viacriadkové pole sa prispôsobí textu a dá sa zväčšiť ťahaním nadol.
 - Pridanie dvojfaktorového overenia má sprievodcu krok za krokom (aj s návodom na stiahnutie aplikácie).

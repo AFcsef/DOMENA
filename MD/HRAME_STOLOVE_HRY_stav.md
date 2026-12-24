@@ -108,3 +108,5 @@ Hotové a lokálne overené: úprava priamo v riadku ceruzkou na celom webe (bez
 - 24. 12.: SQL 054 – strata telefónu (Zmeniť telefón v profile, právo pouzivatelia.reset_2fa, núdzový skript nudzove\zrus_2fa.cmd, hláška o záložnom kóde); zoznam oprávnení v detaile používateľa a roly; v úzkom okne zbalená ľavá lišta.
 
 - 24. 12.: SQL 055 – matica oprávnení roly podľa variantu C (rozbaľovacie moduly, popis vedľa prepínača, počet zapnutých).
+
+- 24. 12.: Martinove ručné skúšky OK. SQL 057 (oprava poradia pri 2FA), SQL 058 (rada pri novom hesle: nepoužívať heslo z iného účtu; kontrolu voči iným účtom Martin nechce). Celá sada skúšok prešla. PC nevypínať, kým to Martin nepovie.

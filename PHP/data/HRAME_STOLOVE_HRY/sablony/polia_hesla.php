@@ -15,6 +15,7 @@ $kontrolaMena = isset($hesloMeno) || ($d['sablona'] ?? '') === 'registracia';
     <span class="pole-nazov"><label for="heslo"><?= T::t($hesloPopis ?? 'prihlasenie.pole_heslo') ?></label>
     <details class="bublina"><summary data-vysvetlenie="<?= T::t('jadro.bublina.napoveda') ?>" title="<?= T::t('jadro.napoveda') ?>" aria-label="<?= T::t('jadro.napoveda') ?>">?</summary><p><?= T::t('heslo.napoveda') ?></p></details></span>
     <?= HP::vykresli('id="heslo" name="heslo" minlength="' . Heslo::minDlzka() . '"' . $spolocne, true) ?>
+    <p class="drobne"><?= T::t('heslo.rada_iny_ucet') ?></p>
   </div>
   <div class="sila" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
   <p class="pravidla-nadpis"><?= T::t('heslo.pravidla_povinne') ?></p>

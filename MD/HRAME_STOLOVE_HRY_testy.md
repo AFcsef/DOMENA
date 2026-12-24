@@ -348,3 +348,10 @@ Všetky testy PHP a SQL bez chýb; web: dizajn 54/54, e-mail 24/24 (nové: zmena
 - Web: nové web_044 (pozvánka, šípky) 9/9, web_045 (stránkovanie, ikonky rolí, dvojité odoslanie, 150 náhodných požiadaviek s nezmyselnými vstupmi, rovnaký vzhľad na stránkach) 27/27.
 - Meranie vzhľadu: 702 meraní (320–1920 px, aj dlhé texty), bez nálezu; snímky PC a telefón skontrolované.
 - Pri skúškach našlo a opravené: skúška web_039 nechala názov webu „Skusobny nazov 039“ (vrátený na „Hráme stolové hry“); zoznam rolí a lišta stránkovania presahovali.
+
+
+## 24. 12. 2026 – ručné skúšky a celá sada po SQL 054–058 (PC AFCSEF-PC)
+- Martin: ručné skúšky v poriadku („overenia z mojej strany ok“, 11:31; zmeny po tomto čase ručne neskúšal).
+- PHP a SQL skúšky: všetky bez chyby okrem známej v test_011 („tabuľka tokenov prázdna“, v DB sú skutočné tokeny). test_012 našiel chybu zo SQL 054 (kód z aplikácie sa spotreboval pred overením údajov; neúspešná zmena telefónu nulovala posledný použitý kód) – opravené SQL 057. Zastarané očakávania (nové právo, texty, tretí účet, zapamätané zariadenie správcu) upravené.
+- Web: dizajn 56/56, 039 16/16, 041 20/20, 044 16/16, 045 27/27, 022 32/32, 034 24/24, kombinácie 100/100, útoky 35/35, role 4/4, 048 8/8, 054 21/21, 026 4/4.
+- Meranie vzhľadu 936 meraní (320–1920 px), 0 nálezov; po SQL 058 stránka hesla 18 meraní, 0 nálezov.

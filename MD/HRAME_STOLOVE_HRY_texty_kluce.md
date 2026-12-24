@@ -496,3 +496,4 @@ pozývame vás na web Hráme stolové hry. |  |
 | `matica.zapnute` | text | zapnuté {pocet} z {spolu} | pocet,spolu |
 | `matica.rozbalit` | tlacidlo | Rozbaliť všetko |  |
 | `matica.zbalit` | tlacidlo | Zbaliť všetko |  |
+| `heslo.rada_iny_ucet` | text | Nepoužívajte heslo, ktoré už máte v inom účte. |  |

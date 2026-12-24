@@ -1,6 +1,6 @@
 ﻿. "$PSScriptRoot\web_spolocne.ps1"
 $heslo=New-Heslo; $pz="$base/pouzivatelia"
-$srv=Start-Process -FilePath $php -ArgumentList '-S','127.0.0.1:8081','-t',"$b\PHP\public_html" -PassThru -WindowStyle Hidden; Start-Sleep 2
+$srv=Start-Process -FilePath $php -ArgumentList '-S','127.0.0.1:8082','-t',"$b\PHP\public_html" -PassThru -WindowStyle Hidden; Start-Sleep 2
 function Get-Kodstav($r){ [regex]::Match($r,'HTTP/1\.1 (\d{3})').Groups[1].Value }
 try {
 & $php "$s\komb.php" vytvor $heslo

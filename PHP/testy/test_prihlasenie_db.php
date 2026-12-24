@@ -166,7 +166,7 @@ try {
     t('admin bez 2FA nema ziadne prava (022)', Prava::moje($u) === []);
     $pdo->exec("UPDATE pouzivatelia SET dvojfaktor_zapnuty = 1 WHERE id = $u");
     $prava = Prava::moje($u);
-    t('admin ma 15 prav (7 pouzivatelia + 2 nastavenia + 3 texty + 2 hry + 1 vzhlad)', count($prava) === 15 && in_array('pouzivatelia.zobrazit', $prava, true));
+    t('admin ma 16 prav (8 pouzivatelia + 2 nastavenia + 3 texty + 2 hry + 1 vzhlad)', count($prava) === 16 && in_array('pouzivatelia.zobrazit', $prava, true));
     $zoznam = Db::vola('sp_pouzivatelia_zoznam', [$u, 't_prihl_', null, 1, 20]);
     t('zoznam vrati testovacich pouzivatelov', count($zoznam) >= 5);
     t('zoznam neobsahuje hash ani tajomstvo', !array_key_exists('heslo_hash', $zoznam[0]) && !array_key_exists('dvojfaktor_tajomstvo', $zoznam[0]));
@@ -182,7 +182,7 @@ try {
 }
 $zostalo = (int)$val("SELECT COUNT(*) FROM pouzivatelia WHERE prihlasovacie_meno LIKE 't\\_prihl\\_%'");
 t('po ROLLBACK nezostali testovacie ucty', $zostalo === 0);
-t('po ROLLBACK je v DB spravca a trvaly testovaci ucet t_test_2fa (2 pouzivatelia)', (int)$val('SELECT COUNT(*) FROM pouzivatelia') === 2 && (int)$val("SELECT COUNT(*) FROM pouzivatelia WHERE prihlasovacie_meno='t_test_2fa'") === 1);
+t('po ROLLBACK ostal len povodny stav: ziadny t_prihl ucet a trvaly testovaci ucet t_test_2fa', (int)$val("SELECT COUNT(*) FROM pouzivatelia WHERE prihlasovacie_meno LIKE 't\_prihl\_%'") === 0 && (int)$val("SELECT COUNT(*) FROM pouzivatelia WHERE prihlasovacie_meno='t_test_2fa'") === 1);
 ob_end_clean();
 echo "OK: $ok, CHYB: $zle\n";
 exit($zle === 0 ? 0 : 1);

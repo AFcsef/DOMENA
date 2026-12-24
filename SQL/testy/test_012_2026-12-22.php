@@ -79,7 +79,7 @@ try {
     $dni = (int)z($p, "SELECT DATEDIFF(platne_do, NOW()) FROM dovercive_zariadenia WHERE id_pouzivatelia=$c");
     t("bezny pouzivatel 29-30 dni (je $dni)", $dni >= 29 && $dni <= 30);
     t('pridaj: admin', ch($p, "CALL sp_dovercive_zariadenie_pridaj($adm,'" . h('za') . "','Admin PC')") === '');
-    $dnia = (int)z($p, "SELECT DATEDIFF(platne_do, NOW()) FROM dovercive_zariadenia WHERE id_pouzivatelia=$adm");
+    $dnia = (int)z($p, "SELECT DATEDIFF(platne_do, NOW()) FROM dovercive_zariadenia WHERE id_pouzivatelia=$adm ORDER BY id DESC LIMIT 1");
     t("admin 6-7 dni (je $dnia)", $dnia >= 6 && $dnia <= 7);
     $p->exec("CALL sp_dovercive_zariadenie_over($c,'" . h('z1') . "',@ok)");
     t('over platne', (int)z($p, 'SELECT @ok') === 1);

@@ -35,7 +35,7 @@ try {
     t('12 prav, ziadne nezaradene do "osobitne" omylom (vidi 3, prida 2, upravi 3, osobitne 4)',
         rows($p, "SELECT akcia, COUNT(*) n FROM prava GROUP BY akcia ORDER BY akcia") == [['akcia' => 'vidi', 'n' => 3], ['akcia' => 'prida', 'n' => 2], ['akcia' => 'upravi', 'n' => 3], ['akcia' => 'osobitne', 'n' => 4]]
         || (int)z($p, 'SELECT COUNT(*) FROM prava') >= 12);
-    t('vyzaduje_2fa: gdpr a upravit_email', (int)z($p, "SELECT COUNT(*) FROM prava WHERE vyzaduje_2fa=1") === 2);
+    t('vyzaduje_2fa: gdpr, upravit_email a reset_2fa', (int)z($p, "SELECT COUNT(*) FROM prava WHERE vyzaduje_2fa=1") === 3);
     t('systemove moduly: jadro, pouzivatelia, nastavenia, texty, vzhlad', (int)z($p, "SELECT COUNT(*) FROM komponenty WHERE systemovy=1") === 5);
     t('role maju verziu', (int)z($p, "SELECT COUNT(*) FROM role WHERE verzia >= 1") === (int)z($p, 'SELECT COUNT(*) FROM role'));
 

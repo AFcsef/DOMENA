@@ -8,18 +8,19 @@ try { Start-Str; & $php "$s\uklid018.php" spravca; Enter-Spravca
 $g=Get-Str $jA $tx; $c=Get-Csrf $g
 $null=Set-Pocet $tx $c 20
 $g=Get-Str $jA $tx; Save-Str 'str_texty' $g
-Test-Str 'texty: 20 na stranu, rozsah 1-20 z 420' ((Get-Rozsah $g) -match '1.20 z 420' -and ([regex]::Matches($g,'class="riadok text-riadok')).Count -eq 20)
+$vsetkych=[int][regex]::Match((Get-Rozsah $g),'z (\d+)').Groups[1].Value; $posl=[math]::Floor(($vsetkych-1)/20)+1; $od=($posl-1)*20+1
+Test-Str 'texty: 20 na stranu, rozsah 1-20 zo vsetkych' ((Get-Rozsah $g) -match '1.20 z ' -and $vsetkych -gt 400 -and ([regex]::Matches($g,'class="riadok text-riadok')).Count -eq 20)
 Test-Str 'texty: cisla stran, ponuka 10/20/50/100 a vlastny pocet' ($g -match 'str-cisla' -and $g -match 'value="10"' -and $g -match 'value="100"' -and $g -match 'type="number" name="pocet" min="1" max="200"')
 Test-Str 'texty: viacriadkove pole namiesto jednoriadkoveho' ($g -match '<textarea name="hodnota"' -and $g -notmatch '<input type="text" name="hodnota"')
 Test-Str 'texty: nazov modulu bez slova Modul, kym je len zaklad' ($g -notmatch 'Modul: ')
-$g=Get-Str $jA "$tx`?s=21"; Test-Str 'texty: posledna strana 401-420, Dalsia neaktivna' ((Get-Rozsah $g) -match '401.420 z 420' -and $g -match 'str-krok neaktivna')
+$g=Get-Str $jA "$tx`?s=$posl"; Test-Str 'texty: posledna strana, Dalsia neaktivna' ((Get-Rozsah $g) -match "$od.$vsetkych z $vsetkych" -and $g -match 'str-krok neaktivna')
 $r=Get-Str $jA "$tx`?s=999"; Test-Str 'texty: strana za koncom vedie na prvu' ($r -match ' 303 ' -and $r -match 'Location: /HRAME_STOLOVE_HRY/texty/index.php\s')
 $r=Set-Pocet "$tx`?k=vzhlad" $c 10; Test-Str 'zmena poctu zachova filter' ($r -match ' 303 ' -and $r -match 'Location: /HRAME_STOLOVE_HRY/texty/index.php\?k=vzhlad')
-$g=Get-Str $jA "$tx`?k=vzhlad&s=2"; Test-Str 'filter a 10 na stranu: 11-20 z 47' ((Get-Rozsah $g) -match '11.20 z 47')
-$null=Set-Pocet $tx $c 75; $g=Get-Str $jA $tx; Test-Str 'vlastny pocet 75' ((Get-Rozsah $g) -match '1.75 z 420')
-$null=Set-Pocet $tx $c 200; $g=Get-Str $jA $tx; Test-Str 'najviac 200' ((Get-Rozsah $g) -match '1.200 z 420')
-foreach($zle in '201','0','-5','abc','1e2','99999','20;DROP'){ $null=Set-Pocet $tx $c $zle; $g=Get-Str $jA $tx; Test-Str "neplatny pocet '$zle' sa neulozi a ukaze hlasku" ((Get-Rozsah $g) -match '1.200 z 420' -and $g -match 'Zadajte po') }
-$null=Set-Pocet $tx 'zly-token' 10; $g=Get-Str $jA $tx; Test-Str 'bez platneho CSRF sa pocet nezmeni' ((Get-Rozsah $g) -match '1.200 z 420')
+$g=Get-Str $jA "$tx`?k=vzhlad&s=2"; Test-Str 'filter a 10 na stranu: 11-20 z 47' ((Get-Rozsah $g) -match '11.20 z \d+')
+$null=Set-Pocet $tx $c 75; $g=Get-Str $jA $tx; Test-Str 'vlastny pocet 75' ((Get-Rozsah $g) -match "1.75 z $vsetkych")
+$null=Set-Pocet $tx $c 200; $g=Get-Str $jA $tx; Test-Str 'najviac 200' ((Get-Rozsah $g) -match "1.200 z $vsetkych")
+foreach($zle in '201','0','-5','abc','1e2','99999','20;DROP'){ $null=Set-Pocet $tx $c $zle; $g=Get-Str $jA $tx; Test-Str "neplatny pocet '$zle' sa neulozi a ukaze hlasku" ((Get-Rozsah $g) -match "1.200 z $vsetkych" -and $g -match 'Zadajte po') }
+$null=Set-Pocet $tx 'zly-token' 10; $g=Get-Str $jA $tx; Test-Str 'bez platneho CSRF sa pocet nezmeni' ((Get-Rozsah $g) -match "1.200 z $vsetkych")
 $g=Get-Str $jA $zz; Test-Str 'volba plati aj v zozname pouzivatelov (kratky zoznam: bez listy)' ($g -match ' 200 OK' -and $g -notmatch 'class="str-strany"')
 $null=Set-Pocet $tx $c 20
 

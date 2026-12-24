@@ -28,6 +28,7 @@
 - Pri zmazaní nadradeného riadku sa web opýta, či zmazať aj položky pod ním.
 - Martin: „bude to trochu pracnejsie ziadne kopirovanie zo zdroja“. 
 - **„Vložiť zoznam“ (schválené):** skopírovaný text sa rozdelí na riadky: číslo na začiatku = počet, odsadený riadok = podriadená položka, riadok s dvojbodkou = nadpis, „+“ = viac než. Pred uložením je náhľad s možnosťou opravy.
+- **Súvislý text bez riadkov (Martin: „treba pocitat aj z neosadenym textom bez enterov“):** web ho delí podľa čiarok, bodkočiariek, odrážok a čísel. V náhľade sa dajú riadky rozdeliť, spojiť a odsadiť; bez potvrdenia sa nič neuloží a žiadna časť textu sa nezahodí.
 
 ## Pomenovanie odkazov
 Cudzí kľúč = `id_` + presný názov odkazovanej tabuľky; druhý odkaz na tú istú tabuľku má príponu (`id_stolove_hry_rozsirenie`). Martin vybral predponu `stolove_hry` (24. 12. 2026).

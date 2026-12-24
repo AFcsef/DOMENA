@@ -1,5 +1,5 @@
 # HRAME_STOLOVE_HRY – metadáta modulu `stolove_hry`
-Aktualizované: 24. 12. 2026 21:46 (AFcsef-PC). Vytvorené automaticky z databázy (`SQL\metadata_modulov.php`), neupravovať ručne.
+Aktualizované: 24. 12. 2026 21:59 (AFcsef-PC). Vytvorené automaticky z databázy (`SQL\metadata_modulov.php`), neupravovať ručne.
 
 Odoberateľný modul, závisí od jadra.
 
@@ -28,7 +28,7 @@ Odoberateľný modul, závisí od jadra.
 ## Texty (počet podľa skupiny kľúčov)
 | skupina | pocet |
 |---|---|
-| stolove_hry | 180 |
+| stolove_hry | 182 |
 
 ## Tabuľky
 `stolove_hry`, `stolove_hry_autori`, `stolove_hry_druhy`, `stolove_hry_hry_autori`, `stolove_hry_hry_druhy`, `stolove_hry_hry_vydavatelia`, `stolove_hry_komponenty`, `stolove_hry_pouzivatelia`, `stolove_hry_prilohy`, `stolove_hry_rozsahy`, `stolove_hry_sekcie`, `stolove_hry_sekcie_polozky`, `stolove_hry_vazby`, `stolove_hry_vydavatelia`

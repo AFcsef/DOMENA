@@ -693,3 +693,5 @@ pozývame vás na web Hráme stolové hry. |  |
 | `stolove_hry.rozsah.rok_od` | text | Editor: najstarší rok vydania |
 | `stolove_hry.rozsah_chyba` | text | Zadajte čísla od {min} do {max}, viac čísel oddeľte čiarkou. |
 | `stolove_hry.rozsah_povodne` | text | Pôvodná hodnota: {hodnota} |
+| `stolove_hry.spat_na_zaklad` | text | Späť na hru {hra} |
+| `stolove_hry.rozsirenie_hry` | text | Rozšírenie hry {hra} |

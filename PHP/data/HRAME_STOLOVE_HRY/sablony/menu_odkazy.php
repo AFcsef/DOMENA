@@ -30,6 +30,7 @@ foreach ($d['moduly_sprava'] ?? [] as $s) {
 $aktivna = ['detail' => 'zoznam', 'role_formular' => 'role_zoznam', 'matica' => 'role_zoznam', 'nastavenie' => 'moduly'][$d['sablona']] ?? $d['sablona'];
 ?>
 <?php foreach ($d['moduly_menu'] ?? [] as $m): ?>
+<?php if (!empty($m['domov'])) { continue; } // hlavná stránka je cez názov webu ?>
 <ul>
   <li><a href="/HRAME_STOLOVE_HRY/<?= $m['cesta'] ?>"<?= \str_starts_with((string)$d['sablona'], $m['kod'] . '_') && $d['sablona'] !== ($m['sprava']['sablona'] ?? '') ? ' aria-current="page"' : '' ?>><?= T::t($m['text']) ?></a></li>
 </ul>

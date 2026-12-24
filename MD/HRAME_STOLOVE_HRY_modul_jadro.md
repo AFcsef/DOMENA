@@ -1,5 +1,5 @@
 # HRAME_STOLOVE_HRY – metadáta modulu `jadro`
-Aktualizované: 24. 12. 2026 21:46 (AFcsef-PC). Vytvorené automaticky z databázy (`SQL\metadata_modulov.php`), neupravovať ručne.
+Aktualizované: 24. 12. 2026 21:59 (AFcsef-PC). Vytvorené automaticky z databázy (`SQL\metadata_modulov.php`), neupravovať ručne.
 
 Hlavný modul (jadro): nedá sa vypnúť ani odobrať, ostatné moduly na ňom stoja.
 

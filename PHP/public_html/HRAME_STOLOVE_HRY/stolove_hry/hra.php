@@ -53,7 +53,20 @@ $data = Hra::nacitaj($id, $idHry) ?? Hra::nenajdena();
 if ((int)$data['hra']['moja'] === 1) {
     Db::zmena('sp_stolove_hry_precitane', [$id, $idHry]);
 }
+// bočný stĺpec: pri rozšírení základná hra a jej rozšírenia, inak rozšírenia tejto hry
+$smer = static fn(array $vazby, int $s): array => \array_values(\array_filter($vazby, static fn(array $r): bool => (int)$r['smer'] === $s));
+$zaklad = $smer($data['vazby'], 0)[0] ?? null;
+$rozsirenia = $smer($data['vazby'], 1);
+if ($zaklad !== null) {
+    try {
+        $rozsirenia = $smer(\Hsh\Jadro\Db::vola('sp_stolove_hry_casti', [$id, (int)$zaklad['id_hry'], 'vazby']), 1);
+    } catch (\Hsh\Jadro\DbChyba) {
+        $rozsirenia = [];
+    }
+}
 Sablona::vykresli('stolove_hry_hra', [
+    'zaklad' => $zaklad,
+    'rozsirenia' => $rozsirenia,
     'nadpis' => (string)$data['hra']['nazov'],
     'data' => $data,
     'chyba' => $chyba,

@@ -80,3 +80,5 @@ Platia pre všetky terajšie aj budúce stránky a moduly. Pred návrhom alebo �
 - Vo formulári je pri Uložiť aj „Vrátiť zmeny“ a Späť je po ruke aj dole.
 - Ponuky hodnôt sa menia v nastaveniach modulu (osobitné právo), nie v kóde.
 - Zmazať a poradie sú okrúhle ikonky v rovnakom štýle ako ceruzka.
+- Stránka hry (24. 12.): obrázky cez celú šírku, pod nimi obsah a vpravo stĺpec rozšírení ako v starej verzii (obálky s číslom, názvom a rokom, aktuálne zvýraznené); na rozšírení odkaz späť na základnú hru. Na úzkej obrazovke pod obsahom.
+- Hlavná stránka (zoznam hier) sa otvára klikom na názov webu, v bočnom menu sa neopakuje.

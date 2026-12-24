@@ -6,10 +6,6 @@ use Hsh\StoloveHry\Hra;
 /** @var array<string,mixed> $data */
 // Obsah stránky hry. Rovnaký súbor kreslí stránku hry aj náhľad v editore.
 $h = $data['hra'];
-$obrazky = \array_values(\array_filter($data['prilohy'], static fn(array $r): bool => $r['druh'] === 'obrazok'));
-// obrázky priradené položkám sekcií sa v hornej galérii neopakujú
-$obrazky = \array_values(\array_filter($obrazky, static fn(array $r): bool => !\in_array($r['cesta'], \array_column($data['polozky'], 'obrazok'), true)));
-\usort($obrazky, static fn(array $a, array $b): int => (int)$b['hlavny'] <=> (int)$a['hlavny']);
 $hraci = Hra::rozsah($h['hraci_od'], $h['hraci_do']);
 $minuty = Hra::rozsah($h['minuty_od'], $h['minuty_do']);
 $czsk = $h['czsk_stav'] === 'vydane' ? (string)($h['rok_czsk'] ?? '') : T::text(Hra::CZSK[$h['czsk_stav']]);
@@ -27,23 +23,23 @@ $udaje = [
 ];
 ?>
 <div class="sh-karta">
-<?php if ($obrazky !== []): ?>
-  <div class="sh-obrazky">
-<?php foreach ($obrazky as $o): ?>
-<?php if (\str_starts_with((string)$o['cesta'], '/')): ?>
-    <img src="<?= S::e($o['cesta']) ?>" alt="<?= S::e($o['nazov']) ?>" loading="lazy">
-<?php else: ?>
-    <p><?= S::externyOdkaz((string)$o['cesta'], S::e($o['nazov'])) ?></p>
-<?php endif; ?>
-<?php endforeach; ?>
-  </div>
-<?php endif; ?>
+<?php
+// druhy sú štítky nad parametrami
+$druhy = \array_column($data['druhy'], 'nazov');
+unset($udaje['stolove_hry.pole.druhy']);
+if (empty($bezObrazkov)) {
+    require __DIR__ . '/stolove_hry_obrazky.php';
+}
+?>
   <section class="blok">
     <h2><?= T::t('stolove_hry.parametre') ?></h2>
-    <dl class="udaje">
+<?php if ($druhy !== []): ?>
+    <p class="sh-druhy-stitky"><?php foreach ($druhy as $n): ?><span><?= S::e($n) ?></span> <?php endforeach; ?></p>
+<?php endif; ?>
+    <dl class="sh-parametre">
 <?php foreach ($udaje as $kluc => $hodnota): ?>
 <?php if ($hodnota !== ''): ?>
-      <dt><?= T::t($kluc) ?></dt><dd><?= S::e($hodnota) ?></dd>
+      <div><dt><?= T::t($kluc) ?></dt><dd><?= S::e($hodnota) ?></dd></div>
 <?php endif; ?>
 <?php endforeach; ?>
     </dl>
@@ -105,18 +101,5 @@ foreach (\array_keys(Hra::DRUHY_PRILOH) as $druh) {
 <?php endforeach; ?>
     </ul>
   </section>
-<?php endforeach; ?>
-<?php foreach ([1 => 'stolove_hry.rozsirenia', 0 => 'stolove_hry.patri_k'] as $smer => $kluc): ?>
-<?php $vazby = \array_filter($data['vazby'], static fn(array $r): bool => (int)$r['smer'] === $smer); ?>
-<?php if ($vazby !== []): ?>
-  <section class="blok">
-    <h2><?= T::t($kluc) ?></h2>
-    <ul>
-<?php foreach ($vazby as $v): ?>
-      <li><a href="/HRAME_STOLOVE_HRY/stolove_hry/hra.php?id=<?= (int)$v['id_hry'] ?>"><?= S::e($v['nazov']) ?></a><?= $v['rok'] === null ? '' : ' (' . (int)$v['rok'] . ')' ?></li>
-<?php endforeach; ?>
-    </ul>
-  </section>
-<?php endif; ?>
 <?php endforeach; ?>
 </div>

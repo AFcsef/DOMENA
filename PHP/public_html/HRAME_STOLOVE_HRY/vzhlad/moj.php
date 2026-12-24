@@ -33,6 +33,9 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
         if ($otvorene !== 'animacie') {
             $_POST['animacie'] = $akt['animacie'] ? '1' : '0';
         }
+        if ($otvorene !== 'odkazy') {
+            $_POST['odkazy'] = $akt['odkazy_nova_karta'] ? '1' : '0';
+        }
     }
     $predvolene = isset($_POST['povodne']);
     $hodnota = static fn(string $k): ?string => $predvolene || $text($k) === '' ? null : $text($k);
@@ -43,7 +46,8 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
         try {
             // povolené hodnoty a farby overuje databáza
             Db::zmena('sp_vzhlad_osobny_zmen', [$id, $hodnota('rezim'), $hodnota('velkost'), $hodnota('hustota'), $hodnota('farba'),
-                $predvolene || $text('animacie') !== '0' ? 1 : 0]);
+                $predvolene || $text('animacie') !== '0' ? 1 : 0,
+                $predvolene || $text('odkazy') !== '0' ? 1 : 0]);
             Hlaska::nastav('role.ulozene');
             Sablona::presmeruj('/HRAME_STOLOVE_HRY/vzhlad/moj.php');
         } catch (DbChyba $e) {

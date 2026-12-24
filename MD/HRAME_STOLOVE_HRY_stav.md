@@ -95,3 +95,6 @@ Hotové a lokálne overené: úprava priamo v riadku ceruzkou na celom webe (bez
 ## 24. 12. 2026 – zákaz odkazov v texte pozvánky (SQL 047)
 - Vo vlastnom texte pozvánky server odmietne odkaz, webovú aj e-mailovú adresu (Pozvanky::obsahujeOdkaz). Jediný odkaz je registračný.
 - Skúšky: PHP\testy\test_pozvanka_odkazy.php 33/33, web_044 16/16, test_015 22/0, meranie bez nálezu. Na hosting nič.
+
+- 24. 12.: SQL 048 – osobná voľba Externé odkazy otvárať (Môj vzhľad, predvolene nová karta); externé odkazy sa vypisujú len cez Sablona::externyOdkaz().
+- Webové skúšky menia spoločný vzhľad a dáta: nespúšťať, kým Martin ručne testuje (24. 12. mu ukázali tmavú tému a skúšobný názov).

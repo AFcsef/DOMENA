@@ -104,6 +104,7 @@ final class Vzhlad
         $farba = (string)($r['farba'] ?? '');
         $v['farba'] = isset(self::PALETA[$farba]) ? $farba : null;
         $v['animacie'] = (int)($r['animacie'] ?? 1) === 1;
+        $v['odkazy_nova_karta'] = (int)($r['odkazy_nova_karta'] ?? 1) === 1;
         return $v;
     }
 
@@ -117,6 +118,7 @@ final class Vzhlad
         $v = self::nacitaj();
         $v['osobna_farba'] = null;
         $v['animacie'] = true;
+        $v['odkazy_nova_karta'] = true;
         if ($id !== null) {
             $o = self::osobne($id);
             foreach (self::OSOBNE as $pole) {
@@ -125,6 +127,7 @@ final class Vzhlad
             // farba, ktorú správca prestal povoľovať, sa nepoužije
             $v['osobna_farba'] = \in_array($o['farba'], $v['povolene_farby'], true) ? $o['farba'] : null;
             $v['animacie'] = $o['animacie'];
+            $v['odkazy_nova_karta'] = $o['odkazy_nova_karta'];
         }
         return $v;
     }

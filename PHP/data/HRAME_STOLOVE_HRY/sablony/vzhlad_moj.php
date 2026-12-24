@@ -10,6 +10,7 @@ $web = $d['web'];
 $volby = ['rezim' => 'vzhlad.pole_rezim', 'velkost' => 'vzhlad.pole_velkost', 'hustota' => 'vzhlad.pole_hustota'];
 $farba = in_array($o['farba'], $web['povolene_farby'], true) ? $o['farba'] : null;
 $animacie = [1 => 'vzhlad.animacie.zapnute', 0 => 'vzhlad.animacie.vypnute'];
+$odkazy = [1 => 'vzhlad.odkazy.nova', 0 => 'vzhlad.odkazy.tato'];
 $adresa = '/HRAME_STOLOVE_HRY/vzhlad/moj.php';
 $zaciatok = static fn(string $pole): string => '<form method="post" action="' . $adresa . '" autocomplete="off">'
     . $d['csrf_pole'] . '<input type="hidden" name="pole" value="' . $pole . '">';
@@ -66,6 +67,20 @@ $zaciatok = static fn(string $pole): string => '<form method="post" action="' . 
         <select name="animacie" aria-label="<?= T::t('vzhlad.pole_animacie') ?>">
 <?php foreach ($animacie as $hodnota => $text): ?>
           <option value="<?= $hodnota ?>"<?= (int)$o['animacie'] === $hodnota ? ' selected' : '' ?>><?= T::t($text) ?></option>
+<?php endforeach; ?>
+        </select>
+        <?= R::tlacidla($adresa) ?>
+      </form>
+    <?= R::koniec() ?>
+  </div>
+  <div class="riadok">
+    <div class="riadok-nazov"><?= T::t('vzhlad.pole_odkazy') ?></div>
+    <div class="riadok-hodnota"><?= T::t($odkazy[(int)$o['odkazy_nova_karta']]) ?></div>
+    <?= R::ceruzka(T::t('vzhlad.pole_odkazy'), true, $d['otvorene'] === 'odkazy') ?>
+      <?= $zaciatok('odkazy') ?>
+        <select name="odkazy" aria-label="<?= T::t('vzhlad.pole_odkazy') ?>">
+<?php foreach ($odkazy as $hodnota => $text): ?>
+          <option value="<?= $hodnota ?>"<?= (int)$o['odkazy_nova_karta'] === $hodnota ? ' selected' : '' ?>><?= T::t($text) ?></option>
 <?php endforeach; ?>
         </select>
         <?= R::tlacidla($adresa) ?>

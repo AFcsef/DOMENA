@@ -337,6 +337,9 @@ Ak ste o zmenu nežiadali, tento e-mail ignorujte. | odkaz |
 | `vzhlad.pismo.system` | text | Systémové |  |
 | `vzhlad.podla_webu` | text | Podľa webu |  |
 | `vzhlad.pole_animacie` | text | Animácie |  |
+| `vzhlad.pole_odkazy` | text | Externé odkazy otvárať |  |
+| `vzhlad.odkazy.nova` | text | V novej karte |  |
+| `vzhlad.odkazy.tato` | text | V tejto karte |  |
 | `vzhlad.pole_hustota` | text | Hustota |  |
 | `vzhlad.pole_logo` | text | Logo (PNG, najviac 200 kB a 512 × 512 bodov) |  |
 | `vzhlad.pole_nazov` | text | Názov webu |  |

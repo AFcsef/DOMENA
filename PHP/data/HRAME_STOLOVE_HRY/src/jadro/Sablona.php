@@ -11,6 +11,19 @@ final class Sablona
         return \htmlspecialchars((string)($hodnota ?? ''), ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
     }
 
+    /** Osobná voľba, kde otvárať externé odkazy; nastaví ju vykresli(). */
+    private static bool $odkazyNovaKarta = true;
+
+    /**
+     * Každý odkaz mimo tohto webu sa vypisuje cez túto funkciu. $popis je už escapovaný.
+     * Cieľová stránka nedostane prístup k nášmu oknu ani adresu, odkiaľ sa prišlo.
+     */
+    public static function externyOdkaz(string $url, string $popis): string
+    {
+        return '<a href="' . self::e($url) . '"' . (self::$odkazyNovaKarta ? ' target="_blank"' : '')
+            . ' rel="noopener noreferrer">' . $popis . '</a>';
+    }
+
     /** @param array<string,mixed> $d */
     public static function vykresli(string $nazov, array $d = [], int $stav = 200): void
     {
@@ -58,6 +71,7 @@ final class Sablona
         } catch (\Throwable) {
             $d['bublina_ms'] = 700;
         }
+        self::$odkazyNovaKarta = (bool)($d['vzhlad']['odkazy_nova_karta'] ?? true);
         $d['csrf_pole'] =\session_status() === PHP_SESSION_ACTIVE ? Csrf::pole() : '';
         \ob_start();
         require HSH_DATA . '/sablony/' . $nazov . '.php';

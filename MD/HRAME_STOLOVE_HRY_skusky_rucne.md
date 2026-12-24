@@ -61,4 +61,6 @@ Aktualizované: 24. 12. 2026
 38. Zúž okno prehliadača na šírku telefónu a prejdi stránky. **Výsledok:** nič sa neposúva do strany, stránkovanie má Predošlá / Ďalšia.
 39. Skontroluj pravopis a zrozumiteľnosť textov.
 
+40. Môj profil → Môj vzhľad → Externé odkazy otvárať: v sprievodcovi overenia klikni na odkaz do obchodu s aplikáciami. **Výsledok:** predvolene sa otvorí nová karta, po zmene tá istá.
+
 Skutočný telefón sa dá skúsiť až po nahratí na hosting (lokálny web beží len na tomto PC).

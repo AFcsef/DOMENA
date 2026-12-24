@@ -17,11 +17,11 @@ $pred = $stav();
 
 // --- obsah
 $vsetky = rows($p, 'SELECT t.*, k.kod AS komponent FROM texty t JOIN komponenty k ON k.id = t.id_komponenty ORDER BY t.kluc');
-t('presne 421 textov (92 po 015a + 41 z 017 + 16 z 017b + 1 z 017c + 1 z 017d + 30 z 018 + 7 z 019 + 3 z 020 + 10 z 021 + 23 z 022 + 17 z 023 + 3 z 024 + 1 z 025 + 12 z 028 + 15 z 029 + 1 z 030 + 6 z 031 + 28 z 032 + 14 z 033 + 17 z 034 + 5 z 035 + 12 z 036 + 3 z 037 + 8 z 038 + 27 z 039 + 2 z 040 + 7 z 041 + 1 z 042 + 4 z 044 + 13 z 045 + 1 z 047)', count($vsetky) === 421);
+t('presne 424 textov (92 po 015a + 41 z 017 + 16 z 017b + 1 z 017c + 1 z 017d + 30 z 018 + 7 z 019 + 3 z 020 + 10 z 021 + 23 z 022 + 17 z 023 + 3 z 024 + 1 z 025 + 12 z 028 + 15 z 029 + 1 z 030 + 6 z 031 + 28 z 032 + 14 z 033 + 17 z 034 + 5 z 035 + 12 z 036 + 3 z 037 + 8 z 038 + 27 z 039 + 2 z 040 + 7 z 041 + 1 z 042 + 4 z 044 + 13 z 045 + 1 z 047 + 3 z 048)', count($vsetky) === 424);
 $md = file_get_contents('D:/CLAUDE/DOMENA/HRAME_STOLOVE_HRY/MD/HRAME_STOLOVE_HRY_texty_kluce.md');
 preg_match_all('/^\| `([a-z0-9_.]+)` \|/m', $md, $mk);
 $kluceDb = array_column($vsetky, 'kluc'); sort($kluceDb); $kluceMd = $mk[1]; sort($kluceMd);
-t('kluce v DB = kluce v schvalenom zozname (421)', count($kluceMd) === 421 && $kluceDb === $kluceMd);
+t('kluce v DB = kluce v schvalenom zozname (424)', count($kluceMd) === 424 && $kluceDb === $kluceMd);
 $zleSym = $zlePov = $zleTyp = $zleHtml = $zlePred = $zleSub = $zleDlz = 0;
 foreach ($vsetky as $r) {
     if ((int)z($p, 'SELECT fn_texty_symboly_ok(' . $p->quote($r['text']) . ', ' . ($r['parametre'] === null ? 'NULL' : $p->quote($r['parametre'])) . ')') !== 1) { $zleSym++; echo "  symboly: {$r['kluc']}\n"; }
@@ -41,8 +41,8 @@ t('povinne symboly su podmnozina povolenych', $zleSub === 0);
 t('ziadny text nepresahuje max_dlzka', $zleDlz === 0);
 t('e-mailove texty maju spravny typ a {odkaz}', $zleTyp === 0);
 t('22 e-mailovych textov', (int)z($p, "SELECT COUNT(*) FROM texty WHERE typ IN ('email_predmet','email_telo')") === 22);
-t('vsetky texty su aktivne, jazyk sk, verzia 1', (int)z($p, "SELECT COUNT(*) FROM texty WHERE aktivny=1 AND jazyk='sk' AND (verzia=1 OR kluc='jadro.web.nazov')") === 420);
-t('rozdelenie podla komponentov: jadro 60, pouzivatelia 274, nastavenia 26, vzhlad 47', (int)z($p, "SELECT COUNT(*) FROM texty t JOIN komponenty k ON k.id=t.id_komponenty WHERE k.kod='nastavenia'") === 26 && (int)z($p, "SELECT COUNT(*) FROM texty t JOIN komponenty k ON k.id=t.id_komponenty WHERE k.kod='jadro'") === 60 && (int)z($p, "SELECT COUNT(*) FROM texty t JOIN komponenty k ON k.id=t.id_komponenty WHERE k.kod='vzhlad'") === 47 && (int)z($p, "SELECT COUNT(*) FROM texty t JOIN komponenty k ON k.id=t.id_komponenty WHERE k.kod='pouzivatelia'") === 288);
+t('vsetky texty su aktivne, jazyk sk, verzia 1', (int)z($p, "SELECT COUNT(*) FROM texty WHERE aktivny=1 AND jazyk='sk' AND (verzia=1 OR kluc='jadro.web.nazov')") === 423);
+t('rozdelenie podla komponentov: jadro 60, pouzivatelia 274, nastavenia 26, vzhlad 50', (int)z($p, "SELECT COUNT(*) FROM texty t JOIN komponenty k ON k.id=t.id_komponenty WHERE k.kod='nastavenia'") === 26 && (int)z($p, "SELECT COUNT(*) FROM texty t JOIN komponenty k ON k.id=t.id_komponenty WHERE k.kod='jadro'") === 60 && (int)z($p, "SELECT COUNT(*) FROM texty t JOIN komponenty k ON k.id=t.id_komponenty WHERE k.kod='vzhlad'") === 50 && (int)z($p, "SELECT COUNT(*) FROM texty t JOIN komponenty k ON k.id=t.id_komponenty WHERE k.kod='pouzivatelia'") === 288);
 t('chyba prihlasenia je jediny kluc (nerozlisuje dovod)', (int)z($p, "SELECT COUNT(*) FROM texty WHERE kluc LIKE 'prihlasenie.chyba%'") === 1);
 t('nacitaj: prihlasenie. vrati 5 textov', count(rows($p, "CALL sp_texty_nacitaj('sk','prihlasenie.')")) === 5);
 t('nacitaj: cela sada <= 200 (vsetko pod jednym limitom)', count(rows($p, "CALL sp_texty_nacitaj('sk','email.')")) === 22);

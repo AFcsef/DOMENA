@@ -12,7 +12,7 @@ $odkaz = static function (string $klucAdresy, string $klucTextu): string {
     if (\preg_match('#^https://(play\.google\.com|apps\.apple\.com)/#', $url) !== 1) {
         return '';
     }
-    return '<a href="' . S::e($url) . '" target="_blank" rel="noopener noreferrer">' . T::t($klucTextu) . '</a>';
+    return S::externyOdkaz($url, T::t($klucTextu));
 };
 ?>
 <h1><?= T::t('nastavenie_2fa.nadpis') ?></h1>

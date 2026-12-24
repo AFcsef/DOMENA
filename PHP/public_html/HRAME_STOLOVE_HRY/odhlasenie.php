@@ -14,6 +14,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST' && Csrf::over()) {
         \Hsh\Pouzivatelia\Simulacia::ukonci();
     } catch (\Throwable) {
     }
+    \Hsh\Pouzivatelia\Prihlasenia::zrusToto();
     Relacia::znic();
 }
 Sablona::presmeruj('/HRAME_STOLOVE_HRY/prihlasenie.php');

@@ -149,6 +149,12 @@ require __DIR__ . '/polia_hesla.php'; ?>
 <p class="upozornenie"><?= T::t('profil.rola_obmedzena', ['rola' => $d['cakajuce_roly']]) ?></p>
 <?php endif; ?>
 </section>
+<?php if ($cast === 'zabezpecenie' && $d['zariadenia'] !== []): ?>
+<section class="blok">
+  <h2><?= T::t('prihlasenie.zariadenia') ?></h2>
+<?php $zariadenia = $d['zariadenia']; $sPonechat = false; require __DIR__ . '/prihlasenia.php'; ?>
+</section>
+<?php endif; ?>
 <?php else: ?>
 <?php require __DIR__ . '/opravnenia.php'; ?>
 <?php endif; ?>

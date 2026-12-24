@@ -130,4 +130,4 @@ Hotové a lokálne overené: úprava priamo v riadku ceruzkou na celom webe (bez
 - Prihlásený vidí ako hlavnú stránku zoznam hier: len základné hry, kombinovateľný filter (min–max hráčov = hra zvládne celý rozsah, aj s rozšírením).
 - Nastavenia hier (`stolove_hry/nastavenia.php`, právo `stolove_hry.upravit_rozsahy`): ponuky hodnôt filtra a editora.
 - Pri žiadnej hre zatiaľ nie je „Mám“, preto sa filter Vlastníci nezobrazuje (otázka na Martina).
-- Skúšky SQL a PHP prešli okrem staršej test_011 (tabuľka tokenov po ROLLBACK). Webovú skúšku `web_stolove_hry` po zmenách 075–082 treba pustiť, keď Martin netestuje.
+- Skúšky SQL a PHP prešli okrem staršej test_011 (tabuľka tokenov po ROLLBACK). Webovú skúšku `web_stolove_hry` po zmenách 075–082 treba pustiť, keď Martin netestuje.- 24. 12.: SQL 083-085 spustené (zoznam rozšírení na stránke hry, Zostať prihlásený, prihlásené zariadenia a odhlásenie ostatných). Pred nasadením na hosting spustiť po poradí; tabuľka prihlasenia.

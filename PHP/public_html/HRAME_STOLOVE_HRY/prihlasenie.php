@@ -26,7 +26,8 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
         $meno = \is_string($_POST['meno'] ?? null) ? $_POST['meno'] : '';
         $heslo = \is_string($_POST['heslo'] ?? null) ? $_POST['heslo'] : '';
         try {
-            $vysledok = Prihlasenie::spracuj($meno, $heslo, (string)($_SERVER['REMOTE_ADDR'] ?? ''));
+            $vysledok = Prihlasenie::spracuj($meno, $heslo, (string)($_SERVER['REMOTE_ADDR'] ?? ''),
+                ($_POST['zostat'] ?? '') === '1', (string)($_SERVER['HTTP_USER_AGENT'] ?? ''));
         } catch (DbChyba) {
             $vysledok = Prihlasenie::ZLYHALO;
         }

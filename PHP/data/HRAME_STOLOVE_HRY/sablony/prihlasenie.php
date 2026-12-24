@@ -22,6 +22,9 @@ use Hsh\Jadro\Texty as T;
     <label for="heslo"><?= T::t('prihlasenie.pole_heslo') ?></label>
     <?= \Hsh\Jadro\HesloPole::vykresli('id="heslo" name="heslo" maxlength="1024" required autocomplete="current-password"') ?>
   </p>
+  <p>
+    <label class="prepinac"><input type="checkbox" name="zostat" value="1"> <?= T::t('prihlasenie.zostat') ?></label>
+  </p>
   <p><button type="submit"><?= T::t('prihlasenie.tlacidlo') ?></button></p>
 </form>
 <p><a href="/HRAME_STOLOVE_HRY/zabudnute_heslo.php"><?= T::t('heslo.zabudnute') ?></a></p>

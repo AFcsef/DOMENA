@@ -18,7 +18,7 @@ use Hsh\Jadro\Texty as T;
     <input id="kod" name="kod" type="text" maxlength="16" required autocomplete="one-time-code" autocapitalize="none" spellcheck="false">
   </p>
   <p>
-    <label><input type="checkbox" name="zapamataj" value="1"> <?= T::t('dvojfaktor.zapamataj') ?></label>
+    <label class="prepinac"><input type="checkbox" name="zapamataj" value="1"> <?= T::t('dvojfaktor.zapamataj') ?></label>
   </p>
   <p><button type="submit"><?= T::t('dvojfaktor.tlacidlo') ?></button></p>
 </form>

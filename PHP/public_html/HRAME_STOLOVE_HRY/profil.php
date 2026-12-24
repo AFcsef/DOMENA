@@ -80,4 +80,5 @@ Sablona::vykresli('profil', [
     'caka' => (array)($_SESSION['caka_email'] ?? []),    'moze_zalozny' => \in_array('pouzivatelia.zalozny_email', $prava, true),
     'chyba' => $chyba,
     'hlaska' => Hlaska::vezmi(),
+    'zariadenia' => $cast === 'zabezpecenie' ? \Hsh\Pouzivatelia\Prihlasenia::zoznam($id) : [],
 ], $stav);

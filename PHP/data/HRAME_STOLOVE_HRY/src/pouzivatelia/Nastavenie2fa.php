@@ -92,6 +92,7 @@ final class Nastavenie2fa
             return ['chyba' => 'nastavenie_2fa.chyba_zlyhalo', 'kody' => []];
         }
         unset($_SESSION['nastavenie_2fa'], $_SESSION['zmena_2fa']);
+        Prihlasenia::potvrdZmenu($id);
         if ($zmena) {
             $email = (string)(Db::vola('sp_pouzivatelia_vyber_podla_id', [$id, $id])[0]['email'] ?? '');
             Posta::posli($email, Texty::text('email.dvojfaktor_zmeneny.predmet'), Texty::text('email.dvojfaktor_zmeneny.telo'));

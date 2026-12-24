@@ -53,7 +53,7 @@ final class Prihlasenie
         self::zaznamZlyhanie($id, self::hashIp($ip), self::hashMena($meno));
     }
 
-    public static function spracuj(string $meno, string $heslo, string $ip): string
+    public static function spracuj(string $meno, string $heslo, string $ip, bool $zostat = false, string $userAgent = ''): string
     {
         $meno = \trim($meno);
         $ip_h = self::hashIp($ip);
@@ -88,12 +88,12 @@ final class Prihlasenie
         }
         if ((int)$riadok['dvojfaktor_zapnuty'] === 1) {
             if (ZapamatanieZariadenia::jePlatne($id)) {
-                return self::dokonci($id, $ip_h, $meno_h); // zapamätané zariadenie: kód sa nepýta
+                return self::dokonci($id, $ip_h, $meno_h, $zostat, $userAgent); // zapamätané zariadenie: kód sa nepýta
             }
-            Relacia::nastavCakanie2fa($id, (string)$riadok['prihlasovacie_meno']);
+            Relacia::nastavCakanie2fa($id, (string)$riadok['prihlasovacie_meno'], $zostat);
             return self::DVOJFAKTOR;
         }
-        return self::dokonci($id, $ip_h, $meno_h);
+        return self::dokonci($id, $ip_h, $meno_h, $zostat, $userAgent);
     }
 
     /** Druhý krok: overenie TOTP kódu. */
@@ -134,10 +134,10 @@ final class Prihlasenie
         if ($zapamataj) {
             ZapamatanieZariadenia::zapamataj($cakanie['id'], $userAgent);
         }
-        return self::dokonci($cakanie['id'], $ip_h, $meno_h);
+        return self::dokonci($cakanie['id'], $ip_h, $meno_h, $cakanie['zostat'], $userAgent);
     }
 
-    private static function dokonci(int $id, string $ip_h, string $meno_h): string
+    private static function dokonci(int $id, string $ip_h, string $meno_h, bool $zostat = false, string $userAgent = ''): string
     {
         // predchádzajúce prihlásenie sa prečíta pred jeho prepísaním (zobrazí sa na úvode ako ochrana pred cudzím prihlásením)
         $profil = Db::vola('sp_pouzivatelia_vyber_podla_id', [$id, $id])[0] ?? [];
@@ -145,6 +145,10 @@ final class Prihlasenie
         Db::vola('sp_pouzivatelia_prihlasenie_ok', [$id, $ip_h, $meno_h]);
         Relacia::prihlas($id);
         $_SESSION['predchadzajuce_prihlasenie'] = \is_string($predchadzajuce) ? $predchadzajuce : null;
+        Prihlasenia::zaznamenaj($id, $userAgent, $zostat);
+        if (\count(Prihlasenia::zoznam($id)) > 1) {
+            $_SESSION['hlas_inde'] = true;
+        }
         $s = StavOverenia::nacitaj($id);
         self::$nastavit2fa = $s['chyba'] || $s['ziadane'];
         return self::OK;

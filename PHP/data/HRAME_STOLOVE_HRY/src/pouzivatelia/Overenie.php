@@ -213,6 +213,7 @@ final class Overenie
         }
         Posta::posli($email, Texty::text('email.heslo_zmenene.predmet'), Texty::text('email.heslo_zmenene.telo'));
         Relacia::prihlas($id); // táto relácia ostane platná, ostatné zariadenia sa odhlásia
+        Prihlasenia::potvrdZmenu($id);
         return null;
     }
 }

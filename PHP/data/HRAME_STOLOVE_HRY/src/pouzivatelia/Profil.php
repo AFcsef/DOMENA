@@ -69,6 +69,7 @@ final class Profil
             };
         }
         Posta::posli((string)$u['profil']['email'], Texty::text('email.dvojfaktor_vypnuty.predmet'), Texty::text('email.dvojfaktor_vypnuty.telo'));
+        Prihlasenia::potvrdZmenu($id);
         return null;
     }
 

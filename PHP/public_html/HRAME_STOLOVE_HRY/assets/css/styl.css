@@ -128,12 +128,12 @@ input[type=number] { padding: .5rem; border: 1px solid var(--pole-okraj); }
 @media (max-width: 32rem) { .hlavicka { padding: .5rem .75rem; } .znacka { font-size: 1rem; } .meno { display: none; } }
 
 /* prepínače v oprávneniach: zelený = zapnuté, sivý = vypnuté */
-.matica input[type=checkbox] { appearance: none; -webkit-appearance: none; position: relative; width: 2.75rem; height: 1.5rem; margin: 0 .5rem 0 0; border-radius: 1rem; background: var(--vypnute); vertical-align: middle; cursor: pointer; transition: background .15s; }
-.matica input[type=checkbox]::after { content: ""; position: absolute; top: .15rem; left: .15rem; width: 1.2rem; height: 1.2rem; border-radius: 50%; background: #fff; transition: left .15s; }
-.matica input[type=checkbox]:checked { background: var(--zapnute); }
-.matica input[type=checkbox]:checked::after { left: 1.4rem; }
-.matica input[type=checkbox]:disabled { opacity: .5; cursor: default; }
-@media (forced-colors: active) { .matica input[type=checkbox] { appearance: auto; -webkit-appearance: auto; width: auto; height: auto; } .matica input[type=checkbox]::after { display: none; } }
+:is(.matica, .prepinac) input[type=checkbox] { appearance: none; -webkit-appearance: none; position: relative; width: 2.75rem; height: 1.5rem; margin: 0 .5rem 0 0; border-radius: 1rem; background: var(--vypnute); vertical-align: middle; cursor: pointer; transition: background .15s; }
+:is(.matica, .prepinac) input[type=checkbox]::after { content: ""; position: absolute; top: .15rem; left: .15rem; width: 1.2rem; height: 1.2rem; border-radius: 50%; background: #fff; transition: left .15s; }
+:is(.matica, .prepinac) input[type=checkbox]:checked { background: var(--zapnute); }
+:is(.matica, .prepinac) input[type=checkbox]:checked::after { left: 1.4rem; }
+:is(.matica, .prepinac) input[type=checkbox]:disabled { opacity: .5; cursor: default; }
+@media (forced-colors: active) { :is(.matica, .prepinac) input[type=checkbox] { appearance: auto; -webkit-appearance: auto; width: auto; height: auto; } :is(.matica, .prepinac) input[type=checkbox]::after { display: none; } }
 /* oddelené bloky: sivé pozadie, biele zaoblené karty, väčšie medzery (všetky stránky) */
 body { background: var(--plocha); }
 .hlavicka { background: var(--pozadie); }
@@ -211,13 +211,13 @@ input[type=text]:focus, input[type=password]:focus, input[type=email]:focus, inp
   main tbody tr:hover { background: var(--plocha); }
   .blok:hover { border-color: color-mix(in srgb, var(--akcent) 30%, var(--pozadie)); box-shadow: 0 8px 24px color-mix(in srgb, var(--akcent) 12%, transparent); }
   input[type=text]:hover:not(:focus), input[type=password]:hover:not(:focus), input[type=email]:hover:not(:focus), input[type=search]:hover:not(:focus), input[type=number]:hover:not(:focus), input[type=color]:hover, select:hover:not(:focus) { border-color: color-mix(in srgb, var(--akcent) 45%, var(--pozadie)); }
-  .matica input[type=checkbox]:not(:disabled):hover { box-shadow: 0 0 0 4px color-mix(in srgb, var(--vypnute) 25%, transparent); }
-  .matica input[type=checkbox]:checked:not(:disabled):hover { background: color-mix(in srgb, var(--zapnute) 82%, #000); box-shadow: 0 0 0 4px color-mix(in srgb, var(--zapnute) 25%, transparent); }
+  :is(.matica, .prepinac) input[type=checkbox]:not(:disabled):hover { box-shadow: 0 0 0 4px color-mix(in srgb, var(--vypnute) 25%, transparent); }
+  :is(.matica, .prepinac) input[type=checkbox]:checked:not(:disabled):hover { background: color-mix(in srgb, var(--zapnute) 82%, #000); box-shadow: 0 0 0 4px color-mix(in srgb, var(--zapnute) 25%, transparent); }
 }
 button:not(:disabled):not(.odkaz):not(.polozka):not(.druhe):active, .tlacidlo:not(.druhe):active { background: color-mix(in srgb, var(--akcent) 68%, #000); border-color: color-mix(in srgb, var(--akcent) 68%, #000); transform: none; box-shadow: none; }
 button.druhe:active, .tlacidlo.druhe:active, .ponuka nav a:active, .ponuka .polozka:active, .bok a:not([aria-current=page]):active, main tbody tr:active { background: color-mix(in srgb, var(--akcent) 16%, var(--pozadie)); }
 main a:not(.tlacidlo):active, button.odkaz:active { opacity: .7; }
-.matica input[type=checkbox]:checked:not(:disabled):active { background: color-mix(in srgb, var(--zapnute) 65%, #000); }
+:is(.matica, .prepinac) input[type=checkbox]:checked:not(:disabled):active { background: color-mix(in srgb, var(--zapnute) 65%, #000); }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } button:hover, .tlacidlo:hover { transform: none !important; } }
 /* nastavenia vzhľadu (stránky Vzhľad): voľby sú atribúty na <html>, farby dopĺňa farby.php */
 html[data-rezim="tmavy"] { color-scheme: dark; --pozadie: #1f2937; --plocha: #111827; --text: #e5e7eb; --jemny: #9ca3af; --okraj: #374151; --pole-okraj: #4b5563; --chyba: #fca5a5; --akcent-text: color-mix(in srgb, var(--akcent) 45%, #fff); --mix: #fff; }
@@ -567,3 +567,7 @@ button.ikonove:hover { background: color-mix(in srgb, var(--akcent) 22%, var(--p
 button.ikonove.zmazat { background: color-mix(in srgb, #dc2626 10%, var(--pozadie)); color: #b91c1c; }
 button.ikonove.zmazat:hover { background: color-mix(in srgb, #dc2626 22%, var(--pozadie)); }
 html[data-rezim="tmavy"] button.ikonove.zmazat { color: #f87171; }
+/* prihlásené zariadenia */
+.zariadenia { list-style: none; margin: 0; padding: 0; }
+.zariadenia li { margin: 0; padding: .5rem 0; border-top: 1px solid var(--okraj); overflow-wrap: anywhere; }
+.zariadenia-akcie { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .5rem; }

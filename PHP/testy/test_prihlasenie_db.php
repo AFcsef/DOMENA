@@ -7,7 +7,7 @@ declare(strict_types=1);
 ob_start();
 define('HSH_DATA', dirname(__DIR__) . '/data/HRAME_STOLOVE_HRY');
 foreach (['jadro/Konfiguracia', 'jadro/DbChyba', 'jadro/Db', 'jadro/Hlavicky', 'jadro/Csrf', 'jadro/Relacia',
-          'pouzivatelia/Heslo', 'pouzivatelia/Dvojfaktor', 'pouzivatelia/ZapamatanieZariadenia', 'pouzivatelia/StavOverenia', 'pouzivatelia/Prihlasenie', 'pouzivatelia/Prava'] as $s) {
+          'pouzivatelia/Heslo', 'pouzivatelia/Dvojfaktor', 'pouzivatelia/ZapamatanieZariadenia', 'pouzivatelia/StavOverenia', 'pouzivatelia/Prihlasenia', 'pouzivatelia/Prihlasenie', 'pouzivatelia/Prava'] as $s) {
     require HSH_DATA . '/src/' . $s . '.php';
 }
 

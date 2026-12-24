@@ -695,3 +695,13 @@ pozývame vás na web Hráme stolové hry. |  |
 | `stolove_hry.rozsah_povodne` | text | Pôvodná hodnota: {hodnota} |
 | `stolove_hry.spat_na_zaklad` | text | Späť na hru {hra} |
 | `stolove_hry.rozsirenie_hry` | text | Rozšírenie hry {hra} |
+| `prihlasenie.zostat` | text | Zostať prihlásený |
+| `prihlasenie.inde_nadpis` | text | Ste prihlásený aj inde |
+| `prihlasenie.inde_ponechat` | text | Ponechať |
+| `prihlasenie.inde_odhlasit` | text | Odhlásiť ostatné |
+| `prihlasenie.zariadenia` | text | Prihlásené zariadenia |
+| `prihlasenie.toto` | text | toto zariadenie |
+| `prihlasenie.casy` | text | prihlásenie {od}, naposledy {naposledy} |
+| `prihlasenie.trvale_stitok` | text | ostáva prihlásené |
+| `prihlasenie.nezname` | text | Neznáme zariadenie |
+| `prihlasenie.odhlasene` | text | Ostatné zariadenia sú odhlásené. |

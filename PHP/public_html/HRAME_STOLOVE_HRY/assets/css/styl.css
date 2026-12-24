@@ -421,7 +421,7 @@ html[data-rezim="tmavy"] .bublinka { background: color-mix(in srgb, var(--pozadi
 .text-riadok > .uprava[open] input[type=text], .text-riadok > .uprava[open] textarea { width: 100%; max-width: none; margin: 0; flex: 1 1 100%; }
 .text-riadok > .uprava[open] textarea { box-sizing: border-box; font: inherit; padding: .5rem; border: 1px solid var(--pole-okraj); border-radius: calc(.5rem * var(--r, 1)); background: var(--pozadie); color: var(--text); }
 .text-riadok > .uprava[open] p { flex: 1 1 100%; }
-.pocitadlo { margin-left: .5rem; }
+.pocitadlo { display: inline-block; margin-left: .5rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .typ-hlaska { background: #cffafe; color: #155e75; }
 .typ-chyba { background: #fee2e2; color: #991b1b; }
 .typ-bublina { background: #fae8ff; color: #86198f; }
@@ -526,10 +526,17 @@ a.str-krok:hover { border-color: var(--akcent); color: var(--akcent-text); }
 .roly .r-pocet .ikona { width: 1rem; height: 1rem; vertical-align: -.15rem; color: var(--jemny); }
 .roly .akcie { flex-direction: row; justify-content: flex-end; align-items: center; flex-wrap: nowrap; min-width: 9rem; }
 .roly tr:has(details.uprava[open]) .akcie { flex-wrap: wrap; }
+/* úprava v riadku nesmie roztiahnuť tabuľku za okraj bloku */
+@media (min-width: 40.01rem) {
+  .roly td .uprava[open] .uprava-obsah { width: 12rem; min-width: 0; }
+  .roly .uprava[open] input[type=text], .roly .uprava[open] textarea { box-sizing: border-box; width: 100%; max-width: 100%; min-width: 0; }
+  /* počas úpravy sa stĺpec s popisom skryje, popis je v poli */
+  .roly table:has(details.uprava[open]) :is(th:nth-child(2), td.r-popis) { display: none; }
+}
 .ikonka.stit { display: inline-flex; flex: none; align-items: center; justify-content: center; width: 2.5rem; height: 2.5rem; border-radius: 50%; background: color-mix(in srgb, #16a34a 12%, var(--pozadie)); color: #15803d; }
 .ikonka.stit:hover { background: #bbf7d0; color: #166534; }
 html[data-rezim="tmavy"] .ikonka.stit { color: #4ade80; }
-@media (max-width: 68rem) {
+@media (max-width: 79.99rem) {
   .roly table, .roly tbody, .roly td { display: block; max-width: 100%; }
   .roly thead { position: absolute; left: -999px; }
   .roly tr { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem .5rem; position: relative; padding: .85rem 2rem .85rem 0; border-bottom: 1px solid var(--okraj); }

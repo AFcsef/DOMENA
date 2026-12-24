@@ -98,3 +98,5 @@ Hotové a lokálne overené: úprava priamo v riadku ceruzkou na celom webe (bez
 
 - 24. 12.: SQL 048 – osobná voľba Externé odkazy otvárať (Môj vzhľad, predvolene nová karta); externé odkazy sa vypisujú len cez Sablona::externyOdkaz().
 - Webové skúšky menia spoločný vzhľad a dáta: nespúšťať, kým Martin ručne testuje (24. 12. mu ukázali tmavú tému a skúšobný názov).
+
+- 24. 12.: počítadlo znakov pri textových poliach (ponuka.js), tabuľka rolí sa pod 1280 px skladá pod seba, SQL 049 hláška pri registrácii v prihlásenom okne.

@@ -16,7 +16,7 @@ use Hsh\Jadro\Texty as T;
   <?= $d['csrf_pole'] ?>
   <p>
     <label for="meno"><?= T::t('prihlasenie.pole_meno') ?></label>
-    <input id="meno" name="meno" type="text" maxlength="190" required autocomplete="username" autocapitalize="none" spellcheck="false">
+    <input id="meno" name="meno" type="text" data-bez-pocitadla maxlength="190" required autocomplete="username" autocapitalize="none" spellcheck="false">
   </p>
   <p class="pole-s">
     <label for="heslo"><?= T::t('prihlasenie.pole_heslo') ?></label>

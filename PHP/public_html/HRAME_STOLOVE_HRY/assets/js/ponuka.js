@@ -219,18 +219,28 @@
   document.querySelectorAll('[title]').forEach(najdi);
 }());
 
-// počet znakov pod poľom pri úprave textu
+// Počet znakov a najviac povolených pri textových poliach (limit je ten istý maxlength, ktorý stráži aj server a databáza).
+// Kódy, heslá, prihlásenie a hľadanie počítadlo nemajú.
 (function () {
   'use strict';
-  document.querySelectorAll('[data-pocitadlo]').forEach(function (pole) {
+  var vyber = 'textarea[maxlength], input[maxlength][type=text], input[maxlength][type=email]';
+  var bez = '[autocomplete=one-time-code], [inputmode=numeric], [data-bez-pocitadla]';
+  var polia = [];
+  document.querySelectorAll(vyber).forEach(function (pole) {
+    if (pole.matches(bez)) { return; }
     var pocet = document.createElement('span');
     pocet.className = 'drobne pocitadlo';
     function prepocitaj() { pocet.textContent = pole.value.length + ' / ' + pole.getAttribute('maxlength'); }
     pole.addEventListener('input', prepocitaj);
     prepocitaj();
     pole.insertAdjacentElement('afterend', pocet);
-    var limit = pole.form && pole.form.querySelector('[data-limit]');
+    polia.push(prepocitaj);
+    var limit = pole.hasAttribute('data-pocitadlo') && pole.form && pole.form.querySelector('[data-limit]');
     if (limit) { limit.hidden = true; }
+  });
+  // po zrušení úpravy (✕) sa pole vráti na pôvodnú hodnotu, počet tiež
+  document.addEventListener('reset', function () {
+    window.setTimeout(function () { polia.forEach(function (f) { f(); }); });
   });
 }());
 

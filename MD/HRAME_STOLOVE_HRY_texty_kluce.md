@@ -83,6 +83,7 @@ Stav: NÁVRH, nič nespustené. Stĺpce: kľúč · typ · text (predvolená hod
 | `heslo.chyba_jednoduche` | chyba | Heslo je príliš jednoduché. |  |
 | `heslo.chyba_ciste` | chyba | Toto heslo je príliš časté. Zvoľte iné. |  |
 | `registracia.chyba_pozvanka` | chyba | Pozvánka je neplatná alebo už bola použitá. |  |
+| `registracia.chyba_prihlaseny` | chyba | V tomto okne ste už prihlásený, preto sa registrácia neotvorila. Otvorte odkaz z pozvánky v anonymnom okne, alebo sa odhláste a otvorte ho znova. |  |
 | `registracia.chyba_meno_format` | chyba | Prihlasovacie meno má mať 3 až 50 znakov: písmená bez diakritiky, číslice, bodku, podčiarkovník alebo pomlčku. |  |
 | `registracia.chyba_pouzivatel_existuje` | chyba | Toto prihlasovacie meno alebo e-mail už existuje. Zvoľte iné meno. |  |
 | `registracia.chyba_meno_neplatne` | chyba | Prihlasovacie meno nie je platné. |  |

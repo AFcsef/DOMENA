@@ -12,7 +12,8 @@ use Hsh\Pouzivatelia\Overenie;
 use Hsh\Pouzivatelia\Prihlasenie;
 
 if (Relacia::id() !== null) {
-    Sablona::presmeruj('/HRAME_STOLOVE_HRY/index.php');
+    Sablona::vykresli('chyba', ['nadpis' => Texty::text('registracia.nadpis'), 'sprava' => Texty::text('registracia.chyba_prihlaseny')], 409);
+    exit;
 }
 $post = ($_SERVER['REQUEST_METHOD'] ?? '') === 'POST';
 $text = static fn(string $k): string => \is_string($_POST[$k] ?? null) ? $_POST[$k] : '';

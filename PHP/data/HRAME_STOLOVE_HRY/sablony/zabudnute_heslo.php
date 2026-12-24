@@ -16,7 +16,7 @@ use Hsh\Jadro\Texty as T;
   <?= $d['csrf_pole'] ?>
   <p>
     <label for="email"><?= T::t('zoznam.stlpec_email') ?></label>
-    <input id="email" name="email" type="email" maxlength="190" required autocomplete="email">
+    <input id="email" name="email" type="email" data-bez-pocitadla maxlength="190" required autocomplete="email">
   </p>
   <p><button type="submit"><?= T::t('heslo.zabudnute_poslat') ?></button></p>
 </form>

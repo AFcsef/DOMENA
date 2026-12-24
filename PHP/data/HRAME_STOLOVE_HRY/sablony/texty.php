@@ -41,7 +41,7 @@ $viacModulov = \array_filter($d['pocty'], static fn(array $p): bool => (int)$p['
 <?php if ($filter['k'] !== ''): ?>
   <input type="hidden" name="k" value="<?= S::e($filter['k']) ?>">
 <?php endif; ?>
-  <input type="text" name="q" maxlength="100" value="<?= S::e($filter['q']) ?>" placeholder="<?= T::t('sprava_textov.hladat') ?>" aria-label="<?= T::t('sprava_textov.hladat') ?>">
+  <input type="text" name="q" data-bez-pocitadla maxlength="100" value="<?= S::e($filter['q']) ?>" placeholder="<?= T::t('sprava_textov.hladat') ?>" aria-label="<?= T::t('sprava_textov.hladat') ?>">
   <select name="t" aria-label="<?= T::t('sprava_textov.typ_vsetky') ?>">
     <option value=""><?= T::t('sprava_textov.typ_vsetky') ?></option>
 <?php foreach ($typy as $kod => $kluc): ?>

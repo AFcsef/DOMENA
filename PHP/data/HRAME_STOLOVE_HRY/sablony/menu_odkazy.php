@@ -25,6 +25,11 @@ if (!empty($d['moze_vzhlad'])) {
 // podstránky zvýraznia svoju sekciu
 $aktivna = ['detail' => 'zoznam', 'role_formular' => 'role_zoznam', 'matica' => 'role_zoznam', 'nastavenie' => 'moduly'][$d['sablona']] ?? $d['sablona'];
 ?>
+<?php foreach ($d['moduly_menu'] ?? [] as $m): ?>
+<ul>
+  <li><a href="/HRAME_STOLOVE_HRY/<?= $m['cesta'] ?>"<?= \str_starts_with((string)$d['sablona'], $m['kod'] . '_') ? ' aria-current="page"' : '' ?>><?= T::t($m['text']) ?></a></li>
+</ul>
+<?php endforeach; ?>
 <?php if ($odkazy !== []): ?>
 <p class="skupina"><?= T::t('jadro.menu.sprava') ?></p>
 <ul>

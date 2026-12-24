@@ -61,7 +61,7 @@ $odkaz = static function (string $klucAdresy, string $klucTextu): string {
 <?php endif; ?>
 <p>
 <?php if ($krok > 1): ?>
-  <a href="<?= $adresa ?>?krok=<?= $krok - 1 ?>"><?= T::t('sprievodca.spat') ?></a>
+  <a class="spat" href="<?= $adresa ?>?krok=<?= $krok - 1 ?>" title="<?= T::t('jadro.spat.krok_bublina') ?>"><span aria-hidden="true">&#8592;</span> <?= T::t('sprievodca.spat') ?></a>
 <?php endif; ?>
 <?php if ($krok < 3): ?>
   <a class="tlacidlo" href="<?= $adresa ?>?krok=<?= $krok + 1 ?>"><?= T::t('sprievodca.dalej') ?></a>

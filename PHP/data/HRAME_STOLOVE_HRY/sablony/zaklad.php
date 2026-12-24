@@ -7,6 +7,14 @@ use Hsh\Jadro\Texty as T;
 $sprava = !empty($d['prihlaseny']) && empty($d['len_2fa'])
     && \in_array($d['sablona'], ['zoznam', 'detail', 'pozvanky', 'role_zoznam', 'role_formular', 'matica', 'moduly', 'nastavenie', 'vzhlad', 'texty'], true);
 $profil = !empty($d['prihlaseny']) && empty($d['len_2fa']) && \in_array($d['sablona'], ['profil', 'vzhlad_moj'], true);
+// stránky odoberateľného modulu: bočný panel a vlastný štýl
+$modul = null;
+foreach ($d['moduly_menu'] ?? [] as $m) {
+    if (\str_starts_with((string)$d['sablona'], $m['kod'] . '_')) {
+        $modul = $m;
+    }
+}
+$sprava = $sprava || ($modul !== null && empty($d['len_2fa']));
 $v = $d['vzhlad'];
 $logo = $v['ma_logo'] ? '/HRAME_STOLOVE_HRY/logo.php?v=' . (int)$v['verzia'] : null;
 ?><!DOCTYPE html>
@@ -18,6 +26,10 @@ $logo = $v['ma_logo'] ? '/HRAME_STOLOVE_HRY/logo.php?v=' . (int)$v['verzia'] : n
 <title><?= S::e(($d['nadpis'] ?? '') !== '' ? $d['nadpis'] . ' – ' : '') ?><?= T::t('jadro.web.nazov') ?></title>
 <link rel="stylesheet" href="/HRAME_STOLOVE_HRY/assets/css/styl.css">
 <link rel="stylesheet" href="/HRAME_STOLOVE_HRY/farby.php">
+<?php if ($modul !== null): ?>
+<link rel="stylesheet" href="/HRAME_STOLOVE_HRY/assets/css/<?= S::e($modul['kod']) ?>.css">
+<script src="/HRAME_STOLOVE_HRY/assets/js/<?= S::e($modul['kod']) ?>.js" defer></script>
+<?php endif; ?>
 <?php if ($logo !== null): ?>
 <link rel="icon" type="image/png" href="<?= S::e($logo) ?>">
 <?php endif; ?>

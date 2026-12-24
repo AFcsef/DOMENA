@@ -20,5 +20,5 @@ use Hsh\Jadro\Texty as T;
   </p>
   <p><button type="submit"><?= T::t('heslo.zabudnute_poslat') ?></button></p>
 </form>
-<p><a href="/HRAME_STOLOVE_HRY/prihlasenie.php"><?= T::t('prihlasenie.nadpis') ?></a></p>
+<?= \Hsh\Jadro\Sablona::spat('/HRAME_STOLOVE_HRY/prihlasenie.php', 'jadro.spat.prihlasenie') ?>
 </section>

@@ -497,3 +497,135 @@ pozývame vás na web Hráme stolové hry. |  |
 | `matica.rozbalit` | tlacidlo | Rozbaliť všetko |  |
 | `matica.zbalit` | tlacidlo | Zbaliť všetko |  |
 | `heslo.rada_iny_ucet` | text | Nepoužívajte heslo, ktoré už máte v inom účte. |  |
+
+## Modul Stolové hry (SQL 061–063)
+
+| Kľúč | Typ | Text |
+|---|---|---|
+| `stolove_hry.aj_podriadene` | text | zmazať aj položky pod ním |
+| `stolove_hry.bez_obrazka` | text | bez obrázka |
+| `stolove_hry.chcem` | text | Chcem |
+| `stolove_hry.chyba_konflikt` | chyba | Hru medzitým zmenil niekto iný. Obnovte stránku a zmenu zopakujte. |
+| `stolove_hry.chyba_nazov` | chyba | Hra s týmto názvom už existuje. |
+| `stolove_hry.chyba_neexistuje` | chyba | Takáto hra neexistuje alebo ju nemôžete vidieť. |
+| `stolove_hry.chyba_neplatne` | chyba | Niektorá hodnota nie je správna. Skontrolujte čísla, rozsahy od – do a adresy. |
+| `stolove_hry.chyba_vela` | chyba | Dosiahli ste najvyšší počet riadkov. |
+| `stolove_hry.ciarkou` | text | Viac mien oddeľte čiarkou. |
+| `stolove_hry.czsk.neoverene` | text | neoverené |
+| `stolove_hry.czsk.nevydane` | text | nevydané |
+| `stolove_hry.czsk.vydane` | text | vydané |
+| `stolove_hry.do_navrhu` | text | Vrátiť na dopracovanie |
+| `stolove_hry.dole` | text | Posunúť dole |
+| `stolove_hry.druh.nadpis` | text | nadpis |
+| `stolove_hry.druh.polozka` | text | položka |
+| `stolove_hry.email.vratena.predmet` | email_predmet | Vaša hra bola vrátená na dopracovanie |
+| `stolove_hry.email.vratena.telo` | email_telo | Dobrý deň, {meno},  hra {hra} bola vrátená na dopracovanie.  Poznámka: {poznamka} |
+| `stolove_hry.email.zverejnena.predmet` | email_predmet | Vaša hra je zverejnená |
+| `stolove_hry.email.zverejnena.telo` | email_telo | Dobrý deň, {meno},  vaša hra {hra} bola schválená a je zverejnená. |
+| `stolove_hry.hlavny_obrazok` | text | hlavný obrázok |
+| `stolove_hry.hore` | text | Posunúť hore |
+| `stolove_hry.hraci` | text | hráči |
+| `stolove_hry.len_pre_mna` | text | Zverejniť len pre mňa |
+| `stolove_hry.mam` | text | Mám |
+| `stolove_hry.menu` | text | Hry |
+| `stolove_hry.min` | text | min. |
+| `stolove_hry.nahlad` | text | Takto sa to zapíše: |
+| `stolove_hry.nahlad_stranky` | text | Náhľad stránky |
+| `stolove_hry.najprv_ulozit` | text | Po uložení základných údajov pridáte obsah balenia, obrázky, odkazy a sekcie. |
+| `stolove_hry.neulozene_auto` | text | Zatiaľ neuložené. |
+| `stolove_hry.neuvedene` | text | neuvedené |
+| `stolove_hry.nova_sekcia` | text | Nová sekcia: |
+| `stolove_hry.obsah` | text | Obsah balenia |
+| `stolove_hry.odoslat` | text | Odoslať na schválenie |
+| `stolove_hry.parametre` | text | Parametre |
+| `stolove_hry.patri_k` | text | Patrí k hre |
+| `stolove_hry.pc` | text | Počítač |
+| `stolove_hry.pole.adresa` | text | Adresa (https://… alebo /…) |
+| `stolove_hry.pole.autori` | text | Autor |
+| `stolove_hry.pole.czsk_stav` | text | České alebo slovenské vydanie |
+| `stolove_hry.pole.druh` | text | Druh riadku |
+| `stolove_hry.pole.druhy` | text | Druh hry |
+| `stolove_hry.pole.hraci` | text | Počet hráčov |
+| `stolove_hry.pole.hraci_do` | text | Hráči do |
+| `stolove_hry.pole.hraci_od` | text | Hráči od |
+| `stolove_hry.pole.jazyk` | text | Jazyk |
+| `stolove_hry.pole.minuty` | text | Dĺžka hry |
+| `stolove_hry.pole.minuty_do` | text | Minúty do |
+| `stolove_hry.pole.minuty_od` | text | Minúty od |
+| `stolove_hry.pole.nadpis` | text | Nadpis sekcie |
+| `stolove_hry.pole.nahoda` | text | Náhoda |
+| `stolove_hry.pole.nazov` | text | Názov hry |
+| `stolove_hry.pole.nazov_rozsirenia` | text | Presný názov rozšírenia |
+| `stolove_hry.pole.pocet` | text | Počet |
+| `stolove_hry.pole.popis` | text | Popis hry |
+| `stolove_hry.pole.rok_czsk` | text | Rok vydania (CZ/SK) |
+| `stolove_hry.pole.rok_originalu` | text | Rok vydania (originál) |
+| `stolove_hry.pole.rok_originalu_do` | text | Rok originálu do |
+| `stolove_hry.pole.stlpce` | text | Počet stĺpcov |
+| `stolove_hry.pole.text` | text | Text |
+| `stolove_hry.pole.typ` | text | Typ |
+| `stolove_hry.pole.uvod` | text | Úvodný text |
+| `stolove_hry.pole.vek` | text | Odporúčaný vek |
+| `stolove_hry.pole.vydavatelia` | text | Výrobca |
+| `stolove_hry.poslana` | hlaska | Hra je poslaná na schválenie. |
+| `stolove_hry.poznamka` | text | Poznámka pre autora |
+| `stolove_hry.pridat` | text | Pridať hru |
+| `stolove_hry.pridat_pod` | text | Pridať položku pod tento riadok: |
+| `stolove_hry.pridat_polozku` | text | Pridať položku do sekcie |
+| `stolove_hry.priloha.obrazok` | text | Obrázok |
+| `stolove_hry.priloha.odkaz` | text | Odkazy |
+| `stolove_hry.priloha.pocitacova` | text | Počítačová verzia |
+| `stolove_hry.priloha.subor` | text | Na stiahnutie |
+| `stolove_hry.priloha.video` | text | Videá |
+| `stolove_hry.prilohy` | text | Obrázky a odkazy |
+| `stolove_hry.prilohy_popis` | text | Obrázok sa zobrazí priamo na stránke len s adresou na tomto webe (začína znakom /). Iné adresy sa ukážu ako odkaz. |
+| `stolove_hry.rozsirenia` | text | Rozšírenia |
+| `stolove_hry.schvalit` | text | Schváliť |
+| `stolove_hry.sekcie` | text | Sekcie |
+| `stolove_hry.sekcie_popis` | text | Napríklad príprava hry, priebeh a koniec hry. |
+| `stolove_hry.spat_koncept` | text | Vrátiť medzi rozpracované |
+| `stolove_hry.stav.koncept` | text | rozpracovaná |
+| `stolove_hry.stav.koncepty` | text | Moje rozpracované |
+| `stolove_hry.stav.len_pre_mna` | text | len pre mňa |
+| `stolove_hry.stav.navrh` | text | čaká na schválenie |
+| `stolove_hry.stav.navrhy` | text | Na schválenie |
+| `stolove_hry.stlpce_2` | text | dva stĺpce |
+| `stolove_hry.stlpec_1` | text | jeden stĺpec |
+| `stolove_hry.telefon` | text | Telefón |
+| `stolove_hry.typ.doplnok` | text | Doplnok |
+| `stolove_hry.typ.rozsirenie` | text | Rozšírenie |
+| `stolove_hry.typ.samostatne` | text | Samostatné rozšírenie |
+| `stolove_hry.typ.zakladna` | text | Základná hra |
+| `stolove_hry.ulozene_auto` | text | Uložené automaticky o |
+| `stolove_hry.upravit_riadky` | text | Rozdeliť a ukázať náhľad |
+| `stolove_hry.viac_nez` | text | viac než (+) |
+| `stolove_hry.vlozit` | text | Vložiť do hry |
+| `stolove_hry.vlozit_popis` | text | Vložte skopírovaný text. Jeden riadok je jedna položka, číslo na začiatku je počet, dve medzery na začiatku zaradia riadok pod predošlý, dvojbodka na konci je nadpis a + znamená viac než. Nič sa neuloží, kým nestlačíte Vložiť do hry. |
+| `stolove_hry.vlozit_zoznam` | text | Vložiť zoznam |
+| `stolove_hry.vratena` | hlaska | Vaša hra {hra} bola vrátená na dopracovanie. |
+| `stolove_hry.vratit` | text | Vrátiť autorovi |
+| `stolove_hry.vsetky` | text | Všetky |
+| `stolove_hry.zakladne` | text | Základné údaje |
+| `stolove_hry.ziadne` | text | Zatiaľ tu nie je žiadna hra. |
+| `stolove_hry.zmazana` | text | Hra je zmazaná. |
+| `stolove_hry.zmazat` | text | Zmazať hru |
+| `stolove_hry.zmazat_popis` | text | Hra sa zmaže natrvalo aj s obsahom balenia, sekciami a odkazmi. Potvrďte kódom z aplikácie. |
+| `stolove_hry.zobrazit_stranku` | text | Stránka hry |
+| `stolove_hry.zverejnena` | hlaska | Vaša hra {hra} je zverejnená. |
+| `jadro.spat.krok_bublina` | text | Vrátite sa o jeden krok sprievodcu. |
+| `jadro.spat.moduly` | text | Späť na správu modulov |
+| `jadro.spat.moduly_bublina` | text | Vrátite sa na správu modulov. |
+| `jadro.spat.pouzivatelia` | text | Späť na zoznam používateľov |
+| `jadro.spat.pouzivatelia_bublina` | text | Vrátite sa na zoznam používateľov. |
+| `jadro.spat.prihlasenie` | text | Späť na prihlásenie |
+| `jadro.spat.prihlasenie_bublina` | text | Vrátite sa na prihlasovaciu stránku. |
+| `jadro.spat.profil` | text | Späť na môj profil |
+| `jadro.spat.profil_bublina` | text | Vrátite sa na stránku svojho profilu. |
+| `jadro.spat.roly` | text | Späť na zoznam rolí |
+| `jadro.spat.roly_bublina` | text | Vrátite sa na zoznam rolí. |
+| `stolove_hry.pole.skupina` | text | Vlastný nadpis skupiny |
+| `stolove_hry.skupina_popis` | text | Odkazy, videá a súbory s rovnakým nadpisom sa na stránke zobrazia spolu, napríklad Počítačové verzie. Bez nadpisu sa zaradia podľa druhu. |
+| `stolove_hry.spat.hra` | text | Späť na stránku hry |
+| `stolove_hry.spat.hra_bublina` | text | Vrátite sa na stránku tejto hry, ako ju vidia hráči. |
+| `stolove_hry.spat.zoznam` | text | Späť na zoznam hier |
+| `stolove_hry.spat.zoznam_bublina` | text | Vrátite sa na zoznam hier. |

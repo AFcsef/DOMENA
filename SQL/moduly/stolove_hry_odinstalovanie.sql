@@ -1,5 +1,7 @@
 -- Odstránenie modulu Stolové hry (MAŽE všetky údaje hier; spustiť len na Martinov pokyn a po zálohe)
 SET NAMES utf8mb4;
+DROP PROCEDURE IF EXISTS sp_stolove_hry_oznamenia;
+DROP PROCEDURE IF EXISTS sp_stolove_hry_precitane;
 DROP PROCEDURE IF EXISTS sp_stolove_hry_vazba_pridaj;
 DROP PROCEDURE IF EXISTS sp_stolove_hry_posun;
 DROP PROCEDURE IF EXISTS sp_stolove_hry_cast_zmaz;

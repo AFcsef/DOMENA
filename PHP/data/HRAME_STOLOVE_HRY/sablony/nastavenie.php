@@ -8,7 +8,7 @@ $r = $d['nastavenie'];
 $ano_nie = $r['jednotka'] === 'áno/nie';
 ?>
 <h1><?= S::e($r['nazov']) ?></h1>
-<p><a href="/HRAME_STOLOVE_HRY/moduly/index.php"><?= T::t('jadro.menu.moduly') ?></a></p>
+<?= \Hsh\Jadro\Sablona::spat('/HRAME_STOLOVE_HRY/moduly/index.php', 'jadro.spat.moduly') ?>
 <?php if (!empty($d['chyba'])): ?>
 <p class="chyba" role="alert"><?= S::e($d['chyba']) ?></p>
 <?php endif; ?>

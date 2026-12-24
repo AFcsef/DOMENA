@@ -1,0 +1,14 @@
+<?php
+declare(strict_types=1);
+
+// Procedúry modulu Stolové hry, ktoré smie volať web.
+return [
+    'bez' => [
+        'sp_stolove_hry_zoznam', 'sp_stolove_hry_nacitaj', 'sp_stolove_hry_casti', 'sp_stolove_hry_druhy',
+        'sp_stolove_hry_oznamenia', 'sp_stolove_hry_precitane', 'sp_stolove_hry_mam_chcem', 'sp_stolove_hry_stav', 'sp_stolove_hry_zmaz',
+        'sp_stolove_hry_komponent_uloz', 'sp_stolove_hry_komponenty_vloz', 'sp_stolove_hry_sekcia_uloz',
+        'sp_stolove_hry_polozka_uloz', 'sp_stolove_hry_priloha_uloz', 'sp_stolove_hry_cast_zmaz',
+        'sp_stolove_hry_posun', 'sp_stolove_hry_vazba_pridaj',
+    ],
+    'out' => ['sp_stolove_hry_uloz' => 1],
+];

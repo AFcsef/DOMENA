@@ -16,7 +16,7 @@ $zaciatok = static fn(string $pole): string => '<form method="post" action="' . 
     . $d['csrf_pole'] . '<input type="hidden" name="pole" value="' . $pole . '">';
 ?>
 <h1><?= T::t('profil.menu_vzhlad') ?></h1>
-<p><a href="/HRAME_STOLOVE_HRY/profil.php"><?= T::t('profil.nadpis') ?></a></p>
+<?= \Hsh\Jadro\Sablona::spat('/HRAME_STOLOVE_HRY/profil.php', 'jadro.spat.profil') ?>
 <?php if (!empty($d['hlaska'])): ?>
 <p class="hlaska" role="status"><?= S::e($d['hlaska']) ?></p>
 <?php endif; ?>

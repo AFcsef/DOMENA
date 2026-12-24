@@ -1,0 +1,82 @@
+<?php
+declare(strict_types=1);
+use Hsh\Jadro\Sablona as S;
+use Hsh\Jadro\Texty as T;
+use Hsh\StoloveHry\Hra;
+/** @var array<string,mixed> $d */
+$data = $d['data'];
+$h = $data['hra'];
+$id = (int)$h['id'];
+?>
+<?= S::spat('/HRAME_STOLOVE_HRY/stolove_hry/index.php', 'stolove_hry.spat.zoznam') ?>
+<h1><?= S::e($h['nazov']) ?><?php if ((int)$h['stav'] !== 2): ?> <span class="stitok caka"><?= T::t(Hra::STAVY[(int)$h['stav']]) ?></span><?php endif; ?></h1>
+<?php if (!empty($d['hlaska'])): ?>
+<p class="hlaska" role="status"><?= S::e($d['hlaska']) ?></p>
+<?php endif; ?>
+<?php if (!empty($d['chyba'])): ?>
+<p class="chyba" role="alert"><?= S::e($d['chyba']) ?></p>
+<?php endif; ?>
+<?php if ((int)$h['stav'] === 0 && (string)$h['poznamka'] !== ''): ?>
+<p class="upozornenie"><?= T::t('stolove_hry.poznamka') ?>: <?= S::e($h['poznamka']) ?></p>
+<?php endif; ?>
+<div class="sh-akcie">
+<?php foreach (['mam' => 'stolove_hry.mam', 'chcem' => 'stolove_hry.chcem'] as $pole => $kluc): ?>
+  <form method="post">
+    <?= $d['csrf_pole'] ?>
+    <input type="hidden" name="akcia" value="mam_chcem">
+    <input type="hidden" name="mam" value="<?= $pole === 'mam' ? 1 - (int)$h['mam'] : (int)$h['mam'] ?>">
+    <input type="hidden" name="chcem" value="<?= $pole === 'chcem' ? 1 - (int)$h['chcem'] : (int)$h['chcem'] ?>">
+    <button type="submit" class="sh-prepinac" aria-pressed="<?= (int)$h[$pole] === 1 ? 'true' : 'false' ?>"><span aria-hidden="true"></span><?= T::t($kluc) ?></button>
+  </form>
+<?php endforeach; ?>
+<?php if ((int)$h['moze_upravit'] === 1): ?>
+  <a class="tlacidlo" href="/HRAME_STOLOVE_HRY/stolove_hry/uprava.php?id=<?= $id ?>"><?= T::t('jadro.akcia.upravit') ?></a>
+<?php endif; ?>
+<?php
+// autor nezverejnenej hry: odoslať na schválenie, zverejniť len pre seba alebo vrátiť medzi rozpracované
+$s = (int)$h['stav'];
+if ((int)$h['moja'] === 1 && $s !== 2 && (int)$h['moze_upravit'] === 1):
+    foreach (\array_filter([1 => $s !== 1 ? 'stolove_hry.odoslat' : null, 3 => $s === 0 ? 'stolove_hry.len_pre_mna' : null, 0 => $s !== 0 ? 'stolove_hry.spat_koncept' : null]) as $cil => $kluc): ?>
+  <form method="post">
+    <?= $d['csrf_pole'] ?>
+    <input type="hidden" name="akcia" value="stav">
+    <input type="hidden" name="stav" value="<?= $cil ?>">
+    <button type="submit" class="druhe"><?= T::t($kluc) ?></button>
+  </form>
+<?php endforeach; endif; ?>
+<?php if ((int)$h['moze_schvalit'] === 1 && ((int)$h['stav'] === 1 || (int)$h['stav'] === 2 || (int)$h['moja'] === 1)): ?>
+<?php if ((int)$h['stav'] !== 2): ?>
+  <form method="post">
+    <?= $d['csrf_pole'] ?>
+    <input type="hidden" name="akcia" value="stav">
+    <input type="hidden" name="stav" value="2">
+    <button type="submit"><?= T::t('stolove_hry.schvalit') ?></button>
+  </form>
+<?php endif; ?>
+  <?php if ((int)$h['stav'] === 2 || (int)$h['moja'] !== 1): ?>
+  <details class="sh-vratit"><summary><?= T::t('stolove_hry.do_navrhu') ?></summary>
+    <form method="post" class="sh-riadkovy">
+      <?= $d['csrf_pole'] ?>
+      <input type="hidden" name="akcia" value="stav">
+      <input type="hidden" name="stav" value="0">
+      <input name="poznamka" type="text" maxlength="500" placeholder="<?= T::t('stolove_hry.poznamka') ?>" aria-label="<?= T::t('stolove_hry.poznamka') ?>">
+      <button type="submit" class="druhe"><?= T::t('stolove_hry.vratit') ?></button>
+    </form>
+  </details>
+<?php endif; ?>
+<?php endif; ?>
+</div>
+<?php require __DIR__ . '/stolove_hry_karta.php'; ?>
+<?php if ((int)$h['moze_zmazat'] === 1): ?>
+<details class="blok">
+  <summary><?= T::t('stolove_hry.zmazat') ?></summary>
+  <p><?= T::t('stolove_hry.zmazat_popis') ?></p>
+  <form method="post">
+    <?= $d['csrf_pole'] ?>
+    <input type="hidden" name="akcia" value="zmazat">
+    <p><label for="kod2fa"><?= T::t('nastavenie_2fa.pole_kod') ?></label>
+      <input id="kod2fa" name="kod2fa" type="text" inputmode="numeric" maxlength="7" autocomplete="one-time-code" required></p>
+    <p><button type="submit"><?= T::t('jadro.akcia.zmazat') ?></button></p>
+  </form>
+</details>
+<?php endif; ?>

@@ -355,3 +355,14 @@ Všetky testy PHP a SQL bez chýb; web: dizajn 54/54, e-mail 24/24 (nové: zmena
 - PHP a SQL skúšky: všetky bez chyby okrem známej v test_011 („tabuľka tokenov prázdna“, v DB sú skutočné tokeny). test_012 našiel chybu zo SQL 054 (kód z aplikácie sa spotreboval pred overením údajov; neúspešná zmena telefónu nulovala posledný použitý kód) – opravené SQL 057. Zastarané očakávania (nové právo, texty, tretí účet, zapamätané zariadenie správcu) upravené.
 - Web: dizajn 56/56, 039 16/16, 041 20/20, 044 16/16, 045 27/27, 022 32/32, 034 24/24, kombinácie 100/100, útoky 35/35, role 4/4, 048 8/8, 054 21/21, 026 4/4.
 - Meranie vzhľadu 936 meraní (320–1920 px), 0 nálezov; po SQL 058 stránka hesla 18 meraní, 0 nálezov.
+## Modul Stolové hry (24. 12.)
+| Skúška | Výsledok |
+|---|---|
+| `SQL\testy\test_059_stolove_hry.php` (práva, stavy, procedúry) | 57/57 |
+| Web `web_stolove_hry.ps1` (editor, zoznam, schvaľovanie, zmazanie, oprávnenia, XSS, javascript adresa) | 27/27 |
+| Vzhľad modulu, 320–1920 px | 240 meraní bez nálezu |
+| `test_015_texty_obsah.php` (553 textov) | 22/22 |
+
+- Počas práce chyba v `Sablona::presmeruj` (znak # ako oddeľovač výrazu) pokazila presmerovania; opravená hneď po skúške.
+
+- Po 064/065: `test_059` 58/58, `test_015` 22/22 (570 textov), `test_texty` 28/28, web modulu 29/29, `web_022` 32/32, `web_dizajn` 56/56, `web_034` 24/24, vzhľad 744 a 240 meraní bez nálezu. V predchádzajúcej celej sade prešlo všetko okrem 2 skúšok `web_045` (jedna čakala stránku bez modulov, druhá jednorazová chyba spojenia s databázou); po úprave 27/27.

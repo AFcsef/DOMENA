@@ -1,0 +1,125 @@
+<?php
+declare(strict_types=1);
+
+require __DIR__ . '/../../../data/HRAME_STOLOVE_HRY/src/zaklad.php';
+
+use Hsh\Jadro\Csrf;
+use Hsh\Jadro\Db;
+use Hsh\Jadro\DbChyba;
+use Hsh\Jadro\Hlaska;
+use Hsh\Jadro\Sablona;
+use Hsh\Jadro\Texty;
+use Hsh\Pouzivatelia\Prava;
+use Hsh\StoloveHry\Hra;
+
+// editor priebežne ukladá rozpracovanú hru, preto smie skript volať tento web (len na tejto stránke)
+\Hsh\Jadro\Hlavicky::posli(true);
+$id = Hra::prihlaseny();
+$auto = Hra::post('auto') === '1';
+$odpoved = static function (array $o): never {
+    \header('Content-Type: application/json; charset=UTF-8');
+    echo \json_encode($o, JSON_UNESCAPED_UNICODE);
+    exit;
+};
+$idHry = Hra::idZAdresy();
+$data = null;
+$zakaz = static function (): never {
+    Sablona::vykresli('chyba', ['nadpis' => Texty::text('jadro.chyba.bez_opravnenia_nadpis'), 'sprava' => Texty::text('jadro.chyba.bez_opravnenia_sprava')], 403);
+    exit;
+};
+if ($idHry === 0) {
+    if (\array_intersect(['stolove_hry.navrhnut', 'stolove_hry.upravit'], Prava::moje($id)) === []) {
+        $zakaz();
+    }
+} else {
+    $data = Hra::nacitaj($id, $idHry) ?? Hra::nenajdena();
+    if ((int)$data['hra']['moze_upravit'] !== 1) {
+        $zakaz();
+    }
+}
+
+$chyba = null;
+$stav = 200;
+$cast = '';
+$zoznam = null;
+if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
+    $akcia = Hra::post('akcia');
+    $cast = \in_array(Hra::post('cast'), ['komponenty', 'sekcie', 'polozky', 'prilohy', 'vazby'], true) ? Hra::post('cast') : '';
+    if (!Csrf::over()) {
+        $chyba = Texty::text('jadro.chyba.csrf');
+        $stav = 400;
+    } elseif ($akcia === 'nahlad_zoznam') {
+        // nič sa neukladá: upravený text sa len ukáže s náhľadom
+        $zoznam = Hra::upravZoznam(\mb_substr((string)($_POST['zoznam'] ?? ''), 0, 20000));
+    } else {
+        $b = static fn(string $k): ?int => \preg_match('/^[0-9]{1,6}$/', Hra::post($k)) === 1 ? (int)Hra::post($k) : null;
+        try {
+            // práva, rozsahy a príslušnosť riadkov k hre overuje databáza
+            switch ($idHry === 0 && $akcia !== 'zaklad' ? '' : $akcia) {
+                case 'zaklad':
+                    $novy = (int)Db::zmena('sp_stolove_hry_uloz', [$id, $idHry ?: null, Hra::udajeZPostu(), $b('verzia') ?? 0])[0];
+                    if ($auto) {
+                        $ulozena = Hra::nacitaj($id, $novy);
+                        $odpoved(['ok' => true, 'id' => $novy, 'verzia' => (int)($ulozena['hra']['verzia'] ?? 0)]);
+                    }
+                    Hlaska::nastav('role.ulozene');
+                    Sablona::presmeruj('/HRAME_STOLOVE_HRY/stolove_hry/uprava.php?id=' . $novy);
+                    // no break
+                case 'komponent':
+                    $pocet = Hra::post('pocet') === '' ? null : ($b('pocet') ?? -1);
+                    Db::zmena('sp_stolove_hry_komponent_uloz', [$id, $idHry, Hra::postId('id_riadku'), Hra::postId('id_nad'), Hra::post('druh'), Hra::post('nazov'), $pocet, Hra::post('viac') === '1' ? 1 : 0]);
+                    break;
+                case 'vloz_zoznam':
+                    $zoznam = Hra::upravZoznam(\mb_substr((string)($_POST['zoznam'] ?? ''), 0, 20000));
+                    Db::zmena('sp_stolove_hry_komponenty_vloz', [$id, $idHry, (string)\json_encode(Hra::riadkyZoznamu($zoznam), JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR)]);
+                    break;
+                case 'sekcia':
+                    Db::zmena('sp_stolove_hry_sekcia_uloz', [$id, $idHry, Hra::postId('id_riadku'), Hra::post('nadpis'), Hra::post('uvod'), Hra::post('stlpce') === '2' ? 2 : 1]);
+                    break;
+                case 'polozka':
+                    Db::zmena('sp_stolove_hry_polozka_uloz', [$id, $idHry, Hra::postId('id_riadku'), Hra::postId('id_sekcie'), Hra::post('nazov'), Hra::post('text'), Hra::postId('id_prilohy')]);
+                    break;
+                case 'priloha':
+                    Db::zmena('sp_stolove_hry_priloha_uloz', [$id, $idHry, Hra::postId('id_riadku'), Hra::post('druh'), Hra::post('nazov'), Hra::post('cesta'), Hra::post('jazyk'), Hra::post('hlavny') === '1' ? 1 : 0, Hra::post('skupina')]);
+                    break;
+                case 'vazba':
+                    Db::zmena('sp_stolove_hry_vazba_pridaj', [$id, $idHry, Hra::post('nazov')]);
+                    break;
+                case 'zmazat_riadok':
+                    Db::zmena('sp_stolove_hry_cast_zmaz', [$id, $idHry, $cast, Hra::postId('id_riadku'), Hra::post('aj_podriadene') === '1' ? 1 : 0]);
+                    break;
+                case 'posun':
+                    Db::zmena('sp_stolove_hry_posun', [$id, $idHry, $cast, Hra::postId('id_riadku'), Hra::post('smer') === '-1' ? -1 : 1]);
+                    break;
+                default:
+                    Sablona::presmeruj('/HRAME_STOLOVE_HRY/stolove_hry/index.php');
+            }
+            if ($akcia !== 'posun') {
+                Hlaska::nastav('role.ulozene');
+            }
+            Sablona::presmeruj('/HRAME_STOLOVE_HRY/stolove_hry/uprava.php?id=' . $idHry . '&cast=' . $cast . ($cast !== '' ? '#' . $cast : ''));
+        } catch (DbChyba $e) {
+            $chyba = Hra::chyba($e);
+        }
+    }
+    if ($auto) {
+        $odpoved(['ok' => false, 'chyba' => (string)$chyba]);
+    }
+} elseif (\in_array($_GET['cast'] ?? '', ['komponenty', 'sekcie', 'polozky', 'prilohy', 'vazby'], true)) {
+    $cast = (string)$_GET['cast'];
+}
+if ($idHry !== 0) {
+    $data = Hra::nacitaj($id, $idHry) ?? Hra::nenajdena();
+}
+Sablona::vykresli('stolove_hry_uprava', [
+    'nadpis' => $data === null ? Texty::text('stolove_hry.pridat') : (string)$data['hra']['nazov'],
+    'id_hry' => $idHry,
+    'data' => $data,
+    'druhy' => Db::vola('sp_stolove_hry_druhy', [$id]),
+    'cast' => $cast,
+    'zoznam' => $zoznam,
+    // pri chybe ostane to, čo používateľ napísal
+    'vstup' => $chyba !== null && Hra::post('akcia') === 'zaklad' ? $_POST : null,
+    'chyba' => $chyba,
+    'hlaska' => Hlaska::vezmi(),
+], $stav);

@@ -9,7 +9,7 @@ $r = $d['rola'] ?? [];
 $akcia = '/HRAME_STOLOVE_HRY/pouzivatelia/rola.php' . ($nova ? '' : '?id=' . (int)$r['id']);
 ?>
 <h1><?= T::t($nova ? 'role.formular_nova' : 'role.formular_uprava') ?></h1>
-<p><a href="/HRAME_STOLOVE_HRY/pouzivatelia/role.php"><?= T::t('jadro.menu.roly') ?></a></p>
+<?= \Hsh\Jadro\Sablona::spat('/HRAME_STOLOVE_HRY/pouzivatelia/role.php', 'jadro.spat.roly') ?>
 <?php if (!empty($d['hlaska'])): ?>
 <p class="hlaska" role="status"><?= S::e($d['hlaska']) ?></p>
 <?php endif; ?>

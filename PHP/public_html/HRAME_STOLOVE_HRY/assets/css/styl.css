@@ -555,3 +555,8 @@ html[data-rezim="tmavy"] .ikonka.stit { color: #4ade80; }
 .pravo { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: .75rem; align-items: start; margin: 0; padding: .6rem 0; border-top: 1px solid var(--okraj); font-weight: 400; }
 .matica .pravo input[type=checkbox] { margin: 0; }
 .pravo-text { display: flex; flex-wrap: wrap; align-items: baseline; gap: .15rem .75rem; min-width: 0; overflow-wrap: anywhere; }
+
+/* tlačidlo Späť na …: rovnaké na všetkých stránkach */
+.navrat { margin: 0 0 1rem; }
+main a.spat { display: inline-flex; align-items: center; gap: .4rem; padding: .4rem .85rem; border: 1px solid var(--pole-okraj); border-radius: calc(.6rem * var(--r, 1)); background: var(--pozadie); color: var(--akcent); font-weight: 600; }
+main a.spat:hover, main a.spat:focus-visible { border-color: var(--akcent); }

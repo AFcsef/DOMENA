@@ -6,14 +6,14 @@ namespace Hsh\Jadro;
 /** Bezpečnostné hlavičky odpovede. */
 final class Hlavicky
 {
-    public static function posli(): void
+    public static function posli(bool $ajaxNaTentoWeb = false): void
     {
         if (\headers_sent()) {
             return;
         }
         \header_remove('X-Powered-By');
         \header("Content-Security-Policy: default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' data:; "
-            . "form-action 'self'; frame-ancestors 'none'; base-uri 'none'");
+            . "form-action 'self'; frame-ancestors 'none'; base-uri 'none'" . ($ajaxNaTentoWeb ? "; connect-src 'self'" : ''));
         \header('X-Content-Type-Options: nosniff');
         \header('Referrer-Policy: same-origin');
         \header('Permissions-Policy: accelerometer=(), camera=(), geolocation=(), gyroscope=(), microphone=(), payment=(), usb=()');

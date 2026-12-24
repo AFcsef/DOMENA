@@ -59,6 +59,14 @@ final class Sablona
             $d['moze_nastavenia'] = \in_array('nastavenia.zobrazit', $prava, true);
             $d['moze_texty'] = \in_array('texty.vidi', $prava, true);
             $d['moze_vzhlad'] = \in_array('vzhlad.upravit', $prava, true);
+            // odkazy a štýly odoberateľných modulov (src/<modul>/menu.php), len to, na čo má prihlásený právo
+            $d['moduly_menu'] = [];
+            foreach (\glob(HSH_DATA . '/src/*/menu.php') ?: [] as $subor) {
+                $m = require $subor;
+                if (\in_array($m['pravo'], $prava, true)) {
+                    $d['moduly_menu'][] = $m;
+                }
+            }
             $d['moze_pozyvat'] =\array_intersect(['pouzivatelia.pozyvat', 'pouzivatelia.spravovat'], $prava) !== [];
         }
         try {
@@ -79,10 +87,16 @@ final class Sablona
         require HSH_DATA . '/sablony/zaklad.php';
     }
 
+    /** Tlačidlo „Späť na …“; bublina (kľúč s koncovkou _bublina) hovorí, kam sa vraciame. Na všetkých stránkach rovnaké. */
+    public static function spat(string $adresa, string $kluc, ?string $klucBubliny = null): string
+    {
+        return '<p class="navrat"><a class="spat" href="' . self::e($adresa) . '" title="' . Texty::t($klucBubliny ?? $kluc . '_bublina') . '"><span aria-hidden="true">&#8592;</span> ' . Texty::t($kluc) . '</a></p>';
+    }
+
     public static function presmeruj(string $cesta): never
     {
         // len interné cesty
-        if (\preg_match('#^/HRAME_STOLOVE_HRY/[A-Za-z0-9_./-]*(\?[A-Za-z0-9_=&%+.*-]{0,900})?$#', $cesta) !== 1) {
+        if (\preg_match('~^/HRAME_STOLOVE_HRY/[A-Za-z0-9_./-]*(\?[A-Za-z0-9_=&%+.*-]{0,900})?(#[a-z0-9_-]{1,40})?$~D', $cesta) !== 1) {
             $cesta = '/HRAME_STOLOVE_HRY/index.php';
         }
         \header('Location: ' . $cesta, true, 303);

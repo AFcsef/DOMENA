@@ -85,6 +85,21 @@ final class Db
 
     private static ?PDO $pdo = null;
 
+    /** Procedúry odoberateľných modulov: každý má vlastný zoznam v src/<modul>/procedury.php. @return array{bez:list<string>,out:array<string,int>} */
+    private static function moduly(): array
+    {
+        static $zoznam = null;
+        if ($zoznam === null) {
+            $zoznam = ['bez' => [], 'out' => []];
+            foreach (\glob(HSH_DATA . '/src/*/procedury.php') ?: [] as $subor) {
+                $m = require $subor;
+                $zoznam['bez'] = \array_merge($zoznam['bez'], $m['bez']);
+                $zoznam['out'] += $m['out'];
+            }
+        }
+        return $zoznam;
+    }
+
     private static function pripojenie(): PDO
     {
         if (self::$pdo === null) {
@@ -125,7 +140,7 @@ final class Db
      */
     public static function vola(string $procedura, array $parametre = []): array
     {
-        if (!\in_array($procedura, self::POVOLENE, true)) {
+        if (!\in_array($procedura, self::POVOLENE, true) && !\in_array($procedura, self::moduly()['bez'], true)) {
             throw new \InvalidArgumentException('Nepovolena procedura');
         }
         $zastupne = \implode(',', \array_fill(0, \count($parametre), '?'));
@@ -148,7 +163,7 @@ final class Db
      */
     public static function volaOut(string $procedura, array $parametre = []): array
     {
-        $pocetOut = self::POVOLENE_OUT[$procedura] ?? null;
+        $pocetOut = self::POVOLENE_OUT[$procedura] ?? self::moduly()['out'][$procedura] ?? null;
         if ($pocetOut === null) {
             throw new \InvalidArgumentException('Nepovolena procedura');
         }
@@ -207,7 +222,7 @@ final class Db
         $chyba = null;
         $riadky = self::transakcia(static function () use ($procedura, $parametre, &$chyba): array {
             try {
-                return isset(self::POVOLENE_OUT[$procedura]) ? self::volaOut($procedura, $parametre) : self::vola($procedura, $parametre);
+                return isset(self::POVOLENE_OUT[$procedura]) || isset(self::moduly()['out'][$procedura]) ? self::volaOut($procedura, $parametre) : self::vola($procedura, $parametre);
             } catch (DbChyba $e) {
                 if (!\in_array($e->kod(), self::AUDITOVANE, true)) {
                     throw $e;

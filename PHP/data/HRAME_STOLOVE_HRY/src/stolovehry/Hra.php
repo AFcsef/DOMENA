@@ -1,0 +1,187 @@
+<?php
+declare(strict_types=1);
+
+namespace Hsh\StoloveHry;
+
+use Hsh\Jadro\Db;
+use Hsh\Jadro\DbChyba;
+use Hsh\Jadro\Relacia;
+use Hsh\Jadro\Sablona;
+use Hsh\Jadro\Texty;
+
+/** Spoločné veci modulu Stolové hry: voľby, čítanie hry a rozbor vloženého zoznamu. */
+final class Hra
+{
+    public const STAVY = [0 => 'stolove_hry.stav.koncept', 1 => 'stolove_hry.stav.navrh', 2 => 'stolove_hry.stav.zverejnena', 3 => 'stolove_hry.stav.len_pre_mna'];
+
+    public const CZSK = ['neoverene' => 'stolove_hry.czsk.neoverene', 'vydane' => 'stolove_hry.czsk.vydane', 'nevydane' => 'stolove_hry.czsk.nevydane'];
+
+    public const TYPY = [1 => 'stolove_hry.typ.zakladna', 2 => 'stolove_hry.typ.rozsirenie', 3 => 'stolove_hry.typ.samostatne', 4 => 'stolove_hry.typ.doplnok'];
+    /** Druhy príloh v poradí, v akom sa zobrazujú skupiny na stránke hry. */
+    public const DRUHY_PRILOH = ['obrazok' => 'stolove_hry.priloha.obrazok', 'odkaz' => 'stolove_hry.priloha.odkaz', 'video' => 'stolove_hry.priloha.video',
+        'subor' => 'stolove_hry.priloha.subor', 'pocitacova' => 'stolove_hry.priloha.pocitacova'];
+    public const CISLA = ['rok_originalu', 'rok_originalu_do', 'rok_czsk', 'nahoda', 'hraci_od', 'hraci_do', 'minuty_od', 'minuty_do', 'vek_od'];
+
+    public static function idZAdresy(string $nazov = 'id'): int
+    {
+        $v = $_GET[$nazov] ?? null;
+        return \is_string($v) && \preg_match('/^[0-9]{1,9}$/', $v) === 1 ? (int)$v : 0;
+    }
+
+    /** Všetko, čo treba na zobrazenie jednej hry; null, ak neexistuje alebo ju prihlásený nesmie vidieť. */
+    public static function nacitaj(int $kto, int $idHry): ?array
+    {
+        try {
+            $hra = Db::vola('sp_stolove_hry_nacitaj', [$kto, $idHry])[0] ?? null;
+            if ($hra === null) {
+                return null;
+            }
+            $casti = [];
+            foreach (['druhy', 'prilohy', 'komponenty', 'sekcie', 'polozky', 'vazby'] as $c) {
+                $casti[$c] = Db::vola('sp_stolove_hry_casti', [$kto, $idHry, $c]);
+            }
+        } catch (DbChyba) {
+            return null;
+        }
+        return ['hra' => $hra] + $casti;
+    }
+
+    public static function nenajdena(): never
+    {
+        Sablona::vykresli('chyba', ['nadpis' => Texty::text('stolove_hry.menu'), 'sprava' => Texty::text('stolove_hry.chyba_neexistuje')], 404);
+        exit;
+    }
+
+    public static function chyba(DbChyba $e): string
+    {
+        return Texty::text(match ($e->kod()) {
+            'PRISTUP_ZAMIETNUTY' => 'jadro.chyba.bez_opravnenia_sprava',
+            'NEPLATNA_HODNOTA' => 'stolove_hry.chyba_neplatne',
+            'NAZOV_OBSADENY' => 'stolove_hry.chyba_nazov',
+            'HRA_NEEXISTUJE' => 'stolove_hry.chyba_neexistuje',
+            'KONFLIKT_ZMENY' => 'stolove_hry.chyba_konflikt',
+            'PRILIS_VELA' => 'stolove_hry.chyba_vela',
+            'DVOJFAKTOR_POTREBNY' => 'role.chyba_2fa_potrebne',
+            'OVERENIE_2FA' => 'nastavenie_2fa.chyba_kod',
+            default => 'jadro.chyba.server_sprava',
+        });
+    }
+
+    /** E-mail autorovi o zverejnení alebo vrátení; posiela sa až po uložení zmeny, chyba pošty zmenu neruší. */
+    public static function oznamAutorovi(?array $r): void
+    {
+        if ($r === null || (string)$r['email'] === '') {
+            return;
+        }
+        $druh = (int)$r['oznamenie'] === 1 ? 'zverejnena' : 'vratena';
+        try {
+            \Hsh\Jadro\Posta::posli((string)$r['email'], Texty::text("stolove_hry.email.$druh.predmet"),
+                Texty::text("stolove_hry.email.$druh.telo", ['meno' => (string)$r['meno'], 'hra' => (string)$r['nazov'], 'poznamka' => (string)($r['poznamka'] ?? '-')]));
+        } catch (\Throwable $e) {
+            \Hsh\Jadro\Zaznam::chyba($e);
+        }
+    }
+
+    public static function post(string $k): string
+    {
+        return \is_string($_POST[$k] ?? null) ? \trim($_POST[$k]) : '';
+    }
+
+    public static function postId(string $k): ?int
+    {
+        return \preg_match('/^[1-9][0-9]{0,8}$/', self::post($k)) === 1 ? (int)self::post($k) : null;
+    }
+
+    /** Údaje formulára hry pre sp_stolove_hry_uloz; neplatné hodnoty odmietne databáza. */
+    public static function udajeZPostu(): string
+    {
+        $mena = static fn(string $s): array => \array_values(\array_filter(\array_map('trim', \explode(',', $s)), static fn(string $m): bool => $m !== ''));
+        $data = [
+            'nazov' => self::post('nazov'),
+            'typ' => (int)self::post('typ'),
+            'czsk_stav' => self::post('czsk_stav'),
+            'popis' => \str_replace("\r\n", "\n", self::post('popis')),
+            'druhy' => \array_values(\array_map('intval', \array_filter((array)($_POST['druhy'] ?? []), 'is_string'))),
+            'autori' => $mena(self::post('autori')),
+            'vydavatelia' => $mena(self::post('vydavatelia')),
+        ];
+        foreach (self::CISLA as $k) {
+            $v = self::post($k);
+            $data[$k] = $v === '' ? null : (\preg_match('/^[0-9]{1,5}$/', $v) === 1 ? (int)$v : 'x');
+        }
+        if ($data['czsk_stav'] !== 'vydane') {
+            $data['rok_czsk'] = null;
+        }
+        return (string)\json_encode($data, JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR);
+    }
+
+    /** "1-4", "2" alebo prázdne. */
+    public static function rozsah(mixed $od, mixed $do): string
+    {
+        if ($od === null) {
+            return '';
+        }
+        return $do === null || (int)$do === (int)$od ? (string)(int)$od : (int)$od . '-' . (int)$do;
+    }
+
+    /**
+     * Vložený text rozdelí na riadky obsahu balenia, po jednom na riadok; odsadenie (2 medzery) znamená podriadenú položku.
+     * Nič sa nezahadzuje. Súvislý text bez riadkov sa delí podľa bodkočiarok, čiarok mimo zátvoriek, odrážok a čísel.
+     */
+    public static function upravZoznam(string $text): string
+    {
+        $text = \trim(\str_replace(["\r\n", "\r", "\t"], ["\n", "\n", '  '], $text), "\n ");
+        if ($text !== '' && !\str_contains($text, "\n")) {
+            $text = (string)\preg_replace('/\s*[;•·▪●|]\s*|,(?![^()]*\))\s+|(?<=:)\s+|(?<=[\p{L})\].])\s+(?=\d{1,5}\+?\s*[x×]?\s+\p{L})/u', "\n", $text);
+        }
+        $vystup = [];
+        foreach (\explode("\n", $text) as $r) {
+            if (\trim($r) === '') {
+                continue;
+            }
+            $odsadenie = \preg_match('/^ {2,}/', $r) === 1 ? '  ' : '';
+            $vystup[] = $odsadenie . (string)\preg_replace('/^[-–—*•·▪●]\s+/u', '', \trim($r));
+        }
+        return \implode("\n", $vystup);
+    }
+
+    /** @return list<array{nazov:string,pocet:?int,viac:int,druh:string,uroven:int}> */
+    public static function riadkyZoznamu(string $upraveny): array
+    {
+        $riadky = [];
+        foreach ($upraveny === '' ? [] : \explode("\n", $upraveny) as $r) {
+            $uroven = \str_starts_with($r, '  ') && $riadky !== [] ? 1 : 0;
+            $r = \trim($r);
+            $polozka = ['nazov' => $r, 'pocet' => null, 'viac' => 0, 'druh' => 'polozka', 'uroven' => $uroven];
+            if (\str_ends_with($r, ':')) {
+                $polozka['druh'] = 'nadpis';
+            } elseif (\preg_match('/^(\d{1,5})\s*(\+)?\s*(?:[x×]\s*)?(?<=[\s+x×])(\S.*)$/u', $r, $m) === 1) {
+                $polozka = ['nazov' => \trim($m[3]), 'pocet' => (int)$m[1], 'viac' => $m[2] === '+' ? 1 : 0, 'druh' => 'polozka', 'uroven' => $uroven];
+            }
+            $riadky[] = $polozka;
+        }
+        return $riadky;
+    }
+
+    /** Komponenty z databázy zoradí tak, že podriadené idú hneď za nadradeným. @return list<array<string,mixed>> */
+    public static function strom(array $komponenty): array
+    {
+        $deti = [];
+        foreach ($komponenty as $k) {
+            $deti[(int)$k['id_nad']][] = $k;
+        }
+        $vystup = [];
+        foreach ($deti[0] ?? [] as $k) {
+            $vystup[] = $k + ['uroven' => 0, 'ma_deti' => isset($deti[(int)$k['id']])];
+            foreach ($deti[(int)$k['id']] ?? [] as $p) {
+                $vystup[] = $p + ['uroven' => 1, 'ma_deti' => false];
+            }
+        }
+        return $vystup;
+    }
+
+    public static function prihlaseny(): int
+    {
+        return Relacia::vyzadujPrihlasenie();
+    }
+}

@@ -35,15 +35,25 @@ t('neplatny druh', uloz($a, null, ['nazov' => 'T Zla2', 'druhy' => [9999]]) === 
 t('neplatne cislo', uloz($a, null, ['nazov' => 'T Zla3', 'rok_originalu' => 'abc']) === 'NEPLATNA_HODNOTA');
 t('stara verzia', uloz($a, $h, ['nazov' => 'T Duna'], 99) === 'KONFLIKT_ZMENY');
 
+t('nova hra je koncept', (int)z("SELECT stav FROM stolove_hry WHERE id=$h") === 0);
 t('navrh bezny nevidi', ch("CALL sp_stolove_hry_nacitaj($b,$h)") === 'HRA_NEEXISTUJE');
 t('navrhovatel prida navrh', uloz($n, null, ['nazov' => 'T Navrh']) === '');
 $h2 = (int)z('SELECT @id');
 t('navrhovatel upravi svoj navrh', uloz($n, $h2, ['nazov' => 'T Navrh 2'], 1) === '');
 t('navrhovatel neupravi cudziu', uloz($n, $h, ['nazov' => 'T X'], 1) === 'PRISTUP_ZAMIETNUTY');
-t('navrhovatel neschvali', ch("CALL sp_stolove_hry_stav($n,$h2,2)") === 'PRISTUP_ZAMIETNUTY');
-t('admin schvali', ch("CALL sp_stolove_hry_stav($a,$h,2)") === '' && ch("CALL sp_stolove_hry_stav($a,$h2,2)") === '');
-t('schvalenu uz autor neupravi', uloz($n, $h2, ['nazov' => 'T Navrh 3'], 3) === 'PRISTUP_ZAMIETNUTY');
+t('cudzi koncept na schvalenie nie', ch("CALL sp_stolove_hry_stav($b,$h2,1,NULL)") === 'PRISTUP_ZAMIETNUTY');
+t('autor odosle koncept', ch("CALL sp_stolove_hry_stav($n,$h2,1,NULL)") === '');
+t('navrhovatel neschvali', ch("CALL sp_stolove_hry_stav($n,$h2,2,NULL)") === 'PRISTUP_ZAMIETNUTY');
+t('admin schvali', ch("CALL sp_stolove_hry_stav($a,$h,2,NULL)") === '' && ch("CALL sp_stolove_hry_stav($a,$h2,2,NULL)") === '');
+t('schvalenu uz autor neupravi', uloz($n, $h2, ['nazov' => 'T Navrh 3'], 4) === 'PRISTUP_ZAMIETNUTY');
 t('bezny schvalenu vidi', ch("CALL sp_stolove_hry_nacitaj($b,$h)") === '');
+t('autor ma oznamenie o zverejneni', count(rows("CALL sp_stolove_hry_oznamenia($n)")) === 1 && ch("CALL sp_stolove_hry_precitane($n,$h2)") === '' && count(rows("CALL sp_stolove_hry_oznamenia($n)")) === 0);
+t('vratenie s poznamkou', ch("CALL sp_stolove_hry_stav($a,$h2,0,'doplnit')") === '' && z("SELECT CONCAT(stav,oznamenie,schvalenie_poznamka) FROM stolove_hry WHERE id=$h2") === '02doplnit');
+t('cudzi koncept nevidi ani spravca', ch("CALL sp_stolove_hry_nacitaj($a,$h2)") === 'HRA_NEEXISTUJE');
+t('len pre mna: autor zverejni', ch("CALL sp_stolove_hry_stav($n,$h2,3,NULL)") === '' && ch("CALL sp_stolove_hry_nacitaj($n,$h2)") === '' && uloz($n, $h2, ['nazov' => 'T Navrh 2'], (int)z("SELECT verzia FROM stolove_hry WHERE id=$h2")) === '');
+t('len pre mna: nik iny nevidi', ch("CALL sp_stolove_hry_nacitaj($a,$h2)") === 'HRA_NEEXISTUJE' && ch("CALL sp_stolove_hry_nacitaj($b,$h2)") === 'HRA_NEEXISTUJE' && count(rows("CALL sp_stolove_hry_zoznam($a,'T Navrh',NULL,NULL,'',1,20)")) === 0);
+t('len pre mna: odoslanie a schvalenie', ch("CALL sp_stolove_hry_stav($n,$h2,1,NULL)") === '' && ch("CALL sp_stolove_hry_stav($a,$h2,2,NULL)") === '');
+t('zverejnenu autor nestiahne', ch("CALL sp_stolove_hry_stav($n,$h2,3,NULL)") === 'PRISTUP_ZAMIETNUTY');
 t('mam/chcem', ch("CALL sp_stolove_hry_mam_chcem($b,$h,1,0)") === '' && ch("CALL sp_stolove_hry_mam_chcem($b,$h,0,1)") === ''
     && z("SELECT CONCAT(mam,chcem) FROM stolove_hry_pouzivatelia WHERE id_stolove_hry=$h AND id_pouzivatelia=$b") === '01');
 $r = rows("CALL sp_stolove_hry_zoznam($b,'T ',NULL,3,'chcem',1,20)");
@@ -60,15 +70,17 @@ t('posun hore', ch("CALL sp_stolove_hry_posun($a,$h,'komponenty',$z,-1)") === ''
 $kk = (int)z("SELECT id FROM stolove_hry_komponenty WHERE nazov='kariet'");
 t('zmazat nadradeny, deti ostanu', ch("CALL sp_stolove_hry_cast_zmaz($a,$h,'komponenty',$kk,0)") === '' && (int)z("SELECT COUNT(*) FROM stolove_hry_komponenty WHERE nazov='zraneni' AND id_stolove_hry_komponenty IS NULL") === 1);
 
-t('priloha', ch("CALL sp_stolove_hry_priloha_uloz($a,$h,NULL,'obrazok','Krabica','/STOLOVE_HRY/a.jpg','',1)") === '');
+t('priloha', ch("CALL sp_stolove_hry_priloha_uloz($a,$h,NULL,'obrazok','Krabica','/STOLOVE_HRY/a.jpg','',1,NULL)") === '');
 $pr = (int)z('SELECT MAX(id) FROM stolove_hry_prilohy');
-t('javascript adresa odmietnuta', ch("CALL sp_stolove_hry_priloha_uloz($a,$h,NULL,'odkaz','x','javascript:alert(1)','',0)") === 'NEPLATNA_HODNOTA');
-t('adresa bez protokolu odmietnuta', ch("CALL sp_stolove_hry_priloha_uloz($a,$h,NULL,'odkaz','x','//zle.example','',0)") === 'NEPLATNA_HODNOTA');
+t('javascript adresa odmietnuta', ch("CALL sp_stolove_hry_priloha_uloz($a,$h,NULL,'odkaz','x','javascript:alert(1)','',0,NULL)") === 'NEPLATNA_HODNOTA');
+t('adresa bez protokolu odmietnuta', ch("CALL sp_stolove_hry_priloha_uloz($a,$h,NULL,'odkaz','x','//zle.example','',0,NULL)") === 'NEPLATNA_HODNOTA');
+t('nadpis skupiny odkazov', ch("CALL sp_stolove_hry_priloha_uloz($a,$h,NULL,'pocitacova','Online','https://example.com','',0,'Počítačové verzie')") === '' && z("SELECT skupina FROM stolove_hry_prilohy WHERE nazov='Online'") === 'Počítačové verzie');
 t('sekcia a polozka', ch("CALL sp_stolove_hry_sekcia_uloz($a,$h,NULL,'Priprava','uvod',2)") === '');
 $s = (int)z('SELECT MAX(id) FROM stolove_hry_sekcie');
 t('polozka s obrazkom', ch("CALL sp_stolove_hry_polozka_uloz($a,$h,NULL,$s,'Krok','text',$pr)") === '' && ch("CALL sp_stolove_hry_polozka_uloz($a,$h,NULL,$s,'','',NULL)") === 'NEPLATNA_HODNOTA');
 t('sekcia cudzej hry nie', ch("CALL sp_stolove_hry_polozka_uloz($a,$h2,NULL,$s,'x','',NULL)") === 'NEPLATNA_HODNOTA');
 t('vazba podla nazvu', ch("CALL sp_stolove_hry_vazba_pridaj($a,$h,'T Navrh 2')") === '' && ch("CALL sp_stolove_hry_vazba_pridaj($a,$h,'nic take')") === 'HRA_NEEXISTUJE' && ch("CALL sp_stolove_hry_vazba_pridaj($a,$h2,'T Duna')") === 'HRA_NEEXISTUJE');
+t('moje koncepty', uloz($n, null, ['nazov' => 'T Koncept']) === '' && count(rows("CALL sp_stolove_hry_zoznam($n,'',NULL,NULL,'koncepty',1,20)")) === 1 && count(rows("CALL sp_stolove_hry_zoznam($b,'T Koncept',NULL,NULL,'',1,20)")) === 0);
 foreach (['komponenty', 'sekcie', 'polozky', 'prilohy', 'vazby', 'druhy'] as $cast) {
     t("casti $cast", ch("CALL sp_stolove_hry_casti($b,$h,'$cast')") === '');
 }

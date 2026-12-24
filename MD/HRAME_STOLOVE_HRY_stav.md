@@ -110,3 +110,9 @@ Hotové a lokálne overené: úprava priamo v riadku ceruzkou na celom webe (bez
 - 24. 12.: SQL 055 – matica oprávnení roly podľa variantu C (rozbaľovacie moduly, popis vedľa prepínača, počet zapnutých).
 
 - 24. 12.: Martinove ručné skúšky OK. SQL 057 (oprava poradia pri 2FA), SQL 058 (rada pri novom hesle: nepoužívať heslo z iného účtu; kontrolu voči iným účtom Martin nechce). Celá sada skúšok prešla. PC nevypínať, kým to Martin nepovie.
+
+## Modul Stolové hry (24. 12., SQL 059–063)
+- Postavený lokálne: zoznam, stránka hry, editor s náhľadom (počítač a telefón), vloženie zoznamu, rozpracovaná → na schválení → zverejnená, len pre mňa, správa autorovi. Na hosting nič.
+- Kód: `src\stolovehry`, `sablony\stolove_hry_*`, `public_html\HRAME_STOLOVE_HRY\stolove_hry`, `assets\*\stolove_hry.*`. Odobratie: `SQL\moduly\stolove_hry_odinstalovanie.sql` a zmazanie týchto súborov.
+- Otvorené: stránky hier vidí len prihlásený; nahrávanie súborov na server nie je (len adresy); prenos hier zo starého webu; AI konektor (samostatný modul, zatiaľ neprogramovaný).
+- SQL 064 (skupiny odkazov) a 065 (tlačidlá Späť) spustené 24. 12.

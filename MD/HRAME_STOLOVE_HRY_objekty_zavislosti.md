@@ -232,3 +232,8 @@ Koreň: `PHP\` → na serveri `/public_html/HRAME_STOLOVE_HRY/` (verejné), `/da
 - `sp_dvojfaktor_zmen_over` ← `Profil::zmenTelefon` (`profil.php`). `sp_dvojfaktor_zmen` ← `Nastavenie2fa::potvrd`. `sp_dvojfaktor_zrus_spravcom` ← `Nastavenie2fa::zrusSpravcom` (`pouzivatelia\detail.php`). `sp_dvojfaktor_zrus_nudzovo` ← iba `nudzove\zrus_2fa.php` (mimo webu, nenahráva sa).
 - Zoznam oprávnení: `sablony\opravnenia.php` ← `profil.php`, `sablony\detail.php`, `sablony\role_formular.php` (`rola.php` → `sp_matica_nacitaj`).
 - Matica: `sablony\matica.php` (moduly `<details>`), `ponuka.js` (počet zapnutých, Rozbaliť/Zbaliť všetko, ľavá lišta v úzkom okne).
+
+## Modul Stolové hry (SQL 059–063)
+- Tabuľky a rutiny s predponou `stolove_hry`; zoznam v `HRAME_STOLOVE_HRY_modul_stolove_hry.md`.
+- Závisí od jadra: `pouzivatelia`, `komponenty`, `prava`, `role_prava`, `texty`, `fn_ma_pravo`, `sp_audit_zapis`. Jadro od modulu nezávisí.
+- Do jadra pribudlo (všeobecne pre moduly): `Db` číta `src/*/procedury.php`, `Sablona` číta `src/*/menu.php`, `zaklad.php` pripája štýl a skript modulu, `Hlavicky::posli(true)` povolí volania na tento web (len editor).

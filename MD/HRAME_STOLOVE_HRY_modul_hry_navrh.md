@@ -30,12 +30,14 @@
 - **„Vložiť zoznam“ (schválené):** skopírovaný text sa rozdelí na riadky: číslo na začiatku = počet, odsadený riadok = podriadená položka, riadok s dvojbodkou = nadpis, „+“ = viac než. Pred uložením je náhľad s možnosťou opravy.
 - **Súvislý text bez riadkov (Martin: „treba pocitat aj z neosadenym textom bez enterov“):** web ho delí podľa čiarok, bodkočiariek, odrážok a čísel. V náhľade sa dajú riadky rozdeliť, spojiť a odsadiť; bez potvrdenia sa nič neuloží a žiadna časť textu sa nezahodí.
 
-## Náhľad v editore (Martin: „treba pridat nahlad v editore ako to bude vyzerat“)
+## Rozpracovaný záznam (Martin:  (Martin: „treba pridat nahlad v editore ako to bude vyzerat“)
 - Editor ukazuje, ako bude výsledok vyzerať na stránke, na PC aj na telefóne.
 - Pri obsahu balenia sa náhľad mení priebežne pri písaní a úpravách.
 - Rovnako je náhľad celej hry (sekcie, prílohy) pred uložením.
 
-## Pomenovanie odkazov
+## Schvaľovanie (Martin 24. 12.)
+- Stavy: **rozpracovaná** (vidí len editor) → **na schválení** (editor a schvaľovateľ) → **zverejnená** (všetci s právom zobraziť).
+- Editor si hru môže zverejniť aj bez schválenia; vtedy ju vidí **iba on**, s označením 
 Cudzí kľúč = `id_` + presný názov odkazovanej tabuľky; druhý odkaz na tú istú tabuľku má príponu (`id_stolove_hry_rozsirenie`). Martin vybral predponu `stolove_hry` (24. 12. 2026).
 
 ## Súbory a prílohy
@@ -45,6 +47,15 @@ Cudzí kľúč = `id_` + presný názov odkazovanej tabuľky; druhý odkaz na t�
 - Rozšírenie k viacerým hrám (napr. Rodové línie pri oboch Dunách) sa uloží **len raz**, pod prvou hrou; ďalšie hry naň ukazujú cez databázu (Martin: „ano treba na to mysliet“).
 - Údaje zo starých stránok sa preberajú podľa `D:\CLAUDE\DOMENA\MD\STOLOVE_HRY_pridanie_hry.md` (parametre, typy, obsah balenia, odkazy a videá).
 
+## Skupiny odkazov (Martin: „pri odkazoch moznost pridania nadpisu napr. pocitacove verzie“)
+- Odkaz, video alebo súbor môže mať vlastný nadpis skupiny; rovnaké nadpisy sa zobrazia spolu. Bez nadpisu sa zaradí podľa druhu.
+- Editor ponúka už použité nadpisy tejto hry.
+
+## AI konektor (Martin: „nezabudni na ai konektor ktory predpripravy edit automaticky“)
+- Samostatný odoberateľný modul, **zatiaľ sa neprogramuje** a nič sa nepripája na externé služby.
+- Naplní editor z vopred určených zdrojov cez tie isté procedúry ako človek (`sp_stolove_hry_uloz`, `_komponenty_vloz`, `_sekcia_uloz`, `_polozka_uloz`, `_priloha_uloz`), služobným účtom s právom „navrhnúť“.
+- Výsledok je vždy **rozpracovaný**, nikdy nie zverejnený; operátor ho skontroluje, doplní a schváli.
+- Pôvod údajov (zdroj, dátum) si konektor uloží do vlastnej tabuľky naviazanej na hru, aby sa dal odobrať bez zásahu do modulu Hry.
 ## Treba doriešiť pri príprave SQL
 - Počítačová verzia: prehrávač priamo na stránke alebo len odkaz (nerozhodnuté, predvolene odkaz).
 - Rok CZ/SK má v starom návode aj hodnoty „nevydané“ a „neoverené“; treba ich vedieť uložiť.

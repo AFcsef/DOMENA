@@ -1,0 +1,61 @@
+<?php
+declare(strict_types=1);
+
+require __DIR__ . '/../../../data/HRAME_STOLOVE_HRY/src/zaklad.php';
+
+use Hsh\Jadro\Csrf;
+use Hsh\Jadro\Db;
+use Hsh\Jadro\DbChyba;
+use Hsh\Jadro\Hlaska;
+use Hsh\Jadro\Sablona;
+use Hsh\Jadro\Texty;
+use Hsh\Pouzivatelia\Cerstve2fa;
+use Hsh\StoloveHry\Hra;
+
+$id = Hra::prihlaseny();
+$idHry = Hra::idZAdresy();
+if (Hra::nacitaj($id, $idHry) === null) {
+    Hra::nenajdena();
+}
+$chyba = null;
+$stav = 200;
+if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
+    $akcia = Hra::post('akcia');
+    if (!Csrf::over()) {
+        $chyba = Texty::text('jadro.chyba.csrf');
+        $stav = 400;
+    } else {
+        try {
+            // práva (aj čerstvý kód pri mazaní) overuje databáza
+            if ($akcia === 'mam_chcem') {
+                Db::zmena('sp_stolove_hry_mam_chcem', [$id, $idHry, Hra::post('mam') === '1' ? 1 : 0, Hra::post('chcem') === '1' ? 1 : 0]);
+            } elseif ($akcia === 'stav') {
+                $novy = (int)Hra::post('stav');
+                Hra::oznamAutorovi(Db::zmena('sp_stolove_hry_stav', [$id, $idHry, $novy, \mb_substr(Hra::post('poznamka'), 0, 500)])[0] ?? null);
+                Hlaska::nastav($novy === 1 ? 'stolove_hry.poslana' : 'role.ulozene');
+                // vrátenú hru už schvaľovateľ nevidí
+                if ($novy === 0) {
+                    Sablona::presmeruj('/HRAME_STOLOVE_HRY/stolove_hry/index.php');
+                }
+            } elseif ($akcia === 'zmazat') {
+                Db::zmena('sp_stolove_hry_zmaz', [$id, $idHry, Cerstve2fa::krok($id, Hra::post('kod2fa'))]);
+                Hlaska::nastav('stolove_hry.zmazana');
+                Sablona::presmeruj('/HRAME_STOLOVE_HRY/stolove_hry/index.php');
+            }
+            Sablona::presmeruj('/HRAME_STOLOVE_HRY/stolove_hry/hra.php?id=' . $idHry);
+        } catch (DbChyba $e) {
+            $chyba = Hra::chyba($e);
+        }
+    }
+}
+$data = Hra::nacitaj($id, $idHry) ?? Hra::nenajdena();
+// autor si informáciu o zverejnení alebo vrátení otvorením hry prečítal
+if ((int)$data['hra']['moja'] === 1) {
+    Db::zmena('sp_stolove_hry_precitane', [$id, $idHry]);
+}
+Sablona::vykresli('stolove_hry_hra', [
+    'nadpis' => (string)$data['hra']['nazov'],
+    'data' => $data,
+    'chyba' => $chyba,
+    'hlaska' => Hlaska::vezmi(),
+], $stav);

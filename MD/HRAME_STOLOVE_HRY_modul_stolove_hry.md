@@ -1,0 +1,35 @@
+# HRAME_STOLOVE_HRY – metadáta modulu `stolove_hry`
+Aktualizované: 24. 12. 2026 16:27 (AFcsef-PC). Vytvorené automaticky z databázy (`SQL\metadata_modulov.php`), neupravovať ručne.
+
+Odoberateľný modul, závisí od jadra.
+
+## Časti
+| kod | nazov | verzia | aktivny |
+|---|---|---|---|
+| stolove_hry | Hry | 1.0 | 1 |
+
+## Oprávnenia
+| kod | nazov | akcia | vyzaduje_2fa |
+|---|---|---|---|
+| stolove_hry.navrhnut | Navrhnúť hru | prida | 0 |
+| stolove_hry.schvalit | Schváliť hru | osobitne | 0 |
+| stolove_hry.upravit | Upravovať hry | upravi | 0 |
+| stolove_hry.zmazat | Zmazať hru | zmaze | 1 |
+| stolove_hry.zobrazit | Zobraziť katalóg hier | vidi | 0 |
+
+## Roly, ktoré modul priniesol
+Žiadne.
+
+## Nastavenia
+Žiadne.
+
+## Texty (počet podľa skupiny kľúčov)
+| skupina | pocet |
+|---|---|
+| stolove_hry | 116 |
+
+## Tabuľky
+`stolove_hry`, `stolove_hry_autori`, `stolove_hry_druhy`, `stolove_hry_hry_autori`, `stolove_hry_hry_druhy`, `stolove_hry_hry_vydavatelia`, `stolove_hry_komponenty`, `stolove_hry_pouzivatelia`, `stolove_hry_prilohy`, `stolove_hry_sekcie`, `stolove_hry_sekcie_polozky`, `stolove_hry_vazby`, `stolove_hry_vydavatelia`
+
+## Procedúry a funkcie
+`fn_stolove_hry_smie_upravit`, `fn_stolove_hry_vidi`, `sp_stolove_hry_casti`, `sp_stolove_hry_cast_zmaz`, `sp_stolove_hry_druhy`, `sp_stolove_hry_komponenty_vloz`, `sp_stolove_hry_komponent_uloz`, `sp_stolove_hry_mam_chcem`, `sp_stolove_hry_mena_uloz`, `sp_stolove_hry_nacitaj`, `sp_stolove_hry_over_citat`, `sp_stolove_hry_over_upravu`, `sp_stolove_hry_oznamenia`, `sp_stolove_hry_polozka_uloz`, `sp_stolove_hry_posun`, `sp_stolove_hry_precitane`, `sp_stolove_hry_priloha_uloz`, `sp_stolove_hry_sekcia_uloz`, `sp_stolove_hry_stav`, `sp_stolove_hry_uloz`, `sp_stolove_hry_vazba_pridaj`, `sp_stolove_hry_zakaz`, `sp_stolove_hry_zaznam`, `sp_stolove_hry_zmaz`, `sp_stolove_hry_zoznam`

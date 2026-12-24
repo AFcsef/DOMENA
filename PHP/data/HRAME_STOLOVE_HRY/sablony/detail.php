@@ -8,7 +8,7 @@ $p = $d['profil'];
 $akcia = '/HRAME_STOLOVE_HRY/pouzivatelia/detail.php?id=' . (int)$p['id'];
 ?>
 <h1><?= S::e($p['prihlasovacie_meno']) ?></h1>
-<p><a href="/HRAME_STOLOVE_HRY/pouzivatelia/zoznam.php"><?= T::t('jadro.menu.pouzivatelia') ?></a></p>
+<?= \Hsh\Jadro\Sablona::spat('/HRAME_STOLOVE_HRY/pouzivatelia/zoznam.php', 'jadro.spat.pouzivatelia') ?>
 <?php if (!empty($d['hlaska'])): ?>
 <p class="hlaska" role="status"><?= S::e($d['hlaska']) ?></p>
 <?php endif; ?>

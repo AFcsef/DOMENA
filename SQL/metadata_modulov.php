@@ -33,7 +33,7 @@ foreach ($moduly as $kod => $casti) {
     $ine = array_values(array_diff(array_keys($moduly), ['jadro']));
     $patri = function (string $nazov, bool $rutina) use ($kod, $ine): bool {
         foreach ($ine as $m) {
-            if (str_starts_with($nazov, ($rutina ? 'sp_' . $m . '_' : $m . '_')) || $nazov === $m) {
+            if (str_starts_with($nazov, ($rutina ? 'sp_' . $m . '_' : $m . '_')) || ($rutina && str_starts_with($nazov, 'fn_' . $m . '_')) || $nazov === $m) {
                 return $kod === $m;
             }
         }

@@ -13,7 +13,7 @@ $zamknute = $d['riadky'] !== [] && (int)$d['riadky'][0]['zamknute'] === 1;
 $akcia = '/HRAME_STOLOVE_HRY/pouzivatelia/rola_prava.php?id=' . (int)$d['id_role'];
 ?>
 <h1><?= T::t('matica.nadpis', ['rola' => $d['rola_nazov']]) ?></h1>
-<p><a href="/HRAME_STOLOVE_HRY/pouzivatelia/role.php"><?= T::t('jadro.menu.roly') ?></a></p>
+<?= \Hsh\Jadro\Sablona::spat('/HRAME_STOLOVE_HRY/pouzivatelia/role.php', 'jadro.spat.roly') ?>
 <?php if (!empty($d['hlaska'])): ?>
 <p class="hlaska" role="status"><?= S::e($d['hlaska']) ?></p>
 <?php endif; ?>

@@ -30,5 +30,5 @@ use Hsh\Jadro\Texty as T;
   <p><button type="submit"><?= T::t('overenie.novy_odkaz') ?></button></p>
 </form>
 <?php endif; ?>
-<p><a href="/HRAME_STOLOVE_HRY/prihlasenie.php"><?= T::t('prihlasenie.nadpis') ?></a></p>
+<?= \Hsh\Jadro\Sablona::spat('/HRAME_STOLOVE_HRY/prihlasenie.php', 'jadro.spat.prihlasenie') ?>
 </section>

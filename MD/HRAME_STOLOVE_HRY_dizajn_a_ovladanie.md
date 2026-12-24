@@ -63,3 +63,10 @@ Platia pre všetky terajšie aj budúce stránky a moduly. Pred návrhom alebo �
 
 ## 10. Komunikácia s Martinom
 - Stručne, po slovensky; pri voľbe ponúknuť varianty a odporúčanie.
+
+- Rozpísaná práca sa nesmie stratiť: rozpracovaný záznam sa ukladá priebežne a pri odchode s neuloženými zmenami web upozorní.
+- Editor má náhľad presne ako na stránke (počítač aj telefón).
+
+## Tlačidlo Späť (Martin 24. 12.)
+- Šípka s textom, ktorý hovorí kam: „Späť na zoznam hier“, „Späť na zoznam rolí“ a podobne. Rovnaké na všetkých stránkach (`Sablona::spat`).
+- Po nabehnutí myšou (na telefóne po podržaní) bublina povie, kam sa vraciame. Texty aj bubliny sú v tabuľke textov.

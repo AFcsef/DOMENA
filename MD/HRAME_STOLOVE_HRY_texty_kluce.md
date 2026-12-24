@@ -647,3 +647,7 @@ pozývame vás na web Hráme stolové hry. |  |
 | `stolove_hry.zaznam.schvalil` | text | Schválil |
 | `stolove_hry.zaznam.upravil` | text | Naposledy upravil |
 | `stolove_hry.zaznam.vytvoril` | text | Vytvoril |
+| `stolove_hry.vlastnici` | text | Vlastník |
+| `stolove_hry.vlastnici_hladat` | text | Hľadať meno |
+| `stolove_hry.vlastnici_nikto` | text | Žiadne meno nevyhovuje |
+| `stolove_hry.vlastnici_vsetci` | text | Len hry, ktoré majú všetci vybraní |

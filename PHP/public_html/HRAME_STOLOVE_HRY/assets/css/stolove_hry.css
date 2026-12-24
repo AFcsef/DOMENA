@@ -70,3 +70,25 @@ details.blok > summary h2 { display: inline; font-size: 1.15rem; }
 /* v stĺpcoch nesmie podriadená položka odskočiť od svojej nadradenej */
 .sh-obsah li.pod { break-before: avoid; }
 .sh-obsah li.nadpis { break-after: avoid; }
+
+/* filter Vlastník: rozbaľovací výber s hľadaním a prepínačmi */
+.sh-vlastnik { position: relative; margin-bottom: 1rem; min-width: 0; }
+.sh-popis { display: block; font-weight: 600; margin-bottom: .25rem; }
+.sh-vlastnik summary { display: flex; align-items: center; gap: .5rem; min-width: 12rem; max-width: 100%; cursor: pointer; padding: .55rem .75rem; border: 1px solid var(--pole-okraj); border-radius: calc(.5rem * var(--r, 1)); background: var(--pozadie); }
+.sh-vlastnik summary::after { content: "\25BE"; margin-left: auto; }
+.sh-vlastnik summary [data-vybrane] { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 14rem; }
+.sh-vlastnik-panel { padding: .75rem; margin-top: .25rem; border: 1px solid var(--okraj); border-radius: calc(.5rem * var(--r, 1)); background: var(--pozadie); }
+.sh-vlastnik-panel input[type="search"] { width: 100%; margin-bottom: .5rem; }
+.sh-vlastnik-panel ul { list-style: none; margin: 0; padding: 0; max-height: 15rem; overflow-y: auto; }
+.sh-volba { display: flex; align-items: center; gap: .6rem; padding: .4rem .25rem; margin: 0; font-weight: 400; cursor: pointer; overflow-wrap: anywhere; }
+.sh-volba:hover { background: var(--podfarbenie, rgba(127, 127, 127, .12)); }
+.sh-vsetci { border-top: 1px solid var(--okraj); margin-top: .5rem; padding-top: .6rem; }
+.sh-vypinac { appearance: none; -webkit-appearance: none; flex: 0 0 auto; position: relative; width: 2.25rem; height: 1.25rem; margin: 0; padding: 0; border: 0; border-radius: 1rem; background: var(--vypnute); cursor: pointer; }
+.sh-vypinac::after { content: ""; position: absolute; top: .125rem; left: .125rem; width: 1rem; height: 1rem; border-radius: 50%; background: #fff; }
+.sh-vypinac:checked { background: var(--zapnute); }
+.sh-vypinac:checked::after { left: 1.125rem; }
+@media (min-width: 40rem) {
+  .sh-vlastnik-panel { position: absolute; z-index: 20; left: 0; width: 20rem; box-shadow: 0 .5rem 1.5rem rgba(0, 0, 0, .18); }
+}
+.sh-vlastnik [hidden] { display: none; }
+.sh-volba .drobne { white-space: nowrap; }

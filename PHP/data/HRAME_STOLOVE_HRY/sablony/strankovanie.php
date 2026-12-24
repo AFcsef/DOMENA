@@ -12,7 +12,7 @@ $celkom = (int)$str['celkom'];
 $strana = (int)$str['strana'];
 $naStranu = (int)$str['na_stranu'];
 $posledna = \max(1, (int)\ceil($celkom / $naStranu));
-$filter = \array_filter($str['filter'], static fn($v): bool => (string)$v !== '');
+$filter = \array_filter($str['filter'], static fn($v): bool => \is_array($v) ? $v !== [] : (string)$v !== '');
 $odkaz = static function (int $s) use ($str, $filter): string {
     $dotaz = \http_build_query($filter + ($s > 1 ? [$str['param'] => $s] : []));
     return S::e($str['adresa'] . ($dotaz !== '' ? '?' . $dotaz : ''));

@@ -109,3 +109,35 @@ document.addEventListener('change', function (e) {
     pole.dispatchEvent(new Event('input', { bubbles: true }));
   }
 });
+// filter Vlastník: hľadanie v zozname, popis „dve mená +N“, zatvorenie klikom mimo
+(function () {
+  'use strict';
+  var blok = document.querySelector('[data-vlastnici]');
+  if (!blok) { return; }
+  var hladat = blok.querySelector('[data-hladat]');
+  var suhrn = blok.querySelector('summary');
+  // bez diakritiky a veľkosti písmen
+  var kluc = function (s) { return s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim(); };
+  hladat.hidden = false;
+  hladat.addEventListener('input', function () {
+    var q = kluc(hladat.value), najdene = 0;
+    blok.querySelectorAll('li').forEach(function (li) {
+      var sedi = kluc(li.querySelector('[data-meno]').textContent).indexOf(q) !== -1;
+      li.hidden = !sedi;
+      if (sedi) { najdene++; }
+    });
+    blok.querySelector('[data-nikto]').hidden = najdene > 0;
+  });
+  // Enter v hľadaní nemá odoslať celý filter
+  hladat.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); } });
+  blok.addEventListener('change', function () {
+    var mena = [];
+    blok.querySelectorAll('li input:checked').forEach(function (i) { mena.push(i.parentNode.querySelector('[data-meno]').textContent); });
+    blok.querySelector('[data-vybrane]').textContent = mena.length ? mena.slice(0, 2).join(', ') : suhrn.getAttribute('data-vsetko');
+    var dalsie = blok.querySelector('[data-dalsie]');
+    dalsie.textContent = '+' + (mena.length - 2);
+    dalsie.hidden = mena.length <= 2;
+  });
+  document.addEventListener('click', function (e) { if (blok.open && !blok.contains(e.target)) { blok.open = false; } });
+  blok.addEventListener('keydown', function (e) { if (e.key === 'Escape' && blok.open) { blok.open = false; suhrn.focus(); } });
+}());

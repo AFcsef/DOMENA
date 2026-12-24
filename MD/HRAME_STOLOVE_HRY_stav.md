@@ -117,3 +117,4 @@ Hotové a lokálne overené: úprava priamo v riadku ceruzkou na celom webe (bez
 - Otvorené: stránky hier vidí len prihlásený; nahrávanie súborov na server nie je (len adresy); prenos hier zo starého webu; AI konektor (samostatný modul, zatiaľ neprogramovaný).
 - SQL 064 (skupiny odkazov) a 065 (tlačidlá Späť) spustené 24. 12.
 - SQL 066 (rozšírenia a duplicity), 067 (ponuka komponentov), 068 (kto a kedy) spustené 24. 12.
+- SQL 069, 070 (filter Vlastník) spustené 24. 12.

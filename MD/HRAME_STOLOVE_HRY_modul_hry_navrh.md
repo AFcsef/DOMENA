@@ -61,6 +61,12 @@ Cudzí kľúč = `id_` + presný názov odkazovanej tabuľky; druhý odkaz na t�
 - Rovnaký názov hry (bez ohľadu na veľkosť písmen, diakritiku a medzery) sa druhýkrát nezapíše; rovnaká väzba tiež nie.
 - Pri komponente sa ponúkajú najprv komponenty tej istej hry, jej základnej hry a rozšírení, potom ostatné; vždy sa dá napísať nový.
 
+## Filter Vlastník (Martin 24. 12.)
+- Zoznam hier sa dá filtrovať podľa toho, kto hru má, aj viacerých naraz. Ponúkajú sa len tí, ktorí nejakú hru majú.
+- Predvolene stačí, že hru má aspoň jeden z vybraných; prepínač „Len hry, ktoré majú všetci vybraní“ to sprísni.
+- Rozbaľovací výber s hľadaním mena a prepínačmi; v lište najviac dve mená a „+N“ (kvôli veľkému počtu vlastníkov).
+- Mená vlastníkov vidí každý prihlásený s právom zobraziť hry.
+
 ## AI konektor (Martin: „nezabudni na ai konektor ktory predpripravy edit automaticky“)
 - Samostatný odoberateľný modul, **zatiaľ sa neprogramuje** a nič sa nepripája na externé služby.
 - Naplní editor z vopred určených zdrojov cez tie isté procedúry ako človek (`sp_stolove_hry_uloz`, `_komponenty_vloz`, `_sekcia_uloz`, `_polozka_uloz`, `_priloha_uloz`), služobným účtom s právom „navrhnúť“.

@@ -70,3 +70,6 @@ Platia pre všetky terajšie aj budúce stránky a moduly. Pred návrhom alebo �
 ## Tlačidlo Späť (Martin 24. 12.)
 - Šípka s textom, ktorý hovorí kam: „Späť na zoznam hier“, „Späť na zoznam rolí“ a podobne. Rovnaké na všetkých stránkach (`Sablona::spat`).
 - Po nabehnutí myšou (na telefóne po podržaní) bublina povie, kam sa vraciame. Texty aj bubliny sú v tabuľke textov.
+
+## Výber z veľa možností vo filtri (24. 12.)
+- Rozbaľovací výber s hľadaním a prepínačmi; v lište najviac dve vybrané hodnoty a „+N“. Na telefóne sa rozbalí pod poľom, na PC prekryje obsah.

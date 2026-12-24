@@ -30,6 +30,32 @@ use Hsh\StoloveHry\Hra;
       <option value="<?= $v ?>"<?= $d['vyber'] === $v ? ' selected' : '' ?>><?= T::t($kluc) ?></option>
 <?php endforeach; ?>
     </select></p>
+<?php if ($d['ponuka_vlastnikov'] !== []):
+    // v lište najviac dve vybrané mená, ostatné ako +N
+    $mena = [];
+    foreach ($d['ponuka_vlastnikov'] as $o) {
+        if (\in_array((int)$o['id'], $d['vlastnici'], true)) {
+            $mena[] = (string)$o['meno'];
+        }
+    }
+?>
+  <div class="sh-vlastnik">
+    <span class="sh-popis"><?= T::t('stolove_hry.vlastnici') ?></span>
+    <details data-vlastnici>
+      <summary data-vsetko="<?= T::t('stolove_hry.vsetky') ?>"><span data-vybrane><?= $mena === [] ? T::t('stolove_hry.vsetky') : S::e(\implode(', ', \array_slice($mena, 0, 2))) ?></span> <span class="stitok zeleny" data-dalsie<?= \count($mena) > 2 ? '' : ' hidden' ?>>+<?= \max(0, \count($mena) - 2) ?></span></summary>
+      <div class="sh-vlastnik-panel">
+        <input type="search" data-hladat hidden autocomplete="off" placeholder="<?= T::t('stolove_hry.vlastnici_hladat') ?>" aria-label="<?= T::t('stolove_hry.vlastnici_hladat') ?>">
+        <ul>
+<?php foreach ($d['ponuka_vlastnikov'] as $o): ?>
+          <li><label class="sh-volba"><input type="checkbox" class="sh-vypinac" name="vlastnik[]" value="<?= (int)$o['id'] ?>"<?= \in_array((int)$o['id'], $d['vlastnici'], true) ? ' checked' : '' ?>><span data-meno><?= S::e($o['meno']) ?></span> <span class="drobne">(<?= (int)$o['pocet'] ?>)</span></label></li>
+<?php endforeach; ?>
+        </ul>
+        <p class="drobne" data-nikto hidden><?= T::t('stolove_hry.vlastnici_nikto') ?></p>
+        <label class="sh-volba sh-vsetci"><input type="checkbox" class="sh-vypinac" name="vsetci" value="1"<?= $d['vsetci'] === 1 ? ' checked' : '' ?>><span><?= T::t('stolove_hry.vlastnici_vsetci') ?></span></label>
+      </div>
+    </details>
+  </div>
+<?php endif; ?>
   <p><button type="submit"><?= T::t('zoznam.filtrovat') ?></button></p>
 </form>
 <?php if ($d['moze_pridat']): ?>

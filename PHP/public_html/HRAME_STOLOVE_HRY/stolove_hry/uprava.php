@@ -39,6 +39,7 @@ if ($idHry === 0) {
 }
 
 $chyba = null;
+$existujuca = null;
 $stav = 200;
 $cast = '';
 $zoznam = null;
@@ -67,7 +68,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
                     // no break
                 case 'komponent':
                     $pocet = Hra::post('pocet') === '' ? null : ($b('pocet') ?? -1);
-                    Db::zmena('sp_stolove_hry_komponent_uloz', [$id, $idHry, Hra::postId('id_riadku'), Hra::postId('id_nad'), Hra::post('druh'), Hra::post('nazov'), $pocet, Hra::post('viac') === '1' ? 1 : 0]);
+                    Db::zmena('sp_stolove_hry_komponent_uloz', [$id, $idHry, Hra::postId('id_riadku'), Hra::postId('id_nad'), Hra::post('druh'), Hra::post('nazov') !== '' ? Hra::post('nazov') : Hra::post('existujuci'), $pocet, Hra::post('viac') === '1' ? 1 : 0]);
                     break;
                 case 'vloz_zoznam':
                     $zoznam = Hra::upravZoznam(\mb_substr((string)($_POST['zoznam'] ?? ''), 0, 20000));
@@ -100,6 +101,10 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
             Sablona::presmeruj('/HRAME_STOLOVE_HRY/stolove_hry/uprava.php?id=' . $idHry . '&cast=' . $cast . ($cast !== '' ? '#' . $cast : ''));
         } catch (DbChyba $e) {
             $chyba = Hra::chyba($e);
+            // odkaz na hru s rovnakým názvom, len ak ju prihlásený smie vidieť
+            if ($e->kod() === 'NAZOV_OBSADENY') {
+                $existujuca = Db::vola('sp_stolove_hry_podla_nazvu', [$id, Hra::post('nazov')])[0] ?? null;
+            }
         }
     }
     if ($auto) {
@@ -116,6 +121,10 @@ Sablona::vykresli('stolove_hry_uprava', [
     'id_hry' => $idHry,
     'data' => $data,
     'druhy' => Db::vola('sp_stolove_hry_druhy', [$id]),
+    'zaklady' => Db::vola('sp_stolove_hry_nazvy', [$id, 'zaklady']),
+    'rozsirenia' => Db::vola('sp_stolove_hry_nazvy', [$id, 'rozsirenia']),
+    'komponenty' => $idHry === 0 ? [] : Db::vola('sp_stolove_hry_komponenty_ponuka', [$id, $idHry]),
+    'existujuca' => $existujuca,
     'cast' => $cast,
     'zoznam' => $zoznam,
     // pri chybe ostane to, čo používateľ napísal

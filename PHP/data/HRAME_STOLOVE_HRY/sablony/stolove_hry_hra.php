@@ -67,6 +67,7 @@ if ((int)$h['moja'] === 1 && $s !== 2 && (int)$h['moze_upravit'] === 1):
 <?php endif; ?>
 </div>
 <?php require __DIR__ . '/stolove_hry_karta.php'; ?>
+<?php require __DIR__ . '/stolove_hry_zaznam.php'; ?>
 <?php if ((int)$h['moze_zmazat'] === 1): ?>
 <details class="blok">
   <summary><?= T::t('stolove_hry.zmazat') ?></summary>

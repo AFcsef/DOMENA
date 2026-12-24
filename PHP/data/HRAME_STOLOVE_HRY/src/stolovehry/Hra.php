@@ -14,6 +14,8 @@ final class Hra
 {
     public const STAVY = [0 => 'stolove_hry.stav.koncept', 1 => 'stolove_hry.stav.navrh', 2 => 'stolove_hry.stav.zverejnena', 3 => 'stolove_hry.stav.len_pre_mna'];
 
+    public const ZAZNAM = ['vytvoril' => 'stolove_hry.zaznam.vytvoril', 'upravil' => 'stolove_hry.zaznam.upravil', 'schvalil' => 'stolove_hry.zaznam.schvalil'];
+
     public const CZSK = ['neoverene' => 'stolove_hry.czsk.neoverene', 'vydane' => 'stolove_hry.czsk.vydane', 'nevydane' => 'stolove_hry.czsk.nevydane'];
 
     public const TYPY = [1 => 'stolove_hry.typ.zakladna', 2 => 'stolove_hry.typ.rozsirenie', 3 => 'stolove_hry.typ.samostatne', 4 => 'stolove_hry.typ.doplnok'];
@@ -61,6 +63,11 @@ final class Hra
             'HRA_NEEXISTUJE' => 'stolove_hry.chyba_neexistuje',
             'KONFLIKT_ZMENY' => 'stolove_hry.chyba_konflikt',
             'PRILIS_VELA' => 'stolove_hry.chyba_vela',
+            'CHYBA_ZAKLAD' => 'stolove_hry.chyba_zaklad',
+            'MA_ROZSIRENIA' => 'stolove_hry.chyba_ma_rozsirenia',
+            'JE_ROZSIRENIE' => 'stolove_hry.chyba_je_rozsirenie',
+            'CHYBA_VAZBA' => 'stolove_hry.chyba_vazba',
+            'VAZBA_UZ_JE' => 'stolove_hry.chyba_vazba_uz',
             'DVOJFAKTOR_POTREBNY' => 'role.chyba_2fa_potrebne',
             'OVERENIE_2FA' => 'nastavenie_2fa.chyba_kod',
             default => 'jadro.chyba.server_sprava',
@@ -112,6 +119,7 @@ final class Hra
         if ($data['czsk_stav'] !== 'vydane') {
             $data['rok_czsk'] = null;
         }
+        $data['zakladna'] = self::postId('zakladna');
         return (string)\json_encode($data, JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR);
     }
 

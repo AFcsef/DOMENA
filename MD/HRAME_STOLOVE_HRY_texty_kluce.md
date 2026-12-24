@@ -629,3 +629,21 @@ pozývame vás na web Hráme stolové hry. |  |
 | `stolove_hry.spat.hra_bublina` | text | Vrátite sa na stránku tejto hry, ako ju vidia hráči. |
 | `stolove_hry.spat.zoznam` | text | Späť na zoznam hier |
 | `stolove_hry.spat.zoznam_bublina` | text | Vrátite sa na zoznam hier. |
+| `stolove_hry.chyba_je_rozsirenie` | chyba | Hra je priradená k základnej hre. Ak má byť základná, najprv väzbu zmažte. |
+| `stolove_hry.chyba_ma_rozsirenia` | chyba | Hra má priradené rozšírenia, preto musí ostať základnou hrou. |
+| `stolove_hry.chyba_vazba` | chyba | Rozšírenie sa dá priradiť len k základnej hre a vyberá sa z už zapísaných hier. |
+| `stolove_hry.chyba_vazba_uz` | chyba | Táto väzba už existuje. |
+| `stolove_hry.chyba_zaklad` | chyba | Rozšírenie musí mať základnú hru. Pri zverejnení pre všetkých musí byť zverejnená aj základná hra. |
+| `stolove_hry.komponent_popis` | text | Pri písaní názvu sa ponúknu už zapísané komponenty. Môžete vybrať existujúci alebo napísať nový. |
+| `stolove_hry.otvorit_existujucu` | text | Otvoriť existujúcu hru |
+| `stolove_hry.pole.zakladna` | text | Patrí k základnej hre |
+| `stolove_hry.vyber_zakladnu` | text | nevybrané |
+| `stolove_hry.zaklad_v_udajoch` | text | Základnú hru vyberiete hore v Základných údajoch. |
+| `stolove_hry.zakladna_popis` | text | Rozšírenie sa dá odoslať alebo zverejniť len so základnou hrou. Vyberá sa z už zapísaných hier. |
+| `stolove_hry.ponuka.existujuci` | text | vybrať existujúci komponent |
+| `stolove_hry.ponuka.ostatne` | text | Ostatné komponenty |
+| `stolove_hry.ponuka.tato` | text | Z tejto hry a jej rozšírení |
+| `stolove_hry.zaznam.nadpis` | text | Kto a kedy |
+| `stolove_hry.zaznam.schvalil` | text | Schválil |
+| `stolove_hry.zaznam.upravil` | text | Naposledy upravil |
+| `stolove_hry.zaznam.vytvoril` | text | Vytvoril |

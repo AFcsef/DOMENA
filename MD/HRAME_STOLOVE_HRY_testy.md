@@ -366,3 +366,4 @@ Všetky testy PHP a SQL bez chýb; web: dizajn 54/54, e-mail 24/24 (nové: zmena
 - Počas práce chyba v `Sablona::presmeruj` (znak # ako oddeľovač výrazu) pokazila presmerovania; opravená hneď po skúške.
 
 - Po 064/065: `test_059` 58/58, `test_015` 22/22 (570 textov), `test_texty` 28/28, web modulu 29/29, `web_022` 32/32, `web_dizajn` 56/56, `web_034` 24/24, vzhľad 744 a 240 meraní bez nálezu. V predchádzajúcej celej sade prešlo všetko okrem 2 skúšok `web_045` (jedna čakala stránku bez modulov, druhá jednorazová chyba spojenia s databázou); po úprave 27/27.
+- Po 066–068: `test_059` 69/69, web modulu 34/34, `test_015` 22/22 (588 textov), `test_texty` 28/28, vzhľad 240 meraní bez nálezu.

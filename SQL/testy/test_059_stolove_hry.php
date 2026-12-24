@@ -54,6 +54,8 @@ t('len pre mna: autor zverejni', ch("CALL sp_stolove_hry_stav($n,$h2,3,NULL)") =
 t('len pre mna: nik iny nevidi', ch("CALL sp_stolove_hry_nacitaj($a,$h2)") === 'HRA_NEEXISTUJE' && ch("CALL sp_stolove_hry_nacitaj($b,$h2)") === 'HRA_NEEXISTUJE' && count(rows("CALL sp_stolove_hry_zoznam($a,'T Navrh',NULL,NULL,'',1,20)")) === 0);
 t('len pre mna: odoslanie a schvalenie', ch("CALL sp_stolove_hry_stav($n,$h2,1,NULL)") === '' && ch("CALL sp_stolove_hry_stav($a,$h2,2,NULL)") === '');
 t('zverejnenu autor nestiahne', ch("CALL sp_stolove_hry_stav($n,$h2,3,NULL)") === 'PRISTUP_ZAMIETNUTY');
+t('zapamata kto a kedy schvalil', (int)z("SELECT id_pouzivatelia_schvalil FROM stolove_hry WHERE id=$h") === $a && z("SELECT schvalene FROM stolove_hry WHERE id=$h") !== null);
+t('meno schvalovatela vidi len opravneny', rows("CALL sp_stolove_hry_nacitaj($a,$h)")[0]['schvalil'] === 't_sh_admin' && rows("CALL sp_stolove_hry_nacitaj($b,$h)")[0]['schvalil'] === null);
 t('mam/chcem', ch("CALL sp_stolove_hry_mam_chcem($b,$h,1,0)") === '' && ch("CALL sp_stolove_hry_mam_chcem($b,$h,0,1)") === ''
     && z("SELECT CONCAT(mam,chcem) FROM stolove_hry_pouzivatelia WHERE id_stolove_hry=$h AND id_pouzivatelia=$b") === '01');
 $r = rows("CALL sp_stolove_hry_zoznam($b,'T ',NULL,3,'chcem',1,20)");
@@ -79,8 +81,22 @@ t('sekcia a polozka', ch("CALL sp_stolove_hry_sekcia_uloz($a,$h,NULL,'Priprava',
 $s = (int)z('SELECT MAX(id) FROM stolove_hry_sekcie');
 t('polozka s obrazkom', ch("CALL sp_stolove_hry_polozka_uloz($a,$h,NULL,$s,'Krok','text',$pr)") === '' && ch("CALL sp_stolove_hry_polozka_uloz($a,$h,NULL,$s,'','',NULL)") === 'NEPLATNA_HODNOTA');
 t('sekcia cudzej hry nie', ch("CALL sp_stolove_hry_polozka_uloz($a,$h2,NULL,$s,'x','',NULL)") === 'NEPLATNA_HODNOTA');
-t('vazba podla nazvu', ch("CALL sp_stolove_hry_vazba_pridaj($a,$h,'T Navrh 2')") === '' && ch("CALL sp_stolove_hry_vazba_pridaj($a,$h,'nic take')") === 'HRA_NEEXISTUJE' && ch("CALL sp_stolove_hry_vazba_pridaj($a,$h2,'T Duna')") === 'HRA_NEEXISTUJE');
 t('moje koncepty', uloz($n, null, ['nazov' => 'T Koncept']) === '' && count(rows("CALL sp_stolove_hry_zoznam($n,'',NULL,NULL,'koncepty',1,20)")) === 1 && count(rows("CALL sp_stolove_hry_zoznam($b,'T Koncept',NULL,NULL,'',1,20)")) === 0);
+// chybné volanie sa v aplikácii vracia celé späť (transakcia), tu to robí bod obnovy
+function vratene(string $sql): string { global $p; $p->exec('SAVEPOINT v'); $r = ch($sql); if ($r !== '') { $p->exec('ROLLBACK TO SAVEPOINT v'); } return $r; }
+t('rozsirenie bez zakladu sa neodosle', uloz($a, null, ['nazov' => 'T Roz', 'typ' => 2]) === '' && vratene("CALL sp_stolove_hry_stav($a," . ($r2 = (int)z('SELECT @id')) . ",1,NULL)") === 'CHYBA_ZAKLAD');
+t('zaklad z existujucich', uloz($a, $r2, ['nazov' => 'T Roz', 'typ' => 2, 'zakladna' => $h], 1) === '' && ch("CALL sp_stolove_hry_stav($a,$r2,2,NULL)") === '');
+t('zaklad nemoze byt rozsirenie', uloz($a, null, ['nazov' => 'T Roz2', 'typ' => 2, 'zakladna' => $r2]) === 'CHYBA_VAZBA');
+t('vazba: uz existuje / neexistujuca / nie zakladna', ch("CALL sp_stolove_hry_vazba_pridaj($a,$h,'T Roz')") === 'VAZBA_UZ_JE' && ch("CALL sp_stolove_hry_vazba_pridaj($a,$h,'nic take')") === 'HRA_NEEXISTUJE' && ch("CALL sp_stolove_hry_vazba_pridaj($a,$r2,'T Duna')") === 'CHYBA_VAZBA');
+$v2 = (int)z("SELECT id FROM stolove_hry_vazby WHERE id_stolove_hry_rozsirenie=$r2");
+t('posledny zaklad zverejneneho rozsirenia sa nezmaze', vratene("CALL sp_stolove_hry_cast_zmaz($a,$r2,'vazby',$v2,0)") === 'CHYBA_ZAKLAD');
+t('hra s rozsirenim ostava zakladna', uloz($a, $h, ['nazov' => 'T Duna', 'typ' => 2], (int)z("SELECT verzia FROM stolove_hry WHERE id=$h")) === 'MA_ROZSIRENIA');
+t('duplicita bez ohladu na velkost, diakritiku a medzery', uloz($a, null, ['nazov' => 't  DÚNA']) === 'NAZOV_OBSADENY' && uloz($a, null, ['nazov' => 'TDuna']) === 'NAZOV_OBSADENY');
+t('existujucu ukaze len komu patri', count(rows("CALL sp_stolove_hry_podla_nazvu($a,'t duna')")) === 1 && count(rows("CALL sp_stolove_hry_podla_nazvu($a,'T Koncept')")) === 0);
+t('ponuka zakladov', count(rows("CALL sp_stolove_hry_nazvy($a,'zaklady')")) >= 1);
+ch("CALL sp_stolove_hry_komponent_uloz($a,$r2,NULL,NULL,'polozka','zz z rozsirenia',1,0)");
+$po = rows("CALL sp_stolove_hry_komponenty_ponuka($a,$r2)");
+t('ponuka komponentov: rodina hry najprv', (int)$po[0]['z_rodiny'] === 1 && in_array('zz z rozsirenia', array_column($po, 'nazov'), true) && in_array('zraneni', array_column($po, 'nazov'), true));
 foreach (['komponenty', 'sekcie', 'polozky', 'prilohy', 'vazby', 'druhy'] as $cast) {
     t("casti $cast", ch("CALL sp_stolove_hry_casti($b,$h,'$cast')") === '');
 }

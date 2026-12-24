@@ -51,6 +51,16 @@ Cudzí kľúč = `id_` + presný názov odkazovanej tabuľky; druhý odkaz na t�
 - Odkaz, video alebo súbor môže mať vlastný nadpis skupiny; rovnaké nadpisy sa zobrazia spolu. Bez nadpisu sa zaradí podľa druhu.
 - Editor ponúka už použité nadpisy tejto hry.
 
+## Kto a kedy (Martin: „Db si bude pamatat aj kto editoval a kto schvalil a datum“)
+- Pri hre sa pamätá kto a kedy ju vytvoril, naposledy upravil a schválil. Zmena stavu sa neráta ako úprava.
+- Každá zmena je aj v zázname zmien (audit), teda celá história, nielen posledný stav.
+- Na stránke hry a v editore to vidí len ten, kto hru upravuje, schvaľuje alebo ju založil.
+
+## Rozšírenia, duplicity a komponenty (Martin 24. 12.)
+- Rozšírenie sa nedá odoslať ani zverejniť bez základnej hry; pri zverejnení pre všetkých musí byť zverejnená aj základná hra.
+- Rovnaký názov hry (bez ohľadu na veľkosť písmen, diakritiku a medzery) sa druhýkrát nezapíše; rovnaká väzba tiež nie.
+- Pri komponente sa ponúkajú najprv komponenty tej istej hry, jej základnej hry a rozšírení, potom ostatné; vždy sa dá napísať nový.
+
 ## AI konektor (Martin: „nezabudni na ai konektor ktory predpripravy edit automaticky“)
 - Samostatný odoberateľný modul, **zatiaľ sa neprogramuje** a nič sa nepripája na externé služby.
 - Naplní editor z vopred určených zdrojov cez tie isté procedúry ako človek (`sp_stolove_hry_uloz`, `_komponenty_vloz`, `_sekcia_uloz`, `_polozka_uloz`, `_priloha_uloz`), služobným účtom s právom „navrhnúť“.

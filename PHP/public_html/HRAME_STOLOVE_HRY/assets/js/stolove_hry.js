@@ -99,3 +99,13 @@
   f.addEventListener('input', naplanuj);
   f.addEventListener('change', naplanuj);
 })();
+// výber existujúceho komponentu prepíše názov do poľa, kde sa dá ešte upraviť
+document.addEventListener('change', function (e) {
+  'use strict';
+  var vyber = e.target.closest('[data-existujuci]');
+  if (vyber && vyber.value) {
+    var pole = vyber.form.elements.nazov;
+    pole.value = vyber.value;
+    pole.dispatchEvent(new Event('input', { bubbles: true }));
+  }
+});

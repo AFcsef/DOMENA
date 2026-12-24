@@ -42,7 +42,7 @@ $otvorena = static fn(string $c): string => $d['cast'] === $c ? ' open' : '';
 <p class="hlaska" role="status"><?= S::e($d['hlaska']) ?></p>
 <?php endif; ?>
 <?php if (!empty($d['chyba'])): ?>
-<p class="chyba" role="alert"><?= S::e($d['chyba']) ?></p>
+<p class="chyba" role="alert"><?= S::e($d['chyba']) ?><?php if (!empty($d['existujuca'])): ?> <a href="/HRAME_STOLOVE_HRY/stolove_hry/hra.php?id=<?= (int)$d['existujuca']['id'] ?>"><?= T::t('stolove_hry.otvorit_existujucu') ?></a><?php endif; ?></p>
 <?php endif; ?>
 
 <?php if ($idHry > 0 && (int)$h['stav'] !== 2): ?>
@@ -71,6 +71,18 @@ $otvorena = static fn(string $c): string => $d['cast'] === $c ? ' open' : '';
     <option value="<?= $hodnota ?>"<?= (int)$v('typ') === $hodnota ? ' selected' : '' ?>><?= T::t($kluc) ?></option>
 <?php endforeach; ?>
   </select></p>
+<?php
+// základné hry, ktoré ešte nie sú priradené
+$priradene = \array_column(\array_filter($data['vazby'] ?? [], static fn(array $r): bool => (int)$r['smer'] === 0), 'nazov', 'id_hry');
+?>
+  <p class="siroke"><label for="zakladna"><?= T::t('stolove_hry.pole.zakladna') ?></label><select id="zakladna" name="zakladna">
+    <option value=""><?= T::t('stolove_hry.vyber_zakladnu') ?></option>
+<?php foreach ($d['zaklady'] as $z): ?>
+<?php if ((int)$z['id'] !== $idHry && !isset($priradene[(int)$z['id']])): ?>
+    <option value="<?= (int)$z['id'] ?>"<?= (int)$v('zakladna') === (int)$z['id'] ? ' selected' : '' ?>><?= S::e($z['nazov']) ?></option>
+<?php endif; ?>
+<?php endforeach; ?>
+  </select><span class="drobne"><?php if ($priradene !== []): ?><?= S::e(\implode(', ', $priradene)) ?>. <?php endif; ?><?= T::t('stolove_hry.zakladna_popis') ?></span></p>
 <?php $cislo('hraci_od', 'stolove_hry.pole.hraci_od', 1, 99); $cislo('hraci_do', 'stolove_hry.pole.hraci_do', 1, 99);
 $cislo('minuty_od', 'stolove_hry.pole.minuty_od', 1, 6000); $cislo('minuty_do', 'stolove_hry.pole.minuty_do', 1, 6000);
 $cislo('vek_od', 'stolove_hry.pole.vek', 1, 99); ?>
@@ -109,14 +121,33 @@ $cislo('vek_od', 'stolove_hry.pole.vek', 1, 99); ?>
 <details class="blok" id="komponenty"<?= $otvorena('komponenty') ?>>
 <summary><h2><?= T::t('stolove_hry.obsah') ?></h2></summary>
 <?php $druhy = ['polozka' => 'stolove_hry.druh.polozka', 'nadpis' => 'stolove_hry.druh.nadpis'];
-$formular = static function (?array $k, ?int $nad) use ($skryte, $adresa, $druhy): void { ?>
+$ponuka = [1 => [], 0 => []];
+foreach ($d['komponenty'] as $m) {
+    $ponuka[(int)$m['z_rodiny']][] = (string)$m['nazov'];
+}
+// $vyber: zoznam na výber existujúceho komponentu (len v spodnom formulári, v riadkoch stačí našepkávanie)
+$formular = static function (?array $k, ?int $nad, bool $vyber = false) use ($skryte, $adresa, $druhy, $ponuka): void { ?>
   <form method="post" action="<?= S::e($adresa) ?>" class="sh-riadkovy">
     <?= $skryte('komponent', 'komponenty', $k === null ? null : (int)$k['id']) ?>
 <?php if ($nad !== null): ?>
     <input type="hidden" name="id_nad" value="<?= $nad ?>">
 <?php endif; ?>
     <input name="pocet" type="number" min="0" max="100000" class="pocet" value="<?= S::e($k['pocet'] ?? '') ?>" placeholder="<?= T::t('stolove_hry.pole.pocet') ?>" aria-label="<?= T::t('stolove_hry.pole.pocet') ?>">
-    <input name="nazov" type="text" required maxlength="150" value="<?= S::e($k['nazov'] ?? '') ?>" placeholder="<?= T::t('role.nazov') ?>" aria-label="<?= T::t('role.nazov') ?>">
+<?php if ($vyber && $ponuka[1] + $ponuka[0] !== []): ?>
+    <select name="existujuci" data-existujuci aria-label="<?= T::t('stolove_hry.ponuka.existujuci') ?>">
+      <option value=""><?= T::t('stolove_hry.ponuka.existujuci') ?></option>
+<?php foreach ([1 => 'stolove_hry.ponuka.tato', 0 => 'stolove_hry.ponuka.ostatne'] as $skupina => $kluc): ?>
+<?php if ($ponuka[$skupina] !== []): ?>
+      <optgroup label="<?= T::t($kluc) ?>">
+<?php foreach ($ponuka[$skupina] as $meno): ?>
+        <option><?= S::e($meno) ?></option>
+<?php endforeach; ?>
+      </optgroup>
+<?php endif; ?>
+<?php endforeach; ?>
+    </select>
+<?php endif; ?>
+    <input name="nazov" type="text"<?= $vyber ? '' : ' required' ?> maxlength="150" list="sh-komponenty" autocomplete="off" value="<?= S::e($k['nazov'] ?? '') ?>" placeholder="<?= T::t('role.nazov') ?>" aria-label="<?= T::t('role.nazov') ?>">
     <select name="druh" aria-label="<?= T::t('stolove_hry.pole.druh') ?>">
 <?php foreach ($druhy as $kod => $kluc): ?>
       <option value="<?= $kod ?>"<?= ($k['druh'] ?? 'polozka') === $kod ? ' selected' : '' ?>><?= T::t($kluc) ?></option>
@@ -144,7 +175,13 @@ $formular = static function (?array $k, ?int $nad) use ($skryte, $adresa, $druhy
   </li>
 <?php endforeach; ?>
 </ul>
-<?php $formular(null, null); ?>
+<?php $formular(null, null, true); ?>
+<p class="drobne"><?= T::t('stolove_hry.komponent_popis') ?></p>
+<datalist id="sh-komponenty">
+<?php foreach ($d['komponenty'] as $k): ?>
+  <option value="<?= S::e($k['nazov']) ?>"></option>
+<?php endforeach; ?>
+</datalist>
 <details class="sh-vlozit"<?= $d['zoznam'] !== null ? ' open' : '' ?>>
   <summary><?= T::t('stolove_hry.vlozit_zoznam') ?></summary>
   <p class="drobne"><?= T::t('stolove_hry.vlozit_popis') ?></p>
@@ -276,12 +313,23 @@ $polozka = static function (int $idSekcie, ?array $i) use ($skryte, $adresa, $ob
     <span class="nastroje"><?php $zmazat('vazby', (int)$r['id']); ?></span></li>
 <?php endforeach; ?>
 </ul>
+<?php if ((int)$h['typ'] === 1): ?>
 <form method="post" action="<?= S::e($adresa) ?>" class="sh-riadkovy">
   <?= $skryte('vazba', 'vazby') ?>
-  <input name="nazov" type="text" required maxlength="150" placeholder="<?= T::t('stolove_hry.pole.nazov_rozsirenia') ?>" aria-label="<?= T::t('stolove_hry.pole.nazov_rozsirenia') ?>">
+  <input name="nazov" type="text" required maxlength="150" list="sh-rozsirenia" autocomplete="off" placeholder="<?= T::t('stolove_hry.pole.nazov_rozsirenia') ?>" aria-label="<?= T::t('stolove_hry.pole.nazov_rozsirenia') ?>">
   <button type="submit"><?= T::t('jadro.akcia.pridat') ?></button>
 </form>
+<datalist id="sh-rozsirenia">
+<?php foreach ($d['rozsirenia'] as $z): ?>
+  <option value="<?= S::e($z['nazov']) ?>"></option>
+<?php endforeach; ?>
+</datalist>
+<?php else: ?>
+<p class="drobne"><?= T::t('stolove_hry.zaklad_v_udajoch') ?></p>
+<?php endif; ?>
 </details>
+
+<?php require __DIR__ . '/stolove_hry_zaznam.php'; ?>
 
 <section class="sh-nahlad">
   <h2><?= T::t('stolove_hry.nahlad_stranky') ?></h2>

@@ -89,7 +89,7 @@ try {
         && $call('CALL sp_pouzivatelia_vyber_podla_id(?,?)', [$usr, $adm]) === 'PRISTUP_ZAMIETNUTY'
         && count($q('CALL sp_pouzivatelia_vyber_podla_id(?,?)', [$adm, $usr])) === 1);
     $t('efektivne_prava: admin ma 20 (8 pouzivatelia + 2 nastavenia + 3 texty + 6 stolove_hry + 1 vzhlad), bezny len zalozny e-mail a katalog hier, cudzie bez prava zamietnute',
-        count($q('CALL sp_pouzivatelia_efektivne_prava(?,?)', [$adm, $adm])) === 20
+        count($q('CALL sp_pouzivatelia_efektivne_prava(?,?)', [$adm, $adm])) === 21
         && count($q('CALL sp_pouzivatelia_efektivne_prava(?,?)', [$usr, $usr])) === 2
         && $call('CALL sp_pouzivatelia_efektivne_prava(?,?)', [$usr, $adm]) === 'PRISTUP_ZAMIETNUTY');
     $t('vyber_podla_mena: kratky vstup a neexistujuci = prazdny; meno aj email = 1',

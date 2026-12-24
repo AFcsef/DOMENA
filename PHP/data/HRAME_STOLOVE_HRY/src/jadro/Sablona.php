@@ -61,8 +61,12 @@ final class Sablona
             $d['moze_vzhlad'] = \in_array('vzhlad.upravit', $prava, true);
             // odkazy a štýly odoberateľných modulov (src/<modul>/menu.php), len to, na čo má prihlásený právo
             $d['moduly_menu'] = [];
+            $d['moduly_sprava'] = [];
             foreach (\glob(HSH_DATA . '/src/*/menu.php') ?: [] as $subor) {
                 $m = require $subor;
+                if (isset($m['sprava']) && \in_array($m['sprava']['pravo'], $prava, true)) {
+                    $d['moduly_sprava'][] = $m['sprava'];
+                }
                 if (\in_array($m['pravo'], $prava, true)) {
                     $d['moduly_menu'][] = $m;
                 }

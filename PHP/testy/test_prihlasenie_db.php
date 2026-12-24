@@ -166,7 +166,7 @@ try {
     t('admin bez 2FA nema ziadne prava (022)', Prava::moje($u) === []);
     $pdo->exec("UPDATE pouzivatelia SET dvojfaktor_zapnuty = 1 WHERE id = $u");
     $prava = Prava::moje($u);
-    t('admin ma 19 prav (8 pouzivatelia + 2 nastavenia + 3 texty + 5 stolove_hry + 1 vzhlad)', count($prava) === 19 && in_array('pouzivatelia.zobrazit', $prava, true));
+    t('admin ma 21 prav (8 pouzivatelia + 2 nastavenia + 3 texty + 7 stolove_hry + 1 vzhlad)', count($prava) === 21 && in_array('pouzivatelia.zobrazit', $prava, true));
     $zoznam = Db::vola('sp_pouzivatelia_zoznam', [$u, 't_prihl_', null, 1, 20]);
     t('zoznam vrati testovacich pouzivatelov', count($zoznam) >= 5);
     t('zoznam neobsahuje hash ani tajomstvo', !array_key_exists('heslo_hash', $zoznam[0]) && !array_key_exists('dvojfaktor_tajomstvo', $zoznam[0]));

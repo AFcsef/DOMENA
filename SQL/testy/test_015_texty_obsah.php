@@ -17,11 +17,11 @@ $pred = $stav();
 
 // --- obsah
 $vsetky = rows($p, 'SELECT t.*, k.kod AS komponent FROM texty t JOIN komponenty k ON k.id = t.id_komponenty ORDER BY t.kluc');
-t('presne 593 textov (1 z 071 + 4 z 069+070 + 4 z 068 + 3 z 067 + 11 z 066 + 17 z 064-065 + 110 z 061-063 modul Hry + 92 po 015a + 41 z 017 + 16 z 017b + 1 z 017c + 1 z 017d + 30 z 018 + 7 z 019 + 3 z 020 + 10 z 021 + 23 z 022 + 17 z 023 + 3 z 024 + 1 z 025 + 12 z 028 + 15 z 029 + 1 z 030 + 6 z 031 + 28 z 032 + 14 z 033 + 17 z 034 + 5 z 035 + 12 z 036 + 3 z 037 + 8 z 038 + 27 z 039 + 2 z 040 + 7 z 041 + 1 z 042 + 4 z 044 + 13 z 045 + 1 z 047 + 3 z 048 + 1 z 049 + 1 z 050 + 2 z 053 + 11 z 054 + 1 z 055 + 2 z 056 + 1 z 058)', count($vsetky) === 593);
+t('presne 634 textov (12 z 080 + 2 z 078 + 2 z 077 + 7 z 076 + 1 z 075 + 13 z 074 + 3 z 073 + 1 z 072 + 1 z 071 + 4 z 069+070 + 4 z 068 + 3 z 067 + 11 z 066 + 17 z 064-065 + 110 z 061-063 modul Hry + 92 po 015a + 41 z 017 + 16 z 017b + 1 z 017c + 1 z 017d + 30 z 018 + 7 z 019 + 3 z 020 + 10 z 021 + 23 z 022 + 17 z 023 + 3 z 024 + 1 z 025 + 12 z 028 + 15 z 029 + 1 z 030 + 6 z 031 + 28 z 032 + 14 z 033 + 17 z 034 + 5 z 035 + 12 z 036 + 3 z 037 + 8 z 038 + 27 z 039 + 2 z 040 + 7 z 041 + 1 z 042 + 4 z 044 + 13 z 045 + 1 z 047 + 3 z 048 + 1 z 049 + 1 z 050 + 2 z 053 + 11 z 054 + 1 z 055 + 2 z 056 + 1 z 058)', count($vsetky) === 634);
 $md = file_get_contents('D:/CLAUDE/DOMENA/HRAME_STOLOVE_HRY/MD/HRAME_STOLOVE_HRY_texty_kluce.md');
 preg_match_all('/^\| `([a-z0-9_.]+)` \|/m', $md, $mk);
 $kluceDb = array_column($vsetky, 'kluc'); sort($kluceDb); $kluceMd = $mk[1]; sort($kluceMd);
-t('kluce v DB = kluce v schvalenom zozname (593)', count($kluceMd) === 593 && $kluceDb === $kluceMd);
+t('kluce v DB = kluce v schvalenom zozname (634)', count($kluceMd) === 634 && $kluceDb === $kluceMd);
 $zleSym = $zlePov = $zleTyp = $zleHtml = $zlePred = $zleSub = $zleDlz = 0;
 foreach ($vsetky as $r) {
     if ((int)z($p, 'SELECT fn_texty_symboly_ok(' . $p->quote($r['text']) . ', ' . ($r['parametre'] === null ? 'NULL' : $p->quote($r['parametre'])) . ')') !== 1) { $zleSym++; echo "  symboly: {$r['kluc']}\n"; }
@@ -41,11 +41,26 @@ t('povinne symboly su podmnozina povolenych', $zleSub === 0);
 t('ziadny text nepresahuje max_dlzka', $zleDlz === 0);
 t('e-mailove texty maju spravny typ a {odkaz}', $zleTyp === 0);
 t('32 e-mailovych textov', (int)z($p, "SELECT COUNT(*) FROM texty WHERE typ IN ('email_predmet','email_telo')") === 32);
-t('vsetky texty su aktivne, jazyk sk, verzia 1', (int)z($p, "SELECT COUNT(*) FROM texty WHERE aktivny=1 AND jazyk='sk' AND (verzia=1 OR kluc='jadro.web.nazov')") === 592);
+t('vsetky texty su aktivne, jazyk sk, verzia 1', (int)z($p, "SELECT COUNT(*) FROM texty WHERE aktivny=1 AND jazyk='sk' AND (verzia=1 OR kluc='jadro.web.nazov')") === 633);
 t('rozdelenie podla komponentov: jadro 71, pouzivatelia 307, nastavenia 26, vzhlad 50', (int)z($p, "SELECT COUNT(*) FROM texty t JOIN komponenty k ON k.id=t.id_komponenty WHERE k.kod='nastavenia'") === 26 && (int)z($p, "SELECT COUNT(*) FROM texty t JOIN komponenty k ON k.id=t.id_komponenty WHERE k.kod='jadro'") === 71 && (int)z($p, "SELECT COUNT(*) FROM texty t JOIN komponenty k ON k.id=t.id_komponenty WHERE k.kod='vzhlad'") === 50 && (int)z($p, "SELECT COUNT(*) FROM texty t JOIN komponenty k ON k.id=t.id_komponenty WHERE k.kod='pouzivatelia'") === 307);
 t('chyba prihlasenia je jediny kluc (nerozlisuje dovod)', (int)z($p, "SELECT COUNT(*) FROM texty WHERE kluc LIKE 'prihlasenie.chyba%'") === 1);
 t('nacitaj: prihlasenie. vrati 5 textov', count(rows($p, "CALL sp_texty_nacitaj('sk','prihlasenie.')")) === 5);
 t('nacitaj: cela sada <= 200 (vsetko pod jednym limitom)', count(rows($p, "CALL sp_texty_nacitaj('sk','email.')")) === 28);
+
+// --- kodovanie: UTF-8 citane ako cp1250 nesmie byt v databaze ani v suboroch (stalo sa pri 074)
+$zleKodovanie = '/[\x{0102}\x{0139}]|\x{00C4}[^\s\x00-\x7F]|\x{00E2}\x{20AC}/u';
+$pocetZlych = 0;
+foreach (rows($p, "SELECT text, predvoleny_text, popis FROM texty") as $r) {
+    $pocetZlych += preg_match($zleKodovanie, implode(' ', array_map('strval', $r)));
+}
+t('texty v databaze maju spravnu diakritiku', $pocetZlych === 0);
+$zleSubory = [];
+foreach (array_merge(glob(__DIR__ . '/../*.sql'), glob(__DIR__ . '/../moduly/*.sql'), glob(__DIR__ . '/../../MD/*.md')) as $subor) {
+    if (preg_match($zleKodovanie, (string)file_get_contents($subor)) !== 0) {
+        $zleSubory[] = basename($subor);
+    }
+}
+t('subory SQL a MD maju spravne kodovanie ' . implode(', ', $zleSubory), $zleSubory === []);
 
 // --- povinne symboly pri uloz (transakcia)
 $p->beginTransaction();

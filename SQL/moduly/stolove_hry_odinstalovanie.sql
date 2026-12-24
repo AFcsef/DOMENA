@@ -6,6 +6,9 @@ DROP PROCEDURE IF EXISTS sp_stolove_hry_nazvy;
 DROP PROCEDURE IF EXISTS sp_stolove_hry_podla_nazvu;
 DROP PROCEDURE IF EXISTS sp_stolove_hry_komponenty_ponuka;
 DROP PROCEDURE IF EXISTS sp_stolove_hry_vlastnici;
+DROP PROCEDURE IF EXISTS sp_stolove_hry_subor;
+DROP PROCEDURE IF EXISTS sp_stolove_hry_rozsahy;
+DROP PROCEDURE IF EXISTS sp_stolove_hry_rozsah_uloz;
 DROP PROCEDURE IF EXISTS sp_stolove_hry_oznamenia;
 DROP PROCEDURE IF EXISTS sp_stolove_hry_precitane;
 DROP PROCEDURE IF EXISTS sp_stolove_hry_vazba_pridaj;
@@ -31,7 +34,7 @@ DROP PROCEDURE IF EXISTS sp_stolove_hry_over_citat;
 DROP PROCEDURE IF EXISTS sp_stolove_hry_zakaz;
 DROP FUNCTION IF EXISTS fn_stolove_hry_smie_upravit;
 DROP FUNCTION IF EXISTS fn_stolove_hry_vidi;
-DROP TABLE IF EXISTS stolove_hry_sekcie_polozky, stolove_hry_sekcie, stolove_hry_komponenty, stolove_hry_prilohy,
+DROP TABLE IF EXISTS stolove_hry_rozsahy, stolove_hry_sekcie_polozky, stolove_hry_sekcie, stolove_hry_komponenty, stolove_hry_prilohy,
   stolove_hry_hry_druhy, stolove_hry_druhy, stolove_hry_hry_autori, stolove_hry_autori,
   stolove_hry_hry_vydavatelia, stolove_hry_vydavatelia, stolove_hry_pouzivatelia, stolove_hry_vazby, stolove_hry;
 UPDATE komponenty SET aktivny = 0 WHERE kod = 'stolove_hry';

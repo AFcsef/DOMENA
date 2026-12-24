@@ -141,3 +141,81 @@ document.addEventListener('change', function (e) {
   document.addEventListener('click', function (e) { if (blok.open && !blok.contains(e.target)) { blok.open = false; } });
   blok.addEventListener('keydown', function (e) { if (e.key === 'Escape' && blok.open) { blok.open = false; suhrn.focus(); } });
 }());
+// autori a výrobcovia: vybrané meno sa pridá do poľa (bez opakovania)
+document.addEventListener('change', function (e) {
+  'use strict';
+  var vyber = e.target.closest('[data-pridat]');
+  if (!vyber || !vyber.value) { return; }
+  var pole = document.getElementById(vyber.getAttribute('data-pridat'));
+  var mena = pole.value.split(',').map(function (s) { return s.trim(); }).filter(Boolean);
+  if (mena.indexOf(vyber.value) === -1) { mena.push(vyber.value); }
+  pole.value = mena.join(', ');
+  vyber.value = '';
+  pole.dispatchEvent(new Event('input', { bubbles: true }));
+});
+// hlavná stránka: zmena voľby hneď filtruje; všetky voľby sú v jednom formulári, preto sa kombinujú
+(function () {
+  'use strict';
+  var f = document.querySelector('[data-filter]');
+  if (!f) { return; }
+  var tlacidlo = f.querySelector('[data-bez-js]');
+  if (tlacidlo) { tlacidlo.hidden = true; }
+  var casovac = null;
+  f.addEventListener('change', function (e) {
+    // prepínač panela neodosiela; vlastníci sa odošlú po zavretí ich výberu
+    if (e.target.id === 'sh-filtre' || e.target.closest('[data-vlastnici]')) { return; }
+    clearTimeout(casovac);
+    casovac = setTimeout(function () { f.submit(); }, 400);
+  });
+  var vlastnici = f.querySelector('[data-vlastnici]');
+  if (vlastnici) {
+    var zmenene = false;
+    vlastnici.addEventListener('change', function () { zmenene = true; });
+    vlastnici.addEventListener('toggle', function () {
+      if (tlacidlo) { tlacidlo.hidden = !vlastnici.open; }
+      if (!vlastnici.open && zmenene) { f.submit(); }
+    });
+    document.addEventListener('click', function (e) { if (zmenene && !vlastnici.contains(e.target)) { vlastnici.open = false; } });
+  }
+})();
+
+// editor: zoznam „do“ ponúka len hodnoty od zvolenej hodnoty „od“
+(function () {
+  'use strict';
+  [['hraci', 'hraci_max'], ['hraci_od', 'hraci_do'], ['minuty_od', 'minuty_do'], ['rok_originalu', 'rok_originalu_do']].forEach(function (par) {
+    var od = document.getElementById(par[0]);
+    var po = document.getElementById(par[1]);
+    if (!od || !po || od.tagName !== 'SELECT') { return; }
+    var obmedz = function () {
+      var min = Number(od.value);
+      Array.prototype.forEach.call(po.options, function (o) {
+        var zla = o.value !== '' && o.value !== '0' && (od.value === '' || Number(o.value) < min);
+        o.hidden = zla;
+        o.disabled = zla;
+      });
+      if (po.selectedOptions[0] && po.selectedOptions[0].disabled) { po.value = ''; }
+    };
+    od.addEventListener('change', obmedz);
+    obmedz();
+  });
+})();
+
+// editor: „Vrátiť zmeny“ obnoví formulár do stavu po otvorení stránky (po potvrdení)
+(function () {
+  'use strict';
+  var tlacidlo = document.querySelector('[data-vratit]');
+  if (!tlacidlo) { return; }
+  var f = tlacidlo.form;
+  tlacidlo.hidden = false;
+  tlacidlo.addEventListener('click', function () {
+    if (!window.confirm(tlacidlo.getAttribute('data-vratit'))) { return; }
+    f.reset();
+    Array.prototype.forEach.call(f.querySelectorAll('[data-zrkadlo]'), function (p) { p.dispatchEvent(new Event('input', { bubbles: true })); });
+    ['hraci_od', 'minuty_od', 'rok_originalu'].forEach(function (id) {
+      var p = document.getElementById(id);
+      if (p) { p.dispatchEvent(new Event('change', { bubbles: true })); }
+    });
+    // rozpracovaná hra sa priebežne ukladá, preto sa musí uložiť aj vrátený stav
+    f.dispatchEvent(new Event('change', { bubbles: true }));
+  });
+})();

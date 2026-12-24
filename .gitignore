@@ -13,6 +13,8 @@ PHP/data/**/relacie/
 server_pid.txt
 # Zálohy a dumpy databázy (obsahujú osobné údaje) – len lokálne v Z:\Zálohy\DOMENA\SQL_DB\
 SQL/zalohy/
+# subory hier (obrazky, PDF) - nepatria do repozitara
+PHP/data/**/subory/
 *.dump
 # Povolené len kód a dokumentácia
 *.zip

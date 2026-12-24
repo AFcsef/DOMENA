@@ -1,33 +1,33 @@
-﻿<!-- AktualizovanĂ©: 22. 12. 2026 Â· PC: AFCSEF-PC -->
-# HRAME_STOLOVE_HRY â€“ zĂˇvislosti SQL objektov
+<!-- Aktualizované: 22. 12. 2026 · PC: AFCSEF-PC -->
+# HRAME_STOLOVE_HRY – závislosti SQL objektov
 
-## Ĺ tandard (Martin, 22. 12. 2026)
-OpakujĂşci sa kĂłd v procedĂşrach a funkciĂˇch (v rĂˇmci objektu aj medzi objektmi) sa vyberĂˇ do samostatnej funkcie alebo procedĂşry. PlatĂ­ pre novĂ© aj prepracovanĂ© SQL.
+## Štandard (Martin, 22. 12. 2026)
+Opakujúci sa kód v procedúrach a funkciách (v rámci objektu aj medzi objektmi) sa vyberá do samostatnej funkcie alebo procedúry. Platí pre nové aj prepracované SQL.
 
-## Poradie spĂşĹˇĹĄania
-001â€“011 (spustenĂ©) â†’ **012a** nastavenia (spustenĂ© 22. 12.) â†’ **012** 2FA a zariadenia (spustenĂ© 22. 12.) â†’ **012b** spoloÄŤnĂ© funkcie (NĂVRH, ÄŤakĂˇ na â€žspusti").
+## Poradie spúšťania
+001–011 (spustené) → **012a** nastavenia (spustené 22. 12.) → **012** 2FA a zariadenia (spustené 22. 12.) → **012b** spoločné funkcie (NÁVRH, čaká na „spusti").
 
-## SpoloÄŤnĂ© objekty
-| Objekt | ĂšÄŤel | PouĹľĂ­vajĂş |
+## Spoločné objekty
+| Objekt | Účel | Používajú |
 |---|---|---|
-| `fn_ma_pravo(id, kod)` | efektĂ­vne prĂˇvo (zamietnutie vyhrĂˇva) | vĹˇetky procedĂşry s prĂˇvom |
-| `fn_nastavenie(kod)` | hodnota nastavenia, neznĂˇma = chyba | zapamĂ¤tanie zariadenia (a neskĂ´r prihlasovanie) |
-| `fn_je_hash(text)` | tvar 64 hex znakov | zĂˇloĹľnĂ© kĂłdy, zariadenia (012b) |
-| `fn_je_admin(id)` | aktĂ­vna rola admin | zapamĂ¤tanie zariadenia (012b) |
-| `sp_audit_zapis(...)` | jednotnĂ˝ zĂˇpis do `audit_zmien` | vĹˇetky novĂ© procedĂşry (012b) |
-| `sp_totp_krok_over(...)` | ÄŤerstvosĹĄ a jednorazovosĹĄ kroku TOTP, uloĹľenie | `sp_nastavenia_zmen`, `sp_dvojfaktor_zapni` (012b); neskĂ´r aj 011 a mazanie |
+| `fn_ma_pravo(id, kod)` | efektívne právo (zamietnutie vyhráva) | všetky procedúry s právom |
+| `fn_nastavenie(kod)` | hodnota nastavenia, neznáma = chyba | zapamätanie zariadenia (a neskôr prihlasovanie) |
+| `fn_je_hash(text)` | tvar 64 hex znakov | záložné kódy, zariadenia (012b) |
+| `fn_je_admin(id)` | aktívna rola admin | zapamätanie zariadenia (012b) |
+| `sp_audit_zapis(...)` | jednotný zápis do `audit_zmien` | všetky nové procedúry (012b) |
+| `sp_totp_krok_over(...)` | čerstvosť a jednorazovosť kroku TOTP, uloženie | `sp_nastavenia_zmen`, `sp_dvojfaktor_zapni` (012b); neskôr aj 011 a mazanie |
 
-## TabuÄľky a vĂ¤zby (novĂ©)
-- `nastavenia` â† `pouzivatelia` (kto zmenil). PrĂˇvo `nastavenia.zobrazit`, `nastavenia.spravovat` (rola admin).
+## Tabuľky a väzby (nové)
+- `nastavenia` ← `pouzivatelia` (kto zmenil). Právo `nastavenia.zobrazit`, `nastavenia.spravovat` (rola admin).
 - `zalozne_kody` â†’ `pouzivatelia` (CASCADE). `dovercive_zariadenia` â†’ `pouzivatelia` (CASCADE).
 
-## ProcedĂşry (novĂ©) a od ÄŤoho zĂˇvisia
+## Procedúry (nové) a od čoho závisia
 - `sp_nastavenia_zoznam`, `sp_nastavenia_zmen` â† fn_ma_pravo, (012b: sp_audit_zapis, sp_totp_krok_over)
-- `sp_dvojfaktor_zapni` â† audit_zmien, `zalozne_kody`, `dovercive_zariadenia`; menĂ­ `pouzivatelia`
+- `sp_dvojfaktor_zapni` ← audit_zmien, `zalozne_kody`, `dovercive_zariadenia`; mení `pouzivatelia`
 - `sp_dvojfaktor_zalozny_kod_pouzi`, `sp_dvojfaktor_zalozne_kody_pocet` â† `zalozne_kody`
 - `sp_dovercive_zariadenie_pridaj/over`, `sp_dovercive_zariadenia_zrus` â† `fn_nastavenie`, `pouzivatelia.heslo_zmenene_o`
 
-## ZnĂˇme opakovania v starĹˇĂ­ch objektoch (na prepracovanie v samostatnom kroku)
-- zĂˇpis do `audit_zmien` priamym INSERT v 007â€“011 (nahradiĹĄ `sp_audit_zapis`)
-- kontrola kroku TOTP v `sp_pouzivatelia_totp_krok` (nahradiĹĄ `sp_totp_krok_over`)
-- pevnĂ© ÄŤĂ­sla limitov prihlasovania (nahradiĹĄ `fn_nastavenie`)
+## Známe opakovania v starších objektoch (na prepracovanie v samostatnom kroku)
+- zápis do `audit_zmien` priamym INSERT v 007–011 (nahradiť `sp_audit_zapis`)
+- kontrola kroku TOTP v `sp_pouzivatelia_totp_krok` (nahradiť `sp_totp_krok_over`)
+- pevné čísla limitov prihlasovania (nahradiť `fn_nastavenie`)

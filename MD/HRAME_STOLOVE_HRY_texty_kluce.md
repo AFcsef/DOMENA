@@ -652,3 +652,44 @@ pozývame vás na web Hráme stolové hry. |  |
 | `stolove_hry.vlastnici_nikto` | text | Žiadne meno nevyhovuje |
 | `stolove_hry.vlastnici_vsetci` | text | Len hry, ktoré majú všetci vybraní |
 | `stolove_hry.len_moje` | text | Len moje hry |
+| `stolove_hry.vybrat_zo_zapisanych` | text | vybrať zo zapísaných |
+| `stolove_hry.pole.subor` | text | Nahrať súbor |
+| `stolove_hry.subor_popis` | text | Obrázky a PDF najviac {velkost}. Súbor alebo adresa, stačí jedno. |
+| `stolove_hry.chyba_subor` | text | Súbor sa nepodarilo uložiť. Povolené sú obrázky a PDF najviac {velkost}. |
+| `stolove_hry.hladat_hru` | text | Hľadať hru alebo rozšírenie |
+| `stolove_hry.filtre` | text | Filtre |
+| `stolove_hry.zrusit_filter` | text | Zrušiť filter |
+| `stolove_hry.dalsie_typy` | text | Ďalšie typy ({pocet}) |
+| `stolove_hry.druh_jeden` | text | Stačí jeden zo zvolených typov |
+| `stolove_hry.polozky` | text | Čo zobraziť |
+| `stolove_hry.polozky_zakladne` | text | Základné hry |
+| `stolove_hry.polozky_vsetko` | text | Hry aj rozšírenia |
+| `stolove_hry.dlzka_do` | text | najviac {minuty} min. |
+| `stolove_hry.dlzka_nad` | text | viac ako {minuty} min. |
+| `stolove_hry.k_hre` | text | k hre {hra} |
+| `stolove_hry.najdene_rozsirenie` | text | rozšírenie: {nazvy} |
+| `stolove_hry.najdene_pocet` | text | Počet: {pocet} |
+| `stolove_hry.chyba_rozsah` | text | Hodnota „do“ musí byť rovnaká alebo väčšia ako „od“. |
+| `stolove_hry.filter_hraci` | text | Minimálny počet hráčov |
+| `stolove_hry.hraci_jeden` | text | {pocet} hráč |
+| `stolove_hry.hraci_male` | text | {pocet} hráči |
+| `stolove_hry.hraci_vela` | text | {pocet} hráčov |
+| `stolove_hry.s_rozsirenim` | text | s rozšírením: {nazvy} |
+| `stolove_hry.filter_vek` | text | Vek najmladšieho hráča |
+| `stolove_hry.filter_vek_rokov` | text | {vek} rokov |
+| `stolove_hry.vratit_zmeny` | text | Vrátiť zmeny |
+| `stolove_hry.vratit_potvrdenie` | text | Vrátiť formulár do stavu, v akom bol po otvorení stránky? |
+| `stolove_hry.filter_hraci_max` | text | Maximálny počet hráčov |
+| `stolove_hry.bez_obmedzenia` | text | bez obmedzenia |
+| `stolove_hry.nastavenia` | text | Nastavenia hier |
+| `stolove_hry.nastavenia_popis` | text | Ponuky hodnôt, z ktorých sa vyberá vo filtri a v editore hier. |
+| `stolove_hry.viac_ako` | text | viac ako {pocet} |
+| `stolove_hry.rozsah.filter_hraci_max` | text | Filter: najvyšší počet hráčov v ponuke |
+| `stolove_hry.rozsah.filter_minuty` | text | Filter: dĺžky hry v minútach |
+| `stolove_hry.rozsah.filter_vek` | text | Filter: vek najmladšieho hráča |
+| `stolove_hry.rozsah.editor_hraci` | text | Editor: počty hráčov |
+| `stolove_hry.rozsah.editor_minuty` | text | Editor: dĺžky v minútach |
+| `stolove_hry.rozsah.editor_vek` | text | Editor: vek hráča od |
+| `stolove_hry.rozsah.rok_od` | text | Editor: najstarší rok vydania |
+| `stolove_hry.rozsah_chyba` | text | Zadajte čísla od {min} do {max}, viac čísel oddeľte čiarkou. |
+| `stolove_hry.rozsah_povodne` | text | Pôvodná hodnota: {hodnota} |

@@ -14,9 +14,18 @@ if (Relacia::id() === null) {
 }
 $id = Relacia::vyzadujPrihlasenie();
 $profil = \Hsh\Jadro\Db::vola('sp_pouzivatelia_vyber_podla_id', [$id, $id])[0] ?? [];
-Sablona::vykresli('uvod', [
-    'nadpis' => Texty::text('jadro.menu.uvod'),
+$uvod = [
     'dvojfaktor_zapnuty' => (int)($profil['dvojfaktor_zapnuty'] ?? 0) === 1,
     'cakajuce_roly' => \Hsh\Pouzivatelia\StavOverenia::cakajuceRoly($id),
     'predchadzajuce_prihlasenie' => \is_string($_SESSION['predchadzajuce_prihlasenie'] ?? null) ? $_SESSION['predchadzajuce_prihlasenie'] : null,
-]);
+];
+
+// modul, ktorý je hlavnou stránkou (v menu.php má "domov"), sa zobrazí priamo na úvode; upozornenia k účtu ostanú navrchu
+foreach (\glob(HSH_DATA . '/src/*/menu.php') ?: [] as $subor) {
+    $m = require $subor;
+    if (!empty($m['domov']) && \in_array($m['pravo'], \Hsh\Pouzivatelia\Prava::moje($id), true)) {
+        require __DIR__ . '/' . $m['cesta'];
+        exit;
+    }
+}
+Sablona::vykresli('uvod', ['nadpis' => Texty::text('jadro.menu.uvod')] + $uvod);

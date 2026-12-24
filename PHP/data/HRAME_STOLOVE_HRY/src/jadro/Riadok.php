@@ -45,6 +45,24 @@ final class Riadok
             . '<span class="popis">' . $ulozit . '</span></button></p>';
     }
 
+    private const KOS = 'M5 7h14M10 7V5h4v2M7 7l1 13h8l1-13M10 11v5M14 11v5';
+    private const HORE = 'M12 19V6M6 11l6-6 6 6';
+    private const DOLE = 'M12 5v13M6 13l6 6 6-6';
+
+    /** Okrúhle tlačidlo s ikonkou a bublinou: 'zmazat', 'hore', 'dole'. $popis je už escapovaný text. */
+    public static function tlacidloIkona(string $druh, string $popis): string
+    {
+        $cesta = ['zmazat' => self::KOS, 'hore' => self::HORE, 'dole' => self::DOLE][$druh];
+        return '<button type="submit" class="ikonove ' . $druh . '" title="' . $popis . '" aria-label="' . $popis . '">' . self::ikona($cesta) . '</button>';
+    }
+
+    /** Ceruzka, ktorá vedie na stránku úprav. */
+    public static function odkazUpravit(string $adresa): string
+    {
+        $popis = Texty::t('jadro.akcia.upravit');
+        return '<a class="ceruzka" href="' . Sablona::e($adresa) . '" title="' . $popis . '" aria-label="' . $popis . '">' . self::ikona(self::CERUZKA) . '</a>';
+    }
+
     public static function koniec(): string
     {
         return '</div></details>';

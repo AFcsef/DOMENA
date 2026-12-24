@@ -7,6 +7,8 @@ use Hsh\StoloveHry\Hra;
 // Obsah stránky hry. Rovnaký súbor kreslí stránku hry aj náhľad v editore.
 $h = $data['hra'];
 $obrazky = \array_values(\array_filter($data['prilohy'], static fn(array $r): bool => $r['druh'] === 'obrazok'));
+// obrázky priradené položkám sekcií sa v hornej galérii neopakujú
+$obrazky = \array_values(\array_filter($obrazky, static fn(array $r): bool => !\in_array($r['cesta'], \array_column($data['polozky'], 'obrazok'), true)));
 \usort($obrazky, static fn(array $a, array $b): int => (int)$b['hlavny'] <=> (int)$a['hlavny']);
 $hraci = Hra::rozsah($h['hraci_od'], $h['hraci_do']);
 $minuty = Hra::rozsah($h['minuty_od'], $h['minuty_do']);

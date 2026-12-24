@@ -73,3 +73,10 @@ Platia pre všetky terajšie aj budúce stránky a moduly. Pred návrhom alebo �
 
 ## Výber z veľa možností vo filtri (24. 12.)
 - Rozbaľovací výber s hľadaním a prepínačmi; v lište najviac dve vybrané hodnoty a „+N“. Na telefóne sa rozbalí pod poľom, na PC prekryje obsah.
+
+## Filtre a editor (Martin 24. 12.)
+- Filter musí byť kombinovateľný a jednoznačne pomenovaný; počet hráčov ako minimum a maximum (hra zvládne celý rozsah).
+- Hodnota „do“ nesmie byť menšia ako „od“.
+- Vo formulári je pri Uložiť aj „Vrátiť zmeny“ a Späť je po ruke aj dole.
+- Ponuky hodnôt sa menia v nastaveniach modulu (osobitné právo), nie v kóde.
+- Zmazať a poradie sú okrúhle ikonky v rovnakom štýle ako ceruzka.

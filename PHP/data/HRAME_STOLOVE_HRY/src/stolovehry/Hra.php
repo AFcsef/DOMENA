@@ -22,7 +22,20 @@ final class Hra
     /** Druhy príloh v poradí, v akom sa zobrazujú skupiny na stránke hry. */
     public const DRUHY_PRILOH = ['obrazok' => 'stolove_hry.priloha.obrazok', 'odkaz' => 'stolove_hry.priloha.odkaz', 'video' => 'stolove_hry.priloha.video',
         'subor' => 'stolove_hry.priloha.subor', 'pocitacova' => 'stolove_hry.priloha.pocitacova'];
+    public const JAZYKY = ['sk', 'cz', 'en', 'de', 'pl', 'hu'];
+
     public const CISLA = ['rok_originalu', 'rok_originalu_do', 'rok_czsk', 'nahoda', 'hraci_od', 'hraci_do', 'minuty_od', 'minuty_do', 'vek_od'];
+
+    /** Ponuky hodnôt pre filter a editor (menia sa v nastaveniach hier). @return array<string,list<int>|int> */
+    public static function ponuky(int $kto): array
+    {
+        $vysledok = [];
+        foreach (Db::vola('sp_stolove_hry_rozsahy', [$kto]) as $r) {
+            $cisla = \array_map('intval', \explode(',', (string)$r['hodnota']));
+            $vysledok[(string)$r['kluc']] = (int)$r['zoznam'] === 1 ? $cisla : $cisla[0];
+        }
+        return $vysledok;
+    }
 
     public static function idZAdresy(string $nazov = 'id'): int
     {
@@ -64,6 +77,7 @@ final class Hra
             'KONFLIKT_ZMENY' => 'stolove_hry.chyba_konflikt',
             'PRILIS_VELA' => 'stolove_hry.chyba_vela',
             'CHYBA_ZAKLAD' => 'stolove_hry.chyba_zaklad',
+            'CHYBA_ROZSAH' => 'stolove_hry.chyba_rozsah',
             'MA_ROZSIRENIA' => 'stolove_hry.chyba_ma_rozsirenia',
             'JE_ROZSIRENIE' => 'stolove_hry.chyba_je_rozsirenie',
             'CHYBA_VAZBA' => 'stolove_hry.chyba_vazba',

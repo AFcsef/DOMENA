@@ -22,12 +22,16 @@ if (!empty($d['moze_texty'])) {
 if (!empty($d['moze_vzhlad'])) {
     $odkazy['vzhlad'] = ['vzhlad/index.php', 'jadro.menu.vzhlad'];
 }
+// nastavenia odoberateľných modulov
+foreach ($d['moduly_sprava'] ?? [] as $s) {
+    $odkazy[$s['sablona']] = [$s['cesta'], $s['text']];
+}
 // podstránky zvýraznia svoju sekciu
 $aktivna = ['detail' => 'zoznam', 'role_formular' => 'role_zoznam', 'matica' => 'role_zoznam', 'nastavenie' => 'moduly'][$d['sablona']] ?? $d['sablona'];
 ?>
 <?php foreach ($d['moduly_menu'] ?? [] as $m): ?>
 <ul>
-  <li><a href="/HRAME_STOLOVE_HRY/<?= $m['cesta'] ?>"<?= \str_starts_with((string)$d['sablona'], $m['kod'] . '_') ? ' aria-current="page"' : '' ?>><?= T::t($m['text']) ?></a></li>
+  <li><a href="/HRAME_STOLOVE_HRY/<?= $m['cesta'] ?>"<?= \str_starts_with((string)$d['sablona'], $m['kod'] . '_') && $d['sablona'] !== ($m['sprava']['sablona'] ?? '') ? ' aria-current="page"' : '' ?>><?= T::t($m['text']) ?></a></li>
 </ul>
 <?php endforeach; ?>
 <?php if ($odkazy !== []): ?>

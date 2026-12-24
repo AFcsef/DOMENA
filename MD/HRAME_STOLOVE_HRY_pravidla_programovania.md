@@ -79,3 +79,6 @@ Zdroj overený 22. 12. 2026: NIST SP 800-63B-4, OWASP Authentication, Password S
 
 ## Dizajn a ovládanie (záväzné, Martin 24. 12. 2026)
 - Všetky jeho pripomienky sú v `HRAME_STOLOVE_HRY_dizajn_a_ovladanie.md`; pred úpravou stránky sa čítajú a nové sa tam dopisujú.
+
+## Kódovanie súborov (24. 12.)
+- Skript PowerShell s diakritikou musí byť uložený s BOM; SQL, PHP a MD sú UTF-8 bez BOM. Správnosť stráži test_015.

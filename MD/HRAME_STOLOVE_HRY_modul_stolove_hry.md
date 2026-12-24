@@ -1,5 +1,5 @@
 # HRAME_STOLOVE_HRY – metadáta modulu `stolove_hry`
-Aktualizované: 24. 12. 2026 20:25 (AFcsef-PC). Vytvorené automaticky z databázy (`SQL\metadata_modulov.php`), neupravovať ručne.
+Aktualizované: 24. 12. 2026 21:46 (AFcsef-PC). Vytvorené automaticky z databázy (`SQL\metadata_modulov.php`), neupravovať ručne.
 
 Odoberateľný modul, závisí od jadra.
 
@@ -15,6 +15,7 @@ Odoberateľný modul, závisí od jadra.
 | stolove_hry.navrhnut | Navrhnúť hru | prida | 0 |
 | stolove_hry.schvalit | Schváliť hru | osobitne | 0 |
 | stolove_hry.upravit | Upravovať hry | upravi | 0 |
+| stolove_hry.upravit_rozsahy | Upraviť ponuky hodnôt (rozsahy) | osobitne | 0 |
 | stolove_hry.zmazat | Zmazať hru | zmaze | 1 |
 | stolove_hry.zobrazit | Zobraziť katalóg hier | vidi | 0 |
 
@@ -27,10 +28,10 @@ Odoberateľný modul, závisí od jadra.
 ## Texty (počet podľa skupiny kľúčov)
 | skupina | pocet |
 |---|---|
-| stolove_hry | 139 |
+| stolove_hry | 180 |
 
 ## Tabuľky
-`stolove_hry`, `stolove_hry_autori`, `stolove_hry_druhy`, `stolove_hry_hry_autori`, `stolove_hry_hry_druhy`, `stolove_hry_hry_vydavatelia`, `stolove_hry_komponenty`, `stolove_hry_pouzivatelia`, `stolove_hry_prilohy`, `stolove_hry_sekcie`, `stolove_hry_sekcie_polozky`, `stolove_hry_vazby`, `stolove_hry_vydavatelia`
+`stolove_hry`, `stolove_hry_autori`, `stolove_hry_druhy`, `stolove_hry_hry_autori`, `stolove_hry_hry_druhy`, `stolove_hry_hry_vydavatelia`, `stolove_hry_komponenty`, `stolove_hry_pouzivatelia`, `stolove_hry_prilohy`, `stolove_hry_rozsahy`, `stolove_hry_sekcie`, `stolove_hry_sekcie_polozky`, `stolove_hry_vazby`, `stolove_hry_vydavatelia`
 
 ## Procedúry a funkcie
-`fn_stolove_hry_smie_upravit`, `fn_stolove_hry_vidi`, `sp_stolove_hry_casti`, `sp_stolove_hry_cast_zmaz`, `sp_stolove_hry_druhy`, `sp_stolove_hry_komponenty_ponuka`, `sp_stolove_hry_komponenty_vloz`, `sp_stolove_hry_komponent_uloz`, `sp_stolove_hry_mam_chcem`, `sp_stolove_hry_mena_uloz`, `sp_stolove_hry_nacitaj`, `sp_stolove_hry_nazvy`, `sp_stolove_hry_over_citat`, `sp_stolove_hry_over_upravu`, `sp_stolove_hry_over_zaklad`, `sp_stolove_hry_oznamenia`, `sp_stolove_hry_podla_nazvu`, `sp_stolove_hry_polozka_uloz`, `sp_stolove_hry_posun`, `sp_stolove_hry_precitane`, `sp_stolove_hry_priloha_uloz`, `sp_stolove_hry_sekcia_uloz`, `sp_stolove_hry_stav`, `sp_stolove_hry_uloz`, `sp_stolove_hry_vazba_pridaj`, `sp_stolove_hry_vlastnici`, `sp_stolove_hry_zakaz`, `sp_stolove_hry_zaklad_pridaj`, `sp_stolove_hry_zaznam`, `sp_stolove_hry_zmaz`, `sp_stolove_hry_zoznam`
+`fn_stolove_hry_smie_upravit`, `fn_stolove_hry_vidi`, `sp_stolove_hry_casti`, `sp_stolove_hry_cast_zmaz`, `sp_stolove_hry_druhy`, `sp_stolove_hry_komponenty_ponuka`, `sp_stolove_hry_komponenty_vloz`, `sp_stolove_hry_komponent_uloz`, `sp_stolove_hry_mam_chcem`, `sp_stolove_hry_mena_uloz`, `sp_stolove_hry_nacitaj`, `sp_stolove_hry_nazvy`, `sp_stolove_hry_over_citat`, `sp_stolove_hry_over_upravu`, `sp_stolove_hry_over_zaklad`, `sp_stolove_hry_oznamenia`, `sp_stolove_hry_podla_nazvu`, `sp_stolove_hry_polozka_uloz`, `sp_stolove_hry_posun`, `sp_stolove_hry_precitane`, `sp_stolove_hry_priloha_uloz`, `sp_stolove_hry_rozsahy`, `sp_stolove_hry_rozsah_uloz`, `sp_stolove_hry_sekcia_uloz`, `sp_stolove_hry_stav`, `sp_stolove_hry_subor`, `sp_stolove_hry_uloz`, `sp_stolove_hry_vazba_pridaj`, `sp_stolove_hry_vlastnici`, `sp_stolove_hry_zakaz`, `sp_stolove_hry_zaklad_pridaj`, `sp_stolove_hry_zaznam`, `sp_stolove_hry_zmaz`, `sp_stolove_hry_zoznam`

@@ -30,7 +30,7 @@ $id = (int)$h['id'];
   </form>
 <?php endforeach; ?>
 <?php if ((int)$h['moze_upravit'] === 1): ?>
-  <a class="tlacidlo" href="/HRAME_STOLOVE_HRY/stolove_hry/uprava.php?id=<?= $id ?>"><?= T::t('jadro.akcia.upravit') ?></a>
+  <?= \Hsh\Jadro\Riadok::odkazUpravit('/HRAME_STOLOVE_HRY/stolove_hry/uprava.php?id=' . $id) ?>
 <?php endif; ?>
 <?php
 // autor nezverejnenej hry: odoslať na schválenie, zverejniť len pre seba alebo vrátiť medzi rozpracované

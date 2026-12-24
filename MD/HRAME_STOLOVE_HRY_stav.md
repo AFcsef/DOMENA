@@ -123,3 +123,11 @@ Hotové a lokálne overené: úprava priamo v riadku ceruzkou na celom webe (bez
 ## Prenos hier zo starého webu (24. 12.)
 - Skript SQL\import\import_stare_hry.php <id_pouzivatela> <Hra.html> [zapisat] prenesie hru aj s rozšíreniami (bez „zapisat“ len vypíše, čo by zapísal). Existujúcu hru preskočí.
 - Prenesené: Pán Prstenů: Putování po Středozemi (+5 rozšírení), Carcassonne (+10). Obrázky sa neprenášajú, PDF odkazujú na starý web.
+
+## 24. 12. večer – modul Hry po novom (SQL 072–082, lokálne)
+- Editor: výberové zoznamy, „od ≤ do“, „Vrátiť zmeny“, Späť hore aj dole, prepínače, okrúhle ikonky.
+- Obrázky a PDF dvoch importovaných hier sú uložené ako súbory v `PHP\data\HRAME_STOLOVE_HRY\subory\stolove_hry` (nie sú v gite; pri nasadení ich treba nahrať). Import: `SQL\import\import_stare_subory.php`.
+- Prihlásený vidí ako hlavnú stránku zoznam hier: len základné hry, kombinovateľný filter (min–max hráčov = hra zvládne celý rozsah, aj s rozšírením).
+- Nastavenia hier (`stolove_hry/nastavenia.php`, právo `stolove_hry.upravit_rozsahy`): ponuky hodnôt filtra a editora.
+- Pri žiadnej hre zatiaľ nie je „Mám“, preto sa filter Vlastníci nezobrazuje (otázka na Martina).
+- Skúšky SQL a PHP prešli okrem staršej test_011 (tabuľka tokenov po ROLLBACK). Webovú skúšku `web_stolove_hry` po zmenách 075–082 treba pustiť, keď Martin netestuje.

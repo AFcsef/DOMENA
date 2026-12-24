@@ -11,6 +11,7 @@ use Hsh\Jadro\Sablona;
 use Hsh\Jadro\Texty;
 use Hsh\Pouzivatelia\Prava;
 use Hsh\StoloveHry\Hra;
+use Hsh\StoloveHry\Subory;
 
 // editor priebežne ukladá rozpracovanú hru, preto smie skript volať tento web (len na tejto stránke)
 \Hsh\Jadro\Hlavicky::posli(true);
@@ -52,6 +53,9 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
     } elseif ($akcia === 'nahlad_zoznam') {
         // nič sa neukladá: upravený text sa len ukáže s náhľadom
         $zoznam = Hra::upravZoznam(\mb_substr((string)($_POST['zoznam'] ?? ''), 0, 20000));
+    } elseif ($akcia === 'priloha' && $idHry !== 0 && Subory::poslany('subor') && ($nahraty = Subory::prijmi($_FILES['subor'])) === null) {
+        $chyba = Texty::text('stolove_hry.chyba_subor', ['velkost' => Subory::najviac()]);
+        $stav = 400;
     } else {
         $b = static fn(string $k): ?int => \preg_match('/^[0-9]{1,6}$/', Hra::post($k)) === 1 ? (int)Hra::post($k) : null;
         try {
@@ -81,7 +85,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
                     Db::zmena('sp_stolove_hry_polozka_uloz', [$id, $idHry, Hra::postId('id_riadku'), Hra::postId('id_sekcie'), Hra::post('nazov'), Hra::post('text'), Hra::postId('id_prilohy')]);
                     break;
                 case 'priloha':
-                    Db::zmena('sp_stolove_hry_priloha_uloz', [$id, $idHry, Hra::postId('id_riadku'), Hra::post('druh'), Hra::post('nazov'), Hra::post('cesta'), Hra::post('jazyk'), Hra::post('hlavny') === '1' ? 1 : 0, Hra::post('skupina')]);
+                    Db::zmena('sp_stolove_hry_priloha_uloz', [$id, $idHry, Hra::postId('id_riadku'), Hra::post('druh'), Hra::post('nazov'), $nahraty ?? Hra::post('cesta'), Hra::post('jazyk'), Hra::post('hlavny') === '1' ? 1 : 0, Hra::post('skupina')]);
                     break;
                 case 'vazba':
                     Db::zmena('sp_stolove_hry_vazba_pridaj', [$id, $idHry, Hra::post('nazov')]);
@@ -122,6 +126,8 @@ Sablona::vykresli('stolove_hry_uprava', [
     'data' => $data,
     'druhy' => Db::vola('sp_stolove_hry_druhy', [$id]),
     'zaklady' => Db::vola('sp_stolove_hry_nazvy', [$id, 'zaklady']),
+    'ponuky' => Hra::ponuky($id), 'autori_zapisani' => Db::vola('sp_stolove_hry_nazvy', [$id, 'autori']),
+    'vydavatelia_zapisani' => Db::vola('sp_stolove_hry_nazvy', [$id, 'vydavatelia']),
     'rozsirenia' => Db::vola('sp_stolove_hry_nazvy', [$id, 'rozsirenia']),
     'komponenty' => $idHry === 0 ? [] : Db::vola('sp_stolove_hry_komponenty_ponuka', [$id, $idHry]),
     'existujuca' => $existujuca,

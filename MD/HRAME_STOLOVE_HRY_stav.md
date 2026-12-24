@@ -1,5 +1,5 @@
 # HRAME_STOLOVE_HRY – stav a pokračovanie
-Aktualizované: 23. 12. 2026 15:11 (AFCSEF-PC)
+Aktualizované: 25. 12. 2026 00:51 (AFCSEF-PC)
 
 ## Kde sme
 - Lokálny web (správa používateľov, prihlásenie, roly, pozvánky, 2FA, profil). Na hosting sa nič nenahralo, len databáza beží na hostingu.
@@ -131,3 +131,11 @@ Hotové a lokálne overené: úprava priamo v riadku ceruzkou na celom webe (bez
 - Nastavenia hier (`stolove_hry/nastavenia.php`, právo `stolove_hry.upravit_rozsahy`): ponuky hodnôt filtra a editora.
 - Pri žiadnej hre zatiaľ nie je „Mám“, preto sa filter Vlastníci nezobrazuje (otázka na Martina).
 - Skúšky SQL a PHP prešli okrem staršej test_011 (tabuľka tokenov po ROLLBACK). Webovú skúšku `web_stolove_hry` po zmenách 075–082 treba pustiť, keď Martin netestuje.- 24. 12.: SQL 083-085 spustené (zoznam rozšírení na stránke hry, Zostať prihlásený, prihlásené zariadenia a odhlásenie ostatných). Pred nasadením na hosting spustiť po poradí; tabuľka prihlasenia.
+
+## Zajtra pokračovať (stav pri vypnutí PC, 25. 12. po polnoci)
+- Hotové lokálne: SQL po 085. Na hosting sa nič nenahralo (databáza beží na hostingu, SQL sú v nej spustené).
+- Martin má vyskúšať: stránku hry so zoznamom rozšírení, Zostať prihlásený (odhlásiť sa a prihlásiť s prepínačom), upozornenie Ste prihlásený aj inde, zoznam zariadení v Moje heslo a overenie.
+- Otvorená otázka na Martina: označiť prenesené hry ako Mám (potom sa zobrazí filter Vlastníci)?
+- Na mne: pustiť webovú skúšku hier (web_stolove_hry), keď Martin netestuje (zakladá skúšobné hry), a upraviť ju na nové filtre.
+- Známa staršia chyba skúšky: test_011 (tabuľka tokenov po ROLLBACK).
+- Po zapnutí PC: spusti_lokalny_web.cmd.

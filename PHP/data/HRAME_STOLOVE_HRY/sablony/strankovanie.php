@@ -38,9 +38,9 @@ $sipkaVpravo = '<svg class="ikona" viewBox="0 0 24 24" aria-hidden="true" focusa
 <?php if ($posledna > 1): ?>
   <nav aria-label="<?= T::t('zoznam.strankovanie') ?>" class="str-strany">
 <?php if ($strana > 1): ?>
-    <a class="str-krok" rel="prev" href="<?= $odkaz(\min($strana - 1, $posledna)) ?>"><?= $sipkaVlavo ?><span><?= T::t('sprava_textov.predosla') ?></span></a>
+    <a class="str-krok" rel="prev" href="<?= $odkaz(\min($strana - 1, $posledna)) ?>"><?= $sipkaVlavo ?><span><?= T::t('zoznam.predchadzajuca') ?></span></a>
 <?php else: ?>
-    <span class="str-krok neaktivna" aria-disabled="true"><?= $sipkaVlavo ?><span><?= T::t('sprava_textov.predosla') ?></span></span>
+    <span class="str-krok neaktivna" aria-disabled="true"><?= $sipkaVlavo ?><span><?= T::t('zoznam.predchadzajuca') ?></span></span>
 <?php endif; ?>
     <span class="str-cisla">
 <?php foreach ($cisla as $s): ?>

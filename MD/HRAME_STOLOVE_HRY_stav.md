@@ -90,3 +90,4 @@ Hotové a lokálne overené: úprava priamo v riadku ceruzkou na celom webe (bez
 ### Čo ostáva
 - Martinova ručná skúška (skusky_rucne).
 - Neskôr: Hry a Rozšírenia v lište, veci k nahratiu na hosting, na konci projektu zmazať t_test_2fa.
+- SQL 046: kratší text tlačidla späť v stránkovaní. Posledná záloha: 24. 12. po SQL 046 (SQL\zalohy a Z:\Zálohy\DOMENA). PC vypnuté po dokončení.

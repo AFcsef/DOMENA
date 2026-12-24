@@ -27,6 +27,7 @@ $akcia = '/HRAME_STOLOVE_HRY/pouzivatelia/rola_prava.php?id=' . (int)$d['id_role
   <?= $d['csrf_pole'] ?>
   <input type="hidden" name="verzia" value="<?= S::e($d['verzia_role']) ?>">
   <div class="matica">
+  <p><button type="button" class="druhe vsetko-moduly" data-rozbalit="<?= T::t('matica.rozbalit') ?>" data-zbalit="<?= T::t('matica.zbalit') ?>" hidden><?= T::t('matica.rozbalit') ?></button></p>
 <?php $prvy = true; foreach ($moduly as $m):
     $zoznam = [];
     foreach ($akcie as $kod => $kluc) {
@@ -36,7 +37,7 @@ $akcia = '/HRAME_STOLOVE_HRY/pouzivatelia/rola_prava.php?id=' . (int)$d['id_role
     }
     $zapnute = \count(\array_filter($zoznam, static fn(array $p): bool => (int)$p['povolene'] === 1));
 ?>
-  <details class="blok modul" name="matica-modul"<?= $prvy ? ' open' : '' ?>>
+  <details class="blok modul"<?= $prvy ? ' open' : '' ?>>
     <summary><h2><?= S::e($m['nazov']) ?></h2> <span class="stitok pocet-zapnutych"><?= T::t('matica.zapnute', ['pocet' => $zapnute, 'spolu' => \count($zoznam)]) ?></span></summary>
 <?php foreach ($zoznam as $p): ?>
     <label class="pravo">

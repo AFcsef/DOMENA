@@ -21,6 +21,21 @@
       stitok.textContent = stitok.textContent.replace(/\d+/, modul.querySelectorAll('input[type=checkbox]:checked').length);
     }
   });
+  // matica oprávnení: rozbaliť alebo zbaliť všetky moduly naraz (bez JavaScriptu sa otvárajú po jednom klikom)
+  var vsetko = document.querySelector('.vsetko-moduly');
+  if (vsetko) {
+    var moduly = Array.prototype.slice.call(document.querySelectorAll('.matica .modul'));
+    var popis = function () {
+      vsetko.textContent = vsetko.getAttribute(moduly.every(function (m) { return m.open; }) ? 'data-zbalit' : 'data-rozbalit');
+    };
+    vsetko.hidden = false;
+    vsetko.addEventListener('click', function () {
+      var otvor = !moduly.every(function (m) { return m.open; });
+      moduly.forEach(function (m) { m.open = otvor; });
+      popis();
+    });
+    moduly.forEach(function (m) { m.addEventListener('toggle', popis); });
+  }
   function obnovNahlad() {
     mena.forEach(function (m, i) {
       if (povodne[i] === null) { koren.removeAttribute(m); } else { koren.setAttribute(m, povodne[i]); }

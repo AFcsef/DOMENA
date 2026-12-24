@@ -76,3 +76,6 @@ Zdroj overený 22. 12. 2026: NIST SP 800-63B-4, OWASP Authentication, Password S
 - Bez práva je ceruzka sivá a neaktívna. Právo vždy stráži aj server a databáza.
 - Použiť spoločný prvok `src/jadro/Riadok.php` (`Riadok::ceruzka`, `tlacidla`, `koniec`) a triedy `riadky/riadok`; platí aj pre ďalšie moduly.
 - Formulár musí fungovať aj bez JavaScriptu; `ponuka.js` pridáva len pohodlie (Esc, zrušenie, náhľad, stav ukladá sa/uložené).
+
+## Dizajn a ovládanie (záväzné, Martin 24. 12. 2026)
+- Všetky jeho pripomienky sú v `HRAME_STOLOVE_HRY_dizajn_a_ovladanie.md`; pred úpravou stránky sa čítajú a nové sa tam dopisujú.

@@ -1,0 +1,64 @@
+<!-- Aktualizované: 24. 12. 2026, 11:35 · PC: AFCSEF-PC -->
+# HRAME_STOLOVE_HRY – dizajn a ovládanie (záväzné pravidlá od Martina)
+
+Platia pre všetky terajšie aj budúce stránky a moduly. Pred návrhom alebo úpravou stránky sa tento súbor prečíta; nová pripomienka sa sem hneď dopíše (s dátumom).
+
+## 1. Postup pri zmene vzhľadu
+- Keď ide o nový vzhľad alebo ovládací prvok, najprv návrh (pri viacerých možnostiach varianty s obrázkom), Martin vyberie, potom sa zapracuje.
+- Po zmene vždy vizuálna kontrola na PC aj telefóne: žiadne orezania, presahy mimo bloku ani vodorovné posúvanie.
+- Keď Martin ručne testuje, nespúšťajú sa skúšky, ktoré menia spoločný vzhľad alebo viditeľné údaje.
+- Čo sa schváli pre jedno miesto, použije sa všade rovnako (heslá, úpravy v riadku, zvýraznenie, zaoblenie).
+
+## 2. Celkový vzhľad
+- Predvolene svetlý (biely). Obsah je v blokoch s oddeleným pozadím, jemne zaoblených, s o niečo väčšími medzerami.
+- Bloky sa delia podľa súvislostí, nie každý riadok zvlášť.
+- Jemne zaoblené sú aj samotné polia a položky.
+- Šetriť miestom: nič veľké ani zbytočne roztiahnuté; dlhé veci sa dajú rozbaliť.
+- Hlavná stránka je čistá; hore lišta, vpravo Prihlásiť, po prihlásení meno, ktoré otvorí menu.
+- Vzhľad musí fungovať aj na mobilných zariadeniach.
+
+## 3. Navigácia
+- Ľavá lišta je jedna spoločná (Môj profil a Správa), nie dve; drží sa na mieste pri posúvaní.
+- V úzkom okne sa ľavá lišta zúži na pásik s tlačidlom ☰ a dá sa rozvinúť.
+- Stránky profilu majú nadpis (napr. „Môj profil“) a ľavú lištu.
+- Po akcii sa stránka nesmie správať nečakane (napr. odskočiť na koniec).
+
+## 4. Úprava údajov
+- Upravuje sa priamo v riadku, bez novej stránky či karty: tlačidlo upraviť (ceruzka) → po otvorení zelená ✓ uložiť a ✕ zrušiť.
+- Bez práva je tlačidlo sivé a neaktívne.
+- Zapnuté / vypnuté sa ukazuje prepínačom (zelený = zapnuté, sivý = vypnuté), nie zaškrtávacou fajkou.
+
+## 5. Zvýraznenie, odkazy, bubliny
+- Prvky pri nabehnutí myšou moderne zvýraznené; farby sa dajú upraviť v nastavení vzhľadu.
+- Klikateľný je celý riadok, nie len meno; na konci je šípka, aby bolo vidieť, že vedie ďalej.
+- Odkaz sa nesmie zalomiť tak, aby vyzeral ako dva odkazy.
+- Ikonky majú po chvíli bublinu s popisom; čas oneskorenia sa nastavuje v správe (predvolene 0,7 s).
+- Externé odkazy: používateľ si vyberie nová karta (predvolene) alebo táto karta.
+
+## 6. Polia a formuláre
+- Heslo: tlačidlo zobraziť priamo v poli a ikonka generátora hesiel; pod heslom podmienky, ktoré sa pri písaní odfajkávajú. Odporúčania nie sú povinné, ale sú v kontrole. Platí pre všetky polia hesla vrátane registrácie.
+- Textové polia ukazujú počet napísaných a najviac dovolených znakov.
+- Viacriadkové pole sa prispôsobí textu a dá sa zväčšiť ťahaním nadol.
+- Pridanie dvojfaktorového overenia má sprievodcu krok za krokom (aj s návodom na stiahnutie aplikácie).
+- Po odoslaní overenia alebo žiadosti stránka povie, čo sa stalo (odoslané, čaká na potvrdenie).
+
+## 7. Zoznamy a oprávnenia
+- Stránkovanie s voliteľným počtom záznamov (najviac 200), pamätá sa používateľovi.
+- Správa modulov: malé karty, ktoré sa rozbaľujú, aby stránka nebola pri ďalších moduloch dlhá.
+- Oprávnenia sú rozdelené po komponentoch (moduloch); v prehľadoch sa ukazujú len povolené. Komponent sa ukáže, ak v ňom má človek aspoň jedno právo.
+- Matica oprávnení roly (variant C): rozbaľovacie moduly, popis vždy vedľa prepínača (na telefóne sa zalamuje vedľa), „Vyžaduje overovací kód“ ako malý štítok, v hlavičke počet zapnutých, tlačidlo Rozbaliť / Zbaliť všetko; moduly sa otvárajú nezávisle.
+- Detail používateľa aj stránka roly ukazujú zoznam oprávnení po moduloch.
+- Simulácia roly: spúšťa sa pri rolách; v hlavnej lište je len informácia vedľa účtu s názvom roly, kliknutím sa ukončí.
+
+## 8. Texty
+- Žiadny text v kóde, všetko v tabuľke textov; rovnaký účel = jeden text.
+- Pojmy sa používajú všade rovnako; správna slovenčina.
+- Hlášky musia byť zrozumiteľné; nejasný text sa prepíše.
+- V prehľade textov je uvedený aj názov modulu.
+
+## 9. Vzhľad webu a osobné nastavenia
+- Správca (s povolením) mení predvolený vzhľad: farby, písmo, názov, logo, režim.
+- Každý používateľ si nastaví osobný vzhľad (predvolene „podľa webu“).
+
+## 10. Komunikácia s Martinom
+- Stručne, po slovensky; pri voľbe ponúknuť varianty a odporúčanie.

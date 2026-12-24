@@ -35,7 +35,7 @@ try {
     t('12 prav, ziadne nezaradene do "osobitne" omylom (vidi 3, prida 2, upravi 3, osobitne 4)',
         rows($p, "SELECT akcia, COUNT(*) n FROM prava GROUP BY akcia ORDER BY akcia") == [['akcia' => 'vidi', 'n' => 3], ['akcia' => 'prida', 'n' => 2], ['akcia' => 'upravi', 'n' => 3], ['akcia' => 'osobitne', 'n' => 4]]
         || (int)z($p, 'SELECT COUNT(*) FROM prava') >= 12);
-    t('vyzaduje_2fa: gdpr, upravit_email a reset_2fa', (int)z($p, "SELECT COUNT(*) FROM prava WHERE vyzaduje_2fa=1") === 3);
+    t('vyzaduje_2fa: gdpr, upravit_email, reset_2fa a zmazanie hry', (int)z($p, "SELECT COUNT(*) FROM prava WHERE vyzaduje_2fa=1") === 4);
     t('systemove moduly: jadro, pouzivatelia, nastavenia, texty, vzhlad', (int)z($p, "SELECT COUNT(*) FROM komponenty WHERE systemovy=1") === 5);
     t('role maju verziu', (int)z($p, "SELECT COUNT(*) FROM role WHERE verzia >= 1") === (int)z($p, 'SELECT COUNT(*) FROM role'));
 
@@ -44,7 +44,7 @@ try {
     t('admin: role admin ma v role_prava vsetky aktivne prava', (int)z($p, "SELECT COUNT(*) FROM role_prava rp JOIN role r ON r.id=rp.id_role AND r.kod='admin'") === $vsetkych);
     t('fn_je_admin: admin 1, bezny 0', (int)z($p, "SELECT fn_je_admin($adm)") === 1 && (int)z($p, "SELECT fn_je_admin($bez)") === 0);
     t('admin ma vsetky prava (fn_ma_pravo)', (int)z($p, "SELECT COUNT(*) FROM prava WHERE aktivne=1 AND fn_ma_pravo($adm, kod)=1") === $vsetkych);
-    t('admin ma aj hry.navrhnut a hry.schvalit', (int)z($p, "SELECT fn_ma_pravo($adm,'hry.navrhnut') + fn_ma_pravo($adm,'hry.schvalit')") === 2);
+    t('admin ma aj hry.navrhnut a hry.schvalit', (int)z($p, "SELECT fn_ma_pravo($adm,'stolove_hry.navrhnut') + fn_ma_pravo($adm,'stolove_hry.schvalit')") === 2);
     $p->exec("INSERT INTO pouzivatelia_prava (id_pouzivatelia, id_prava, povolene) SELECT $adm, id, 0 FROM prava WHERE kod='nastavenia.zobrazit'");
     t('zakaz na urovni pouzivatela sa na admina nevztahuje', (int)z($p, "SELECT fn_ma_pravo($adm,'nastavenia.zobrazit')") === 1);
     $kJ = (int)z($p, "SELECT id FROM komponenty WHERE kod='jadro'");
@@ -94,7 +94,7 @@ try {
     // --- prava roly: ochrana, 2FA, validacia
     $pz = (int)z($p, "SELECT id FROM prava WHERE kod='pouzivatelia.zobrazit'");
     $ps = (int)z($p, "SELECT id FROM prava WHERE kod='pouzivatelia.spravovat'");
-    $ph = (int)z($p, "SELECT id FROM prava WHERE kod='hry.navrhnut'");
+    $ph = (int)z($p, "SELECT id FROM prava WHERE kod='stolove_hry.navrhnut'");
     $zk = (int)z($p, "SELECT verzia FROM role WHERE id=$idAdmin");
     t('prava_uloz: rola admin je chranena', str_contains(ch($p, "CALL sp_role_prava_uloz($adm,$idAdmin,'$pz',$zk," . K($p, $adm, $sp) . ")"), 'ROLA_CHRANENA'));
     t('prava_uloz: nie je CSV', str_contains(ch($p, "CALL sp_role_prava_uloz($adm,$idR,'a,b',2,NULL)"), 'NEPLATNA_HODNOTA'));

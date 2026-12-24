@@ -4,9 +4,9 @@ declare(strict_types=1);
 use Hsh\Jadro\Sablona as S;
 use Hsh\Jadro\Texty as T;
 /** @var array<string,mixed> $d */
-$ikony = ['pouzivatelia' => '&#128101;', 'nastavenia' => '&#9881;&#65039;', 'vzhlad' => '&#127912;', 'texty' => '&#9999;&#65039;', 'hry' => '&#127922;'];
+$ikony = ['pouzivatelia' => '&#128101;', 'nastavenia' => '&#9881;&#65039;', 'vzhlad' => '&#127912;', 'texty' => '&#9999;&#65039;', 'stolove_hry' => '&#127922;'];
 // práva, ktoré ešte nemajú obrazovku
-$pripravujeme = ['pouzivatelia.deaktivovat', 'pouzivatelia.gdpr', 'hry.navrhnut', 'hry.schvalit'];
+$pripravujeme = ['pouzivatelia.deaktivovat', 'pouzivatelia.gdpr'];
 $karty = [];
 foreach ($d['prava_rady'] as $r) {
     $karty[(string)$r['komponent_kod']][] = $r;

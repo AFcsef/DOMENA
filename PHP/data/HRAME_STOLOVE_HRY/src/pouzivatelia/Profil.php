@@ -40,16 +40,11 @@ final class Profil
         }
         $token = Overenie::nahodnyToken();
         try {
-            $vytvorene = (int)(Db::zmena('sp_pouzivatelia_email_zmen_ziadost', [$id, $email, Overenie::hashTokenu($token), $krok])[0] ?? 0) === 1;
+            $vysledok = (int)(Db::zmena('sp_pouzivatelia_email_zmen_ziadost', [$id, $email, Overenie::hashTokenu($token), $krok])[0] ?? 0);
         } catch (DbChyba $e) {
             return $e->kod() === 'OVERENIE_2FA' ? self::zlyKod($id, $u['profil'], $ip) : Texty::text('heslo.chyba_zmena_zlyhala');
         }
-        // obsadená adresa alebo limit: navonok rovnaká odpoveď
-        if ($vytvorene) {
-            Posta::posli($email, Texty::text('email.overenie_emailu.predmet'), Texty::text('email.zmena_emailu.telo', ['odkaz' => Posta::odkaz('overenie.php', $token)]));
-            Posta::posli((string)$u['profil']['email'], Texty::text('email.zmena_emailu_oznam.predmet'), Texty::text('email.zmena_emailu_oznam.telo'));
-        }
-        return null;
+        return Email::vybavZiadost($vysledok, $email, 'email.zmena_emailu.telo', $token, (string)$u['profil']['email'], 'email.zmena_emailu_oznam');
     }
 
     /** Vypnutie 2FA kódom z aplikácie alebo záložným kódom; či sa smie, rozhoduje databáza podľa rolí. */

@@ -89,7 +89,7 @@ try {
     t('zmena emailu: žiadosť vytvorená', (int)$p->query('SELECT @v')->fetchColumn() === 1);
     t('starý e-mail platí do potvrdenia', zisti($p, 'SELECT email FROM pouzivatelia WHERE id=?', [$c]) === 't011_c@test.invalid');
     $p->exec("CALL sp_pouzivatelia_email_zmen_ziadost($c,'t011_a@test.invalid','" . h('z2') . "',NULL,@v)");
-    t('zmena na existujúci e-mail: p_vytvorene = 0 bez chyby', (int)$p->query('SELECT @v')->fetchColumn() === 0);
+    t('zmena na existujúci e-mail: p_vytvorene = 2 (obsadený) bez chyby', (int)$p->query('SELECT @v')->fetchColumn() === 2);
     t('žiadosť neoverený účet = PRISTUP_ZAMIETNUTY', str_contains(chyba($p, "CALL sp_pouzivatelia_email_zmen_ziadost($b,'x011@test.invalid','" . h('z3') . "',NULL,@v)"), 'PRISTUP_ZAMIETNUTY'));
     $p->exec("CALL sp_overovacie_tokeny_over('" . h('z1') . "',@u,@i)");
     t('over zmena_emailu zmenil e-mail', $p->query('SELECT @u')->fetchColumn() === 'zmena_emailu' && zisti($p, 'SELECT email FROM pouzivatelia WHERE id=?', [$c]) === 't011_novy@test.invalid');

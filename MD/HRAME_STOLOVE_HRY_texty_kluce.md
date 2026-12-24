@@ -233,6 +233,8 @@ na vašom účte bolo práve vypnuté dvojfaktorové overenie.
 Ak ste to neboli vy, hneď si zmeňte heslo, overenie znova zapnite a dajte vedieť správcovi. |  |
 | `email.zmena_emailu_oznam.predmet` | email_predmet | Žiadosť o zmenu e-mailu |  |
 | `email.zmena_emailu_oznam.telo` | email_telo | Dobrý deň,
+| `email.adresa_obsadena.predmet` | email_predmet | Niekto zadal vašu e-mailovú adresu |  |
+| `email.adresa_obsadena.telo` | email_telo | Upozornenie majiteľovi adresy, ktorú si niekto iný skúsil pridať |  |
 
 k vášmu účtu bola zadaná žiadosť o zmenu e-mailu. Zmena platí až po potvrdení novej adresy.
 
@@ -250,7 +252,7 @@ Ak ste o zmenu nežiadali, tento e-mail ignorujte. | odkaz |
 | `nastavenie_2fa.vypnut_upozornenie` | text | Účet bude chránený len heslom. Záložné kódy a zapamätané zariadenia sa zrušia. |  |
 | `nastavenie_2fa.vypnute` | hlaska | Dvojfaktorové overenie je vypnuté. |  |
 | `profil.chyba_meno` | chyba | Zobrazené meno môže mať najviac 80 znakov. |  |
-| `profil.email_hotovo` | hlaska | Ak sa nová adresa dá použiť, poslali sme na ňu overovací odkaz. Dovtedy platí pôvodný e-mail. |  |
+| `profil.email_hotovo` | hlaska | Poslali sme e-mail na zadanú adresu. Dovtedy platí pôvodný e-mail. |  |
 | `profil.email_novy` | text | Nový e-mail |  |
 | `profil.email_zmenit` | text | Zmeniť e-mail |  |
 | `profil.meno_napoveda` | text | Zobrazené meno uvidia ostatní. Prihlasovacie meno môže zmeniť len správca. |  |
@@ -387,8 +389,8 @@ správca zadal túto adresu k vášmu účtu. Potvrdíte ju na tomto odkaze (pla
 
 Ak o účte neviete, tento e-mail ignorujte. | odkaz |
 | `profil.chyba_zalozny_rovnaky` | chyba | Záložná adresa musí byť iná ako hlavná. |  |
-| `profil.zalozny_hotovo` | hlaska | Ak sa adresa dá použiť, poslali sme na ňu overovací odkaz. |  |
-| `profil.caka_overenie` | text | Žiadosť o overenie adresy {adresa} je prijatá. Ak e-mail nepríde, adresu nemožno použiť (napríklad ju už má iný účet) alebo ste poslali priveľa žiadostí. | adresa |
+| `profil.zalozny_hotovo` | hlaska | Poslali sme e-mail na zadanú adresu. |  |
+| `profil.caka_overenie` | text | Na adresu {adresa} sme poslali e-mail. Čaká na potvrdenie. | adresa |
 | `profil.zalozny_nadpis` | text | Záložný e-mail |  |
 | `profil.zalozny_odstraneny` | hlaska | Záložný e-mail je odstránený. |  |
 | `profil.zalozny_odstranit` | text | Odstrániť záložný e-mail |  |

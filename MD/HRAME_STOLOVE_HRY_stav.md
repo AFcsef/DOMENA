@@ -102,3 +102,5 @@ Hotové a lokálne overené: úprava priamo v riadku ceruzkou na celom webe (bez
 - 24. 12.: počítadlo znakov pri textových poliach (ponuka.js), tabuľka rolí sa pod 1280 px skladá pod seba, SQL 049 hláška pri registrácii v prihlásenom okne.
 
 - 24. 12.: SQL 050/051 – v profile pripomienka pri e-maile po žiadosti o overenie (aj keď sa adresa nedá použiť, web to neprezradí).
+
+- 24. 12.: SQL 052/053 – obsadený e-mail vyzerá ako úspech, majiteľ adresy dostane upozornenie bez odkazu; limit 5 vlastných žiadostí o e-mail za hodinu (sp_email_ziadost_stav). Správca pri zmene cudzieho e-mailu hlášku o obsadenej adrese vidí.

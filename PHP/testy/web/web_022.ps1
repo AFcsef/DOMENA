@@ -1,4 +1,4 @@
-﻿. "$PSScriptRoot\web_spolocne.ps1"
+. "$PSScriptRoot\web_spolocne.ps1"
 $script:pouzite=@{}
 $b='D:\CLAUDE\DOMENA\HRAME_STOLOVE_HRY'
 function Get-Kod($t){ while($true){ $k=[int][Math]::Floor(([DateTimeOffset]::UtcNow.ToUnixTimeSeconds())/30); foreach($o in 0,1){ if(($k+$o) -gt [int]$script:pouzite[$t]){ $script:pouzite[$t]=$k+$o; return (& $php "$s\totp_kod.php" $t $o).Trim() } }; Start-Sleep 2 } }
@@ -31,7 +31,7 @@ Test-Str 'dlhe meno' ((Send-Str $jB $pu @{csrf=$c;akcia='meno';zobrazene_meno=('
 Test-Str 'bez CSRF 400' ((Send-Str $jB $pu @{csrf='x';akcia='meno';zobrazene_meno='y'}) -match 'HTTP/1.1 400')
 Test-Str 'e-mail: zle heslo' ((Send-Str $jB $pu @{csrf=$c;akcia='email';email='t_test_reg2@test.invalid';sucasne='zle'}) -match 'Súčasné heslo nie je správne')
 $n0=(Read-Log).Length; $null=Send-Str $jB $pu @{csrf=$c;akcia='email';email='t_test_reg2@test.invalid';sucasne=$h1}; $g=Get-Str $jB $pu; $nove=(Read-Log).Substring($n0)
-Test-Str 'e-mail: odkaz na novu, upozornenie na staru' ($g -match 'Ak sa nová adresa dá použiť' -and $nove -match 't_test_reg2@test.invalid' -and $nove -match 'Žiadosť o zmenu e-mailu')
+Test-Str 'e-mail: odkaz na novu, upozornenie na staru' ($g -match 'Poslali sme e-mail na zadanú adresu' -and $nove -match 't_test_reg2@test.invalid' -and $nove -match 'Žiadosť o zmenu e-mailu')
 $v=Get-Tok 'overenie.php'; $o=Get-Str $jB "$base/overenie.php?t=$v"; $r=Send-Str $jB "$base/overenie.php" @{csrf=(Get-Csrf $o);akcia='potvrd';t=$v}; $g=Get-Str $jB $pu; Test-Str 'e-mail zmeneny' ($r -match 'Location: .*profil.php' -and $g -match 'riadok-hodnota">t_test_reg2@test.invalid<')
 # sprievodca
 $k1=Get-Str $jB $n; $k2=Get-Str $jB "${n}?krok=2"; $k3=Get-Str $jB "${n}?krok=3"; $zl=Get-Str $jB "${n}?krok=9"

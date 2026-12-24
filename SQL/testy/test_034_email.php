@@ -49,7 +49,10 @@ try {
     $p->exec("UPDATE pouzivatelia SET dvojfaktor_zapnuty=0 WHERE id=$ci");
     $zi = function (int $kto, string $mail, string $tok) use ($p, $h) { $e = ch($p, "CALL sp_zalozny_email_ziadost($kto,'$mail','{$h($tok)}',NULL,@v)"); return $e !== '' ? $e : (string)z($p, 'SELECT @v'); };
     t('bez prava (ucet bez role) zamietnute', str_contains($zi($be, 'z1@test.invalid', 'b'), 'PRISTUP_ZAMIETNUTY'));
-    t('adresa, ktoru ma iny ucet: potichu nic', $zi($ci, 't34_bez@test.invalid', 'b') === '0');
+    t('adresa, ktoru ma iny ucet: stav 2', $zi($ci, 't34_bez@test.invalid', 'b') === '2');
+    for ($i = 0; $i < 4; $i++) { $zi($ci, 't34_bez@test.invalid', 'b'); }
+    t('po 5 ziadostiach (volne aj obsadene) limit, stav 3', $zi($ci, 't34_bez@test.invalid', 'b') === '3' && $zi($ci, 'volna34@test.invalid', 'b') === '3');
+    $p->exec("UPDATE audit_zmien SET cas = NOW() - INTERVAL 2 HOUR WHERE akcia='pouzivatelia.email_obsadeny' AND id_pouzivatelia_konajuci=$ci");
     t('platna ziadost', $zi($ci, 'z1@test.invalid', 'c') === '1');
     $pz = function (string $mail, string $tok) use ($p, $h) { ch($p, "CALL sp_overovacie_tokeny_poziadaj('$mail','reset_hesla','{$h($tok)}',@id)"); return z($p, 'SELECT @id'); };
     t('neoverena zalozna adresa heslo neobnovi', $pz('z1@test.invalid', 'd') === null);

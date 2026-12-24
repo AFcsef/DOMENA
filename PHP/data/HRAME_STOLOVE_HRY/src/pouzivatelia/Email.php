@@ -20,6 +20,24 @@ final class Email
         return \strlen($email) > 190 || \filter_var($email, FILTER_VALIDATE_EMAIL) === false ? null : $email;
     }
 
+    /**
+     * Po vlastnej žiadosti pošle e-maily. Stav z databázy: 1 = vytvorená, 2 = adresu už má iný účet, 3 = priveľa žiadostí.
+     * Obsadená adresa sa navonok nelíši od voľnej: namiesto odkazu dostane jej majiteľ upozornenie.
+     */
+    public static function vybavZiadost(int $stav, string $email, string $telo, string $token, string $vlastna, string $oznam): ?string
+    {
+        if ($stav !== 1 && $stav !== 2) {
+            return Texty::text($stav === 3 ? 'detail.chyba_email_limit' : 'heslo.chyba_zmena_zlyhala');
+        }
+        if ($stav === 1) {
+            Posta::posli($email, Texty::text('email.overenie_emailu.predmet'), Texty::text($telo, ['odkaz' => Posta::odkaz('overenie.php', $token)]));
+        } else {
+            Posta::posli($email, Texty::text('email.adresa_obsadena.predmet'), Texty::text('email.adresa_obsadena.telo'));
+        }
+        Posta::posli($vlastna, Texty::text($oznam . '.predmet'), Texty::text($oznam . '.telo'));
+        return null;
+    }
+
     /** Záložná adresa prihláseného (prázdny reťazec = žiadna). */
     public static function zalozny(int $id): string
     {
@@ -81,16 +99,11 @@ final class Email
         }
         $token = Overenie::nahodnyToken();
         try {
-            $vytvorene = (int)(Db::zmena('sp_zalozny_email_ziadost', [$id, $email, Overenie::hashTokenu($token), $krok])[0] ?? 0) === 1;
+            $vysledok = (int)(Db::zmena('sp_zalozny_email_ziadost', [$id, $email, Overenie::hashTokenu($token), $krok])[0] ?? 0);
         } catch (DbChyba $e) {
             return $e->kod() === 'OVERENIE_2FA' ? self::zlyKod($id, $u['profil'], $ip) : Texty::text('heslo.chyba_zmena_zlyhala');
         }
-        // obsadená adresa alebo limit: navonok rovnaká odpoveď
-        if ($vytvorene) {
-            Posta::posli($email, Texty::text('email.overenie_emailu.predmet'), Texty::text('email.zalozny_email.telo', ['odkaz' => Posta::odkaz('overenie.php', $token)]));
-            Posta::posli((string)$u['profil']['email'], Texty::text('email.zalozny_email_oznam.predmet'), Texty::text('email.zalozny_email_oznam.telo'));
-        }
-        return null;
+        return self::vybavZiadost($vysledok, $email, 'email.zalozny_email.telo', $token, (string)$u['profil']['email'], 'email.zalozny_email_oznam');
     }
 
     public static function odstranZalozny(int $id, string $heslo, string $kod, string $ip): ?string

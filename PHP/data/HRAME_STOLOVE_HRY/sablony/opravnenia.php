@@ -16,7 +16,7 @@ foreach ($d['prava_rady'] as $r) {
 <?php if ($d['role_nazvy'] !== ''): ?>
 <p><span class="stitok"><?= T::t('profil.prava_rola', ['rola' => $d['role_nazvy']]) ?></span></p>
 <?php endif; ?>
-<p class="drobne"><?= T::t('profil.prava_suhrn', ['pocet' => \count($d['prava_rady']), 'komponenty' => \count($karty)]) ?> <?= T::t('profil.prava_popis') ?></p>
+<p class="drobne"><?= T::t('profil.prava_suhrn', ['pocet' => \count($d['prava_rady']), 'komponenty' => \count($karty)]) ?> <?php if (empty($d['cudzie'])): ?> <?= T::t('profil.prava_popis') ?><?php endif; ?></p>
 <div class="opravnenia-karty">
 <?php foreach ($karty as $kod => $prava): ?>
   <div class="blok karta">

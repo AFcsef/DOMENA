@@ -75,9 +75,23 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
     }
 }
 $nova = $rola === null;
-Sablona::vykresli('role_formular', [
+// zoznam povolených práv roly priamo na jej stránke (podľa komponentov, ako „Moje oprávnenia“)
+$pravaRoly = [];
+if (!$nova) {
+    try {
+        foreach (Db::vola('sp_matica_nacitaj', [$id, $idRole]) as $p) {
+            if ((int)$p['povolene'] === 1) {
+                $pravaRoly[] = ['kod' => $p['pravo_kod'], 'nazov' => $p['pravo_nazov'], 'popis' => $p['pravo_popis'],
+                    'komponent_kod' => $p['komponent_kod'], 'komponent_nazov' => $p['komponent_nazov']];
+            }
+        }
+    } catch (DbChyba) {
+        $pravaRoly = null; // bez práva na maticu sa zoznam neukáže
+    }
+}Sablona::vykresli('role_formular', [
     'nadpis' => Texty::text($nova ? 'role.formular_nova' : 'role.formular_uprava'),
     'rola' => $rola,
+    'prava_roly' => $pravaRoly,
     'hodnoty' => $hodnoty,
     'chyba' => $chyba,
     'hlaska' => Hlaska::vezmi(),

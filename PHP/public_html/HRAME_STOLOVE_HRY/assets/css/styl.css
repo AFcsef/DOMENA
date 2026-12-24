@@ -109,11 +109,24 @@ input[type=number] { padding: .5rem; border: 1px solid var(--pole-okraj); }
 @media (min-width: 60rem) {
   .sprava .obal { display: grid; grid-template-columns: 15rem minmax(0, 1fr); }
   .bok { display: block; background: var(--pozadie); border-right: 1px solid var(--okraj); padding: 1rem .75rem; }
-  .bok a { display: block; padding: .6rem 1rem; border-radius: calc(.6rem * var(--r, 1)); color: var(--text); text-decoration: none; }
-  .bok a:hover { background: var(--plocha); }
-  .bok a[aria-current=page] { background: var(--akcent); color: #fff; font-weight: 600; }
-  .bok .skupina { padding: 0 1rem; }
   .sprava main { width: 100%; }
+  .bok-prepinac, .bok-tlac { display: none; }
+}
+.bok a { display: block; padding: .6rem 1rem; border-radius: calc(.6rem * var(--r, 1)); color: var(--text); text-decoration: none; }
+.bok a:hover { background: var(--plocha); }
+.bok a[aria-current=page] { background: var(--akcent); color: #fff; font-weight: 600; }
+.bok .skupina { padding: 0 1rem; }
+/* úzke okno: z ľavej lišty ostane pásik s tlačidlom, rozvinutá lišta prekryje obsah (funguje aj bez JavaScriptu) */
+@media (max-width: 59.99rem) {
+  .sprava .obal { display: grid; grid-template-columns: 2.75rem minmax(0, 1fr); }
+  .bok { display: block; background: var(--pozadie); border-right: 1px solid var(--okraj); }
+  .bok-prepinac { position: absolute; width: 1px; height: 1px; margin: 0; opacity: 0; }
+  .bok-tlac { display: flex; position: sticky; top: .5rem; align-items: center; justify-content: center; height: 2.75rem; margin: .5rem 0 0; cursor: pointer; font-size: 1.25rem; z-index: 26; }
+  .bok-tlac .zavri, .bok-prepinac:checked ~ .bok-tlac .otvor { display: none; }
+  .bok-prepinac:checked ~ .bok-tlac .zavri { display: inline; }
+  .bok-prepinac:focus-visible ~ .bok-tlac { outline: 3px solid var(--akcent); outline-offset: -3px; }
+  .bok nav { display: none; position: fixed; top: 0; bottom: 0; left: 2.75rem; z-index: 25; box-sizing: border-box; width: 15rem; max-width: calc(100vw - 4rem); overflow-y: auto; padding: 1rem .75rem; background: var(--pozadie); border-right: 1px solid var(--okraj); box-shadow: 12px 0 32px rgba(0, 0, 0, .18); }
+  .bok-prepinac:checked ~ nav { display: block; }
 }
 
 /* čistá hlavná stránka */

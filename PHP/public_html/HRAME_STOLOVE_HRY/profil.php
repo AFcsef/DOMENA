@@ -22,7 +22,7 @@ $text = static fn(string $k): string => \is_string($_POST[$k] ?? null) ? $_POST[
 $casti = ['udaje' => 'profil.menu_udaje', 'zabezpecenie' => 'profil.menu_zabezpecenie', 'opravnenia' => 'uvod.prava_nadpis'];
 $cast = \is_string($_GET['cast'] ?? null) && isset($casti[$_GET['cast']]) ? $_GET['cast'] : 'udaje';
 if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
-    $cast = \in_array($text('akcia'), ['heslo', 'vypni2fa'], true) ? 'zabezpecenie' : 'udaje';
+    $cast = \in_array($text('akcia'), ['heslo', 'vypni2fa', 'telefon'], true) ? 'zabezpecenie' : 'udaje';
 }
 if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
     $ip = (string)($_SERVER['REMOTE_ADDR'] ?? '');
@@ -33,7 +33,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
     } elseif (Prihlasenie::prekrocenyLimit($ip)) {
         $chyba = Texty::text('jadro.chyba.prilis_pokusov');
         $stav = 429;
-    } elseif (!\in_array($akcia, ['meno', 'email', 'vypni2fa', 'heslo', 'zalozny', 'zalozny_odstran'], true)) {
+    } elseif (!\in_array($akcia, ['meno', 'email', 'vypni2fa', 'heslo', 'zalozny', 'zalozny_odstran', 'telefon'], true)) {
         $chyba = Texty::text('heslo.chyba_zmena_zlyhala');
         $stav = 400;
     } else {
@@ -42,9 +42,13 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
             'email' => [Profil::zmenEmail($id, $text('sucasne'), $text('email'), $text('kod'), $ip), 'profil.email_hotovo'],
             'heslo' => [\Hsh\Pouzivatelia\Overenie::zmenHeslo($id, $text('sucasne'), $text('heslo'), $text('heslo2'), $ip), 'heslo.zmena_hotova'],
             'vypni2fa' => [Profil::vypni2fa($id, $text('sucasne'), $text('kod'), $ip), 'nastavenie_2fa.vypnute'],
+            'telefon' => [Profil::zmenTelefon($id, $text('sucasne'), $text('kod'), $ip), ''],
             'zalozny' => [Email::pridajZalozny($id, $text('sucasne'), $text('email'), $text('kod'), $ip), 'profil.zalozny_hotovo'],
             'zalozny_odstran' => [Email::odstranZalozny($id, $text('sucasne'), $text('kod'), $ip), 'profil.zalozny_odstraneny'],
         };
+        if ($chyba === null && $akcia === 'telefon') {
+            Sablona::presmeruj('/HRAME_STOLOVE_HRY/nastavenie_2fa.php');
+        }
         if ($chyba === null) {
             // pripomienka v riadku, že žiadosť o overenie odišla; adresu zadal sám prihlásený, nič tým neprezradíme
             if ($akcia === 'email' || $akcia === 'zalozny') {

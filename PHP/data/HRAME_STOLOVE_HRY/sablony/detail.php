@@ -6,10 +6,6 @@ use Hsh\Jadro\Texty as T;
 /** @var array<string,mixed> $d */
 $p = $d['profil'];
 $akcia = '/HRAME_STOLOVE_HRY/pouzivatelia/detail.php?id=' . (int)$p['id'];
-$moduly = [];
-foreach ($d['prava'] as $r) {
-    $moduly[(string)$r['komponent_nazov']][] = (string)$r['nazov'];
-}
 ?>
 <h1><?= S::e($p['prihlasovacie_meno']) ?></h1>
 <p><a href="/HRAME_STOLOVE_HRY/pouzivatelia/zoznam.php"><?= T::t('jadro.menu.pouzivatelia') ?></a></p>
@@ -48,6 +44,18 @@ foreach ($d['prava'] as $r) {
   <div class="riadok">
     <div class="riadok-nazov"><?= T::t('zoznam.stlpec_2fa') ?></div>
     <div class="riadok-hodnota"><?= T::t((int)$p['dvojfaktor_zapnuty'] === 1 ? 'jadro.hodnota.ano' : 'jadro.hodnota.nie') ?></div>
+<?php if (!empty($d['moze_2fa'])): ?>
+    <?= R::ceruzka(T::t('zoznam.stlpec_2fa'), true, $d['otvorene'] === 'zrus2fa') ?>
+      <form method="post" action="<?= S::e($akcia) ?>" autocomplete="off">
+        <?= $d['csrf_pole'] ?>
+        <input type="hidden" name="akcia" value="zrus2fa">
+        <p class="upozornenie"><?= T::t('detail.dvojfaktor_popis') ?></p>
+        <input id="kod_2fa_zrus" name="kod2fa" type="text" inputmode="numeric" maxlength="7" required autocomplete="one-time-code" placeholder="<?= T::t('nastavenie_2fa.pole_kod') ?>" aria-label="<?= T::t('nastavenie_2fa.pole_kod') ?>">
+        <button type="submit"><?= T::t('detail.dvojfaktor_zrusit') ?></button>
+        <?= R::tlacidla($akcia) ?>
+      </form>
+    <?= R::koniec() ?>
+<?php endif; ?>
   </div>
   <div class="riadok">
     <div class="riadok-nazov"><?= T::t('zoznam.stlpec_posledne') ?></div>
@@ -116,12 +124,10 @@ foreach ($d['prava'] as $r) {
 </form>
 <?php endif; ?>
 </section>
-<section class="blok">
 <h2><?= T::t('detail.opravnenia_nadpis') ?></h2>
-<?php if ($moduly === []): ?>
+<?php if ($d['prava'] === []): ?>
 <p><?= T::t('detail.ziadne_opravnenia') ?></p>
-<?php endif; ?>
-<?php foreach ($moduly as $modul => $prava): ?>
-<p><strong><?= S::e($modul) ?></strong>: <?= S::e(\implode(', ', $prava)) ?></p>
-<?php endforeach; ?>
-</section>
+<?php else:
+    // vlastný rozsah: $d patrí aj kostre stránky, nesmie sa prepísať
+    (static function (array $d): void { require __DIR__ . '/opravnenia.php'; })(['prava_rady' => $d['prava'], 'role_nazvy' => '', 'cudzie' => true]);
+endif; ?>

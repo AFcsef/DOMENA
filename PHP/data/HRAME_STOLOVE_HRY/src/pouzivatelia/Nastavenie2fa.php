@@ -5,6 +5,8 @@ namespace Hsh\Pouzivatelia;
 
 use Hsh\Jadro\Db;
 use Hsh\Jadro\DbChyba;
+use Hsh\Jadro\Posta;
+use Hsh\Jadro\Texty;
 
 /**
  * Zapnutie dvojfaktorového overenia prihláseným používateľom.
@@ -15,6 +17,25 @@ final class Nastavenie2fa
 {
     private const PLATNOST = 900; // 15 minút na dokončenie nastavenia
     private const MAX_POKUSOV = 5;
+
+    /** Správca zruší 2FA inému účtu (strata telefónu aj záložných kódov). Vráti null alebo text chyby. */
+    public static function zrusSpravcom(int $idSpravcu, int $idPouz, string $kod): ?string
+    {
+        $profil = Db::vola('sp_pouzivatelia_vyber_podla_id', [$idSpravcu, $idPouz])[0] ?? null;
+        try {
+            Db::zmena('sp_dvojfaktor_zrus_spravcom', [$idSpravcu, $idPouz, Cerstve2fa::krok($idSpravcu, $kod)]);
+        } catch (DbChyba $e) {
+            return Texty::text(match ($e->kod()) {
+                'PRISTUP_ZAMIETNUTY', 'VLASTNA_ZMENA' => 'jadro.chyba.bez_opravnenia_sprava',
+                'POUZIVATEL_NEEXISTUJE' => 'detail.chyba_pouzivatel',
+                'DVOJFAKTOR_POTREBNY' => 'role.chyba_2fa_potrebne',
+                'OVERENIE_2FA' => 'nastavenie_2fa.chyba_kod',
+                default => 'jadro.chyba.server_sprava',
+            });
+        }
+        Posta::posli((string)($profil['email'] ?? ''), Texty::text('email.dvojfaktor_zruseny.predmet'), Texty::text('email.dvojfaktor_zruseny.telo'));
+        return null;
+    }
 
     /**
      * Začne alebo obnoví nastavenie: vráti údaje na zobrazenie.
@@ -57,8 +78,9 @@ final class Nastavenie2fa
         foreach ($kody as $k) {
             $hashe[] = Dvojfaktor::hashZalozneho((string)Dvojfaktor::normalizujZalozny($k));
         }
+        $zmena = Profil::menitTelefon($id);
         try {
-            Db::zmena('sp_dvojfaktor_zapni', [$id, Dvojfaktor::zasifruj((string)$n['tajomstvo']), $krok, \json_encode($hashe, JSON_THROW_ON_ERROR)]);
+            Db::zmena($zmena ? 'sp_dvojfaktor_zmen' : 'sp_dvojfaktor_zapni', [$id, Dvojfaktor::zasifruj((string)$n['tajomstvo']), $krok, \json_encode($hashe, JSON_THROW_ON_ERROR)]);
         } catch (DbChyba $e) {
             if ($e->kod() === 'DVOJFAKTOR_UZ_ZAPNUTY') {
                 unset($_SESSION['nastavenie_2fa']);
@@ -69,7 +91,11 @@ final class Nastavenie2fa
             }
             return ['chyba' => 'nastavenie_2fa.chyba_zlyhalo', 'kody' => []];
         }
-        unset($_SESSION['nastavenie_2fa']);
+        unset($_SESSION['nastavenie_2fa'], $_SESSION['zmena_2fa']);
+        if ($zmena) {
+            $email = (string)(Db::vola('sp_pouzivatelia_vyber_podla_id', [$id, $id])[0]['email'] ?? '');
+            Posta::posli($email, Texty::text('email.dvojfaktor_zmeneny.predmet'), Texty::text('email.dvojfaktor_zmeneny.telo'));
+        }
         return ['chyba' => null, 'kody' => $kody];
     }
 }

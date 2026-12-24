@@ -16,7 +16,7 @@ $profil = Db::vola('sp_pouzivatelia_vyber_podla_id', [$id, $id])[0] ?? null;
 if (!\is_array($profil)) {
     Sablona::presmeruj('/HRAME_STOLOVE_HRY/prihlasenie.php');
 }
-if ((int)$profil['dvojfaktor_zapnuty'] === 1) {
+if ((int)$profil['dvojfaktor_zapnuty'] === 1 && !\Hsh\Pouzivatelia\Profil::menitTelefon($id)) {
     Sablona::vykresli('chyba', ['nadpis' => Texty::text('nastavenie_2fa.nadpis_uz_zapnute'), 'sprava' => Texty::text('nastavenie_2fa.chyba_uz_zapnute')]);
     exit;
 }

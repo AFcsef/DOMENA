@@ -92,6 +92,15 @@ $akcia = '/HRAME_STOLOVE_HRY/pouzivatelia/rola.php' . ($nova ? '' : '?id=' . (in
   </div>
 </div>
 </section>
+<?php if ($d['prava_roly'] !== null): ?>
+<h2><?= T::t('matica.nadpis', ['rola' => $r['nazov']]) ?></h2>
+<p><a href="/HRAME_STOLOVE_HRY/pouzivatelia/rola_prava.php?id=<?= (int)$r['id'] ?>"><?= T::t('role.prava_odkaz') ?></a></p>
+<?php if ($d['prava_roly'] === []): ?>
+<p><?= T::t('detail.ziadne_opravnenia') ?></p>
+<?php else:
+    (static function (array $d): void { require __DIR__ . '/opravnenia.php'; })(['prava_rady' => $d['prava_roly'], 'role_nazvy' => '', 'cudzie' => true]);
+endif; ?>
+<?php endif; ?>
 <?php if ($moze && $r['kod'] !== 'admin'): ?>
 <section class="blok">
 <form method="post" action="<?= S::e($akcia) ?>" autocomplete="off">

@@ -104,3 +104,5 @@ Hotové a lokálne overené: úprava priamo v riadku ceruzkou na celom webe (bez
 - 24. 12.: SQL 050/051 – v profile pripomienka pri e-maile po žiadosti o overenie (aj keď sa adresa nedá použiť, web to neprezradí).
 
 - 24. 12.: SQL 052/053 – obsadený e-mail vyzerá ako úspech, majiteľ adresy dostane upozornenie bez odkazu; limit 5 vlastných žiadostí o e-mail za hodinu (sp_email_ziadost_stav). Správca pri zmene cudzieho e-mailu hlášku o obsadenej adrese vidí.
+
+- 24. 12.: SQL 054 – strata telefónu (Zmeniť telefón v profile, právo pouzivatelia.reset_2fa, núdzový skript nudzove\zrus_2fa.cmd, hláška o záložnom kóde); zoznam oprávnení v detaile používateľa a roly; v úzkom okne zbalená ľavá lišta.

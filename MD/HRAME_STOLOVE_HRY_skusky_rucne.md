@@ -30,8 +30,15 @@ Aktualizované: 24. 12. 2026
 15. Zaškrtni „Zapamätať toto zariadenie“, odhlás sa a prihlás. **Výsledok:** kód sa nepýta.
 16. Vypni overenie (heslo a kód). **Výsledok:** prihlásenie už kód nepýta.
 
-## D. Profil
-17. Môj profil → Moje údaje: ceruzkou zmeň zobrazené meno; skús ✕ aj zelenú ✓. **Výsledok:** ✕ nič nezmení, ✓ uloží.
+## C2. Strata telefónu
+16a. Pri zadávaní kódu pri prihlásení: **Výsledok:** je tam rada, že pri strate telefónu treba záložný kód.
+16b. Môj profil → Moje heslo a overenie → Zmeniť telefón: heslo a kód (môže byť záložný). **Výsledok:** nové QR a nové záložné kódy, starý telefón a staré kódy neplatia.
+16c. Správca: detail iného účtu → ceruzka pri 2FA → Zrušiť dvojfaktorové overenie (s kódom). **Výsledok:** účet sa prihlási len heslom a dostane e-mail v logu.
+16d. Núdzovo (jediný správca bez telefónu aj kódov): spusti `nudzove\zrus_2fa.cmd` a dvakrát napíš prihlasovacie meno. **Výsledok:** overenie je zrušené. Skúšaj len na skúšobnom účte.
+16e. Detail používateľa a stránka roly: **Výsledok:** dole je zoznam oprávnení po moduloch.
+16f. Zúž okno: **Výsledok:** z ľavej lišty ostane pásik s tlačidlom ☰, ktoré ju rozvinie.
+
+## D. Profil17. Môj profil → Moje údaje: ceruzkou zmeň zobrazené meno; skús ✕ aj zelenú ✓. **Výsledok:** ✕ nič nezmení, ✓ uloží.
 18. Tamže zmeň e-mail. **Výsledok:** platí až po potvrdení odkazom z logu.
 19. Záložný e-mail pridaj a potvrď, potom Zabudnuté heslo na záložnú adresu; nakoniec ho odstráň. (Potrebuje oprávnenie na záložný e-mail.)
 20. Prihlás skúšobný účet v dvoch oknách a v jednom zmeň heslo. **Výsledok:** druhé okno sa odhlási.

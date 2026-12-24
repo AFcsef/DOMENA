@@ -61,10 +61,14 @@ $logo = $v['ma_logo'] ? '/HRAME_STOLOVE_HRY/logo.php?v=' . (int)$v['verzia'] : n
 </header>
 <div class="obal">
 <?php if ($sprava || $profil): ?>
-<aside class="bok"><nav aria-label="<?= T::t('profil.nadpis') ?>">
+<aside class="bok">
+<input type="checkbox" id="bok-prepinac" class="bok-prepinac" aria-label="<?= T::t('jadro.zaklad.menu_popis') ?>">
+<label for="bok-prepinac" class="bok-tlac" title="<?= T::t('jadro.zaklad.menu_popis') ?>"><span class="otvor" aria-hidden="true">&#9776;</span><span class="zavri" aria-hidden="true">&#10005;</span></label>
+<nav aria-label="<?= T::t('profil.nadpis') ?>">
 <?php require HSH_DATA . '/sablony/menu_profil.php'; ?>
 <?php require HSH_DATA . '/sablony/menu_odkazy.php'; ?>
-</nav></aside>
+</nav>
+</aside>
 <?php endif; ?>
 <main id="obsah">
 <?= $obsah ?>

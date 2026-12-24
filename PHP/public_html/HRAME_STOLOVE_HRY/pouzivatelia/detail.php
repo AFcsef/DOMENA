@@ -12,6 +12,7 @@ use Hsh\Jadro\Sablona;
 use Hsh\Jadro\Texty;
 use Hsh\Pouzivatelia\Cerstve2fa;
 use Hsh\Pouzivatelia\Email;
+use Hsh\Pouzivatelia\Nastavenie2fa;
 use Hsh\Pouzivatelia\OznamenieRoly;
 use Hsh\Pouzivatelia\Prava;
 use Hsh\Pouzivatelia\Role;
@@ -38,10 +39,22 @@ foreach ($vsetkyRole as $r) {
 }
 // vlastnú adresu si každý mení v profile; ďalšie obmedzenia stráži databáza
 $mozeEmail = $idPouz !== $id && \in_array('pouzivatelia.email_zmenit', Prava::moje($id), true);
+$moze2fa = $idPouz !== $id && \in_array('pouzivatelia.reset_2fa', Prava::moje($id), true);
 $chyba = null;
 $stav = 200;
 $potvrdenie = null;
-if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST' && $mozeEmail && ($_POST['akcia'] ?? '') === 'email') {
+if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST' && $moze2fa && ($_POST['akcia'] ?? '') === 'zrus2fa') {
+    if (!Csrf::over()) {
+        $chyba = Texty::text('jadro.chyba.csrf');
+        $stav = 400;
+    } else {
+        $chyba = Nastavenie2fa::zrusSpravcom($id, $idPouz, \is_string($_POST['kod2fa'] ?? null) ? \trim($_POST['kod2fa']) : '');
+        if ($chyba === null) {
+            Hlaska::nastav('detail.dvojfaktor_zruseny');
+            Sablona::presmeruj('/HRAME_STOLOVE_HRY/pouzivatelia/detail.php?id=' . $idPouz);
+        }
+    }
+} elseif (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST' && $mozeEmail && ($_POST['akcia'] ?? '') === 'email') {
     if (!Csrf::over()) {
         $chyba = Texty::text('jadro.chyba.csrf');
         $stav = 400;
@@ -105,6 +118,7 @@ Sablona::vykresli('detail', [
     'prava' => Db::vola('sp_pouzivatelia_efektivne_prava', [$id, $idPouz]),
     'moze_spravovat' => $mozeSpravovat,
     'moze_email' => $mozeEmail && (int)$profil['aktivny'] === 1,
+    'moze_2fa' => $moze2fa && (int)$profil['aktivny'] === 1 && (int)$profil['dvojfaktor_zapnuty'] === 1,
     'potvrdenie' => $potvrdenie,
     'vlastny' => $idPouz === $id,
     'otvorene' => $chyba !== null && \is_string($_POST['akcia'] ?? null) ? $_POST['akcia'] : '',

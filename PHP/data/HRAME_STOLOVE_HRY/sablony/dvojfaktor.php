@@ -7,6 +7,7 @@ use Hsh\Jadro\Texty as T;
 <h1><?= T::t('dvojfaktor.nadpis') ?></h1>
 <section class="blok">
 <p><?= T::t('dvojfaktor.popis') ?></p>
+<p class="drobne"><?= T::t('dvojfaktor.strata') ?></p>
 <?php if (!empty($d['chyba'])): ?>
 <p class="chyba" role="alert"><?= S::e($d['chyba']) ?></p>
 <?php endif; ?>

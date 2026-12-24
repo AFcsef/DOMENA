@@ -72,6 +72,38 @@ final class Profil
         return null;
     }
 
+    /**
+     * Zmena telefónu, krok 1: heslo a terajší kód (z aplikácie alebo záložný). Po úspechu smie relácia 15 minút
+     * prejsť sprievodcom s novým QR kódom; dovtedy platí pôvodný telefón.
+     */
+    public static function zmenTelefon(int $id, string $heslo, string $kod, string $ip): ?string
+    {
+        $u = Overenie::overSucasneHeslo($id, $heslo, $ip);
+        if ($u['chyba'] !== null) {
+            return $u['chyba'];
+        }
+        $krok = Cerstve2fa::krok($id, $kod);
+        $zalozny = $krok === null ? Dvojfaktor::normalizujZalozny($kod) : null;
+        if ($krok === null && $zalozny === null) {
+            return self::zlyKod($id, $u['profil'], $ip);
+        }
+        try {
+            Db::zmena('sp_dvojfaktor_zmen_over', [$id, $krok, $zalozny === null ? null : Dvojfaktor::hashZalozneho($zalozny)]);
+        } catch (DbChyba $e) {
+            return $e->kod() === 'OVERENIE_2FA' ? self::zlyKod($id, $u['profil'], $ip) : Texty::text('heslo.chyba_zmena_zlyhala');
+        }
+        unset($_SESSION['nastavenie_2fa']);
+        $_SESSION['zmena_2fa'] = ['id' => $id, 'do' => \time() + 900];
+        return null;
+    }
+
+    /** Či prihlásený práve prešiel krokom 1 zmeny telefónu. */
+    public static function menitTelefon(int $id): bool
+    {
+        $z = $_SESSION['zmena_2fa'] ?? null;
+        return \is_array($z) && ($z['id'] ?? null) === $id && (int)($z['do'] ?? 0) >= \time();
+    }
+
     /** @param array<string,mixed> $profil */
     private static function zlyKod(int $id, array $profil, string $ip): string
     {

@@ -128,6 +128,21 @@ require __DIR__ . '/polia_hesla.php'; ?>
     <?= R::koniec() ?>
 <?php endif; ?>
   </div>
+<?php if ($ma2fa): ?>
+  <div class="riadok">
+    <div class="riadok-nazov"><?= T::t('profil.telefon_nadpis') ?></div>
+    <div class="riadok-hodnota"></div>
+    <?= R::ceruzka(T::t('profil.telefon_zmenit'), true, $o === 'telefon') ?>
+      <?= $zaciatok('telefon') ?>
+        <p class="drobne"><?= T::t('profil.telefon_popis') ?></p>
+<?php $sucasne('heslo_telefon'); ?>
+        <input id="kod_telefon" name="kod" type="text" maxlength="20" required autocomplete="one-time-code" placeholder="<?= T::t('dvojfaktor.pole_kod') ?>" aria-label="<?= T::t('dvojfaktor.pole_kod') ?>">
+        <button type="submit"><?= T::t('profil.telefon_zmenit') ?></button>
+        <?= R::tlacidla($adresaCasti) ?>
+      </form>
+    <?= R::koniec() ?>
+  </div>
+<?php endif; ?>
 <?php endif; ?>
 </div>
 <?php if (!$ma2fa && $d['cakajuce_roly'] !== ''): ?>

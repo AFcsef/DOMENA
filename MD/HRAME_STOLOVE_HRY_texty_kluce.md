@@ -482,3 +482,14 @@ pozývame vás na web Hráme stolové hry. |  |
 | `strankovanie.vlastny` | text | Vlastný počet (1 – 200) |  |
 | `strankovanie.zobrazene` | text | Zobrazené {od}–{do} z {spolu} | od,do,spolu |
 | `pozvanky.chyba_odkaz` | chyba | Do textu pozvánky nemožno vložiť odkaz, webovú ani e-mailovú adresu. Za bodkou vo vete nechajte medzeru. |  |
+| `dvojfaktor.strata` | text | Stratili ste telefón? Zadajte jeden zo záložných kódov. Potom si v profile zvoľte Zmeniť telefón. |  |
+| `profil.telefon_nadpis` | text | Telefón s overovacou aplikáciou |  |
+| `profil.telefon_popis` | text | Potvrďte heslom a kódom. Ak telefón nemáte, zadajte záložný kód. Potom naskenujete nový QR kód a dostanete nové záložné kódy. |  |
+| `profil.telefon_zmenit` | tlacidlo | Zmeniť telefón |  |
+| `detail.dvojfaktor_zrusit` | tlacidlo | Zrušiť dvojfaktorové overenie |  |
+| `detail.dvojfaktor_popis` | text | Použite len pri strate telefónu aj záložných kódov. Vopred si overte, že o to žiada naozaj on. |  |
+| `detail.dvojfaktor_zruseny` | text | Dvojfaktorové overenie používateľa je zrušené. |  |
+| `email.dvojfaktor_zruseny.predmet` | email_predmet | Správca zrušil vaše dvojfaktorové overenie |  |
+| `email.dvojfaktor_zruseny.telo` | email_telo | Dobrý deň,\n\nsprávca zrušil dvojfaktorové overenie vášho účtu. Po prihlásení si ho zapnite znova.\n\nAk ste o to nežiadali, hneď si zmeňte heslo a dajte vedieť správcovi. |  |
+| `email.dvojfaktor_zmeneny.predmet` | email_predmet | Dvojfaktorové overenie je na novom telefóne |  |
+| `email.dvojfaktor_zmeneny.telo` | email_telo | Dobrý deň,\n\ndvojfaktorové overenie vášho účtu bolo prenesené na nový telefón. Starý telefón a staré záložné kódy už neplatia.\n\nAk ste to neboli vy, hneď dajte vedieť správcovi. |  |

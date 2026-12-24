@@ -7,6 +7,12 @@
   var koren = document.documentElement;
   var mena = ['data-rezim', 'data-pismo', 'data-velkost', 'data-zaoblenie', 'data-hustota', 'data-farba', 'data-animacie'];
   var povodne = mena.map(function (m) { return koren.getAttribute(m); });
+  // rozvinutú ľavú lištu v úzkom okne zavrie klik mimo nej alebo Esc
+  var bok = document.getElementById('bok-prepinac');
+  if (bok) {
+    document.addEventListener('click', function (e) { if (bok.checked && !e.target.closest('.bok')) { bok.checked = false; } });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && bok.checked) { bok.checked = false; bok.focus(); } });
+  }
   function obnovNahlad() {
     mena.forEach(function (m, i) {
       if (povodne[i] === null) { koren.removeAttribute(m); } else { koren.setAttribute(m, povodne[i]); }

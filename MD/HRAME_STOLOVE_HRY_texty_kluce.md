@@ -474,3 +474,4 @@ pozývame vás na web Hráme stolové hry. |  |
 | `strankovanie.pouzit` | text | Použiť |  |
 | `strankovanie.vlastny` | text | Vlastný počet (1 – 200) |  |
 | `strankovanie.zobrazene` | text | Zobrazené {od}–{do} z {spolu} | od,do,spolu |
+| `pozvanky.chyba_odkaz` | chyba | Do textu pozvánky nemožno vložiť odkaz, webovú ani e-mailovú adresu. Za bodkou vo vete nechajte medzeru. |  |

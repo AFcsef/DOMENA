@@ -17,4 +17,11 @@ $r=Send-Str $jA $pz @{csrf=$c;akcia='vytvor';email=$mail;meno='';uvod="zly$([cha
 $g=Get-Str $jA "$base/pouzivatelia/zoznam.php"; Test-Str 'zoznam pouzivatelov ma sipky' ($g -match '<tr class="klik">' -and $g -match '<td class="sipka"')
 $g=Get-Str $jA "$base/pouzivatelia/role.php"; Test-Str 'zoznam roli ma sipky' ($g -match '<td class="sipka"')
 Save-Str 'pozvanky_text' (Get-Str $jA $pz)
+$n=Get-Pocet; $i=0
+foreach($odkaz in 'http://zly.test/x','Pozri www.zly.sk','klikni zly-web.com','napis na a@zly.sk','javascript:alert(1)'){
+  $r=Send-Str $jA $pz @{csrf=$c;akcia='vytvor';email=$mail;meno='';uvod="Ahoj, $odkaz"}
+  Test-Str "iny odkaz odmietnuty: $odkaz" ($r -match 'nemožno vložiť odkaz' -and (Get-Pocet) -eq $n)
+}
+$r=Send-Str $jA $pz @{csrf=$c;akcia='vytvor';email=$mail;meno='';uvod="Ahoj, hrame o 18.30 dna 24.12.2026, t. j. v piatok."}; Test-Str 'bezny text s bodkami prejde' ($r -match ' 303 ' -and (Get-Pocet) -eq $n+1)
+$g=Get-Str $jA $pz; Test-Str 'vysvetlenie pod polom hovori o odkazoch' ($g -match 'Iné odkazy a adresy v texte nie sú dovolené')
 } catch { "VYNIMKA: $($_.Exception.Message)" } finally { Stop-Str }

@@ -99,3 +99,6 @@ Správcovské kroky rob svojím účtom, ostatné skúšobným účtom. Ku každ
 1. Pozvánky: uprav text, odošli pozvánku sebe; v e-maile je tvoj text a odkaz; po odoslaní je v poli znova pôvodný.
 2. Roly: skontroluj ikonky (ceruzka, štít, maska) a bubliny na PC aj telefóne.
 3. Texty a bubliny: stránkovanie, „Na stranu“, vlastný počet (skús aj 350), ťahanie textového poľa.
+
+## Pozvánka bez odkazov (24. 12.)
+1. Pozvánky: do textu napíš www.priklad.sk a odošli: má sa ukázať hláška a nič sa neodošle.

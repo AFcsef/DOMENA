@@ -91,3 +91,7 @@ Hotové a lokálne overené: úprava priamo v riadku ceruzkou na celom webe (bez
 - Martinova ručná skúška (skusky_rucne).
 - Neskôr: Hry a Rozšírenia v lište, veci k nahratiu na hosting, na konci projektu zmazať t_test_2fa.
 - SQL 046: kratší text tlačidla späť v stránkovaní. Posledná záloha: 24. 12. po SQL 046 (SQL\zalohy a Z:\Zálohy\DOMENA). PC vypnuté po dokončení.
+
+## 24. 12. 2026 – zákaz odkazov v texte pozvánky (SQL 047)
+- Vo vlastnom texte pozvánky server odmietne odkaz, webovú aj e-mailovú adresu (Pozvanky::obsahujeOdkaz). Jediný odkaz je registračný.
+- Skúšky: PHP\testy\test_pozvanka_odkazy.php 33/33, web_044 16/16, test_015 22/0, meranie bez nálezu. Na hosting nič.

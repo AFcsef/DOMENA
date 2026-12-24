@@ -16,6 +16,7 @@ final class Pozvanky
         'NEPLATNA_HODNOTA' => 'role.chyba_neplatne',
         'NEPLATNY_EMAIL' => 'pozvanky.chyba_email',
         'NEPLATNY_TEXT' => 'pozvanky.chyba_text',
+        'ODKAZ_V_TEXTE' => 'pozvanky.chyba_odkaz',
         'EMAIL_EXISTUJE' => 'pozvanky.chyba_email_existuje',
         'POZVANKA_NEMOZNA' => 'pozvanky.chyba_nemozna',
         'LIMIT_POZVANOK' => 'pozvanky.chyba_limit',
@@ -40,7 +41,28 @@ final class Pozvanky
         if (!\mb_check_encoding($uvod, 'UTF-8') || \mb_strlen($uvod) > 1000 || \preg_match('/[^\P{C}\n\t]/u', $uvod) !== 0) {
             throw new DbChyba('NEPLATNY_TEXT');
         }
+        if (self::obsahujeOdkaz($uvod)) {
+            throw new DbChyba('ODKAZ_V_TEXTE');
+        }
         return $uvod;
+    }
+
+    /**
+     * Jediný odkaz v pozvánke je registračný v pevnej časti. Vo vlastnom úvode sa odmietne všetko, z čoho
+     * poštový program spraví odkaz: adresa so schémou, www, doména, e-mailová adresa aj IP adresa.
+     */
+    public static function obsahujeOdkaz(string $text): bool
+    {
+        // bodky z iných abecied, ktoré programy berú ako bodku v adrese
+        $text = \strtr($text, ['。' => '.', '．' => '.', '｡' => '.', '․' => '.']);
+        return \preg_match(
+            '~://'
+            . '|(?<![\p{L}\d])www\.'
+            . '|(?<![\p{L}\d])(?:mailto|tel|sms|data|javascript|file|ftp|https?):\S'
+            . '|[\p{L}\d-]\.(?:\p{L}{2,}|xn--[a-z\d-]+)(?![\p{L}\d])'
+            . '|(?<![\d.])(?:\d{1,3}\.){3}\d{1,3}(?!\.?\d)~iu',
+            $text
+        ) !== 0;
     }
 
     /** Vytvorí pozvánku a až po jej uložení pošle e-mail s odkazom. V databáze ostáva len hash tokenu. */

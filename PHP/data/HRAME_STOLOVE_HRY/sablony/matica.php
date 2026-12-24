@@ -26,34 +26,27 @@ $akcia = '/HRAME_STOLOVE_HRY/pouzivatelia/rola_prava.php?id=' . (int)$d['id_role
 <form method="post" action="<?= S::e($akcia) ?>" autocomplete="off">
   <?= $d['csrf_pole'] ?>
   <input type="hidden" name="verzia" value="<?= S::e($d['verzia_role']) ?>">
-  <div class="tabulka">
-  <table class="matica">
-    <thead><tr>
-      <th scope="col"><?= T::t('matica.stlpec_modul') ?></th>
-<?php foreach ($akcie as $kluc): ?>
-      <th scope="col"><?= T::t($kluc) ?></th>
+  <div class="matica">
+<?php $prvy = true; foreach ($moduly as $m):
+    $zoznam = [];
+    foreach ($akcie as $kod => $kluc) {
+        foreach ($m['prava'][$kod] ?? [] as $p) {
+            $zoznam[] = $p + ['akcia_kluc' => $kluc];
+        }
+    }
+    $zapnute = \count(\array_filter($zoznam, static fn(array $p): bool => (int)$p['povolene'] === 1));
+?>
+  <details class="blok modul" name="matica-modul"<?= $prvy ? ' open' : '' ?>>
+    <summary><h2><?= S::e($m['nazov']) ?></h2> <span class="stitok pocet-zapnutych"><?= T::t('matica.zapnute', ['pocet' => $zapnute, 'spolu' => \count($zoznam)]) ?></span></summary>
+<?php foreach ($zoznam as $p): ?>
+    <label class="pravo">
+      <input type="checkbox" name="prava[]" value="<?= S::e($p['id_prava']) ?>"<?= (int)$p['povolene'] === 1 ? ' checked' : '' ?><?= (int)$p['zamknute'] === 1 ? ' disabled' : '' ?>>
+      <span class="pravo-text"><span><?= S::e($p['pravo_nazov']) ?><?php if ((int)$p['zamknute'] === 1): ?> <span aria-hidden="true">&#128274;</span><span class="skryte"><?= T::t('matica.zamknute_ikona') ?></span><?php endif; ?></span>
+        <span class="drobne"><?= T::t($p['akcia_kluc']) ?></span><?php if ((int)$p['vyzaduje_2fa'] === 1): ?> <span class="stitok caka"><?= T::t('matica.vyzaduje_2fa') ?></span><?php endif; ?></span>
+    </label>
 <?php endforeach; ?>
-    </tr></thead>
-    <tbody>
-<?php foreach ($moduly as $m): ?>
-      <tr>
-        <th scope="row"><?= S::e($m['nazov']) ?></th>
-<?php foreach ($akcie as $kod => $kluc): ?>
-        <td data-akcia="<?= T::t($kluc) ?>"<?= ($m['prava'][$kod] ?? []) === [] ? ' class="prazdne"' : '' ?>>
-<?php foreach ($m['prava'][$kod] ?? [] as $p): ?>
-          <label class="pravo">
-            <input type="checkbox" name="prava[]" value="<?= S::e($p['id_prava']) ?>"<?= (int)$p['povolene'] === 1 ? ' checked' : '' ?><?= (int)$p['zamknute'] === 1 ? ' disabled' : '' ?>>
-            <?= S::e($p['pravo_nazov']) ?>
-<?php if ((int)$p['zamknute'] === 1): ?> <span aria-hidden="true">&#128274;</span><span class="skryte"><?= T::t('matica.zamknute_ikona') ?></span><?php endif; ?>
-<?php if ((int)$p['vyzaduje_2fa'] === 1): ?> <span class="drobne">(<?= T::t('matica.vyzaduje_2fa') ?>)</span><?php endif; ?>
-          </label>
-<?php endforeach; ?>
-        </td>
-<?php endforeach; ?>
-      </tr>
-<?php endforeach; ?>
-    </tbody>
-  </table>
+  </details>
+<?php $prvy = false; endforeach; ?>
   </div>
 <?php if (!$zamknute): ?>
 <section class="blok">

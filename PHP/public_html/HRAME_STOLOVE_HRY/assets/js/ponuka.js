@@ -13,6 +13,14 @@
     document.addEventListener('click', function (e) { if (bok.checked && !e.target.closest('.bok')) { bok.checked = false; } });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && bok.checked) { bok.checked = false; bok.focus(); } });
   }
+  // matica oprávnení: počet zapnutých v hlavičke modulu
+  document.addEventListener('change', function (e) {
+    var modul = e.target.closest('.matica .modul');
+    if (modul) {
+      var stitok = modul.querySelector('.pocet-zapnutych');
+      stitok.textContent = stitok.textContent.replace(/\d+/, modul.querySelectorAll('input[type=checkbox]:checked').length);
+    }
+  });
   function obnovNahlad() {
     mena.forEach(function (m, i) {
       if (povodne[i] === null) { koren.removeAttribute(m); } else { koren.setAttribute(m, povodne[i]); }

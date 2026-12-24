@@ -493,3 +493,4 @@ pozývame vás na web Hráme stolové hry. |  |
 | `email.dvojfaktor_zruseny.telo` | email_telo | Dobrý deň,\n\nsprávca zrušil dvojfaktorové overenie vášho účtu. Po prihlásení si ho zapnite znova.\n\nAk ste o to nežiadali, hneď si zmeňte heslo a dajte vedieť správcovi. |  |
 | `email.dvojfaktor_zmeneny.predmet` | email_predmet | Dvojfaktorové overenie je na novom telefóne |  |
 | `email.dvojfaktor_zmeneny.telo` | email_telo | Dobrý deň,\n\ndvojfaktorové overenie vášho účtu bolo prenesené na nový telefón. Starý telefón a staré záložné kódy už neplatia.\n\nAk ste to neboli vy, hneď dajte vedieť správcovi. |  |
+| `matica.zapnute` | text | zapnuté {pocet} z {spolu} | pocet,spolu |

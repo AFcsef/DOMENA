@@ -26,7 +26,10 @@
 - Úprava ceruzkou priamo v riadku (✓ uloží, ✕ zruší), ako inde na webe.
 - Šípky menia poradie; tlačidlom sa pridá podriadená položka pod riadok.
 - Pri zmazaní nadradeného riadku sa web opýta, či zmazať aj položky pod ním.
-- Martin: 
+- Martin: „bude to trochu pracnejsie ziadne kopirovanie zo zdroja“. 
+- **„Vložiť zoznam“ (schválené):** skopírovaný text sa rozdelí na riadky: číslo na začiatku = počet, odsadený riadok = podriadená položka, riadok s dvojbodkou = nadpis, „+“ = viac než. Pred uložením je náhľad s možnosťou opravy.
+
+## Pomenovanie odkazov
 Cudzí kľúč = `id_` + presný názov odkazovanej tabuľky; druhý odkaz na tú istú tabuľku má príponu (`id_stolove_hry_rozsirenie`). Martin vybral predponu `stolove_hry` (24. 12. 2026).
 
 ## Súbory a prílohy
@@ -38,7 +41,7 @@ Cudzí kľúč = `id_` + presný názov odkazovanej tabuľky; druhý odkaz na t�
 
 ## Treba doriešiť pri príprave SQL
 - Počítačová verzia: prehrávač priamo na stránke alebo len odkaz (nerozhodnuté, predvolene odkaz).
-- Rok CZ/SK má v starom návode aj hodnoty 
+- Rok CZ/SK má v starom návode aj hodnoty „nevydané“ a „neoverené“; treba ich vedieť uložiť.
 - **Predpona je `stolove_hry` (rozhodol Martin).** Podľa pravidla pre moduly má rovnaký byť aj kód modulu: tabuľky `stolove_hry_*`, procedúry `sp_stolove_hry_*`, kód komponentu a práva `stolove_hry.*`. Ak je v databáze už modul alebo právo s kódom `hry`, premenuje sa pri SQL modulu (zatiaľ sa nič nemení).
 - Typy stĺpcov, ktoré nie sú uvedené vyššie, NULL / NOT NULL a predvolené hodnoty (podľa pravidiel programovania sa uvádzajú pri každom stĺpci).
 - Všetky texty modulu do tabuľky `texty`; vzhľad podľa `HRAME_STOLOVE_HRY_dizajn_a_ovladanie.md`.

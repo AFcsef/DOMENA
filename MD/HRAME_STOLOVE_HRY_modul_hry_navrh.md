@@ -1,4 +1,4 @@
-<!-- Aktualizované: 24. 12. 2026, 16:04 · PC: AFCSEF-PC -->
+<!-- Aktualizované: 24. 12. 2026, 16:05 · PC: AFCSEF-PC -->
 # HRAME_STOLOVE_HRY – návrh údajov modulu Hry
 
 **Stav: len návrh** dohodnutý s Martinom (24. 12. 2026) v projektovom chate. V databáze ani v kóde nič z toho nie je. SQL sa pred spustením ukáže a pred zmenou sa zálohuje.
@@ -22,7 +22,7 @@
 | `stolove_hry_sekcie_polozky` | id, id_stolove_hry_sekcie, nazov, text, id_stolove_hry_prilohy, poradie, vytvorene, upravene | obrázok (príloha) je nepovinný |
 
 ## Pomenovanie odkazov
-Cudzí kľúč = `id_` + presný názov odkazovanej tabuľky; druhý odkaz na tú istú tabuľku má príponu (`id_stolove_hry_rozsirenie`). Ak sa tabuľka skráti na `hry`, odkazy budú `id_hry` (názov `stolove_hry` / `hry` ešte Martin nevybral).
+Cudzí kľúč = `id_` + presný názov odkazovanej tabuľky; druhý odkaz na tú istú tabuľku má príponu (`id_stolove_hry_rozsirenie`). Martin vybral predponu `stolove_hry` (24. 12. 2026).
 
 ## Súbory a prílohy
 - Predvolene sa ukladá **len odkaz**.
@@ -34,6 +34,6 @@ Cudzí kľúč = `id_` + presný názov odkazovanej tabuľky; druhý odkaz na t�
 ## Treba doriešiť pri príprave SQL
 - Počítačová verzia: prehrávač priamo na stránke alebo len odkaz (nerozhodnuté, predvolene odkaz).
 - Rok CZ/SK má v starom návode aj hodnoty 
-- Predpona: tabuľky sú `stolove_hry*`, ale modul a jeho práva majú kód `hry`; pravidlo pre moduly žiada tabuľky `<kod>_*` a procedúry `sp_<kod>_*`. Zjednotiť pred vytvorením.
+- **Predpona je `stolove_hry` (rozhodol Martin).** Podľa pravidla pre moduly má rovnaký byť aj kód modulu: tabuľky `stolove_hry_*`, procedúry `sp_stolove_hry_*`, kód komponentu a práva `stolove_hry.*`. Ak je v databáze už modul alebo právo s kódom `hry`, premenuje sa pri SQL modulu (zatiaľ sa nič nemení).
 - Typy stĺpcov, ktoré nie sú uvedené vyššie, NULL / NOT NULL a predvolené hodnoty (podľa pravidiel programovania sa uvádzajú pri každom stĺpci).
 - Všetky texty modulu do tabuľky `texty`; vzhľad podľa `HRAME_STOLOVE_HRY_dizajn_a_ovladanie.md`.

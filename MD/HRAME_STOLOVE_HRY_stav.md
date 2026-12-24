@@ -119,3 +119,7 @@ Hotové a lokálne overené: úprava priamo v riadku ceruzkou na celom webe (bez
 - SQL 066 (rozšírenia a duplicity), 067 (ponuka komponentov), 068 (kto a kedy) spustené 24. 12.
 - SQL 069, 070 (filter Vlastník) spustené 24. 12.
 - SQL 071 (povolenie na filter vlastníkov) spustené 24. 12.
+
+## Prenos hier zo starého webu (24. 12.)
+- Skript SQL\import\import_stare_hry.php <id_pouzivatela> <Hra.html> [zapisat] prenesie hru aj s rozšíreniami (bez „zapisat“ len vypíše, čo by zapísal). Existujúcu hru preskočí.
+- Prenesené: Pán Prstenů: Putování po Středozemi (+5 rozšírení), Carcassonne (+10). Obrázky sa neprenášajú, PDF odkazujú na starý web.

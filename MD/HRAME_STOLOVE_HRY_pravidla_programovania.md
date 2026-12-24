@@ -1,4 +1,4 @@
-<!-- Aktualizované: 22. 12. 2026, 18:20 · PC: AFCSEF-PC -->
+<!-- Aktualizované: 24. 12. 2026, 15:59 · PC: AFCSEF-PC -->
 # HRAME_STOLOVE_HRY – pravidlá pre programovanie
 
 Záväzné pravidlá, ktoré určil Martin (zdroje: jeho pokyny v projektovom vlákne, KODEX D:\.env\KODEX.md a schválený plán). Pri konflikte pravidla s funkciou platí bezpečnosť a Martinovi sa to oznámi. Čo tu nie je, sa nedomýšľa, ale sa ho spýtame.
@@ -14,7 +14,7 @@ Záväzné pravidlá, ktoré určil Martin (zdroje: jeho pokyny v projektovom vl
 ## 2. Databáza
 - PHP nepíše priame SQL. Všetko (čítanie aj zápis) ide cez uložené procedúry povolené v zozname (`Db::POVOLENE`, `Db::POVOLENE_OUT`); čo sa dá, rieši trigger. Aplikačný DB účet neskôr len s právom EXECUTE.
 - Pomenovanie: slovensky, bez diakritiky, správnou slovenčinou, okrem `id`. Hlavná tabuľka má `id`; číselníky a prepojovacie tabuľky majú vlastné `id` a odkaz `id_<hlavná_tabuľka>`.
-- Pri každom stĺpci sa uvádza: typ, NULL/NOT NULL, jedinečnosť, predvolená hodnota.
+- **Odkazy (Martin 24. 12. 2026:  typ, NULL/NOT NULL, jedinečnosť, predvolená hodnota.
 - Spoločný kód sa neopakuje: čo sa v procedúrach alebo funkciách opakuje (v rámci objektu aj medzi objektmi), sa vyberie do samostatnej funkcie alebo procedúry (platí pre nový aj prerábaný SQL kód).
 - Štandard procedúr (schválený): zamietnuté pravidlom `default-deny` (`p_id_konajuci` + `fn_ma_pravo`, jednotný `PRISTUP_ZAMIETNUTY`), audit do `audit_zmien` (bez hodnôt a tajomstiev), jednotné chybové kódy, prísna validácia, najviac 100 riadkov, žiadny dynamický SQL, nič citlivé vo výstupe, žiadne vlastné zamknutie; zmeny súbežne cez optimistické zamykanie (`KONFLIKT_ZMENY`, `verzia`), jednorazový token formulára, idempotentnosť, pevné poradie zámkov, opakovanie pri deadlocku. Fyzické mazanie vyžaduje čerstvý TOTP kód.
 - Texty a regulárne výrazy: kolácia stĺpcov je `_ci`, preto regulárne výrazy s malými písmenami sa píšu s `(?-i)` (inak prejdú aj veľké).

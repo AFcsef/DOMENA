@@ -122,3 +122,4 @@ Platia pre všetky terajšie aj budúce stránky a moduly. Pred návrhom alebo �
 - Doplnky (žetóny, figúrky, sady) nie sú rozšírenia: na stránke hry majú vlastný blok „Doplnky“ (ako na pôvodnom webe) a nerátajú sa do počtu rozšírení. Na hlavnej stránke v blokoch hier sa neukazujú. Názvy sa nelámu uprostred slova.
 - Zobrazenie modulov sa nastavuje presúvaním (myš aj prst, za bodky) v časti „Rozloženie hlavnej stránky“ v Správe modulov; bez ťahania slúžia šípky. Úprava zobrazenia ceruzkou v karte modulu je zrušená. Záložky na webe sa ukážu až od dvoch.
 - Vypnutý modul je v správe zošednutý a má štítok „vypnutý“; prepínač v hlavičke karty ostáva.
+- Rozloženie hlavnej stránky je jedno pre celý web a mení ho len ten, kto má oprávnenie „Meniť rozloženie hlavnej stránky“ (predvolene správca).

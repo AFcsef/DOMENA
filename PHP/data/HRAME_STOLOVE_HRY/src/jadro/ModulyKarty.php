@@ -11,7 +11,7 @@ final class ModulyKarty
     /**
      * Modul ponúkne nastavenia do karty cez 'sprava' => ['karta' => [šablóna, procedúra]] v menu.php.
      *
-     * @return array{moduly: array, karty: array<string, array{sablona: string, riadky: array}>}
+     * @return array{moduly: array, karty: array<string, array{sablona: string, riadky: array}>, rozlozenie: array}
      */
     public static function data(int $id): array
     {
@@ -27,6 +27,7 @@ final class ModulyKarty
                 $karty[$m['kod']] = ['sablona' => $sablona, 'riadky' => Db::vola($procedura, [$id])];
             }
         }
-        return ['moduly' => $moduly, 'karty' => $karty];
+        // rozloženie hlavnej stránky ukazuje všetky moduly, ale len tomu, kto ho smie meniť
+        return ['moduly' => $moduly, 'karty' => $karty, 'rozlozenie' => \in_array('nastavenia.rozlozenie', $prava, true) ? $moduly : []];
     }
 }

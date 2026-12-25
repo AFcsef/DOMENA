@@ -5,7 +5,7 @@ use Hsh\Jadro\Sablona as S;
 use Hsh\Jadro\Texty as T;
 /** @var array<string,mixed> $d */
 // rozloženie hlavnej stránky: stĺpec je záložka, moduly v ňom sú na jednej stránke; presúva sa ťahaním (moduly.js) alebo šípkami
-$moduly = \array_column($d['moduly'], null, 'kod');
+$moduly = \array_column($d['rozlozenie'], null, 'kod');
 $zalozky = \array_filter($moduly, static fn(array $m): bool => $m['zobrazenie'] === 'zalozka');
 $poradie = \array_keys($zalozky);
 $skryte = static function (array $m, string $zobrazenie, ?string $hostitel, int $posun) use ($d): string {
@@ -22,7 +22,7 @@ $sipka = static function (array $m, string $zobrazenie, ?string $hostitel, int $
 <?php
 };
 $karta = static function (array $m) use ($moduly, $poradie, $sipka): void {
-    $moze = (int)$m['moze'] === 1;
+    $moze = (int)$m['moze_rozlozenie'] === 1;
     $zapnuty = (int)$m['aktivny'] === 1;
     $host = $m['zobrazenie'] === 'zalozka' ? null : (string)$m['hostitel'];
     ?>

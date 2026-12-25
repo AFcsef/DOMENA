@@ -56,7 +56,7 @@ final class Sablona
                 $d['rola_text'] = $d['simulacia']['nazov'];
             }
             $d['moze_zobrazit'] = \in_array('pouzivatelia.zobrazit', $prava, true);
-            $d['moze_nastavenia'] = \in_array('nastavenia.zobrazit', $prava, true);
+            $d['moze_nastavenia'] = \in_array('nastavenia.zobrazit', $prava, true) || \in_array('nastavenia.rozlozenie', $prava, true);
             $d['moze_texty'] = \in_array('texty.vidi', $prava, true);
             $d['moze_vzhlad'] = \in_array('vzhlad.upravit', $prava, true);
             // odkazy a štýly odoberateľných modulov (src/<modul>/menu.php), len to, na čo má prihlásený právo

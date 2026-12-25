@@ -39,7 +39,7 @@ try {
     $nastavenia = Db::vola('sp_nastavenia_zoznam', [$id]);
 } catch (DbChyba) {
     // bez práva na hlavný modul sa ukážu len moduly, ku ktorých nastaveniam právo je
-    if ($karty['karty'] === []) {
+    if ($karty['karty'] === [] && $karty['rozlozenie'] === []) {
         Sablona::vykresli('chyba', ['nadpis' => Texty::text('jadro.chyba.bez_opravnenia_nadpis'), 'sprava' => Texty::text('jadro.chyba.bez_opravnenia_sprava')], 403);
         exit;
     }

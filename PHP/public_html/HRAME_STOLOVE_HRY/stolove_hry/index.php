@@ -102,7 +102,7 @@ try {
             // rozšírenie sa zobrazí rovnakou kartou ako hra
             $skupiny[(int)$r['id']] = \array_values(\array_map(
                 static fn(array $v): array => \array_merge($v, ['id' => (int)$v['id_hry'], 'zaklad' => (string)$r['nazov'], 'rozsireni' => 0, 'moje_rozsireni' => 0, 's_rozsirenim' => '', 'najdene' => '', 'stav' => 2, 'mam' => 0, 'chcem' => 0]),
-                \array_filter($vazby, static fn(array $v): bool => (int)$v['smer'] === 1)
+                \array_filter($vazby, static fn(array $v): bool => (int)$v['smer'] === 1 && (int)$v['typ'] !== 4)
             ));
         }
     }

@@ -206,7 +206,7 @@ select[data-pridat] { display: block; width: 100%; margin-bottom: .35rem; }
 .sh-parametre dt { color: var(--jemny); font-size: .85rem; }
 .sh-parametre dd { margin: 0; font-weight: 600; }
 .sh-bocny h2 { text-align: center; }
-.sh-rozsirenia { list-style: none; margin: 0; padding: 0; display: grid; gap: .75rem .5rem; grid-template-columns: repeat(auto-fill, minmax(min(6.5rem, 100%), 1fr)); align-items: start; }
+.sh-rozsirenia { list-style: none; margin: 0; padding: 0; display: grid; gap: .75rem .5rem; grid-template-columns: repeat(auto-fill, minmax(min(7.5rem, 100%), 1fr)); align-items: start; }
 .sh-rozsirenia li { margin: 0; min-width: 0; }
 .sh-rozsirenia a { display: flex; flex-direction: column; align-items: center; gap: .1rem; padding: .35rem; color: var(--text); text-decoration: none; text-align: center; font-size: .9rem; line-height: 1.3; overflow-wrap: anywhere; border-radius: calc(.6rem * var(--r, 1)); }
 .sh-rozsirenia a:hover { background: color-mix(in srgb, var(--akcent) 8%, var(--pozadie)); }
@@ -372,3 +372,5 @@ dl.sh-zaznam { gap: .35rem 0; }
   .sh-zaznam dd { padding-top: .1rem; margin-bottom: .35rem; border-radius: 0 0 calc(.6rem * var(--r, 1)) calc(.6rem * var(--r, 1)); }
 }
 .sh-odosiela button { opacity: .5; cursor: progress; }
+/* názvy sa nelámu uprostred slova (len ak sa slovo nezmestí ani samo) */
+.sh-rozsirenia a strong, .sh-telo strong { overflow-wrap: break-word; hyphens: manual; }

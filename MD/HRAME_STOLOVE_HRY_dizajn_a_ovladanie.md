@@ -119,3 +119,4 @@ Platia pre všetky terajšie aj budúce stránky a moduly. Pred návrhom alebo �
 - Nastavenia modulu nemajú vlastnú položku v lište, sú len v karte modulu. Kartam sa nepridava stitok o nastaveniach (zruseny 25. 12. 2026).
 - Tabuľky nastavení v Správe modulov majú jemný zvislý oddeľovač stĺpcov; na telefóne nie.
 - Stránka sa volá „Správa modulov s nastaveniami“. Zapnutie modulu je prepínač v hlavičke jeho karty vpravo, klik hneď uloží (bez rozbaľovania a bez tlačidla Uložiť). Hlavný modul prepínač nemá.
+- Doplnky (žetóny, figúrky, sady) nie sú rozšírenia: na stránke hry majú vlastný blok „Doplnky“ (ako na pôvodnom webe) a nerátajú sa do počtu rozšírení. Na hlavnej stránke v blokoch hier sa neukazujú. Názvy sa nelámu uprostred slova.

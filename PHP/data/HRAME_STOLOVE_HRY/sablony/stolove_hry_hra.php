@@ -20,7 +20,7 @@ $id = (int)$h['id'];
 <p class="upozornenie"><?= T::t('stolove_hry.poznamka') ?>: <?= S::e($h['poznamka']) ?></p>
 <?php endif; ?>
 <?php if ($d['zaklad'] !== null): ?>
-<p><span class="stitok zeleny"><?= T::t('stolove_hry.rozsirenie_hry', ['hra' => $d['zaklad']['nazov']]) ?></span></p>
+<p><span class="stitok zeleny"><?= T::t((int)$h['typ'] === 4 ? 'stolove_hry.doplnok_hry' : 'stolove_hry.rozsirenie_hry', ['hra' => $d['zaklad']['nazov']]) ?></span></p>
 <?php endif; ?>
 <?php if ($d['prihlaseny']): ?>
 <div class="sh-akcie">

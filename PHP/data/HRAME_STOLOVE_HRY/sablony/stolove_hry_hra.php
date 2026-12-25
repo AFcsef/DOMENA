@@ -22,17 +22,8 @@ $id = (int)$h['id'];
 <?php if ($d['zaklad'] !== null): ?>
 <p><span class="stitok zeleny"><?= T::t((int)$h['typ'] === 4 ? 'stolove_hry.doplnok_hry' : 'stolove_hry.rozsirenie_hry', ['hra' => $d['zaklad']['nazov']]) ?></span></p>
 <?php endif; ?>
-<?php if ($d['prihlaseny']): ?>
+<?php if ($d['prihlaseny'] && ((int)$h['moze_upravit'] === 1 || (int)$h['moze_schvalit'] === 1)): ?>
 <div class="sh-akcie">
-<?php foreach (['mam' => 'stolove_hry.mam', 'chcem' => 'stolove_hry.chcem'] as $pole => $kluc): ?>
-  <form method="post">
-    <?= $d['csrf_pole'] ?>
-    <input type="hidden" name="akcia" value="mam_chcem">
-    <input type="hidden" name="mam" value="<?= $pole === 'mam' ? 1 - (int)$h['mam'] : ((int)$h['chcem'] === 1 ? (int)$h['mam'] : 0) ?>">
-    <input type="hidden" name="chcem" value="<?= $pole === 'chcem' ? 1 - (int)$h['chcem'] : ((int)$h['mam'] === 1 ? (int)$h['chcem'] : 0) ?>">
-    <button type="submit" class="sh-prepinac" aria-pressed="<?= (int)$h[$pole] === 1 ? 'true' : 'false' ?>"><span aria-hidden="true"></span><?= T::t($kluc) ?></button>
-  </form>
-<?php endforeach; ?>
 <?php if ((int)$h['moze_upravit'] === 1): ?>
   <?= \Hsh\Jadro\Riadok::odkazUpravit('/HRAME_STOLOVE_HRY/stolove_hry/uprava.php?id=' . $id) ?>
 <?php endif; ?>
@@ -72,6 +63,20 @@ if ((int)$h['moja'] === 1 && $s !== 2 && (int)$h['moze_upravit'] === 1):
 </div>
 <?php endif; ?>
 <?php require __DIR__ . '/stolove_hry_obrazky.php'; $bezObrazkov = true; ?>
+<?php if ($d['prihlaseny']): // osobná zbierka: vlastný blok pod obrázkami ?>
+<section class="blok sh-moja-zbierka">
+  <h2><?= T::t('stolove_hry.moja_zbierka') ?></h2>
+<?php foreach (['mam' => 'stolove_hry.mam', 'chcem' => 'stolove_hry.chcem'] as $pole => $kluc): ?>
+  <form method="post">
+    <?= $d['csrf_pole'] ?>
+    <input type="hidden" name="akcia" value="mam_chcem">
+    <input type="hidden" name="mam" value="<?= $pole === 'mam' ? 1 - (int)$h['mam'] : ((int)$h['chcem'] === 1 ? (int)$h['mam'] : 0) ?>">
+    <input type="hidden" name="chcem" value="<?= $pole === 'chcem' ? 1 - (int)$h['chcem'] : ((int)$h['mam'] === 1 ? (int)$h['chcem'] : 0) ?>">
+    <button type="submit" class="sh-prepinac" aria-pressed="<?= (int)$h[$pole] === 1 ? 'true' : 'false' ?>"><span aria-hidden="true"></span><?= T::t($kluc) ?></button>
+  </form>
+<?php endforeach; ?>
+</section>
+<?php endif; ?>
 <div class="sh-detail-obal">
 <div class="sh-detail<?= $d['zaklad'] !== null || $d['rozsirenia'] !== [] ? ' s-bokom' : '' ?>">
 <div class="sh-hlavny">

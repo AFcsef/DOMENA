@@ -503,3 +503,7 @@ dl.sh-zaznam { gap: .35rem 0; }
 .sh-nova > summary::-webkit-details-marker { display: none; }
 .sh-polia .sh-ludia { grid-column: 1 / -1; }
 .sh-karta-skupiny h2 .drobne { font-weight: 400; }
+.sh-moja-zbierka { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1rem; }
+.sh-moja-zbierka h2 { margin: 0 .5rem 0 0; font-size: 1.05rem; }
+.sh-moja-zbierka form, .sh-moja-zbierka button { margin: 0; }
+@media (max-width: 40rem) { .sh-moja-zbierka h2 { flex: 1 0 100%; } }

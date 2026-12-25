@@ -81,6 +81,10 @@ final class Hra
             'MA_ROZSIRENIA' => 'stolove_hry.chyba_ma_rozsirenia',
             'ZMAZ_ROZSIRENIA' => 'stolove_hry.chyba_zmaz_rozsirenia',
             'MA_PODRADENE' => 'stolove_hry.chyba_ma_podradene',
+            'VLASTNY_NAVRH' => 'stolove_hry.vlastny_navrh',
+            'CHYBA_DOVOD' => 'stolove_hry.chyba_dovod',
+            'ZIADOST_ZMENENA' => 'stolove_hry.chyba_ziadost_zmenena',
+            'SUBEH' => 'stolove_hry.subeh',
             'JE_ROZSIRENIE' => 'stolove_hry.chyba_je_rozsirenie',
             'CHYBA_VAZBA' => 'stolove_hry.chyba_vazba',
             'VAZBA_UZ_JE' => 'stolove_hry.chyba_vazba_uz',
@@ -103,6 +107,74 @@ final class Hra
         } catch (\Throwable $e) {
             \Hsh\Jadro\Zaznam::chyba($e);
         }
+    }
+
+    /** Obsah hry po blokoch ako riadky textu; porovnáva sa ním pracovná kópia s hrou a zapisuje sa z toho história. @return array<string,list<string>> */
+    public static function bloky(array $data): array
+    {
+        $h = $data['hra'];
+        $riadky = static fn(?string $t): array => \array_values(\array_filter(\array_map('trim', \explode("\n", (string)$t)), static fn(string $r): bool => $r !== ''));
+        $zaklad = [];
+        foreach (['nazov' => $h['nazov'], 'typ' => Texty::text(self::TYPY[(int)$h['typ']]), 'autori' => $h['autori'], 'vydavatelia' => $h['vydavatelia'],
+            'czsk_stav' => Texty::text(self::CZSK[$h['czsk_stav']]), 'rok_czsk' => $h['rok_czsk'], 'rok_originalu' => $h['rok_originalu'], 'rok_originalu_do' => $h['rok_originalu_do'],
+            'hraci_od' => $h['hraci_od'], 'hraci_do' => $h['hraci_do'], 'minuty_od' => $h['minuty_od'], 'minuty_do' => $h['minuty_do'], 'vek' => $h['vek_od'], 'nahoda' => $h['nahoda']] as $k => $v) {
+            if ((string)$v !== '') {
+                $zaklad[] = Texty::text("stolove_hry.pole.$k") . ': ' . $v;
+            }
+        }
+        $obsah = [];
+        foreach ($data['komponenty'] as $k) {
+            $obsah[] = ($k['id_nad'] !== null ? '– ' : '') . ($k['pocet'] !== null ? ((int)$k['viac_nez'] === 1 ? '>' : '') . $k['pocet'] . '× ' : '') . $k['nazov'];
+        }
+        $sekcie = [];
+        foreach ($data['sekcie'] as $s) {
+            $sekcie = [...$sekcie, (string)$s['nadpis'], ...$riadky($s['uvod'])];
+            foreach ($data['polozky'] as $i) {
+                if ((int)$i['id_sekcie'] === (int)$s['id']) {
+                    $sekcie[] = '– ' . \trim((string)$i['nazov'] . ' ' . (string)$i['text']);
+                }
+            }
+        }
+        // nahraté súbory majú v adrese len náhodné meno, do textu patrí iba názov
+        $prilohy = \array_map(static fn(array $r): string => Texty::text(self::DRUHY_PRILOH[$r['druh']]) . ': ' . $r['nazov']
+            . (\str_starts_with((string)$r['cesta'], '/') ? '' : ' (' . $r['cesta'] . ')'), $data['prilohy']);
+        $vazby = \array_map(static fn(array $r): string => (string)$r['nazov'], $data['vazby']);
+        \sort($vazby);
+        return ['zaklad' => $zaklad, 'popis' => $riadky($h['popis']), 'druhy' => \array_column($data['druhy'], 'nazov'),
+            'obsah' => $obsah, 'sekcie' => $sekcie, 'prilohy' => \array_values($prilohy), 'vazby' => $vazby];
+    }
+
+    /** Zmenené bloky medzi dvoma stavmi hry. @return array<string,array{povodne:list<string>,nove:list<string>}> */
+    public static function zmeny(array $povodna, array $nova): array
+    {
+        $a = self::bloky($povodna);
+        $vysledok = [];
+        foreach (self::bloky($nova) as $blok => $nove) {
+            if ($a[$blok] !== $nove) {
+                $vysledok[$blok] = ['povodne' => $a[$blok], 'nove' => $nove];
+            }
+        }
+        return $vysledok;
+    }
+
+    /** Do histórie idú len riadky, ktoré ubudli a pribudli; pri zmene poradia celý blok. */
+    public static function zmenyNaZapis(array $zmeny): string
+    {
+        foreach ($zmeny as &$z) {
+            $ubudlo = \array_values(\array_diff($z['povodne'], $z['nove']));
+            $pribudlo = \array_values(\array_diff($z['nove'], $z['povodne']));
+            if ($ubudlo !== [] || $pribudlo !== []) {
+                $z = ['povodne' => $ubudlo, 'nove' => $pribudlo];
+            }
+        }
+        unset($z);
+        return (string)\json_encode($zmeny, JSON_UNESCAPED_UNICODE | JSON_INVALID_UTF8_SUBSTITUTE);
+    }
+
+    /** Názvy blokov na vypísanie: „Popis, Obsah balenia“. */
+    public static function menaBlokov(array $zmeny): string
+    {
+        return \implode(', ', \array_map(static fn(string $b): string => Texty::text("stolove_hry.blok_$b"), \array_keys($zmeny)));
     }
 
     /** Skupiny prihláseného so zoznamom členov. */

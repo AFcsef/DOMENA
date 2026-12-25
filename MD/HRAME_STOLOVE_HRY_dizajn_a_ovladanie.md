@@ -135,3 +135,9 @@ Platia pre všetky terajšie aj budúce stránky a moduly. Pred návrhom alebo �
 
 - Editačné položky modulu (pridať, na schválenie, rozpracované, zmazané) nepatria na hlavnú stránku modulu: sú v ľavej lište a v ponuke pod menom v jemne oddelenom bloku „Modul …“, len podľa oprávnení (kľúč „blok“ v menu.php).
 - Čakajúce veci: červený počet pri mene a v ponuke zoznam „Na schválenie“ a „Vrátené na dopracovanie“ (kľúč „upozornenia“ v menu.php).
+
+## Editácia a schvaľovanie (25. 12.)
+
+- Zverejnenú hru bežný prispievateľ mení v pracovnej kópii; hra sa zmení až schválením.
+- Editor: hore pás „Režim úprav“ so stavom, zmenený blok má zelenú značku, dole prilepená lišta (Náhľad, Zrušiť moje zmeny, Poslať na schválenie); na telefóne sú prvé dve len ikony.
+- Žiadosti: vľavo zoznam, vpravo Pôvodne/Navrhované po blokoch, história žiadosti, dôvod pri vrátení je povinný, prepínač e-mailu autorovi.

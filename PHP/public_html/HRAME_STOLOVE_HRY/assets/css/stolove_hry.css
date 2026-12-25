@@ -515,3 +515,38 @@ dl.sh-zaznam { gap: .35rem 0; }
 .sh-kos > li:first-child { border-top: 0; }
 .sh-kos .sh-kos-popis { margin-right: auto; min-width: 12rem; }
 .sh-kos .sh-kos-popis strong { display: block; overflow-wrap: anywhere; }
+
+/* žiadosti a schvaľovanie */
+.sh-schvalovanie { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; align-items: start; }
+.sh-schvalovanie > * { margin: 0; min-width: 0; }
+@media (min-width: 70rem) { .sh-schvalovanie { grid-template-columns: 19rem minmax(0, 1fr); } }
+.sh-ziadosti, .sh-priebeh { list-style: none; margin: 0; padding: 0; }
+.sh-ziadosti li a { display: flex; align-items: center; gap: .75rem; margin-bottom: .4rem; padding: .5rem .75rem; border-left: 3px solid var(--okraj); border-radius: calc(.5rem * var(--r, 1)); background: var(--plocha); color: var(--text); text-decoration: none; }
+.sh-ziadosti li a[aria-current] { border-left-color: var(--akcent); background: color-mix(in srgb, var(--akcent) 12%, var(--pozadie)); }
+.sh-ziadosti li a > span:nth-of-type(1) { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.sh-ziadosti small, .sh-priebeh small { display: block; color: var(--jemny); }
+.sh-porovnanie { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: .75rem; }
+.sh-porovnanie > div { padding: .5rem .75rem; border: 1px solid var(--okraj); border-radius: calc(.6rem * var(--r, 1)); background: var(--plocha); overflow-wrap: anywhere; }
+.sh-porovnanie > div.sh-nove { border-color: color-mix(in srgb, #16a34a 45%, var(--okraj)); background: color-mix(in srgb, #16a34a 9%, var(--pozadie)); }
+.sh-porovnanie p { margin: .15rem 0; }
+.sh-porovnanie .sh-pribudlo { font-weight: 700; }
+.sh-porovnanie .sh-prec { text-decoration: line-through; color: var(--jemny); }
+.sh-priebeh li { margin-bottom: .4rem; padding: .4rem .75rem; border-left: 3px solid var(--akcent); border-radius: calc(.5rem * var(--r, 1)); background: var(--plocha); }
+.sh-priebeh li.sh-p-vratene { border-left-color: #b45309; }
+.sh-priebeh li.sh-p-schvalene { border-left-color: #16a34a; }
+.sh-tlacidla { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: .5rem; }
+.sh-ziadost textarea { width: 100%; box-sizing: border-box; }
+.sh-uprav-hlava { border-color: color-mix(in srgb, var(--akcent) 35%, var(--okraj)); background: color-mix(in srgb, var(--akcent) 7%, var(--pozadie)); }
+.sh-upravene { color: #16a34a; }
+.sh-upravene .ikona { width: 1.1rem; height: 1.1rem; vertical-align: -.15rem; }
+.sh-lista-uprav { position: sticky; bottom: 0; z-index: 5; display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: .5rem; background: var(--pozadie); }
+.sh-lista-uprav form { margin: 0; }
+.sh-lista-uprav .sh-odoslat { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: .5rem; }
+
+.sh-lista-uprav .sh-odoslat input { min-width: 16rem; }
+@media (max-width: 40rem) {
+  .sh-lista-uprav { flex-wrap: wrap; padding: .5rem; }
+  .sh-lista-uprav > a span, .sh-lista-uprav > form:not(.sh-odoslat) button span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .sh-lista-uprav .sh-odoslat { flex: 1 1 100%; }
+  .sh-lista-uprav .sh-odoslat input { min-width: 0; flex: 1 1 100%; }
+}

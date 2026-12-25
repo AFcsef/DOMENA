@@ -1,5 +1,5 @@
 # HRAME_STOLOVE_HRY – metadáta modulu `t_skusobny_1`
-Aktualizované: 25. 12. 2026 20:27 (AFcsef-PC). Vytvorené automaticky z databázy (`SQL\metadata_modulov.php`), neupravovať ručne.
+Aktualizované: 25. 12. 2026 20:54 (AFcsef-PC). Vytvorené automaticky z databázy (`SQL\metadata_modulov.php`), neupravovať ručne.
 
 Odoberateľný modul, závisí od jadra.
 

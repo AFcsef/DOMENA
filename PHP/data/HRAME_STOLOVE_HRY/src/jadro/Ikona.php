@@ -32,6 +32,8 @@ final class Ikona
         'popis_hry' => '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/>',
         'pouzivatelia' => '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><path d="M17 8h4M17 12h4M18 16h3"/>',
         'predvolene' => '<path d="M3 12a9 9 0 1 0 3-6.700"/><path d="M3 4v5h5"/>',
+        'upravit_hru' => '<path d="M4 20h4L19 9l-4-4L4 16v4zM13.5 6.5l4 4"/>',
+        'nahlad' => '<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/>',
         'vratit' => '<path d="M9 14 4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3"/>',
         'pridat' => '<path d="M12 5v14M5 12h14"/>',
         'prihlasenie_cas' => '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',

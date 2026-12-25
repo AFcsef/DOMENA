@@ -69,13 +69,32 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
             // práva, rozsahy a príslušnosť riadkov k hre overuje databáza
             switch ($idHry === 0 && $akcia !== 'zaklad' ? '' : $akcia) {
                 case 'zaklad':
+                    // priama úprava zverejnenej hry sa zapíše do histórie verzií
+                    $pred = $data !== null && (int)$data['hra']['stav'] === 2 ? $data : null;
                     $novy = (int)Db::zmena('sp_stolove_hry_uloz', [$id, $idHry ?: null, Hra::udajeZPostu(), $b('verzia') ?? 0])[0];
+                    if ($pred !== null && ($po = Hra::nacitaj($id, $novy)) !== null) {
+                        Db::zmena('sp_stolove_hry_verzia_uloz', [$id, $novy, $id, Hra::zmenyNaZapis(Hra::zmeny($pred, $po))]);
+                    }
                     if ($auto) {
                         $ulozena = Hra::nacitaj($id, $novy);
                         $odpoved(['ok' => true, 'id' => $novy, 'verzia' => (int)($ulozena['hra']['verzia'] ?? 0)]);
                     }
                     Hlaska::nastav('role.ulozene');
                     Sablona::presmeruj('/HRAME_STOLOVE_HRY/stolove_hry/uprava.php?id=' . $novy);
+                    // no break
+                case 'odoslat':
+                    Db::zmena('sp_stolove_hry_stav', [$id, $idHry, 1, \mb_substr(Hra::post('poznamka'), 0, 500)]);
+                    Hlaska::nastav('stolove_hry.poslana');
+                    Sablona::presmeruj('/HRAME_STOLOVE_HRY/stolove_hry/ziadosti.php?cast=cakajuce&id=' . $idHry);
+                    // no break
+                case 'len_pre_mna':
+                    Db::zmena('sp_stolove_hry_stav', [$id, $idHry, 3, '']);
+                    break;
+                case 'zrusit_zmeny':
+                    $povodna = (int)($data['hra']['povodna'] ?? 0);
+                    Db::zmena('sp_stolove_hry_kopia_zrus', [$id, $idHry]);
+                    Hlaska::nastav('role.ulozene');
+                    Sablona::presmeruj('/HRAME_STOLOVE_HRY/stolove_hry/hra.php?id=' . $povodna);
                     // no break
                 case 'komponent':
                     $pocet = Hra::post('pocet') === '' ? null : ($b('pocet') ?? -1);
@@ -163,7 +182,16 @@ $otlacky = [];
 foreach ($idHry === 0 ? [] : Db::zmena('sp_stolove_hry_otlacky', [$id, $idHry]) as $r) {
     $otlacky[$r['cast']][(int)$r['id']] = (string)$r['otlacok'];
 }
+$rezim = null;
+if ($data !== null && (int)$data['hra']['stav'] !== 2) {
+    $povodna = $data['hra']['povodna'] !== null ? Hra::nacitaj($id, (int)$data['hra']['povodna']) : null;
+    $rezim = [
+        'zmeny' => $povodna === null ? [] : Hra::zmeny($povodna, $data),
+        'upravuju' => \array_column(Db::vola('sp_stolove_hry_upravuju', [$id, $idHry]), 'meno'),
+    ];
+}
 Sablona::vykresli('stolove_hry_uprava', [
+    'rezim' => $rezim,
     'otlacky' => $otlacky,
     'nadpis' => $data === null ? Texty::text('stolove_hry.pridat') : (string)$data['hra']['nazov'],
     'id_hry' => $idHry,

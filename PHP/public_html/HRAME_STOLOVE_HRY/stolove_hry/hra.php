@@ -33,6 +33,9 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
             // práva (aj čerstvý kód pri mazaní) overuje databáza
             if ($akcia === 'mam_chcem') {
                 Db::zmena('sp_stolove_hry_mam_chcem', [$id, $idHry, Hra::post('mam') === '1' ? 1 : 0, Hra::post('chcem') === '1' ? 1 : 0]);
+            } elseif ($akcia === 'navrhnut_upravu') {
+                $kopia = (int)Db::zmena('sp_stolove_hry_kopia', [$id, $idHry])[0];
+                Sablona::presmeruj('/HRAME_STOLOVE_HRY/stolove_hry/uprava.php?id=' . $kopia);
             } elseif ($akcia === 'stav') {
                 $novy = (int)Hra::post('stav');
                 Hra::oznamAutorovi(Db::zmena('sp_stolove_hry_stav', [$id, $idHry, $novy, \mb_substr(Hra::post('poznamka'), 0, 500)])[0] ?? null);
@@ -54,7 +57,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
 }
 $data = Hra::nacitaj($id, $idHry) ?? Hra::nenajdena();
 // autor si informáciu o zverejnení alebo vrátení otvorením hry prečítal
-if ((int)$data['hra']['moja'] === 1) {
+if ($id !== null) {
     Db::zmena('sp_stolove_hry_precitane', [$id, $idHry]);
 }
 // bočný stĺpec: pri rozšírení základná hra a jej rozšírenia, inak rozšírenia tejto hry
@@ -71,6 +74,8 @@ if ($zaklad !== null) {
 Sablona::vykresli('stolove_hry_hra', [
     'zbierky' => $id === null ? [] : Db::vola('sp_stolove_hry_zbierky', [$id, $idHry]),
     'zaklad' => $zaklad,
+    'smie_navrhnut' => $id !== null && \array_intersect(['stolove_hry.navrhnut', 'stolove_hry.upravit'], \Hsh\Pouzivatelia\Prava::moje($id)) !== [],
+    'verzie' => $id === null ? [] : Db::vola('sp_stolove_hry_verzie', [$id, $idHry]),
     'rozsirenia' => $rozsirenia,
     'nadpis' => (string)$data['hra']['nazov'],
     'data' => $data,

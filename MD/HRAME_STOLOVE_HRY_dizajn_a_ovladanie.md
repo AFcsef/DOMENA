@@ -84,3 +84,4 @@ Platia pre všetky terajšie aj budúce stránky a moduly. Pred návrhom alebo �
 - Hlavná stránka (zoznam hier) sa otvára klikom na názov webu, v bočnom menu sa neopakuje.
 - Prihlásenie (24. 12.): prepínač Zostať prihlásený (bez odhlásenia pre nečinnosť, doby v nastaveniach hlavného modulu); po prihlásení blok Ste prihlásený aj inde s tlačidlami Ponechať a Odhlásiť ostatné; zoznam zariadení v Moje heslo a overenie. Voľby áno/nie sú prepínače (trieda prepinac), nie fajky.
 - Hlavná stránka (25. 12.): neprihlásený vidí schválené a zverejnené hry a rozšírenia bez filtra vlastníkov a osobných volieb. V hlavičke je počet hier a rozšírení, pri filtrovaní aj počet nájdených.
+- Filter typov hier (25. 12.): vždy stačí jeden zo zvolených typov, prepínač na to vo filtri nie je.

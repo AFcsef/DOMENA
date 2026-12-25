@@ -27,7 +27,6 @@ $cisla = static function (string $nazov): array {
     return \array_values($vysledok);
 };
 $druhyVybrane = $cisla('druh');
-$druhJeden = $druhyVybrane !== [] && ($_GET['druh_jeden'] ?? '') === '1' ? 1 : 0;
 // počet hráčov od - do; od 1 bez maxima znamená bez obmedzenia
 $hraci = \min(999, Hra::idZAdresy('hraci'));
 $hraciMax = \min(999, Hra::idZAdresy('hraci_max'));
@@ -61,7 +60,7 @@ $vsetci = $vlastnici !== [] && ($_GET['vsetci'] ?? '') === '1' ? 1 : 0;
 $strana = \max(1, \min(100000, (int)($_GET['strana'] ?? 1)));
 // všetky zvolené podmienky sa prenášajú spolu (aj pri stránkovaní)
 $filter = \array_filter(['hladaj' => $hladaj, 'hraci' => $hraci ?: '', 'hraci_max' => $hraciMax ?: '', 'minuty' => $minuty ?: '', 'vek' => $vek ?: '', 'nahoda' => $nahoda ?: '',
-    'polozky' => $polozky === $predvolene ? '' : $polozky, 'vyber' => $vyber, 'druh_jeden' => $druhJeden ?: '', 'vsetci' => $vsetci ?: ''], static fn($v): bool => (string)$v !== '');
+    'polozky' => $polozky === $predvolene ? '' : $polozky, 'vyber' => $vyber, 'vsetci' => $vsetci ?: ''], static fn($v): bool => (string)$v !== '');
 if ($druhyVybrane !== []) {
     $filter['druh'] = $druhyVybrane;
 }
@@ -80,7 +79,7 @@ try {
     $ponuky = Hra::ponuky($id);
     $minutyNad = $minuty > \max($ponuky['filter_minuty']);
     $hry = Db::vola('sp_stolove_hry_zoznam', [$id, $hladaj, $json($druhyVybrane), $hraci ?: null, $vyber, $strana, $naStranu, $json($vlastnici), $vsetci,
-        $minuty ?: null, $vek ?: null, $nahoda ?: null, $polozky, $druhJeden, $hraciMax ?: null, $minutyNad ? 1 : 0]);
+        $minuty ?: null, $vek ?: null, $nahoda ?: null, $polozky, 1, $hraciMax ?: null, $minutyNad ? 1 : 0]);
     $ponukaVlastnikov = $smieVlastnikov ? Db::vola('sp_stolove_hry_vlastnici', [$id]) : [];
     $druhy = Db::vola('sp_stolove_hry_druhy', [$id]);
     $pocty = Db::vola('sp_stolove_hry_pocty', [$id])[0] ?? ['hry' => 0, 'rozsirenia' => 0];
@@ -100,7 +99,7 @@ Sablona::vykresli('stolove_hry_zoznam', [
     'nadpis' => Texty::text('stolove_hry.menu'),
     'ponuky' => $ponuky,
     'pocty' => $pocty,
-    'hry' => $hry, 'druhy' => $druhy, 'hladaj' => $hladaj, 'druhy_vybrane' => $druhyVybrane, 'druh_jeden' => $druhJeden,
+    'hry' => $hry, 'druhy' => $druhy, 'hladaj' => $hladaj, 'druhy_vybrane' => $druhyVybrane,
     'hraci' => $hraci, 'hraci_max' => $hraciMax, 'minuty' => $minuty, 'vek' => $vek, 'nahoda' => $nahoda, 'polozky' => $polozky, 'vyber' => $vyber, 'filtrovane' => $filter !== [],
     'verejnost' => $id === null,
     'vlastnici' => $vlastnici, 'vsetci' => $vsetci, 'ponuka_vlastnikov' => $ponukaVlastnikov, 'smie_vlastnikov' => $smieVlastnikov, 'ja' => $id,

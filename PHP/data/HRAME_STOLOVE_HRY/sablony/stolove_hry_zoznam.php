@@ -121,7 +121,6 @@ if (!$d['verejnost']) {
 <?php endif; ?>
   </div>
   <div class="sh-tlacidla">
-    <label class="sh-volba"><input type="checkbox" class="sh-vypinac" name="druh_jeden" value="1"<?= $d['druh_jeden'] === 1 ? ' checked' : '' ?>><span><?= T::t('stolove_hry.druh_jeden') ?></span></label>
     <button type="submit" data-bez-js><?= T::t('zoznam.filtrovat') ?></button>
 <?php if ($d['filtrovane']): ?>
     <a class="tlacidlo druhe" href="/HRAME_STOLOVE_HRY/stolove_hry/index.php"><?= T::t('stolove_hry.zrusit_filter') ?></a>

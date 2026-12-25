@@ -660,7 +660,6 @@ pozývame vás na web Hráme stolové hry. |  |
 | `stolove_hry.filtre` | text | Filtre |
 | `stolove_hry.zrusit_filter` | text | Zrušiť filter |
 | `stolove_hry.dalsie_typy` | text | Ďalšie typy ({pocet}) |
-| `stolove_hry.druh_jeden` | text | Stačí jeden zo zvolených typov |
 | `stolove_hry.polozky` | text | Čo zobraziť |
 | `stolove_hry.polozky_zakladne` | text | Základné hry |
 | `stolove_hry.polozky_vsetko` | text | Hry aj rozšírenia |

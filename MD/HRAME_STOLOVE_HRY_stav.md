@@ -140,3 +140,4 @@ Hotové a lokálne overené: úprava priamo v riadku ceruzkou na celom webe (bez
 - Známa staršia chyba skúšky: test_011 (tabuľka tokenov po ROLLBACK).
 - Po zapnutí PC: spusti_lokalny_web.cmd.
 - 25. 12.: SQL 086 (verejné zobrazenie zverejnených hier) a 087 (počty hier a rozšírení) spustené lokálne.
+- 25. 12.: SQL 088 (filter typov: vždy stačí jeden) spustené lokálne.

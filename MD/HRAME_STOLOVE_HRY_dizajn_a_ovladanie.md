@@ -110,3 +110,4 @@ Platia pre všetky terajšie aj budúce stránky a moduly. Pred návrhom alebo �
 - Hry bez rozšírení sa radia vedľa seba zľava doprava a potom po riadkoch.
 - Náhľady (obrázky) majú jemne zaoblené rohy ako polia, bez orezania.
 - Zoznamy odkazov, videí, súborov a záznamov nemajú holé odrážky: každá položka je riadok s jemným podkladom; odkaz je klikateľný celý riadok so šípkou.
+- Prológ (odsek celý v úvodzovkách „...“) sa zobrazuje kurzívou.

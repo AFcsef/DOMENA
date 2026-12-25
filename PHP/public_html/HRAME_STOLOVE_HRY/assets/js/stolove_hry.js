@@ -5,7 +5,19 @@
     pole.addEventListener('input', function () {
       var cil = document.querySelector('[data-nahlad="' + pole.getAttribute('data-zrkadlo') + '"]');
       if (cil) {
-        cil.textContent = pole.value;
+        cil.textContent = '';
+        // prológ (odsek celý v úvodzovkách) kurzívou, ako na stránke hry
+        pole.value.split(/\r?\n/).forEach(function (riadok, i) {
+          if (i) { cil.appendChild(document.createTextNode('\n')); }
+          var uzol = document.createTextNode(riadok);
+          if (/^[ \t]*„[^„“]+“[ \t]*$/.test(riadok)) {
+            var s = document.createElement('span');
+            s.className = 'sh-prolog';
+            s.appendChild(uzol);
+            uzol = s;
+          }
+          cil.appendChild(uzol);
+        });
         var blok = cil.closest('.sh-popis');
         if (blok) { blok.hidden = pole.value === ''; }
       }

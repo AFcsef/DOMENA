@@ -101,6 +101,7 @@ html[data-rezim="tmavy"] .sh-znacka { --odznak: #5eead4; --odznak-znak: #111827;
 .sh-obrazky { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: center; margin-bottom: 1rem; }
 .sh-obrazky img { max-width: min(20rem, 100%); max-height: 20rem; object-fit: contain; }
 .sh-text, .sh-popis p { white-space: pre-line; }
+.sh-prolog { font-style: italic; }
 .sh-sekcia { display: grid; gap: 1rem; }
 .sh-polozka img { max-width: 100%; max-height: 12rem; }
 .sh-polozka { display: flow-root; min-width: 0; }

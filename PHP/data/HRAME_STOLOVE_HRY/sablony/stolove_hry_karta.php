@@ -9,6 +9,8 @@ $h = $data['hra'];
 $hraci = Hra::rozsah($h['hraci_od'], $h['hraci_do']);
 $minuty = Hra::rozsah($h['minuty_od'], $h['minuty_do']);
 $czsk = $h['czsk_stav'] === 'vydane' ? (string)($h['rok_czsk'] ?? '') : T::text(Hra::CZSK[$h['czsk_stav']]);
+// prológ (odsek celý v úvodzovkách) sa píše kurzívou; rovnaké pravidlo má náhľad v editore (stolove_hry.js)
+$prology = static fn(string $text): string => (string)\preg_replace('/^[ \t]*(„[^„“\r\n]+“)[ \t\r]*$/mu', '<span class="sh-prolog">$1</span>', S::e($text));
 $udaje = [
     'stolove_hry.pole.typ' => T::text(Hra::TYPY[(int)$h['typ']]),
     'stolove_hry.pole.druhy' => \implode(', ', \array_column($data['druhy'], 'nazov')),
@@ -46,13 +48,13 @@ if (empty($bezObrazkov)) {
   </section>
   <section class="blok sh-popis"<?= (string)$h['popis'] === '' ? ' hidden' : '' ?>>
     <h2><?= T::t('stolove_hry.pole.popis') ?></h2>
-    <p data-nahlad="popis"><?= S::e($h['popis']) ?></p>
+    <p data-nahlad="popis"><?= $prology((string)$h['popis']) ?></p>
   </section>
 <?php foreach ($data['sekcie'] as $s): ?>
   <section class="blok">
     <h2><?= S::e($s['nadpis']) ?></h2>
 <?php if ((string)$s['uvod'] !== ''): ?>
-    <p class="sh-text"><?= S::e($s['uvod']) ?></p>
+    <p class="sh-text"><?= $prology((string)$s['uvod']) ?></p>
 <?php endif; ?>
     <div class="sh-sekcia<?= (int)$s['stlpce'] === 2 ? ' dva' : '' ?><?= (int)$s['obrazok_vedla'] === 1 ? ' vedla' : '' ?>">
 <?php foreach ($data['polozky'] as $i): ?>

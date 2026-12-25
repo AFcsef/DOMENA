@@ -77,7 +77,7 @@ $pr = (int)z('SELECT MAX(id) FROM stolove_hry_prilohy');
 t('javascript adresa odmietnuta', ch("CALL sp_stolove_hry_priloha_uloz($a,$h,NULL,'odkaz','x','javascript:alert(1)','',0,NULL)") === 'NEPLATNA_HODNOTA');
 t('adresa bez protokolu odmietnuta', ch("CALL sp_stolove_hry_priloha_uloz($a,$h,NULL,'odkaz','x','//zle.example','',0,NULL)") === 'NEPLATNA_HODNOTA');
 t('nadpis skupiny odkazov', ch("CALL sp_stolove_hry_priloha_uloz($a,$h,NULL,'pocitacova','Online','https://example.com','',0,'Počítačové verzie')") === '' && z("SELECT skupina FROM stolove_hry_prilohy WHERE nazov='Online'") === 'Počítačové verzie');
-t('sekcia a polozka', ch("CALL sp_stolove_hry_sekcia_uloz($a,$h,NULL,'Priprava','uvod',2)") === '');
+t('sekcia a polozka', ch("CALL sp_stolove_hry_sekcia_uloz($a,$h,NULL,'Priprava','uvod',2,1)") === '');
 $s = (int)z('SELECT MAX(id) FROM stolove_hry_sekcie');
 t('polozka s obrazkom', ch("CALL sp_stolove_hry_polozka_uloz($a,$h,NULL,$s,'Krok','text',$pr)") === '' && ch("CALL sp_stolove_hry_polozka_uloz($a,$h,NULL,$s,'','',NULL)") === 'NEPLATNA_HODNOTA');
 t('sekcia cudzej hry nie', ch("CALL sp_stolove_hry_polozka_uloz($a,$h2,NULL,$s,'x','',NULL)") === 'NEPLATNA_HODNOTA');

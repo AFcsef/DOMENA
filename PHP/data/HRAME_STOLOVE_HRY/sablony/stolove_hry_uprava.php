@@ -285,6 +285,7 @@ $formular = static function (?array $k, ?int $nad, bool $vyber = false) use ($sk
       <option value="1"><?= T::t('stolove_hry.stlpec_1') ?></option>
       <option value="2"<?= (int)($s['stlpce'] ?? 1) === 2 ? ' selected' : '' ?>><?= T::t('stolove_hry.stlpce_2') ?></option>
     </select>
+    <label class="sh-volba"><input type="checkbox" class="sh-vypinac" name="obrazok_vedla" value="1"<?= (int)($s['obrazok_vedla'] ?? 1) === 1 ? ' checked' : '' ?>><span><?= T::t('stolove_hry.obrazok_vedla') ?></span></label>
     <button type="submit"><?= T::t($s === null ? 'jadro.akcia.pridat' : 'jadro.tlacidlo.ulozit') ?></button>
   </form>
 <?php };

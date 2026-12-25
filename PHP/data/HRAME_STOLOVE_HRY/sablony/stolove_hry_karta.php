@@ -54,7 +54,7 @@ if (empty($bezObrazkov)) {
 <?php if ((string)$s['uvod'] !== ''): ?>
     <p class="sh-text"><?= S::e($s['uvod']) ?></p>
 <?php endif; ?>
-    <div class="sh-sekcia<?= (int)$s['stlpce'] === 2 ? ' dva' : '' ?>">
+    <div class="sh-sekcia<?= (int)$s['stlpce'] === 2 ? ' dva' : '' ?><?= (int)$s['obrazok_vedla'] === 1 ? ' vedla' : '' ?>">
 <?php foreach ($data['polozky'] as $i): ?>
 <?php if ((int)$i['id_sekcie'] === (int)$s['id']): ?>
       <div class="sh-polozka">

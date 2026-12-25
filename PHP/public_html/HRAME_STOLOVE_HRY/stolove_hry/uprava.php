@@ -79,7 +79,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
                     Db::zmena('sp_stolove_hry_komponenty_vloz', [$id, $idHry, (string)\json_encode(Hra::riadkyZoznamu($zoznam), JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR)]);
                     break;
                 case 'sekcia':
-                    Db::zmena('sp_stolove_hry_sekcia_uloz', [$id, $idHry, Hra::postId('id_riadku'), Hra::post('nadpis'), Hra::post('uvod'), Hra::post('stlpce') === '2' ? 2 : 1]);
+                    Db::zmena('sp_stolove_hry_sekcia_uloz', [$id, $idHry, Hra::postId('id_riadku'), Hra::post('nadpis'), Hra::post('uvod'), Hra::post('stlpce') === '2' ? 2 : 1, Hra::post('obrazok_vedla') === '1' ? 1 : 0]);
                     break;
                 case 'polozka':
                     Db::zmena('sp_stolove_hry_polozka_uloz', [$id, $idHry, Hra::postId('id_riadku'), Hra::postId('id_sekcie'), Hra::post('nazov'), Hra::post('text'), Hra::postId('id_prilohy')]);

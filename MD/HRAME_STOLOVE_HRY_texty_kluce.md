@@ -705,3 +705,4 @@ pozývame vás na web Hráme stolové hry. |  |
 | `prihlasenie.nezname` | text | Neznáme zariadenie |
 | `prihlasenie.odhlasene` | text | Ostatné zariadenia sú odhlásené. |
 | `stolove_hry.pocty` | text | Hry: {hry}, rozšírenia: {rozsirenia} |
+| `stolove_hry.obrazok_vedla` | text | Obrázok vedľa textu |

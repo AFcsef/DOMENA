@@ -721,3 +721,4 @@ pozývame vás na web Hráme stolové hry. |  |
 | `stolove_hry.zorad.vydavatel` | text | Vydavateľ |
 | `stolove_hry.zorad.pridane` | text | Naposledy pridané |
 | `stolove_hry.zorad.smer` | text | Opačné poradie |
+| `stolove_hry.karta.rozsirenia` | text | rozš. |

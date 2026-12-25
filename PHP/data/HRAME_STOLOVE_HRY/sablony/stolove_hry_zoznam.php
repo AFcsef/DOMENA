@@ -258,6 +258,8 @@ $udaje = [
     ['hodiny', $minut, T::t('stolove_hry.min'), 'stolove_hry.pole.minuty'],
     ['vek', $r['vek_od'] === null ? '' : (int)$r['vek_od'] . '+', T::t('stolove_hry.filter_vek'), 'stolove_hry.pole.vek'],
     ['kocka' . ($nahoda ?: ''), $nahoda === 0 ? '' : $nahoda . '/5', T::t('stolove_hry.pole.nahoda'), 'stolove_hry.pole.nahoda'],
+    // šiesty stĺpec vedľa náhody: počet rozšírení
+    ['puzzle', (int)$r['rozsireni'] > 0 ? (string)(int)$r['rozsireni'] : '', T::t('stolove_hry.karta.rozsirenia'), 'stolove_hry.rozsirenia'],
 ];
 $kratke = \array_filter([$hraci === '' ? '' : $hraci . ' ' . T::text('stolove_hry.hraci'), $minut === '' ? '' : $minut . ' ' . T::text('stolove_hry.min')]);
 ?>
@@ -294,14 +296,13 @@ $kratke = \array_filter([$hraci === '' ? '' : $hraci . ' ' . T::text('stolove_hr
         <span title="<?= T::t($bublina) ?>"><?php $ikonka($ikona); ?><b><?= $hodnota === '' ? '—' : S::e($hodnota) ?></b><small><?= $popis ?></small></span>
 <?php endforeach; ?>
       </span>
-      <span class="sh-dole">
+<?php if ((int)$r['stav'] !== 2 || (int)$r['mam'] === 1 || (int)$r['chcem'] === 1): ?>
+      <span class="sh-stitky">
 <?php if ((int)$r['stav'] !== 2): ?><span class="stitok caka"><?= T::t(Hra::STAVY[(int)$r['stav']]) ?></span><?php endif; ?>
 <?php if ((int)$r['mam'] === 1): ?><span class="stitok zeleny"><?= T::t('stolove_hry.mam') ?></span><?php endif; ?>
 <?php if ((int)$r['chcem'] === 1): ?><span class="stitok sedy"><?= T::t('stolove_hry.chcem') ?></span><?php endif; ?>
-<?php if ((int)$r['rozsireni'] > 0): ?>
-        <span class="sh-plus" title="<?= T::t('stolove_hry.rozsirenia') ?>"><?php $ikonka('puzzle'); ?> <?= (int)$r['rozsireni'] ?></span>
-<?php endif; ?>
       </span>
+<?php endif; ?>
     </a>
   </li>
 <?php

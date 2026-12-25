@@ -104,7 +104,7 @@ Platia pre všetky terajšie aj budúce stránky a moduly. Pred návrhom alebo �
 - Náhoda (1 až 5) sa vyberá a zobrazuje hracími kockami.
 
 ## Karty hier, veľkosť a zoradenie (25. 12., schválené)
-- Karta: veľký obrázok, pod ním názov (najviac 2 riadky; základná hra bez ikonky, rozšírenie s ikonkou), počet rozšírení je vpravo dole pod údajmi; typ a ďalšie údaje na celú šírku pod názvom (nie v úzkom stĺpci); dole 5 údajov s ikonkami (rok, hráči, dĺžka, vek, náhoda ako kocka). Nič neprekrýva obrázok.
+- Karta: veľký obrázok, pod ním názov (najviac 2 riadky; základná hra bez ikonky, rozšírenie s ikonkou), typ a ďalšie údaje na celú šírku pod názvom (nie v úzkom stĺpci); dole 6 údajov s ikonkami v jednom rade (rok, hráči, dĺžka, vek, náhoda ako kocka, počet rozšírení). Nič neprekrýva obrázok.
 - Veľkosť náhľadov: PC malé / stredné (predvolené) / veľké, telefón 1 alebo 2 stĺpce; pamätá sa, predvolenú mení správa.
 - Zoradenie: výber s ikonkami a šípka smeru, na telefóne panel zospodu; hry bez údaja na konci.
 - Hry bez rozšírení sa radia vedľa seba zľava doprava a potom po riadkoch.

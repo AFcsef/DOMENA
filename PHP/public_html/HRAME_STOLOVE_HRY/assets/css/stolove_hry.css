@@ -267,7 +267,7 @@ html[data-animacie="nie"] main .sh-mriezka li.sh-hra:hover, html[data-animacie="
 .sh-plus .ikona { width: 1rem; height: 1rem; }
 /* karta hry podľa schváleného návrhu: obrázok, názov s typom, päť údajov; nič neprekrýva obrázok */
 .sh-karty { grid-template-columns: repeat(auto-fill, minmax(min(21rem, 100%), 1fr)); }
-.sh-karty[data-velkost="1"] { grid-template-columns: repeat(auto-fill, minmax(min(15rem, 100%), 1fr)); }
+.sh-karty[data-velkost="1"] { grid-template-columns: repeat(auto-fill, minmax(min(18rem, 100%), 1fr)); }
 .sh-karty[data-velkost="3"] { grid-template-columns: repeat(auto-fill, minmax(min(30rem, 100%), 1fr)); }
 .sh-skupina > .sh-karty { margin: 0; }
 .sh-karty li.sh-roz { border-color: color-mix(in srgb, #0d9488 45%, var(--okraj)); }
@@ -280,7 +280,7 @@ html[data-animacie="nie"] main .sh-mriezka li.sh-hra:hover, html[data-animacie="
 html[data-rezim="tmavy"] .sh-roz .sh-typ { color: #5eead4; }
 @media (prefers-color-scheme: dark) { html[data-rezim="system"] .sh-roz .sh-typ { color: #5eead4; } }
 .sh-hlavicka .sh-plus { position: static; flex: none; display: flex; align-items: center; gap: .25rem; padding: .2rem .6rem; border-radius: 2rem; background: color-mix(in srgb, var(--akcent) 10%, var(--pozadie)); color: var(--akcent-text); font-size: .85rem; font-weight: 700; }
-.sh-patka { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); padding: .6rem .15rem; border-top: 1px solid var(--okraj); text-align: center; }
+.sh-patka { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); padding: .6rem .15rem; border-top: 1px solid var(--okraj); text-align: center; }
 .sh-patka > span { display: flex; flex-direction: column; align-items: center; gap: .1rem; min-width: 0; padding: 0 .1rem; border-left: 1px solid var(--okraj); }
 .sh-patka > span:first-child { border-left: 0; }
 .sh-patka .ikona { width: 1.35rem; height: 1.35rem; color: var(--akcent-text); }
@@ -342,8 +342,9 @@ html[data-rezim="tmavy"] .sh-roz .sh-typ { color: #5eead4; }
   .sh-karty[data-stlpce="2"] .sh-hlavicka { grid-template-columns: minmax(0, 1fr); }
   .sh-karty[data-stlpce="2"] .sh-hlavicka .sh-telo > * { grid-column: 1; }
 }
-/* základná hra je bez ikonky (názov má celú šírku); počet rozšírení je dole vpravo pod údajmi */
+/* základná hra je bez ikonky (názov má celú šírku); počet rozšírení je šiesty údaj vedľa náhody */
 .sh-karty li.sh-hra:not(.sh-roz) .sh-hlavicka .sh-telo > * { grid-column: 1 / -1; }
-.sh-dole { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem; min-height: 2.4rem; padding: .3rem .7rem .5rem; border-top: 1px solid var(--okraj); }
-.sh-dole .sh-plus { position: static; display: flex; align-items: center; gap: .25rem; margin-left: auto; padding: .2rem .6rem; border-radius: 2rem; background: color-mix(in srgb, var(--akcent) 10%, var(--pozadie)); color: var(--akcent-text); font-size: .85rem; font-weight: 700; }
-@media (max-width: 40rem) { .sh-karty[data-stlpce="2"] .sh-dole { display: none; } }
+/* šesť údajov na úzkej karte: menšie písmo */
+.sh-karty[data-velkost="1"] .sh-patka b { font-size: .84rem; }
+.sh-karty[data-velkost="1"] .sh-patka small { font-size: .7rem; }
+@media (max-width: 24rem) { .sh-patka b { font-size: .8rem; } .sh-patka small { font-size: .66rem; } .sh-patka > span { padding: 0; } }

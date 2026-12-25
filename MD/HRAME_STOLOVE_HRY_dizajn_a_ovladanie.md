@@ -117,3 +117,4 @@ Platia pre všetky terajšie aj budúce stránky a moduly. Pred návrhom alebo �
 - Zbalenie a rozbalenie lišty: okrúhle tlačidlo len s ikonkou (bublina) v strede výšky na hrane lišty, nie dole s textom.
 - Nastavenia modulu sú priamo v jeho karte v Správe modulov (rovnaká tabuľka ako pri hlavnom module).
 - Nastavenia modulu nemajú vlastnú položku v lište, sú len v karte modulu. Karta s nastaveniami má štítok „Obsahuje nastavenia“ s ikonkou, viditeľný aj keď je zbalená.
+- Tabuľky nastavení v Správe modulov majú jemný zvislý oddeľovač stĺpcov; na telefóne nie.

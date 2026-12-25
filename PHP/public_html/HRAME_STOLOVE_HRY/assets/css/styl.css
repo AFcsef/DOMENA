@@ -602,3 +602,13 @@ html[data-rezim="tmavy"] button.ikonove.zmazat { color: #f87171; }
 .riadok-nazov .ikona.iko, .naposledy .ikona.iko { color: var(--jemny); }
 .ponuka nav .ikona { width: 1.25rem; height: 1.25rem; vertical-align: -.3rem; margin-right: .75rem; color: var(--jemny); }
 .ponuka nav button.polozka .ikona { color: var(--jemny); }
+/* správa modulov: jemný oddeľovač stĺpcov v nastaveniach; na telefóne nie je */
+@media (min-width: 68.01rem) {
+  details.modul .tabulka :is(th, td) { padding-inline: .9rem; }
+  details.modul .tabulka :is(th, td) + :is(th, td) { border-left: 1px solid var(--okraj); }
+  details.modul .tabulka tbody tr:hover > * { border-radius: 0; }
+}
+@media (min-width: 32.01rem) and (max-width: 68rem) {
+  details.modul .karty td[data-label] { position: relative; grid-template-columns: 11rem minmax(0, 1fr); column-gap: 1.5rem; }
+  details.modul .karty td[data-label]::after { content: ""; position: absolute; top: 0; bottom: 0; left: 11.75rem; border-left: 1px solid var(--okraj); }
+}

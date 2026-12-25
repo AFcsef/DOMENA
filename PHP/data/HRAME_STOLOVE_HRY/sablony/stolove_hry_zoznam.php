@@ -258,16 +258,6 @@ if ($d['ponuka_vlastnikov'] !== []) {
   </div>
 <?php endif; ?>
 </form>
-<?php if ($d['moze_pridat']): ?>
-<p class="sh-pridat"><a class="tlacidlo" href="/HRAME_STOLOVE_HRY/stolove_hry/uprava.php"><?= \Hsh\Jadro\Ikona::svg('pridat') ?><?= T::t('stolove_hry.pridat') ?></a>
-  <a href="<?= $adresa ?>?vyber=koncepty"><?= \Hsh\Jadro\Ikona::svg('rozpracovane') ?><?= T::t('stolove_hry.stav.koncepty') ?></a>
-<?php if ($d['smie_schvalit']): ?>
-  <a href="<?= $adresa ?>?vyber=navrhy"><?= \Hsh\Jadro\Ikona::svg('na_schvalenie') ?><?= T::t('stolove_hry.stav.navrhy') ?></a>
-<?php endif; ?>
-<?php if ($d['moze_zmazat']): ?>
-  <a href="/HRAME_STOLOVE_HRY/stolove_hry/zmazane.php"><?= \Hsh\Jadro\Ikona::svg('kos') ?><?= T::t('stolove_hry.kos_nadpis') ?></a>
-<?php endif; ?></p>
-<?php endif; ?>
 <?php if ($d['hry'] === []): ?>
 <p><?= T::t('stolove_hry.ziadne') ?></p>
 <?php else: ?>

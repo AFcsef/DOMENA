@@ -53,10 +53,11 @@ $logo = $v['ma_logo'] ? '/HRAME_STOLOVE_HRY/logo.php?v=' . (int)$v['verzia'] : n
   </form>
 <?php endif; ?>
   <details class="ponuka">
-    <summary title="<?= T::t('jadro.zaklad.menu_popis') ?>" data-vysvetlenie="<?= T::t('jadro.bublina.menu') ?>"><span class="znak" aria-hidden="true"><?= S::e(mb_strtoupper(mb_substr((string)$d['meno'], 0, 1))) ?></span><span class="meno"><?= S::e($d['meno']) ?></span></summary>
+    <summary title="<?= T::t('jadro.zaklad.menu_popis') ?>" data-vysvetlenie="<?= T::t('jadro.bublina.menu') ?>"><span class="znak" aria-hidden="true"><?= S::e(mb_strtoupper(mb_substr((string)$d['meno'], 0, 1))) ?></span><?php if (!empty($d['upozornenia_pocet']) && empty($d['len_2fa'])): ?><span class="odznak" title="<?= T::t($d['upozornenia'][0]['pocet_nazov']) ?>"><?= (int)$d['upozornenia_pocet'] ?></span><?php endif; ?><span class="meno"><?= S::e($d['meno']) ?></span></summary>
     <nav aria-label="<?= T::t('jadro.zaklad.menu_popis') ?>">
       <p class="kto"><strong><?= S::e($d['meno']) ?></strong><?php if ($d['rola_text'] !== ''): ?><br><span><?= S::e($d['rola_text']) ?></span><?php endif; ?></p>
 <?php if (empty($d['len_2fa'])): ?>
+<?php require HSH_DATA . '/sablony/menu_upozornenia.php'; ?>
       <ul>
         <li><a href="/HRAME_STOLOVE_HRY/index.php"><?= \Hsh\Jadro\Ikona::svg('domov') ?><?= T::t('jadro.menu.uvod') ?></a></li>
       </ul>

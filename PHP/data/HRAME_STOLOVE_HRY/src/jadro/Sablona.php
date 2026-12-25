@@ -64,6 +64,9 @@ final class Sablona
             $d['moduly_menu'] = [];
             $d['moduly_sprava'] = [];
             $d['moduly_profil'] = [];
+            $d['moduly_bloky'] = [];
+            $d['upozornenia'] = [];
+            $d['upozornenia_pocet'] = 0;
             foreach (\glob(HSH_DATA . '/src/*/menu.php') ?: [] as $subor) {
                 $m = require $subor;
                 if (isset($m['sprava']) && \in_array($m['sprava']['pravo'], $prava, true)) {
@@ -76,6 +79,27 @@ final class Sablona
                 }
                 if (\in_array($m['pravo'], $prava, true)) {
                     $d['moduly_menu'][] = $m;
+                    $pocty = [];
+                    foreach ($m['upozornenia'] ?? [] as $u) {
+                        try {
+                            $riadky = Db::vola($u['citaj'], [(int)Relacia::id()]);
+                        } catch (\Throwable) {
+                            $riadky = [];
+                        }
+                        if ($riadky !== []) {
+                            $d['upozornenia'][] = $u + ['riadky' => $riadky, 'spolu' => (int)$riadky[0]['spolu']];
+                            $d['upozornenia_pocet'] += (int)$riadky[0]['spolu'];
+                            $pocty[$u['vsetky']] = (int)$riadky[0]['spolu'];
+                        }
+                    }
+                    $polozky = \array_values(\array_filter($m['blok']['polozky'] ?? [], static fn(array $r): bool => \array_intersect($r['prava'], $prava) !== []));
+                    if ($polozky !== []) {
+                        foreach ($polozky as &$polozka) {
+                            $polozka['pocet'] = $pocty[$polozka['cesta']] ?? 0;
+                        }
+                        unset($polozka);
+                        $d['moduly_bloky'][] = ['nadpis' => $m['blok']['nadpis'], 'polozky' => $polozky];
+                    }
                 }
             }
             $d['moze_pozyvat'] =\array_intersect(['pouzivatelia.pozyvat', 'pouzivatelia.spravovat'], $prava) !== [];
@@ -86,6 +110,19 @@ final class Sablona
                 $m = require $subor;
                 if (!empty($m['verejne'])) {
                     $d['moduly_menu'][] = $m;
+                    $pocty = [];
+                    foreach ($m['upozornenia'] ?? [] as $u) {
+                        try {
+                            $riadky = Db::vola($u['citaj'], [(int)Relacia::id()]);
+                        } catch (\Throwable) {
+                            $riadky = [];
+                        }
+                        if ($riadky !== []) {
+                            $d['upozornenia'][] = $u + ['riadky' => $riadky, 'spolu' => (int)$riadky[0]['spolu']];
+                            $d['upozornenia_pocet'] += (int)$riadky[0]['spolu'];
+                            $pocty[$u['vsetky']] = (int)$riadky[0]['spolu'];
+                        }
+                    }
                 }
             }
         }

@@ -132,3 +132,6 @@ Platia pre všetky terajšie aj budúce stránky a moduly. Pred návrhom alebo �
 - Detail hry nemá nad obrázkami nadpis ani ceruzku; správa obrázkov patrí do editácie.
 - Mazanie hier, rozšírení a komponentov je len príznak: položka ide do Zmazaných, odtiaľ sa obnoví alebo s kódom 2FA zmaže natrvalo.
 - Pred zmazaním sa web spýta „naozaj?“.
+
+- Editačné položky modulu (pridať, na schválenie, rozpracované, zmazané) nepatria na hlavnú stránku modulu: sú v ľavej lište a v ponuke pod menom v jemne oddelenom bloku „Modul …“, len podľa oprávnení (kľúč „blok“ v menu.php).
+- Čakajúce veci: červený počet pri mene a v ponuke zoznam „Na schválenie“ a „Vrátené na dopracovanie“ (kľúč „upozornenia“ v menu.php).

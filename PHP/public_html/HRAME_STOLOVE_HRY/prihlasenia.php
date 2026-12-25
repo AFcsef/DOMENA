@@ -13,7 +13,9 @@ use Hsh\Pouzivatelia\Prihlasenia;
 $id = Relacia::vyzadujPrihlasenie();
 $spat = '/HRAME_STOLOVE_HRY/index.php';
 if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST' && Csrf::over()) {
-    unset($_SESSION['hlas_inde']);
+    Prihlasenia::ponechaj($id);
+    // po „Ponechať“ ostáva používateľ na stránke, kde bol (adresu overí presmerovanie)
+    $spat = \is_string($_POST['spat'] ?? null) ? $_POST['spat'] : $spat;
     if (($_POST['akcia'] ?? '') === 'odhlasit') {
         if (Prihlasenia::zrusOstatne($id)) {
             Hlaska::nastav('prihlasenie.odhlasene');

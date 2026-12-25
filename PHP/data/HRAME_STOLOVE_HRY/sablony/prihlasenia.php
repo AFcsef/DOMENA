@@ -20,6 +20,7 @@ use Hsh\Jadro\Texty as T;
 <form method="post" action="/HRAME_STOLOVE_HRY/prihlasenia.php" class="zariadenia-akcie">
   <?= $d['csrf_pole'] ?>
 <?php if ($sPonechat): ?>
+  <input type="hidden" name="spat" value="<?= S::e($_SERVER['REQUEST_URI'] ?? '') ?>">
   <button type="submit" name="akcia" value="ponechat" class="druhe"><?= T::t('prihlasenie.inde_ponechat') ?></button>
 <?php endif; ?>
   <button type="submit" name="akcia" value="odhlasit"><?= T::t('prihlasenie.inde_odhlasit') ?></button>

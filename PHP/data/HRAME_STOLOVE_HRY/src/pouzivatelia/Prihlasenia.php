@@ -132,6 +132,19 @@ final class Prihlasenia
         }
     }
 
+    /** Zoznam na upozornenie „prihlásený aj inde“: len ak pribudlo prihlásenie, ktoré používateľ ešte neponechal. */
+    public static function nove(int $id): array
+    {
+        $zoznam = self::zoznam($id);
+        $cudzie = \array_column(\array_filter($zoznam, static fn(array $z): bool => (int)$z['aktualne'] !== 1), 'id');
+        return \array_diff($cudzie, $_SESSION['inde_videne'] ?? []) === [] ? [] : $zoznam;
+    }
+
+    public static function ponechaj(int $id): void
+    {
+        $_SESSION['inde_videne'] = \array_column(self::zoznam($id), 'id');
+    }
+
     public static function zrusOstatne(int $id): bool
     {
         $zaznam = self::aktualne();

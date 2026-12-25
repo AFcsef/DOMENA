@@ -74,7 +74,7 @@ final class Relacia
     {
         \session_regenerate_id(true);
         // obnova relácie toho istého používateľa (napr. po zmene hesla) si nechá záznam o prihlásení
-        $ponechat = self::id() === $id ? \array_intersect_key($_SESSION, ['prihlasenie' => 1, 'trvale' => 1]) : [];
+        $ponechat = self::id() === $id ? \array_intersect_key($_SESSION, ['prihlasenie' => 1, 'trvale' => 1, 'inde_videne' => 1]) : [];
         $_SESSION = $ponechat;
         $_SESSION['id_pouzivatelia'] = $id;
         $_SESSION['zaciatok'] = \time();

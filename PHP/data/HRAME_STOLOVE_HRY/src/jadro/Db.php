@@ -222,13 +222,17 @@ final class Db
      * Zavolá meniacu procedúru v transakcii: zmena prebehne celá alebo vôbec a zámky držia do konca.
      *
      * @param list<int|string|null> $parametre
+     * @param array{0:string,1:list<int|string|null>}|null $over kontrola v tej istej transakcii pred zmenou
      * @return list<mixed> riadky výsledku, pri procedúre s OUT parametrami ich hodnoty
      */
-    public static function zmena(string $procedura, array $parametre = []): array
+    public static function zmena(string $procedura, array $parametre = [], ?array $over = null): array
     {
         $chyba = null;
-        $riadky = self::transakcia(static function () use ($procedura, $parametre, &$chyba): array {
+        $riadky = self::transakcia(static function () use ($procedura, $parametre, $over, &$chyba): array {
             try {
+                if ($over !== null) {
+                    self::vola($over[0], $over[1]);
+                }
                 return isset(self::POVOLENE_OUT[$procedura]) || isset(self::moduly()['out'][$procedura]) ? self::volaOut($procedura, $parametre) : self::vola($procedura, $parametre);
             } catch (DbChyba $e) {
                 if (!\in_array($e->kod(), self::AUDITOVANE, true)) {

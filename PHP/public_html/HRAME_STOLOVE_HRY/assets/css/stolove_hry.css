@@ -371,3 +371,4 @@ dl.sh-zaznam { gap: .35rem 0; }
   .sh-zaznam dt { padding-bottom: 0; border-radius: calc(.6rem * var(--r, 1)) calc(.6rem * var(--r, 1)) 0 0; }
   .sh-zaznam dd { padding-top: .1rem; margin-bottom: .35rem; border-radius: 0 0 calc(.6rem * var(--r, 1)) calc(.6rem * var(--r, 1)); }
 }
+.sh-odosiela button { opacity: .5; cursor: progress; }

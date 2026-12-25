@@ -26,7 +26,6 @@ $uvod = [
     'dvojfaktor_zapnuty' => (int)($profil['dvojfaktor_zapnuty'] ?? 0) === 1,
     'cakajuce_roly' => \Hsh\Pouzivatelia\StavOverenia::cakajuceRoly($id),
     'predchadzajuce_prihlasenie' => \is_string($_SESSION['predchadzajuce_prihlasenie'] ?? null) ? $_SESSION['predchadzajuce_prihlasenie'] : null,
-    'zariadenia' => empty($_SESSION['hlas_inde']) ? [] : \Hsh\Pouzivatelia\Prihlasenia::zoznam($id),
 ];
 
 // modul, ktorý je hlavnou stránkou (v menu.php má "domov"), sa zobrazí priamo na úvode; upozornenia k účtu ostanú navrchu

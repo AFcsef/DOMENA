@@ -83,6 +83,12 @@ $logo = $v['ma_logo'] ? '/HRAME_STOLOVE_HRY/logo.php?v=' . (int)$v['verzia'] : n
 </aside>
 <?php endif; ?>
 <main id="obsah">
+<?php if (!empty($d['inde'])): ?>
+<section class="blok" role="status">
+  <h2><?= T::t('prihlasenie.inde_nadpis') ?></h2>
+<?php $zariadenia = $d['inde']; $sPonechat = true; require HSH_DATA . '/sablony/prihlasenia.php'; ?>
+</section>
+<?php endif; ?>
 <?= $obsah ?>
 </main>
 </div>

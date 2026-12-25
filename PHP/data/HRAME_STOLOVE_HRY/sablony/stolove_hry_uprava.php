@@ -16,9 +16,13 @@ $v = static function (string $k, mixed $zDb = null) use ($d, $h): string {
     return (string)($zDb ?? $h[$k] ?? '');
 };
 $vybraneDruhy = \is_array($d['vstup']) ? \array_map('intval', (array)($d['vstup']['druhy'] ?? [])) : \array_map('intval', \array_column($data['druhy'] ?? [], 'id'));
+// jednorazová značka formulára (druhé odoslanie sa nevykoná); hlavné údaje ju nemajú, tie stráži verzia
+$raz = static fn(): string => '<input type="hidden" name="raz" value="' . \bin2hex(\random_bytes(8)) . '">';
 $skryte = static fn(string $akcia, string $cast, ?int $riadok = null): string => $d['csrf_pole']
     . '<input type="hidden" name="akcia" value="' . $akcia . '"><input type="hidden" name="cast" value="' . $cast . '">'
-    . ($riadok === null ? '' : '<input type="hidden" name="id_riadku" value="' . $riadok . '">');
+    . ($akcia === 'zaklad' ? '' : $raz())
+    . ($riadok === null ? '' : '<input type="hidden" name="id_riadku" value="' . $riadok . '">'
+        . (isset($d['otlacky'][$cast][$riadok]) ? '<input type="hidden" name="otlacok" value="' . S::e($d['otlacky'][$cast][$riadok]) . '">' : ''));
 // šípky na zmenu poradia
 $sipky = static function (string $cast, int $riadok) use ($skryte, $adresa): void {
     foreach ([-1 => ['hore', 'stolove_hry.hore'], 1 => ['dole', 'stolove_hry.dole']] as $smer => [$druh, $kluc]) {
@@ -210,7 +214,7 @@ $formular = static function (?array $k, ?int $nad, bool $vyber = false) use ($sk
   <summary><?= T::t('stolove_hry.vlozit_zoznam') ?></summary>
   <p class="drobne"><?= T::t('stolove_hry.vlozit_popis') ?></p>
   <form method="post" action="<?= S::e($adresa) ?>#komponenty">
-    <?= $d['csrf_pole'] ?>
+    <?= $d['csrf_pole'] . $raz() ?>
     <input type="hidden" name="cast" value="komponenty">
     <textarea name="zoznam" rows="10" maxlength="20000" required data-zoznam aria-label="<?= T::t('stolove_hry.vlozit_zoznam') ?>"><?= S::e($d['zoznam']) ?></textarea>
     <p class="drobne"><?= T::t('stolove_hry.nahlad') ?></p>

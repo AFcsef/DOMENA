@@ -223,3 +223,16 @@ document.addEventListener('change', function (e) {
     f.dispatchEvent(new Event('change', { bubbles: true }));
   });
 })();
+// formulár editora sa odošle len raz: ďalšie kliknutie počas ukladania nič neurobí
+(function () {
+  'use strict';
+  document.addEventListener('submit', function (e) {
+    var f = e.target;
+    if (e.defaultPrevented || !f.querySelector('input[name=raz]')) { return; }
+    if (f.classList.contains('sh-odosiela')) { e.preventDefault(); return; }
+    f.classList.add('sh-odosiela');
+  });
+  window.addEventListener('pageshow', function () {
+    Array.prototype.forEach.call(document.querySelectorAll('.sh-odosiela'), function (f) { f.classList.remove('sh-odosiela'); });
+  });
+}());

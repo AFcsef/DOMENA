@@ -146,9 +146,6 @@ final class Prihlasenie
         Relacia::prihlas($id);
         $_SESSION['predchadzajuce_prihlasenie'] = \is_string($predchadzajuce) ? $predchadzajuce : null;
         Prihlasenia::zaznamenaj($id, $userAgent, $zostat);
-        if (\count(Prihlasenia::zoznam($id)) > 1) {
-            $_SESSION['hlas_inde'] = true;
-        }
         $s = StavOverenia::nacitaj($id);
         self::$nastavit2fa = $s['chyba'] || $s['ziadane'];
         return self::OK;

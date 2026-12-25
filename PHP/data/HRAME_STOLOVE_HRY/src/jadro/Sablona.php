@@ -94,6 +94,14 @@ final class Sablona
         }
         self::$odkazyNovaKarta = (bool)($d['vzhlad']['odkazy_nova_karta'] ?? true);
         $d['csrf_pole'] =\session_status() === PHP_SESSION_ACTIVE ? Csrf::pole() : '';
+        // upozornenie na ďalšie prihlásenie sa ukáže na ktorejkoľvek stránke (aj po obnovení)
+        $d['inde'] = [];
+        if (!empty($d['prihlaseny'])) {
+            try {
+                $d['inde'] = \Hsh\Pouzivatelia\Prihlasenia::nove((int)Relacia::id());
+            } catch (\Throwable) {
+            }
+        }
         \ob_start();
         require HSH_DATA . '/sablony/' . $nazov . '.php';
         $obsah = (string)\ob_get_clean();

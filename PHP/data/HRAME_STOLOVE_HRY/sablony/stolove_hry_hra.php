@@ -28,8 +28,8 @@ $id = (int)$h['id'];
   <form method="post">
     <?= $d['csrf_pole'] ?>
     <input type="hidden" name="akcia" value="mam_chcem">
-    <input type="hidden" name="mam" value="<?= $pole === 'mam' ? 1 - (int)$h['mam'] : (int)$h['mam'] ?>">
-    <input type="hidden" name="chcem" value="<?= $pole === 'chcem' ? 1 - (int)$h['chcem'] : (int)$h['chcem'] ?>">
+    <input type="hidden" name="mam" value="<?= $pole === 'mam' ? 1 - (int)$h['mam'] : ((int)$h['chcem'] === 1 ? (int)$h['mam'] : 0) ?>">
+    <input type="hidden" name="chcem" value="<?= $pole === 'chcem' ? 1 - (int)$h['chcem'] : ((int)$h['mam'] === 1 ? (int)$h['chcem'] : 0) ?>">
     <button type="submit" class="sh-prepinac" aria-pressed="<?= (int)$h[$pole] === 1 ? 'true' : 'false' ?>"><span aria-hidden="true"></span><?= T::t($kluc) ?></button>
   </form>
 <?php endforeach; ?>

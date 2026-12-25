@@ -23,6 +23,11 @@ if ($r === null) {
 if (isset($_GET['n'])) {
     $cesta = Subory::nahlad($s) ?? $cesta;
 }
+// v: na celú obrazovku v plnej veľkosti; ručne opravená kópia má prednosť pred originálom
+if (isset($_GET['v'])) {
+    $opraveny = Subory::priecinok() . '/opravene/' . \pathinfo($s, PATHINFO_FILENAME) . '.png';
+    $cesta = \is_file($opraveny) ? $opraveny : $cesta;
+}
 $typ = \pathinfo($cesta, PATHINFO_EXTENSION);
 \session_write_close();
 if ($typ === 'pdf') {

@@ -236,3 +236,219 @@ document.addEventListener('change', function (e) {
     Array.prototype.forEach.call(document.querySelectorAll('.sh-odosiela'), function (f) { f.classList.remove('sh-odosiela'); });
   });
 }());
+
+// Galéria obrázkov: tri bloky naraz, nekonečné točenie (šípky, koliesko, myš aj prst), klik otvorí celú obrazovku.
+(function () {
+  'use strict';
+  Array.prototype.forEach.call(document.querySelectorAll('[data-galeria]'), function (gal) {
+    var pas = gal.querySelector('.gal-pas');
+    var okno = gal.querySelector('.gal-okno');
+    var odkazy = [].map.call(pas.querySelectorAll('a'), function (a) { return { adresa: a.getAttribute('href'), popis: a.firstChild.alt }; });
+    var n = odkazy.length;
+    var spat = gal.querySelector('.gal-spat'), dalej = gal.querySelector('.gal-dalej');
+    var pocet = gal.querySelector('.gal-pocet'), bodky = gal.querySelector('.gal-bodky');
+    var tahane = null, bezi = false, posunute = false;
+
+    function sirka() { return pas.children[1] ? pas.children[1].offsetLeft - pas.children[0].offsetLeft : okno.clientWidth; }
+    function viditelne() { return Math.max(1, Math.round(okno.clientWidth / sirka())); }
+    function toci() { return n > viditelne(); }
+    function prve() { return +pas.children[0].getAttribute('data-i'); }
+    function posun(x, plynulo) { pas.style.transition = plynulo ? 'transform .3s ease' : 'none'; pas.style.transform = 'translateX(' + x + 'px)'; }
+
+    function stav() {
+      var t = toci(), v = viditelne();
+      spat.hidden = dalej.hidden = pocet.hidden = bodky.hidden = !t;
+      gal.classList.toggle('gal-toci', t);
+      if (!t) { return; }
+      var od = prve();
+      pocet.textContent = gal.getAttribute('data-pocet').replace('{od}', od + 1).replace('{do}', (od + v - 1) % n + 1).replace('{spolu}', n);
+      bodky.textContent = '';
+      for (var i = 0; i < n; i++) {
+        var b = bodky.appendChild(document.createElement('span'));
+        var kde = (i - od + n) % n;
+        b.className = kde === 0 ? 'prva' : (kde < v ? 'vidno' : '');
+      }
+    }
+
+    function krok(smer) {
+      if (bezi || tahane || !toci()) { return; }
+      bezi = true;
+      var w = sirka();
+      if (smer < 0) { pas.insertBefore(pas.lastElementChild, pas.firstElementChild); posun(-w, false); pas.offsetWidth; posun(0, true); } else { posun(-w, true); }
+      setTimeout(function () {
+        if (smer > 0) { pas.appendChild(pas.firstElementChild); }
+        posun(0, false);
+        bezi = false;
+        stav();
+      }, 320);
+    }
+
+    spat.addEventListener('click', function () { krok(-1); });
+    dalej.addEventListener('click', function () { krok(1); });
+    okno.addEventListener('wheel', function (e) {
+      if (!toci()) { return; }
+      var d = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+      if (d) { e.preventDefault(); krok(d > 0 ? 1 : -1); }
+    }, { passive: false });
+
+    // ťahanie: počas neho stojí pred viditeľnými jeden predošlý obrázok
+    okno.addEventListener('pointerdown', function (e) {
+      if (e.button !== 0 || bezi) { return; }
+      posunute = false;
+      tahane = { x: e.clientX, zaciatok: e.clientX, zaklad: false, id: e.pointerId };
+    });
+    okno.addEventListener('pointermove', function (e) {
+      if (!tahane || e.pointerId !== tahane.id) { return; }
+      if (!posunute && Math.abs(e.clientX - tahane.zaciatok) < 6) { return; }
+      posunute = true;
+      if (!toci()) { return; }
+      var w = sirka();
+      if (!tahane.zaklad) { pas.insertBefore(pas.lastElementChild, pas.firstElementChild); tahane.zaklad = true; okno.setPointerCapture(e.pointerId); }
+      var dx = e.clientX - tahane.x;
+      while (dx <= -w) { pas.appendChild(pas.firstElementChild); tahane.x -= w; dx += w; }
+      while (dx >= w) { pas.insertBefore(pas.lastElementChild, pas.firstElementChild); tahane.x += w; dx -= w; }
+      posun(-w + dx, false);
+    });
+    function pust(e) {
+      if (!tahane || e.pointerId !== tahane.id) { return; }
+      var t = tahane;
+      tahane = null;
+      if (!t.zaklad) { return; }
+      var w = sirka(), dx = e.clientX - t.x;
+      bezi = true;
+      var kam = dx < -w / 5 ? 1 : (dx > w / 5 ? -1 : 0);
+      posun(-w - kam * w, true);
+      setTimeout(function () {
+        if (kam >= 0) { pas.appendChild(pas.firstElementChild); }
+        if (kam > 0) { pas.appendChild(pas.firstElementChild); }
+        posun(0, false);
+        bezi = false;
+        stav();
+      }, 320);
+    }
+    okno.addEventListener('pointerup', pust);
+    okno.addEventListener('pointercancel', pust);
+
+    // celá obrazovka
+    function velka(i) {
+      var d = document.createElement('dialog');
+      d.className = 'gal-velka';
+      var obr = d.appendChild(document.createElement('img'));
+      var cislo = d.appendChild(document.createElement('p'));
+      function ukaz(k) { i = (k + n) % n; obr.src = odkazy[i].adresa; obr.alt = odkazy[i].popis; cislo.textContent = (i + 1) + ' / ' + n; }
+      function tlacidlo(trieda, znak, popis, co) {
+        var b = d.appendChild(document.createElement('button'));
+        b.type = 'button'; b.className = trieda; b.textContent = znak; b.title = popis; b.setAttribute('aria-label', popis);
+        b.addEventListener('click', co);
+      }
+      tlacidlo('gal-zavriet', '✕', gal.getAttribute('data-zavriet'), function () { d.close(); d.remove(); });
+      if (n > 1) {
+        tlacidlo('gal-v-spat', '‹', gal.getAttribute('data-predosly'), function () { ukaz(i - 1); });
+        tlacidlo('gal-v-dalej', '›', gal.getAttribute('data-dalsi'), function () { ukaz(i + 1); });
+      }
+      var x = null;
+      d.addEventListener('pointerdown', function (e) { x = e.clientX; });
+      d.addEventListener('pointerup', function (e) {
+        if (x === null) { return; }
+        var dx = e.clientX - x; x = null;
+        if (Math.abs(dx) > 50 && n > 1) { ukaz(i + (dx < 0 ? 1 : -1)); } else if (e.target === d) { d.close(); d.remove(); }
+      });
+      d.addEventListener('wheel', function (e) { e.preventDefault(); if (n > 1 && e.deltaY) { ukaz(i + (e.deltaY > 0 ? 1 : -1)); } }, { passive: false });
+      d.addEventListener('keydown', function (e) { if (e.key === 'ArrowLeft') { ukaz(i - 1); } if (e.key === 'ArrowRight') { ukaz(i + 1); } });
+      d.addEventListener('close', function () { d.remove(); });
+      document.body.appendChild(d);
+      ukaz(i);
+      d.showModal();
+    }
+    pas.addEventListener('click', function (e) {
+      var a = e.target.closest('a');
+      if (!a) { return; }
+      e.preventDefault();
+      if (!posunute) { velka(+a.parentNode.getAttribute('data-i')); }
+      posunute = false;
+    });
+
+    gal.classList.add('gal-js');
+    window.addEventListener('resize', stav);
+    stav();
+  });
+
+  // správa obrázkov: poradie ťahaním, pridanie po jednom súbore (preto bez obmedzenia počtu)
+  var zoznam = document.querySelector('[data-poradie-obrazkov]');
+  if (!zoznam) { return; }
+  zoznam.classList.add('so-js');
+  var forma = document.querySelector('[data-poradie-form]');
+  var karta = null, duch = null, od = null, uchop = null, povodne = '';
+  function poradie() { return [].map.call(zoznam.querySelectorAll('.so-karta'), function (k) { return k.getAttribute('data-id'); }).join(','); }
+  function pohyb(e) {
+    if (!duch) {
+      if (Math.abs(e.clientX - od.x) < 5 && Math.abs(e.clientY - od.y) < 5) { return; }
+      var r = karta.getBoundingClientRect(), u = karta.querySelector('.rm-uchop').getBoundingClientRect();
+      uchop = { x: u.left + u.width / 2 - r.left, y: u.top + u.height / 2 - r.top };
+      duch = karta.cloneNode(true);
+      duch.className = 'so-karta so-duch';
+      duch.style.width = r.width + 'px';
+      document.body.appendChild(duch);
+      karta.classList.add('so-tahana');
+    }
+    duch.style.left = (e.clientX - uchop.x) + 'px';
+    duch.style.top = (e.clientY - uchop.y) + 'px';
+    var pod = document.elementFromPoint(e.clientX, e.clientY);
+    var ciel = pod && pod.closest('.so-karta');
+    if (ciel && ciel !== karta && zoznam.contains(ciel)) {
+      var za = karta.compareDocumentPosition(ciel) & Node.DOCUMENT_POSITION_FOLLOWING;
+      zoznam.insertBefore(karta, za ? ciel.nextElementSibling : ciel);
+    }
+    if (e.clientY < 60) { window.scrollBy(0, -15); } else if (e.clientY > window.innerHeight - 60) { window.scrollBy(0, 15); }
+  }
+  function koniec() {
+    document.removeEventListener('pointermove', pohyb);
+    document.removeEventListener('pointerup', koniec);
+    document.removeEventListener('pointercancel', koniec);
+    if (duch) { duch.remove(); duch = null; }
+    if (karta) { karta.classList.remove('so-tahana'); karta = null; }
+    if (poradie() !== povodne) { forma.elements.poradie.value = poradie(); forma.submit(); }
+  }
+  zoznam.addEventListener('pointerdown', function (e) {
+    var k = e.target.closest('.so-karta');
+    if (!k || e.button !== 0 || e.target.closest('button, a, input, label') || (e.pointerType !== 'mouse' && !e.target.closest('.rm-uchop'))) { return; }
+    e.preventDefault();
+    karta = k; od = { x: e.clientX, y: e.clientY }; povodne = poradie();
+    document.addEventListener('pointermove', pohyb);
+    document.addEventListener('pointerup', koniec);
+    document.addEventListener('pointercancel', koniec);
+  });
+
+  var pridat = document.querySelector('[data-pridat-obrazky]');
+  var pole = pridat.querySelector('input[type=file]');
+  var zona = pridat.querySelector('label');
+  function nahraj(subory) {
+    var zle = 0, i = 0;
+    zona.classList.add('so-nahrava');
+    (function dalsi() {
+      if (i >= subory.length) {
+        // chybné súbory (nie obrázok, priveľký) sa oznámia, ostatné už sú uložené
+        if (zle) { window.alert(pridat.getAttribute('data-chyba')); }
+        window.history.replaceState(null, '', pridat.getAttribute('action') + '&cast=obrazky#obrazky');
+        window.location.reload();
+        return;
+      }
+      var f = new FormData(pridat);
+      f.delete('subory[]');
+      f.delete('raz');
+      f.append('subory[]', subory[i++]);
+      f.append('auto', '1');
+      fetch(pridat.getAttribute('action'), { method: 'POST', body: f, credentials: 'same-origin' })
+        .then(function (r) { return r.json(); })
+        .then(function (o) { if (!o.ok) { zle++; } }, function () { zle++; })
+        .then(dalsi);
+    }());
+  }
+  pole.addEventListener('change', function () { if (pole.files.length) { nahraj(pole.files); } });
+  ['dragover', 'drop'].forEach(function (ev) {
+    zona.addEventListener(ev, function (e) {
+      e.preventDefault();
+      if (ev === 'drop' && e.dataTransfer.files.length) { nahraj(e.dataTransfer.files); }
+    });
+  });
+}());

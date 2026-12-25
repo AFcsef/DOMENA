@@ -46,7 +46,7 @@ $cast = '';
 $zoznam = null;
 if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
     $akcia = Hra::post('akcia');
-    $cast = \in_array(Hra::post('cast'), ['komponenty', 'sekcie', 'polozky', 'prilohy', 'vazby'], true) ? Hra::post('cast') : '';
+    $cast = \in_array(Hra::post('cast'), ['komponenty', 'sekcie', 'polozky', 'prilohy', 'vazby', 'obrazky'], true) ? Hra::post('cast') : '';
     if (!Csrf::over()) {
         $chyba = Texty::text('jadro.chyba.csrf');
         $stav = 400;
@@ -94,6 +94,30 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
                 case 'priloha':
                     Db::zmena('sp_stolove_hry_priloha_uloz', [$id, $idHry, Hra::postId('id_riadku'), Hra::post('druh'), Hra::post('nazov'), $nahraty ?? Hra::post('cesta'), Hra::post('jazyk'), Hra::post('hlavny') === '1' ? 1 : 0, Hra::post('skupina')], $over);
                     break;
+                case 'obrazky_poradie':
+                    Db::zmena('sp_stolove_hry_obrazky_poradie', [$id, $idHry, \mb_substr(Hra::post('poradie'), 0, 12000)]);
+                    break;
+                case 'obrazky_pridat':
+                    // viac súborov naraz; každý sa uloží ako obrázok s menom podľa súboru
+                    $f = \is_array($_FILES['subory']['name'] ?? null) ? $_FILES['subory'] : ['name' => []];
+                    $zle = $f['name'] === [] ? 1 : 0;
+                    foreach ($f['name'] as $i => $meno) {
+                        $cesta = Subory::prijmi(['error' => $f['error'][$i], 'tmp_name' => $f['tmp_name'][$i]]);
+                        if ($cesta === null) {
+                            $zle++;
+                            continue;
+                        }
+                        $nazov = \trim(\mb_substr(\pathinfo((string)$meno, PATHINFO_FILENAME), 0, 150));
+                        Db::zmena('sp_stolove_hry_priloha_uloz', [$id, $idHry, null, 'obrazok', $nazov !== '' ? $nazov : 'obrazok', $cesta, '', 0, '']);
+                    }
+                    if ($zle > 0) {
+                        $chyba = Texty::text('stolove_hry.chyba_subor', ['velkost' => Subory::najviac()]);
+                        break;
+                    }
+                    if ($auto) {
+                        $odpoved(['ok' => true]);
+                    }
+                    break;
                 case 'vazba':
                     Db::zmena('sp_stolove_hry_vazba_pridaj', [$id, $idHry, Hra::post('nazov')]);
                     break;
@@ -109,10 +133,14 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
             if (Hra::post('raz') !== '') {
                 $_SESSION['raz'] = \array_slice([...($_SESSION['raz'] ?? []), Hra::post('raz')], -200);
             }
-            if ($akcia !== 'posun') {
+            if ($akcia !== 'posun' && $chyba === null) {
                 Hlaska::nastav('role.ulozene');
             }
-            Sablona::presmeruj('/HRAME_STOLOVE_HRY/stolove_hry/uprava.php?id=' . $idHry . '&cast=' . $cast . ($cast !== '' ? '#' . $cast : ''));
+            // zmazanie obrázka zo správy obrázkov vráti späť do nej
+            if (Hra::post('spat') === 'obrazky') {
+                $cast = 'obrazky';
+            }
+            if ($chyba === null) Sablona::presmeruj('/HRAME_STOLOVE_HRY/stolove_hry/uprava.php?id=' . $idHry . '&cast=' . $cast . ($cast !== '' ? '#' . $cast : ''));
         } catch (DbChyba $e) {
             $chyba = Hra::chyba($e);
             // odkaz na hru s rovnakým názvom, len ak ju prihlásený smie vidieť
@@ -124,7 +152,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
     if ($auto) {
         $odpoved(['ok' => false, 'chyba' => (string)$chyba]);
     }
-} elseif (\in_array($_GET['cast'] ?? '', ['komponenty', 'sekcie', 'polozky', 'prilohy', 'vazby'], true)) {
+} elseif (\in_array($_GET['cast'] ?? '', ['komponenty', 'sekcie', 'polozky', 'prilohy', 'vazby', 'obrazky'], true)) {
     $cast = (string)$_GET['cast'];
 }
 if ($idHry !== 0) {

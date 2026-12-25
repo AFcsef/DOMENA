@@ -374,3 +374,55 @@ dl.sh-zaznam { gap: .35rem 0; }
 .sh-odosiela button { opacity: .5; cursor: progress; }
 /* názvy sa nelámu uprostred slova (len ak sa slovo nezmestí ani samo) */
 .sh-rozsirenia a strong, .sh-telo strong { overflow-wrap: break-word; hyphens: manual; }
+
+/* galéria obrázkov hry: tri bloky naraz */
+.gal { margin-bottom: 1rem; }
+.gal-hlava { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin-bottom: .75rem; }
+.gal-hlava h2 { margin: 0 auto 0 0; font-size: 1.1rem; }
+.gal-okno { overflow-x: auto; }
+.gal-js .gal-okno { overflow: hidden; }
+.gal-toci .gal-okno { touch-action: pan-y; cursor: grab; }
+.gal-pas { display: flex; gap: .75rem; list-style: none; margin: 0; padding: .25rem 0; justify-content: safe center; }
+.gal-toci .gal-pas { justify-content: flex-start; }
+.gal-pas li, .gal-pas li:hover { flex: 0 0 calc((100% - 1.5rem) / 3); min-width: 0; margin: 0; background: none; box-shadow: none; }
+.gal-pas a { display: flex; align-items: center; justify-content: center; aspect-ratio: 1; box-sizing: border-box; padding: .5rem; border: 1px solid var(--okraj); border-radius: calc(.75rem * var(--r, 1)); background: var(--pozadie); user-select: none; -webkit-user-drag: none; }
+.gal-pas a:hover { border-color: var(--akcent); }
+.gal-pas img { max-width: 100%; max-height: 100%; border-radius: calc(.75rem * var(--r, 1)); pointer-events: none; }
+.gal-bodky { display: flex; justify-content: center; gap: .4rem; margin: .5rem 0 0; }
+.gal-bodky[hidden] { display: none; }
+.gal-bodky span { width: .5rem; height: .5rem; border-radius: 1rem; background: var(--okraj); }
+.gal-bodky .vidno { background: var(--akcent); }
+.gal-bodky .prva { width: 1.5rem; background: var(--akcent); }
+@media (max-width: 40rem) { .gal-pas li, .gal-pas li:hover { flex-basis: 56%; } }
+.gal-velka { width: 100vw; height: 100vh; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 3.5rem 1rem 2.5rem; box-sizing: border-box; border: 0; background: rgba(0, 0, 0, .93); color: #fff; touch-action: none; }
+.gal-velka img { display: block; width: 100%; height: 100%; object-fit: contain; pointer-events: none; }
+.gal-velka p { position: absolute; bottom: .5rem; left: 0; right: 0; margin: 0; text-align: center; }
+.gal-velka button { position: absolute; width: 2.75rem; height: 2.75rem; min-height: 0; padding: 0; border: 0; border-radius: 50%; background: rgba(255, 255, 255, .16); color: #fff; font-size: 1.4rem; line-height: 1; cursor: pointer; }
+.gal-velka .gal-zavriet { top: .5rem; right: .5rem; }
+.gal-velka .gal-v-spat { left: .5rem; top: 50%; margin-top: -1.4rem; }
+.gal-velka .gal-v-dalej { right: .5rem; top: 50%; margin-top: -1.4rem; }
+/* správa obrázkov v editore */
+.so { display: grid; grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr)); gap: .75rem; list-style: none; margin: 0; padding: 0; }
+.so li, .so li:hover { margin: 0; background: none; box-shadow: none; }
+.so-karta, .so li.so-karta:hover { padding: .5rem; border: 1px solid var(--okraj); border-radius: calc(.75rem * var(--r, 1)); background: var(--pozadie); }
+.so-js .so-karta { cursor: grab; }
+.so-obr { display: flex; align-items: center; justify-content: center; aspect-ratio: 1; overflow: hidden; }
+.so-obr img { max-width: 100%; max-height: 100%; border-radius: calc(.6rem * var(--r, 1)); pointer-events: none; }
+.so-riadok { display: flex; align-items: center; justify-content: space-between; gap: .25rem; margin-top: .5rem; }
+.so-riadok .rm-uchop .ikona { width: 1.25rem; height: 1.25rem; }
+.so-riadok form { margin: 0; }
+.so-riadok .stitok { white-space: nowrap; }
+.so-sipky { display: flex; justify-content: center; gap: .25rem; }
+.so-sipky form { margin: 0; }
+.so-js .so-sipky { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.so-js .so-sipky:focus-within { position: static; width: auto; height: auto; clip-path: none; }
+.so li.so-tahana { visibility: hidden; }
+.so-duch { position: fixed; z-index: 60; box-sizing: border-box; list-style: none; pointer-events: none; box-shadow: 0 10px 24px rgba(0, 0, 0, .25); }
+.so-duch .so-sipky { display: none; }
+.so-pridat { min-height: 11rem; }
+.so-pridat form { display: flex; flex-direction: column; gap: .5rem; height: 100%; margin: 0; }
+.so-pridat label { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .35rem; padding: .75rem; box-sizing: border-box; text-align: center; border: 2px dashed var(--akcent); border-radius: calc(.75rem * var(--r, 1)); background: color-mix(in srgb, var(--akcent) 8%, var(--pozadie)); color: var(--akcent-text); cursor: pointer; }
+.so-js .so-pridat input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.so-js .so-pridat button { display: none; }
+.so-pridat label:focus-within { outline: 2px solid var(--akcent); }
+.so-nahrava { opacity: .5; pointer-events: none; }

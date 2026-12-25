@@ -232,6 +232,11 @@ $formular = static function (?array $k, ?int $nad, bool $vyber = false) use ($sk
 </details>
 </details>
 
+<?php $zmazatObrazok = static function (int $riadok) use ($skryte, $adresa): void {
+    echo '<form method="post" action="' . S::e($adresa) . '" class="sh-zmazat">' . $skryte('zmazat_riadok', 'prilohy', $riadok)
+        . '<input type="hidden" name="spat" value="obrazky">' . R::tlacidloIkona('zmazat', T::t('jadro.akcia.zmazat')) . '</form>';
+};
+require __DIR__ . '/stolove_hry_sprava_obrazkov.php'; ?>
 <details class="blok" id="prilohy"<?= $otvorena('prilohy') ?>>
 <summary><h2><?= T::t('stolove_hry.prilohy') ?></h2></summary>
 <p class="drobne"><?= T::t('stolove_hry.prilohy_popis') ?> <?= T::t('stolove_hry.skupina_popis') ?> <?= T::t('stolove_hry.subor_popis', ['velkost' => \Hsh\StoloveHry\Subory::najviac()]) ?></p>

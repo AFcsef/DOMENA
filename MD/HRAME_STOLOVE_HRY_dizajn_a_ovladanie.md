@@ -123,3 +123,5 @@ Platia pre všetky terajšie aj budúce stránky a moduly. Pred návrhom alebo �
 - Zobrazenie modulov sa nastavuje presúvaním (myš aj prst, za bodky) na samostatnej stránke „Rozloženie hlavnej stránky“ (podpoložka pod Správou modulov); bez ťahania slúžia šípky. Úprava zobrazenia ceruzkou v karte modulu je zrušená. Záložky na webe sa ukážu až od dvoch.
 - Vypnutý modul je v správe zošednutý a má štítok „vypnutý“; prepínač v hlavičke karty ostáva.
 - Rozloženie hlavnej stránky je jedno pre celý web a mení ho len ten, kto má oprávnenie „Meniť rozloženie hlavnej stránky“ (predvolene správca).
+- Obrázky hry sú galéria: tri bloky naraz (na telefóne necelé dva), nekonečné točenie (ťahanie myšou aj prstom, šípky, koliesko), klik otvorí celú obrazovku. Správa obrázkov v editore: poradie ťahaním, prvý je titulný, pridanie viacerých naraz, zmazanie.
+- Z volieb „Mám“ a „Chcem“ môže byť zapnutá najviac jedna.

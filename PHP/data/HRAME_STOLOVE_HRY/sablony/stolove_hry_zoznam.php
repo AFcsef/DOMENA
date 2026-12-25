@@ -75,7 +75,7 @@ $vyber('hraci_max', T::t('stolove_hry.filter_hraci_max'), [0 => T::text('stolove
 $vyber('minuty', T::t('stolove_hry.pole.minuty'), $minutyM, $d['minuty']);
 $vyber('vek', T::t('stolove_hry.filter_vek'), $vekM, $d['vek']);
 $vyber('nahoda', T::t('stolove_hry.pole.nahoda'), $nahodaM, $d['nahoda']);
-$vyber('polozky', T::t('stolove_hry.polozky'), [1 => T::text('stolove_hry.polozky_zakladne'), 2 => T::text('stolove_hry.rozsirenia'), 3 => T::text('stolove_hry.polozky_vsetko')], $d['polozky']);
+$vyber('polozky', T::t('stolove_hry.polozky'), [1 => T::text('stolove_hry.polozky_zakladne'), 3 => T::text('stolove_hry.polozky_vsetko')], $d['polozky']);
 if (!$d['verejnost']) {
     $vyber('vyber', T::t('zoznam.stav'), ['' => T::text('stolove_hry.vsetky'), 'mam' => T::text('stolove_hry.mam'), 'chcem' => T::text('stolove_hry.chcem'),
         'navrhy' => T::text('stolove_hry.stav.navrhy'), 'koncepty' => T::text('stolove_hry.stav.koncepty')], $d['vyber']);
@@ -134,9 +134,8 @@ if (!$d['verejnost']) {
 <?php if ($d['hry'] === []): ?>
 <p><?= T::t('stolove_hry.ziadne') ?></p>
 <?php else: ?>
-<ul class="sh-mriezka">
-<?php foreach ($d['hry'] as $r): ?>
 <?php
+$karta = static function (array $r): void {
 $minut = Hra::rozsah($r['minuty_od'], $r['minuty_do']);
 $pilulky = \array_filter([
     '&#128101;' => Hra::rozsah($r['hraci_od'], $r['hraci_do']),
@@ -179,7 +178,27 @@ $pilulky = \array_filter([
       </span>
     </a>
   </li>
-<?php endforeach; ?>
+<?php
+};
+?>
+<?php if ($d['skupiny'] === null): ?>
+<ul class="sh-mriezka">
+<?php foreach ($d['hry'] as $r) { $karta($r); } ?>
 </ul>
+<?php else: // každá hra so svojimi rozšíreniami v samostatnom bloku ?>
+<?php foreach ($d['hry'] as $r): ?>
+<section class="blok sh-skupina">
+  <ul class="sh-mriezka sh-jedna">
+<?php $karta($r); ?>
+  </ul>
+<?php if ($d['skupiny'][(int)$r['id']] !== []): ?>
+  <div>
+    <h2><?= T::t('stolove_hry.rozsirenia') ?> <span class="stitok zeleny"><?= \count($d['skupiny'][(int)$r['id']]) ?></span></h2>
+<?php $zoznam = $d['skupiny'][(int)$r['id']]; $nazovZakladu = (string)$r['nazov']; $teraz = 0; require __DIR__ . '/stolove_hry_rozsirenia.php'; ?>
+  </div>
+<?php endif; ?>
+</section>
+<?php endforeach; ?>
+<?php endif; ?>
 <?php $str = $d['str']; require __DIR__ . '/strankovanie.php'; ?>
 <?php endif; ?>

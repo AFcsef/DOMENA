@@ -84,13 +84,23 @@ $lista = \in_array($_COOKIE['lista'] ?? '', ['z', 'r'], true) ? $_COOKIE['lista'
 </aside>
 <?php endif; ?>
 <main id="obsah">
+  <?php // záložky modulov: len na stránke modulu a keď sú aspoň dve ?>
+  <?php if (\count($d['zalozky'] ?? []) > 1): ?>
+  <nav class="zalozky" aria-label="<?= T::t('moduly.zalozky') ?>">
+<?php foreach ($d['zalozky'] as $zalozka): ?>
+    <a href="/HRAME_STOLOVE_HRY/<?= \Hsh\Jadro\Sablona::e($zalozka['cesta']) ?>"<?= $zalozka['aktivna'] ? ' aria-current="page"' : '' ?>><?= \Hsh\Jadro\Ikona::svg($zalozka['kod'] === 'stolove_hry' ? 'hra' : 'moduly') ?><?= \Hsh\Jadro\Sablona::e($zalozka['nazov']) ?></a>
+<?php endforeach; ?>
+  </nav>
+  <?php endif; ?>
 <?php if (!empty($d['inde'])): ?>
 <section class="blok" role="status">
   <h2><?= T::t('prihlasenie.inde_nadpis') ?></h2>
 <?php $zariadenia = $d['inde']; $sPonechat = true; require HSH_DATA . '/sablony/prihlasenia.php'; ?>
 </section>
 <?php endif; ?>
+  <?php foreach ($d['pred'] ?? [] as $blok) { $riadky = $blok['riadky']; require __DIR__ . '/' . $blok['sablona'] . '.php'; } ?>
 <?= $obsah ?>
+  <?php foreach ($d['za'] ?? [] as $blok) { $riadky = $blok['riadky']; require __DIR__ . '/' . $blok['sablona'] . '.php'; } ?>
 </main>
 </div>
 <footer class="pata">

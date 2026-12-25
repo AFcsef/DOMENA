@@ -69,7 +69,7 @@ $hodnota = static fn(array $r, int $h): string => $r['jednotka'] === 'áno/nie'
 </details>
 <?php endif; ?>
 <?php foreach ($d['moduly'] ?? [] as $m): $zapnuty = (int)$m['aktivny'] === 1; $moze = (int)$m['moze'] === 1; ?>
-<div class="modul-obal">
+<div class="modul-obal<?= $zapnuty ? '' : ' vypnuty' ?>">
 <form class="modul-prepinac" method="post" action="/HRAME_STOLOVE_HRY/moduly/index.php">
   <?= $d['csrf_pole'] ?>
   <input type="hidden" name="modul" value="<?= S::e($m['kod']) ?>">
@@ -77,7 +77,7 @@ $hodnota = static fn(array $r, int $h): string => $r['jednotka'] === 'áno/nie'
   <button type="submit" role="switch" aria-checked="<?= $zapnuty ? 'true' : 'false' ?>" aria-label="<?= S::e($m['nazov']) ?>: <?= T::t('moduly.zapnuty') ?>" title="<?= T::t($zapnuty ? 'moduly.zapnuty' : 'moduly.vypnuty') ?>"<?= $moze ? '' : ' disabled' ?>></button>
 </form>
 <details class="modul blok"<?= $d['otvoreny'] === $m['kod'] ? ' open' : '' ?>>
-<summary><h2><?= \Hsh\Jadro\Ikona::svg($m['kod'] === 'stolove_hry' ? 'hra' : 'moduly') ?><?= S::e($m['nazov']) ?></h2> <span class="drobne"><?= S::e($m['popis']) ?></span></summary>
+<summary><h2><?= \Hsh\Jadro\Ikona::svg($m['kod'] === 'stolove_hry' ? 'hra' : 'moduly') ?><?= S::e($m['nazov']) ?></h2> <span class="drobne"><?= S::e($m['popis']) ?></span><?php if (!$zapnuty): ?> <span class="stitok"><?= T::t('moduly.vypnuty') ?></span><?php endif; ?></summary>
 <p class="drobne"><?= T::t('moduly.vypnutie_popis') ?></p>
 <?php if (isset($d['karty'][$m['kod']])): $rozsahy = $d['karty'][$m['kod']]['riadky']; $zModulov = true; ?>
 <h3><?= T::t('stolove_hry.nastavenia') ?></h3>
@@ -86,3 +86,6 @@ $hodnota = static fn(array $r, int $h): string => $r['jednotka'] === 'áno/nie'
 </details>
 </div>
 <?php endforeach; ?>
+<?php if ($d['moduly'] !== []): require __DIR__ . '/moduly_rozlozenie.php'; ?>
+<script src="/HRAME_STOLOVE_HRY/assets/js/moduly.js" defer></script>
+<?php endif; ?>

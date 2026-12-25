@@ -85,6 +85,10 @@ final class Sablona
             }
         }
         try {
+            $d += ModulyStranka::zloz($d['moduly_menu'], (string)($_SERVER['SCRIPT_NAME'] ?? ''), Relacia::id());
+        } catch (\Throwable) {
+        }
+        try {
             $d['vzhlad'] = Vzhlad::platny($d['prihlaseny'] ? (int)Relacia::id() : null);
         } catch (\Throwable) {
             $d['vzhlad'] = Vzhlad::PREDVOLENE + ['ma_logo' => false, 'verzia' => 0, 'osobna_farba' => null, 'animacie' => true];

@@ -60,7 +60,7 @@ final class Db
         'sp_profil_zmen',
         'sp_dvojfaktor_vypni',
         'sp_role_overenie_nastav',
-        'sp_nastavenia_zoznam', 'sp_komponenty_aktivne', 'sp_komponenty_moduly', 'sp_komponenty_nastav_aktivny',
+        'sp_nastavenia_zoznam', 'sp_komponenty_aktivne', 'sp_komponenty_moduly', 'sp_komponenty_nastav_aktivny', 'sp_komponenty_zalozky', 'sp_komponenty_nastav_zobrazenie',
         'sp_nastavenia_zmen',
         'sp_vzhlad_nacitaj',
         'sp_bublina_nacitaj',

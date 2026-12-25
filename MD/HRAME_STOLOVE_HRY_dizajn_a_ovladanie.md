@@ -88,3 +88,5 @@ Platia pre všetky terajšie aj budúce stránky a moduly. Pred návrhom alebo �
 - Popis hry (25. 12.): položky sekcií sa zobrazujú ako v pôvodnom webe (obrázok vedľa textu, voliteľne dva stĺpce). Rozloženie sa volí v editore pri sekcii.
 - Filter „Čo zobraziť“ (25. 12.): len základné hry, alebo hry aj rozšírenia; vtedy má každá hra so svojimi rozšíreniami samostatný blok. Voľba „len rozšírenia“ nie je.
 - Ikonky druhu (25. 12., variant 6): základná hra je krabica, rozšírenie a doplnok krabica s odznakom puzzle; sú v rohu obrázka v zozname aj pri rozšíreniach (sablony/stolove_hry_znacka.php).
+- Filter hier (25. 12.): hľadanie a tlačidlo Filter s počtom; panel je zbalený, na telefóne sa vysúva zospodu. Použité filtre sú štítky s krížikom. Filter sa použije tlačidlom Zobraziť, nie hneď po zmene voľby.
+- Ikonky filtra podľa návrhu dizajnu; ikonka Vek bez výberu je dospelý s dieťaťom, po výbere krúžok so zvoleným vekom.

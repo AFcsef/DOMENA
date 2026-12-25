@@ -5,9 +5,30 @@ use Hsh\Jadro\Texty as T;
 use Hsh\StoloveHry\Hra;
 /** @var array<string,mixed> $d */
 
+// rozbaľovací filter (návrh dizajnu): polia s ikonkami, použité filtre ako štítky
+$ikonka = static function (string $ikona): void {
+    require __DIR__ . '/ikona.php';
+};
+// vek: bez výberu dospelý s dieťaťom, po výbere krúžok so zvoleným vekom (mení aj JS)
+$ikonaVeku = static function (int $vek) use ($ikonka): void {
+    echo '<span class="sh-vek-ikona"><span data-vek-nic' . ($vek > 0 ? ' hidden' : '') . '>';
+    $ikonka('vek');
+    echo '</span><span data-vek-kruh' . ($vek > 0 ? '' : ' hidden') . '><svg class="ikona" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10.5"/><text x="12" y="15.5" text-anchor="middle">' . ($vek > 0 ? $vek . '+' : '') . '</text></svg></span></span>';
+};
+$popisPola = static function (string $ikona, string $popis, string $pre = '', int $vek = 0) use ($ikonka, $ikonaVeku): void {
+    echo '<' . ($pre === '' ? 'span' : 'label for="' . $pre . '"') . ' class="sh-popis-pola">';
+    if ($ikona === 'vek') {
+        $ikonaVeku($vek);
+    } else {
+        $ikonka($ikona);
+    }
+    echo '<span>' . $popis . '</span></' . ($pre === '' ? 'span' : 'label') . '>';
+};
 // rozbaľovací výber jednej hodnoty vo filtri
-$vyber = static function (string $nazov, string $popis, array $moznosti, int|string $teraz): void {
-    echo '<p class="sh-pole"><label for="' . $nazov . '">' . $popis . '</label><select id="' . $nazov . '" name="' . $nazov . '">';
+$vyber = static function (string $nazov, string $ikona, string $popis, array $moznosti, int|string $teraz) use ($popisPola): void {
+    echo '<p class="sh-pole">';
+    $popisPola($ikona, $popis, $nazov, $ikona === 'vek' ? (int)$teraz : 0);
+    echo '<select id="' . $nazov . '" name="' . $nazov . '">';
     foreach ($moznosti as $hodnota => $text) {
         echo '<option value="' . S::e((string)$hodnota) . '"' . ((string)$hodnota === (string)$teraz ? ' selected' : '') . '>' . S::e((string)$text) . '</option>';
     }
@@ -35,25 +56,94 @@ $nahodaM = $vsetko;
 foreach (\range(1, 5) as $n) {
     $nahodaM[$n] = $n . '/5';
 }
-// druhy: prvých šesť a zvolené sú vidieť hneď, ostatné po rozbalení
-$hlavne = [];
-$dalsie = [];
-foreach ($d['druhy'] as $i => $r) {
-    if ($i < 6 || \in_array((int)$r['id'], $d['druhy_vybrane'], true)) {
-        $hlavne[] = $r;
-    } else {
-        $dalsie[] = $r;
+$polozkyM = [1 => T::text('stolove_hry.polozky_zakladne'), 3 => T::text('stolove_hry.polozky_vsetko')];
+// výber viacerých hodnôt (druh hry, vlastník): v políčku najviac dve mená, ostatné ako +N
+$viac = static function (string $ikona, string $popis, string $pole, array $moznosti, array $vybrane, bool $hladanie, ?int $vsetci) use ($popisPola): void {
+    $mena = [];
+    foreach ($moznosti as $o) {
+        if (\in_array((int)$o['id'], $vybrane, true)) {
+            $mena[] = (string)$o['meno'];
+        }
+    }
+?>
+      <div class="sh-vlastnik">
+        <?php $popisPola($ikona, $popis); ?>
+        <details data-viac>
+          <summary data-vsetko="<?= T::t('stolove_hry.vsetky') ?>"><span data-vybrane><?= $mena === [] ? T::t('stolove_hry.vsetky') : S::e(\implode(', ', \array_slice($mena, 0, 2))) ?></span> <span class="stitok zeleny" data-dalsie<?= \count($mena) > 2 ? '' : ' hidden' ?>>+<?= \max(0, \count($mena) - 2) ?></span></summary>
+          <div class="sh-vlastnik-panel">
+<?php if ($hladanie): ?>
+            <input type="search" data-hladat hidden autocomplete="off" placeholder="<?= T::t('stolove_hry.vlastnici_hladat') ?>" aria-label="<?= T::t('stolove_hry.vlastnici_hladat') ?>">
+<?php endif; ?>
+            <ul>
+<?php foreach ($moznosti as $o): ?>
+              <li><label class="sh-volba"<?= (string)($o['popis'] ?? '') === '' ? '' : ' title="' . S::e($o['popis']) . '"' ?>><input type="checkbox" class="sh-vypinac" name="<?= $pole ?>[]" value="<?= (int)$o['id'] ?>"<?= \in_array((int)$o['id'], $vybrane, true) ? ' checked' : '' ?>><span data-meno><?= S::e($o['meno']) ?></span><?php if (isset($o['pocet'])): ?> <span class="drobne">(<?= (int)$o['pocet'] ?>)</span><?php endif; ?></label></li>
+<?php endforeach; ?>
+            </ul>
+<?php if ($hladanie): ?>
+            <p class="drobne" data-nikto hidden><?= T::t('stolove_hry.vlastnici_nikto') ?></p>
+<?php endif; ?>
+<?php if ($vsetci !== null): ?>
+            <label class="sh-volba sh-vsetci"><input type="checkbox" class="sh-vypinac" name="vsetci" value="1"<?= $vsetci === 1 ? ' checked' : '' ?>><span><?= T::t('stolove_hry.vlastnici_vsetci') ?></span></label>
+<?php endif; ?>
+          </div>
+        </details>
+      </div>
+<?php };
+$druhyM = \array_map(static fn(array $r): array => ['id' => $r['id'], 'meno' => $r['nazov'], 'popis' => $r['popis'] ?? ''], $d['druhy']);
+
+// použité filtre: štítok a adresa bez neho
+$adresa = '/HRAME_STOLOVE_HRY/stolove_hry/index.php';
+$filter = $d['str']['filter'];
+$bez = static function (array $kluce, ?string $pole = null, int $hodnota = 0) use ($filter, $adresa): string {
+    $f = $filter;
+    foreach ($kluce as $k) {
+        unset($f[$k]);
+    }
+    if ($pole !== null) {
+        $f[$pole] = \array_values(\array_diff($f[$pole] ?? [], [$hodnota]));
+        if ($f[$pole] === []) {
+            unset($f[$pole]);
+        }
+    }
+    return $adresa . ($f !== [] ? '?' . \http_build_query($f) : '');
+};
+$stitky = [];
+if ($d['hladaj'] !== '') {
+    $stitky[] = [T::text('stolove_hry.hladane') . ': ' . $d['hladaj'], $bez(['hladaj'])];
+}
+foreach ([['hraci', $d['hraci'], $hraciM, 'stolove_hry.filter_hraci'], ['hraci_max', $d['hraci_max'], $hraciM, 'stolove_hry.filter_hraci_max'],
+    ['minuty', $d['minuty'], $minutyM, 'stolove_hry.pole.minuty'], ['vek', $d['vek'], $vekM, 'stolove_hry.filter_vek'],
+    ['nahoda', $d['nahoda'], $nahodaM, 'stolove_hry.pole.nahoda']] as [$kluc, $hodnota, $moznosti, $popis]) {
+    if ($hodnota > 0) {
+        $stitky[] = [T::text($popis) . ': ' . ($moznosti[$hodnota] ?? $hodnota), $bez([$kluc])];
     }
 }
-$cip = static function (array $r) use ($d): void {
-    echo '<label class="sh-cip"' . ((string)($r['popis'] ?? '') === '' ? '' : ' title="' . S::e($r['popis']) . '"') . '><input type="checkbox" name="druh[]" value="' . (int)$r['id'] . '"'
-        . (\in_array((int)$r['id'], $d['druhy_vybrane'], true) ? ' checked' : '') . '><span>' . S::e($r['nazov']) . '</span></label>';
-};
-$pocetFiltrov = \count(\array_filter([$d['hraci'], $d['hraci_max'], $d['minuty'], $d['vek'], $d['nahoda'], $d['vyber'], $d['vlastnici'], $d['polozky'] !== 1]));
+foreach ($d['druhy'] as $r) {
+    if (\in_array((int)$r['id'], $d['druhy_vybrane'], true)) {
+        $stitky[] = [T::text('stolove_hry.pole.druhy') . ': ' . $r['nazov'], $bez([], 'druh', (int)$r['id'])];
+    }
+}
+if (isset($filter['polozky'])) {
+    $stitky[] = [$polozkyM[$d['polozky']] ?? '', $bez(['polozky'])];
+}
+foreach (['mam' => 'stolove_hry.mam', 'chcem' => 'stolove_hry.chcem'] as $kluc => $popis) {
+    if (isset($filter[$kluc])) {
+        $stitky[] = [T::text($popis), $bez([$kluc])];
+    }
+}
+if (isset($filter['vyber'])) {
+    $stitky[] = [T::text($filter['vyber'] === 'navrhy' ? 'stolove_hry.stav.navrhy' : 'stolove_hry.stav.koncepty'), $bez(['vyber'])];
+}
+foreach ($d['ponuka_vlastnikov'] as $o) {
+    if (\in_array((int)$o['id'], $d['vlastnici'], true)) {
+        $stitky[] = [T::text('stolove_hry.vlastnici') . ': ' . $o['meno'], $bez(['vsetci'], 'vlastnik', (int)$o['id'])];
+    }
+}
+$pocetFiltrov = \count($stitky) - ($d['hladaj'] !== '' ? 1 : 0);
 ?>
 <div class="sh-hlava">
   <h1><?= T::t('stolove_hry.menu') ?></h1>
-  <p class="drobne"><?= T::t('stolove_hry.pocty', ['hry' => (int)$d['pocty']['hry'], 'rozsirenia' => (int)$d['pocty']['rozsirenia']]) ?><?php if ($d['filtrovane']): ?><br><?= T::t('stolove_hry.najdene_pocet', ['pocet' => (int)$d['str']['celkom']]) ?><?php endif; ?></p>
+  <p class="drobne"><?= T::t('stolove_hry.pocty', ['hry' => (int)$d['pocty']['hry'], 'rozsirenia' => (int)$d['pocty']['rozsirenia']]) ?></p>
 </div>
 <?php if ($d['uvod'] !== null) { require __DIR__ . '/uvod_oznamy.php'; } ?>
 <?php if (!empty($d['hlaska'])): ?>
@@ -62,74 +152,65 @@ $pocetFiltrov = \count(\array_filter([$d['hraci'], $d['hraci_max'], $d['minuty']
 <?php foreach ($d['oznamenia'] as $o): ?>
 <p class="hlaska" role="status"><a href="/HRAME_STOLOVE_HRY/stolove_hry/hra.php?id=<?= (int)$o['id'] ?>"><?= T::t((int)$o['oznamenie'] === 1 ? 'stolove_hry.zverejnena' : 'stolove_hry.vratena', ['hra' => $o['nazov']]) ?></a><?php if ((string)$o['poznamka'] !== ''): ?><br><span class="drobne"><?= S::e($o['poznamka']) ?></span><?php endif; ?></p>
 <?php endforeach; ?>
-<form method="get" action="/HRAME_STOLOVE_HRY/stolove_hry/index.php" class="sh-filter" data-filter>
+<form method="get" action="<?= $adresa ?>" class="blok sh-filter" data-filter>
+  <input type="checkbox" id="sh-filtre" class="sh-filtre-prepinac">
   <div class="sh-hladanie">
-    <input id="hladaj" name="hladaj" type="search" maxlength="100" value="<?= S::e($d['hladaj']) ?>" placeholder="<?= T::t('stolove_hry.hladat_hru') ?>" aria-label="<?= T::t('stolove_hry.hladat_hru') ?>">
-    <input type="checkbox" id="sh-filtre" class="sh-filtre-prepinac">
-    <label for="sh-filtre" class="sh-filtre-tlac"><?= T::t('stolove_hry.filtre') ?><?php if ($pocetFiltrov > 0): ?> <span class="stitok"><?= $pocetFiltrov ?></span><?php endif; ?></label>
+    <span class="sh-lupa"><?php $ikonka('lupa'); ?><input id="hladaj" name="hladaj" type="search" maxlength="100" value="<?= S::e($d['hladaj']) ?>" placeholder="<?= T::t('stolove_hry.hladat_hru') ?>" aria-label="<?= T::t('stolove_hry.hladat_hru') ?>"></span>
+    <label for="sh-filtre" class="sh-filtre-tlac"><?php $ikonka('filter'); ?><span class="sh-slovo"><?= T::t('stolove_hry.filtre') ?></span><?php if ($pocetFiltrov > 0): ?> <span class="sh-pocet"><?= $pocetFiltrov ?></span><?php endif; ?><span class="sh-sipka"><?php $ikonka('sipka'); ?></span></label>
   </div>
-  <div class="sh-polia">
+  <label for="sh-filtre" class="sh-zaves" aria-hidden="true"></label>
+  <div class="sh-panel">
+    <div class="sh-panel-hlava">
+      <strong><?= T::t('stolove_hry.filtre') ?></strong>
+      <a href="<?= $adresa ?>"><?= T::t('stolove_hry.zrusit_filter') ?></a>
+    </div>
+    <div class="sh-polia">
 <?php
-$vyber('hraci', T::t('stolove_hry.filter_hraci'), $hraciM, $d['hraci'] ?: 1);
-$vyber('hraci_max', T::t('stolove_hry.filter_hraci_max'), [0 => T::text('stolove_hry.bez_obmedzenia')] + $hraciM, $d['hraci_max']);
-$vyber('minuty', T::t('stolove_hry.pole.minuty'), $minutyM, $d['minuty']);
-$vyber('vek', T::t('stolove_hry.filter_vek'), $vekM, $d['vek']);
-$vyber('nahoda', T::t('stolove_hry.pole.nahoda'), $nahodaM, $d['nahoda']);
-$vyber('polozky', T::t('stolove_hry.polozky'), [1 => T::text('stolove_hry.polozky_zakladne'), 3 => T::text('stolove_hry.polozky_vsetko')], $d['polozky']);
-if (!$d['verejnost']) {
-    $vyber('vyber', T::t('zoznam.stav'), ['' => T::text('stolove_hry.vsetky'), 'mam' => T::text('stolove_hry.mam'), 'chcem' => T::text('stolove_hry.chcem'),
-        'navrhy' => T::text('stolove_hry.stav.navrhy'), 'koncepty' => T::text('stolove_hry.stav.koncepty')], $d['vyber']);
+$vyber('hraci', 'hraci', T::t('stolove_hry.filter_hraci'), $hraciM, $d['hraci'] ?: 1);
+$vyber('hraci_max', 'hraci', T::t('stolove_hry.filter_hraci_max'), [0 => T::text('stolove_hry.bez_obmedzenia')] + $hraciM, $d['hraci_max']);
+$vyber('minuty', 'hodiny', T::t('stolove_hry.pole.minuty'), $minutyM, $d['minuty']);
+$vyber('vek', 'vek', T::t('stolove_hry.filter_vek'), $vekM, $d['vek']);
+$viac('stitok', T::t('stolove_hry.pole.druhy'), 'druh', $druhyM, $d['druhy_vybrane'], false, null);
+$vyber('nahoda', 'kocka', T::t('stolove_hry.pole.nahoda'), $nahodaM, $d['nahoda']);
+$vyber('polozky', 'krabica', T::t('stolove_hry.polozky'), $polozkyM, $d['polozky']);
+if ($d['ponuka_vlastnikov'] !== []) {
+    $viac('osoba', T::t('stolove_hry.vlastnici'), 'vlastnik', $d['ponuka_vlastnikov'], $d['vlastnici'], true, $d['vsetci']);
 }
 ?>
-<?php if (!$d['smie_vlastnikov'] && !$d['verejnost']): ?>
-    <p class="sh-moje"><label class="sh-volba"><input type="checkbox" class="sh-vypinac" name="vlastnik[]" value="<?= (int)$d['ja'] ?>"<?= $d['vlastnici'] !== [] ? ' checked' : '' ?>><span><?= T::t('stolove_hry.len_moje') ?></span></label></p>
-<?php endif; ?>
-<?php if ($d['ponuka_vlastnikov'] !== []):
-    // v lište najviac dve vybrané mená, ostatné ako +N
-    $mena = [];
-    foreach ($d['ponuka_vlastnikov'] as $o) {
-        if (\in_array((int)$o['id'], $d['vlastnici'], true)) {
-            $mena[] = (string)$o['meno'];
-        }
-    }
-?>
-    <div class="sh-vlastnik">
-      <span class="sh-popis"><?= T::t('stolove_hry.vlastnici') ?></span>
-      <details data-vlastnici>
-        <summary data-vsetko="<?= T::t('stolove_hry.vsetky') ?>"><span data-vybrane><?= $mena === [] ? T::t('stolove_hry.vsetky') : S::e(\implode(', ', \array_slice($mena, 0, 2))) ?></span> <span class="stitok zeleny" data-dalsie<?= \count($mena) > 2 ? '' : ' hidden' ?>>+<?= \max(0, \count($mena) - 2) ?></span></summary>
-        <div class="sh-vlastnik-panel">
-          <input type="search" data-hladat hidden autocomplete="off" placeholder="<?= T::t('stolove_hry.vlastnici_hladat') ?>" aria-label="<?= T::t('stolove_hry.vlastnici_hladat') ?>">
-          <ul>
-<?php foreach ($d['ponuka_vlastnikov'] as $o): ?>
-            <li><label class="sh-volba"><input type="checkbox" class="sh-vypinac" name="vlastnik[]" value="<?= (int)$o['id'] ?>"<?= \in_array((int)$o['id'], $d['vlastnici'], true) ? ' checked' : '' ?>><span data-meno><?= S::e($o['meno']) ?></span> <span class="drobne">(<?= (int)$o['pocet'] ?>)</span></label></li>
+<?php if (!$d['verejnost']): ?>
+<?php foreach (['mam' => ['krabica', 'stolove_hry.mam'], 'chcem' => ['srdce', 'stolove_hry.chcem']] as $kluc => [$ikona, $popis]): ?>
+      <label class="sh-prepinac-pole"><?php $ikonka($ikona); ?><span><?= T::t($popis) ?></span><input type="checkbox" class="sh-vypinac" name="<?= $kluc ?>" value="1"<?= $d[$kluc] ? ' checked' : '' ?>></label>
 <?php endforeach; ?>
-          </ul>
-          <p class="drobne" data-nikto hidden><?= T::t('stolove_hry.vlastnici_nikto') ?></p>
-          <label class="sh-volba sh-vsetci"><input type="checkbox" class="sh-vypinac" name="vsetci" value="1"<?= $d['vsetci'] === 1 ? ' checked' : '' ?>><span><?= T::t('stolove_hry.vlastnici_vsetci') ?></span></label>
-        </div>
-      </details>
+<?php endif; ?>
     </div>
+<?php if (isset($filter['vyber'])): ?>
+    <input type="hidden" name="vyber" value="<?= S::e($filter['vyber']) ?>">
 <?php endif; ?>
-  </div>
-  <div class="sh-cipy" role="group" aria-label="<?= T::t('stolove_hry.pole.druhy') ?>">
-<?php foreach ($hlavne as $r) { $cip($r); } ?>
-<?php if ($dalsie !== []): ?>
-    <details class="sh-dalsie">
-      <summary><?= T::t('stolove_hry.dalsie_typy', ['pocet' => \count($dalsie)]) ?></summary>
-      <div><?php foreach ($dalsie as $r) { $cip($r); } ?></div>
-    </details>
-<?php endif; ?>
-  </div>
-  <div class="sh-tlacidla">
-    <button type="submit" data-bez-js><?= T::t('zoznam.filtrovat') ?></button>
+    <div class="sh-tlacidla">
 <?php if ($d['filtrovane']): ?>
-    <a class="tlacidlo druhe" href="/HRAME_STOLOVE_HRY/stolove_hry/index.php"><?= T::t('stolove_hry.zrusit_filter') ?></a>
+      <a class="tlacidlo druhe" href="<?= $adresa ?>"><?= T::t('stolove_hry.zrusit_filter') ?></a>
 <?php endif; ?>
+      <button type="submit"><?php $ikonka('lupa'); ?><span><?= T::t('stolove_hry.zobrazit_hry') ?></span> <span data-pocet>(<?= (int)$d['str']['celkom'] ?>)</span></button>
+    </div>
   </div>
+<?php if ($d['filtrovane']): ?>
+  <div class="sh-pouzite">
+<?php if ($stitky !== []): ?>
+    <span class="drobne"><?= T::t('stolove_hry.pouzite') ?></span>
+<?php foreach ($stitky as [$text, $url]): ?>
+    <a class="sh-stitok-filtra" href="<?= S::e($url) ?>" title="<?= T::t('stolove_hry.zrusit_filter') ?>"><?= S::e($text) ?> <span aria-hidden="true">&#215;</span></a>
+<?php endforeach; ?>
+<?php endif; ?>
+    <span class="drobne sh-najdene"><?= T::t('stolove_hry.najdene_pocet', ['pocet' => (int)$d['str']['celkom']]) ?></span>
+  </div>
+<?php endif; ?>
 </form>
 <?php if ($d['moze_pridat']): ?>
 <p class="sh-pridat"><a class="tlacidlo" href="/HRAME_STOLOVE_HRY/stolove_hry/uprava.php"><?= T::t('stolove_hry.pridat') ?></a>
-  <a href="/HRAME_STOLOVE_HRY/stolove_hry/index.php?vyber=koncepty"><?= T::t('stolove_hry.stav.koncepty') ?></a></p>
+  <a href="<?= $adresa ?>?vyber=koncepty"><?= T::t('stolove_hry.stav.koncepty') ?></a>
+<?php if ($d['smie_schvalit']): ?>
+  <a href="<?= $adresa ?>?vyber=navrhy"><?= T::t('stolove_hry.stav.navrhy') ?></a>
+<?php endif; ?></p>
 <?php endif; ?>
 <?php if ($d['hry'] === []): ?>
 <p><?= T::t('stolove_hry.ziadne') ?></p>

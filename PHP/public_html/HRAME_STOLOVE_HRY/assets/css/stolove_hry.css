@@ -3,29 +3,56 @@
 /* hlavná stránka hier */
 .sh-hlava { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .5rem; }
 .sh-hlava p { margin: 0; }
+/* rozbaľovací filter */
 .sh-filter { margin-bottom: 1rem; }
-.sh-hladanie { display: flex; gap: .5rem; margin-bottom: .75rem; }
-.sh-hladanie input[type=search] { flex: 1 1 auto; max-width: none; min-width: 0; padding: .75rem 1rem; border-radius: calc(.75rem * var(--r, 1)); }
+.sh-hladanie { display: flex; gap: .75rem; align-items: stretch; }
+.sh-lupa { position: relative; flex: 1 1 auto; min-width: 0; display: flex; }
+.sh-lupa .ikona { position: absolute; left: .9rem; top: 50%; transform: translateY(-50%); color: var(--jemny); pointer-events: none; }
+.sh-hladanie input[type=search] { flex: 1 1 auto; max-width: none; min-width: 0; margin: 0; padding: .75rem 1rem .75rem 2.6rem; border-radius: calc(.75rem * var(--r, 1)); }
 .sh-filtre-prepinac { position: absolute; opacity: 0; width: 1px; height: 1px; }
-.sh-filtre-tlac { display: none; align-items: center; gap: .35rem; padding: 0 1rem; border: 1px solid var(--akcent); border-radius: calc(.75rem * var(--r, 1)); color: var(--akcent-text); font-weight: 600; cursor: pointer; }
-.sh-filtre-prepinac:focus-visible + .sh-filtre-tlac { outline: 3px solid var(--akcent); outline-offset: 2px; }
-.sh-polia { display: grid; gap: .5rem .75rem; grid-template-columns: repeat(auto-fill, minmax(min(8.5rem, 100%), 1fr)); align-items: end; margin-bottom: .75rem; }
+.sh-filtre-tlac { display: flex; align-items: center; gap: .5rem; margin: 0; padding: 0 1.1rem; border-radius: calc(.75rem * var(--r, 1)); background: color-mix(in srgb, var(--akcent) 10%, var(--pozadie)); color: var(--akcent-text); font-weight: 600; cursor: pointer; }
+.sh-filtre-prepinac:checked ~ .sh-hladanie .sh-filtre-tlac { background: var(--akcent); color: #fff; }
+.sh-filtre-prepinac:checked ~ .sh-hladanie .sh-sipka { transform: rotate(180deg); }
+.sh-filtre-prepinac:focus-visible ~ .sh-hladanie .sh-filtre-tlac { outline: 3px solid var(--akcent); outline-offset: 2px; }
+.sh-sipka { display: flex; }
+.sh-pocet { display: inline-flex; align-items: center; justify-content: center; min-width: 1.45rem; height: 1.45rem; padding: 0 .3rem; border-radius: 2rem; background: #dc2626; color: #fff; font-size: .8rem; }
+.sh-filtre-prepinac:checked ~ .sh-hladanie .sh-pocet { background: #fff; color: var(--akcent); }
+.sh-panel, .sh-zaves { display: none; }
+.sh-filtre-prepinac:checked ~ .sh-panel { display: block; border-top: 1px solid var(--okraj); margin-top: 1rem; padding-top: 1rem; }
+.sh-panel-hlava { display: none; }
+.sh-polia { display: grid; gap: .75rem; grid-template-columns: repeat(auto-fill, minmax(min(10rem, 100%), 1fr)); align-items: end; }
 .sh-polia p, .sh-polia .sh-vlastnik { margin: 0; min-width: 0; }
-.sh-pole label { display: block; font-size: .85rem; color: var(--jemny); }
-.sh-polia select { width: 100%; max-width: none; }
-.sh-polia .sh-vlastnik summary { min-width: 0; }
-.sh-cipy { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
-.sh-cip { position: relative; margin: 0; cursor: pointer; }
-.sh-cip input { position: absolute; opacity: 0; width: 1px; height: 1px; }
-.sh-cip span { display: inline-block; padding: .35rem .9rem; border: 1px solid var(--okraj); border-radius: 2rem; background: var(--pozadie); white-space: nowrap; }
-.sh-cip:hover span { border-color: var(--akcent); }
-.sh-cip input:checked + span { background: var(--akcent); border-color: var(--akcent); color: #fff; font-weight: 600; }
-.sh-cip input:focus-visible + span { outline: 3px solid var(--akcent); outline-offset: 2px; }
-.sh-dalsie summary { cursor: pointer; color: var(--akcent-text); font-weight: 600; padding: .35rem .25rem; }
-.sh-dalsie[open] { flex-basis: 100%; }
-.sh-dalsie > div { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .5rem; }
-.sh-tlacidla { display: flex; flex-wrap: wrap; gap: .5rem 1rem; align-items: center; justify-content: flex-end; margin-top: .5rem; }
-.sh-tlacidla > .sh-volba { margin-right: auto; }
+.sh-popis-pola { display: flex; align-items: center; gap: .4rem; min-height: 1.5rem; margin: 0 0 .3rem; font-size: .85rem; font-weight: 600; color: var(--jemny); }
+.sh-popis-pola .ikona { color: var(--akcent-text); flex: none; }
+.sh-vek-ikona { display: flex; flex: none; }
+.sh-vek-ikona .ikona { width: 1.5rem; height: 1.5rem; }
+.sh-vek-ikona text { fill: currentColor; stroke: none; font-size: 9px; font-weight: 700; }
+.sh-polia select, .sh-polia .sh-vlastnik summary { width: 100%; max-width: none; min-width: 0; min-height: 2.75rem; margin: 0; box-sizing: border-box; }
+.sh-prepinac-pole { display: flex; align-items: center; gap: .6rem; min-height: 2.75rem; margin: 0; padding: 0 .75rem; box-sizing: border-box; border: 1px solid var(--pole-okraj); border-radius: calc(.5rem * var(--r, 1)); font-weight: 400; cursor: pointer; }
+.sh-prepinac-pole .ikona { color: var(--akcent-text); flex: none; }
+.sh-prepinac-pole input { margin-left: auto; }
+.sh-tlacidla { display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; justify-content: flex-end; margin-top: 1rem; }
+.sh-tlacidla > * { margin: 0; }
+.sh-tlacidla button { display: inline-flex; align-items: center; gap: .4rem; }
+.sh-pouzite { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; border-top: 1px solid var(--okraj); margin-top: 1rem; padding-top: .75rem; }
+.sh-stitok-filtra { display: inline-block; padding: .3rem .75rem; border-radius: 2rem; background: color-mix(in srgb, var(--akcent) 10%, var(--pozadie)); color: var(--akcent-text); font-size: .9rem; font-weight: 600; text-decoration: none; overflow-wrap: anywhere; }
+.sh-stitok-filtra:hover { background: color-mix(in srgb, var(--akcent) 18%, var(--pozadie)); }
+.sh-najdene { margin-left: auto; }
+/* telefón: filter ako panel zospodu */
+@media (max-width: 40rem) {
+  .sh-filtre-tlac { padding: 0 .9rem; position: relative; background: var(--akcent); color: #fff; }
+  .sh-filtre-tlac .sh-slovo, .sh-filtre-tlac .sh-sipka { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .sh-filtre-tlac .sh-pocet, .sh-filtre-prepinac:checked ~ .sh-hladanie .sh-pocet { position: absolute; top: -.45rem; right: -.45rem; background: #dc2626; color: #fff; }
+  .sh-filtre-prepinac:checked ~ .sh-zaves { display: block; position: fixed; inset: 0; z-index: 40; margin: 0; background: rgba(17, 24, 39, .45); }
+  .sh-filtre-prepinac:checked ~ .sh-panel { position: fixed; left: 0; right: 0; bottom: 0; z-index: 41; max-height: 88vh; overflow-y: auto; margin: 0; padding: 1rem 1rem 0; border: 0; border-radius: 1.25rem 1.25rem 0 0; background: var(--pozadie); box-shadow: 0 -.5rem 2rem rgba(0, 0, 0, .25); }
+  .sh-panel-hlava { display: flex; justify-content: space-between; align-items: center; margin-bottom: .75rem; }
+  .sh-polia { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sh-polia .sh-vlastnik, .sh-polia .sh-prepinac-pole { grid-column: 1 / -1; }
+  .sh-tlacidla { position: sticky; bottom: 0; margin: 1rem -1rem 0; padding: .75rem 1rem; background: var(--pozadie); border-top: 1px solid var(--okraj); }
+  .sh-tlacidla a { display: none; }
+  .sh-tlacidla button { flex: 1 1 100%; justify-content: center; padding: .8rem; }
+  .sh-najdene { margin-left: 0; }
+}
 .sh-mriezka { list-style: none; padding: 0; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(min(14rem, calc(50% - .5rem)), 1fr)); }
 .sh-mriezka li { margin: 0; }
 /* ikonka druhu (variant 6): krabica, rozšírenie má odznak puzzle */
@@ -64,12 +91,6 @@ html[data-rezim="tmavy"] .sh-znacka { --odznak: #5eead4; --odznak-znak: #111827;
 .sh-rok { margin-top: auto; }
 .sh-pilulka { display: inline-block; padding: .05rem .55rem; border-radius: 2rem; background: var(--plocha); color: var(--jemny); font-size: .8rem; white-space: nowrap; }
 @media (max-width: 40rem) {
-  .sh-filtre-tlac { display: flex; }
-  .sh-polia { display: none; grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .sh-filter:has(.sh-filtre-prepinac:checked) .sh-polia { display: grid; }
-  .sh-polia .sh-vlastnik, .sh-polia .sh-moje { grid-column: 1 / -1; }
-  .sh-cipy { flex-wrap: nowrap; overflow-x: auto; padding-bottom: .35rem; }
-  .sh-cipy:has(.sh-dalsie[open]) { flex-wrap: wrap; overflow: visible; }
 }
 .sh-stitky { display: flex; flex-wrap: wrap; gap: .25rem; }
 .sh-akcie { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; margin-bottom: 1rem; }
@@ -197,3 +218,6 @@ select[data-pridat] { display: block; width: 100%; margin-bottom: .35rem; }
 .sh-rozsirenia a[aria-current] { background: color-mix(in srgb, var(--akcent) 12%, var(--pozadie)); box-shadow: inset 0 0 0 2px var(--akcent); }
 .sh-rozsirenia img, .sh-rozsirenia .sh-mini { display: flex; width: 100%; aspect-ratio: 5 / 7; object-fit: contain; object-position: bottom; margin-bottom: .25rem; }
 .sh-mini { align-items: center; justify-content: center; border-radius: calc(.4rem * var(--r, 1)); font-size: 2rem; font-weight: 700; color: rgba(17, 24, 39, .4); }
+
+.sh-pridat { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; align-items: center; }
+.sh-pridat > * { margin: 0; }

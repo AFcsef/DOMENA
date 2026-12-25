@@ -657,7 +657,7 @@ pozývame vás na web Hráme stolové hry. |  |
 | `stolove_hry.subor_popis` | text | Obrázky a PDF najviac {velkost}. Súbor alebo adresa, stačí jedno. |
 | `stolove_hry.chyba_subor` | text | Súbor sa nepodarilo uložiť. Povolené sú obrázky a PDF najviac {velkost}. |
 | `stolove_hry.hladat_hru` | text | Hľadať hru alebo rozšírenie |
-| `stolove_hry.filtre` | text | Filtre |
+| `stolove_hry.filtre` | text | Filter |
 | `stolove_hry.zrusit_filter` | text | Zrušiť filter |
 | `stolove_hry.dalsie_typy` | text | Ďalšie typy ({pocet}) |
 | `stolove_hry.polozky` | text | Čo zobraziť |
@@ -669,16 +669,16 @@ pozývame vás na web Hráme stolové hry. |  |
 | `stolove_hry.najdene_rozsirenie` | text | rozšírenie: {nazvy} |
 | `stolove_hry.najdene_pocet` | text | Počet: {pocet} |
 | `stolove_hry.chyba_rozsah` | text | Hodnota „do“ musí byť rovnaká alebo väčšia ako „od“. |
-| `stolove_hry.filter_hraci` | text | Minimálny počet hráčov |
+| `stolove_hry.filter_hraci` | text | Hráčov od |
 | `stolove_hry.hraci_jeden` | text | {pocet} hráč |
 | `stolove_hry.hraci_male` | text | {pocet} hráči |
 | `stolove_hry.hraci_vela` | text | {pocet} hráčov |
 | `stolove_hry.s_rozsirenim` | text | s rozšírením: {nazvy} |
-| `stolove_hry.filter_vek` | text | Vek najmladšieho hráča |
+| `stolove_hry.filter_vek` | text | Vek |
 | `stolove_hry.filter_vek_rokov` | text | {vek} rokov |
 | `stolove_hry.vratit_zmeny` | text | Vrátiť zmeny |
 | `stolove_hry.vratit_potvrdenie` | text | Vrátiť formulár do stavu, v akom bol po otvorení stránky? |
-| `stolove_hry.filter_hraci_max` | text | Maximálny počet hráčov |
+| `stolove_hry.filter_hraci_max` | text | Hráčov do |
 | `stolove_hry.bez_obmedzenia` | text | bez obmedzenia |
 | `stolove_hry.nastavenia` | text | Nastavenia hier |
 | `stolove_hry.nastavenia_popis` | text | Ponuky hodnôt, z ktorých sa vyberá vo filtri a v editore hier. |
@@ -706,3 +706,6 @@ pozývame vás na web Hráme stolové hry. |  |
 | `prihlasenie.odhlasene` | text | Ostatné zariadenia sú odhlásené. |
 | `stolove_hry.pocty` | text | Hry: {hry}, rozšírenia: {rozsirenia} |
 | `stolove_hry.obrazok_vedla` | text | Obrázok vedľa textu |
+| `stolove_hry.pouzite` | text | Použité: |
+| `stolove_hry.zobrazit_hry` | text | Zobraziť hry |
+| `stolove_hry.hladane` | text | Hľadané |

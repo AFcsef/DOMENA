@@ -142,3 +142,4 @@ Hotové a lokálne overené: úprava priamo v riadku ceruzkou na celom webe (bez
 - 25. 12.: SQL 086 (verejné zobrazenie zverejnených hier) a 087 (počty hier a rozšírení) spustené lokálne.
 - 25. 12.: SQL 088 (filter typov: vždy stačí jeden) spustené lokálne.
 - 25. 12.: SQL 089 (rozloženie sekcií popisu) spustené lokálne.
+- 25. 12.: SQL 090 (rozbaľovací filter) spustené lokálne.

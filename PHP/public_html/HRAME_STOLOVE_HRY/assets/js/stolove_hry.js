@@ -109,15 +109,14 @@ document.addEventListener('change', function (e) {
     pole.dispatchEvent(new Event('input', { bubbles: true }));
   }
 });
-// filter Vlastník: hľadanie v zozname, popis „dve mená +N“, zatvorenie klikom mimo
-(function () {
+// výber viacerých hodnôt (druh hry, vlastník): hľadanie v zozname, popis vybraných mien, zatvorenie klikom mimo
+Array.prototype.forEach.call(document.querySelectorAll('[data-viac]'), function (blok) {
   'use strict';
-  var blok = document.querySelector('[data-vlastnici]');
-  if (!blok) { return; }
   var hladat = blok.querySelector('[data-hladat]');
   var suhrn = blok.querySelector('summary');
   // bez diakritiky a veľkosti písmen
   var kluc = function (s) { return s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim(); };
+  if (hladat) {
   hladat.hidden = false;
   hladat.addEventListener('input', function () {
     var q = kluc(hladat.value), najdene = 0;
@@ -130,6 +129,7 @@ document.addEventListener('change', function (e) {
   });
   // Enter v hľadaní nemá odoslať celý filter
   hladat.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); } });
+  }
   blok.addEventListener('change', function () {
     var mena = [];
     blok.querySelectorAll('li input:checked').forEach(function (i) { mena.push(i.parentNode.querySelector('[data-meno]').textContent); });
@@ -140,7 +140,7 @@ document.addEventListener('change', function (e) {
   });
   document.addEventListener('click', function (e) { if (blok.open && !blok.contains(e.target)) { blok.open = false; } });
   blok.addEventListener('keydown', function (e) { if (e.key === 'Escape' && blok.open) { blok.open = false; suhrn.focus(); } });
-}());
+});
 // autori a výrobcovia: vybrané meno sa pridá do poľa (bez opakovania)
 document.addEventListener('change', function (e) {
   'use strict';
@@ -153,32 +153,24 @@ document.addEventListener('change', function (e) {
   vyber.value = '';
   pole.dispatchEvent(new Event('input', { bubbles: true }));
 });
-// hlavná stránka: zmena voľby hneď filtruje; všetky voľby sú v jednom formulári, preto sa kombinujú
+// hlavná stránka: filter sa použije tlačidlom; po zmene voľby už neplatí počet na tlačidle
 (function () {
   'use strict';
   var f = document.querySelector('[data-filter]');
   if (!f) { return; }
-  var tlacidlo = f.querySelector('[data-bez-js]');
-  if (tlacidlo) { tlacidlo.hidden = true; }
-  var casovac = null;
   f.addEventListener('change', function (e) {
-    // prepínač panela neodosiela; vlastníci sa odošlú po zavretí ich výberu
-    if (e.target.id === 'sh-filtre' || e.target.closest('[data-vlastnici]')) { return; }
-    clearTimeout(casovac);
-    casovac = setTimeout(function () { f.submit(); }, 400);
+    var pocet = f.querySelector('[data-pocet]');
+    if (e.target.id !== 'sh-filtre' && pocet) { pocet.hidden = true; }
+    if (e.target.id === 'vek') {
+      var vek = Number(e.target.value), kruh = f.querySelector('[data-vek-kruh]');
+      f.querySelector('[data-vek-nic]').hidden = vek > 0;
+      kruh.hidden = !vek;
+      kruh.querySelector('text').textContent = vek ? vek + '+' : '';
+    }
   });
-  var vlastnici = f.querySelector('[data-vlastnici]');
-  if (vlastnici) {
-    var zmenene = false;
-    vlastnici.addEventListener('change', function () { zmenene = true; });
-    vlastnici.addEventListener('toggle', function () {
-      if (tlacidlo) { tlacidlo.hidden = !vlastnici.open; }
-      if (!vlastnici.open && zmenene) { f.submit(); }
-    });
-    document.addEventListener('click', function (e) { if (zmenene && !vlastnici.contains(e.target)) { vlastnici.open = false; } });
-  }
-})();
-
+  var prepinac = document.getElementById('sh-filtre');
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { prepinac.checked = false; } });
+}());
 // editor: zoznam „do“ ponúka len hodnoty od zvolenej hodnoty „od“
 (function () {
   'use strict';

@@ -39,7 +39,10 @@ if ($hraciMax !== 0 && $hraciMax < $hraci) {
 $minuty = Hra::idZAdresy('minuty');
 $vek = Hra::idZAdresy('vek');
 $nahoda = Hra::idZAdresy('nahoda');
-$vyber = \in_array($_GET['vyber'] ?? '', ['mam', 'chcem', 'navrhy', 'koncepty'], true) ? (string)$_GET['vyber'] : '';
+$vyber = \in_array($_GET['vyber'] ?? '', ['navrhy', 'koncepty'], true) ? (string)$_GET['vyber'] : '';
+// prepínače Mám a Chcem (staršie adresy s vyber=mam/chcem platia ďalej)
+$mam = ($_GET['mam'] ?? '') === '1' || ($_GET['vyber'] ?? '') === 'mam';
+$chcem = ($_GET['chcem'] ?? '') === '1' || ($_GET['vyber'] ?? '') === 'chcem';
 // bez voľby len základné hry; pri rozpracovaných a návrhoch aj rozšírenia, aby sa nestratili
 $predvolene = \in_array($vyber, ['navrhy', 'koncepty'], true) ? 3 : 1;
 $polozky = Hra::idZAdresy('polozky');
@@ -49,6 +52,7 @@ $prava = $id === null ? [] : Prava::moje($id);
 // verejnosť nemá osobné voľby ani filter vlastníkov
 if ($id === null) {
     $vyber = '';
+    $mam = $chcem = false;
     $vlastnici = [];
 }
 // bez práva na filter vlastníkov ostane len voľba „Len moje hry“ (kontroluje to aj databáza)
@@ -60,13 +64,15 @@ $vsetci = $vlastnici !== [] && ($_GET['vsetci'] ?? '') === '1' ? 1 : 0;
 $strana = \max(1, \min(100000, (int)($_GET['strana'] ?? 1)));
 // všetky zvolené podmienky sa prenášajú spolu (aj pri stránkovaní)
 $filter = \array_filter(['hladaj' => $hladaj, 'hraci' => $hraci ?: '', 'hraci_max' => $hraciMax ?: '', 'minuty' => $minuty ?: '', 'vek' => $vek ?: '', 'nahoda' => $nahoda ?: '',
-    'polozky' => $polozky === $predvolene ? '' : $polozky, 'vyber' => $vyber, 'vsetci' => $vsetci ?: ''], static fn($v): bool => (string)$v !== '');
+    'polozky' => $polozky === $predvolene ? '' : $polozky, 'vyber' => $vyber, 'mam' => $mam ? 1 : '', 'chcem' => $chcem ? 1 : '', 'vsetci' => $vsetci ?: ''], static fn($v): bool => (string)$v !== '');
 if ($druhyVybrane !== []) {
     $filter['druh'] = $druhyVybrane;
 }
 if ($vlastnici !== []) {
     $filter['vlastnik'] = $vlastnici;
 }
+// podmienka pre databázu: stav (rozpracované, na schválenie) má prednosť pred prepínačmi
+$podmienka = $vyber !== '' ? $vyber : ($mam && $chcem ? 'mam_chcem' : ($mam ? 'mam' : ($chcem ? 'chcem' : '')));
 $spat = $adresa . ($filter !== [] ? '?' . \http_build_query($filter) : '');
 if ($id !== null) {
     Strankovanie::spracuj($id, $spat);
@@ -79,8 +85,8 @@ try {
     $ponuky = Hra::ponuky($id);
     $minutyNad = $minuty > \max($ponuky['filter_minuty']);
     // pri voľbe hry aj rozšírenia sa stránkuje po hrách a ku každej sa doplnia jej rozšírenia
-    $vBlokoch = $polozky === 3 && $vyber === '';
-    $hry = Db::vola('sp_stolove_hry_zoznam', [$id, $hladaj, $json($druhyVybrane), $hraci ?: null, $vyber, $strana, $naStranu, $json($vlastnici), $vsetci,
+    $vBlokoch = $polozky === 3 && $podmienka === '';
+    $hry = Db::vola('sp_stolove_hry_zoznam', [$id, $hladaj, $json($druhyVybrane), $hraci ?: null, $podmienka, $strana, $naStranu, $json($vlastnici), $vsetci,
         $minuty ?: null, $vek ?: null, $nahoda ?: null, $vBlokoch ? 1 : $polozky, 1, $hraciMax ?: null, $minutyNad ? 1 : 0]);
     $skupiny = null;
     if ($vBlokoch) {
@@ -110,7 +116,7 @@ Sablona::vykresli('stolove_hry_zoznam', [
     'ponuky' => $ponuky,
     'pocty' => $pocty,
     'skupiny' => $skupiny, 'hry' => $hry, 'druhy' => $druhy, 'hladaj' => $hladaj, 'druhy_vybrane' => $druhyVybrane,
-    'hraci' => $hraci, 'hraci_max' => $hraciMax, 'minuty' => $minuty, 'vek' => $vek, 'nahoda' => $nahoda, 'polozky' => $polozky, 'vyber' => $vyber, 'filtrovane' => $filter !== [],
+    'hraci' => $hraci, 'hraci_max' => $hraciMax, 'minuty' => $minuty, 'vek' => $vek, 'nahoda' => $nahoda, 'polozky' => $polozky, 'vyber' => $vyber, 'mam' => $mam, 'chcem' => $chcem, 'smie_schvalit' => \in_array('stolove_hry.schvalit', $prava, true), 'filtrovane' => $filter !== [],
     'verejnost' => $id === null,
     'vlastnici' => $vlastnici, 'vsetci' => $vsetci, 'ponuka_vlastnikov' => $ponukaVlastnikov, 'smie_vlastnikov' => $smieVlastnikov, 'ja' => $id,
     'moze_pridat' => \array_intersect(['stolove_hry.navrhnut', 'stolove_hry.upravit'], $prava) !== [],

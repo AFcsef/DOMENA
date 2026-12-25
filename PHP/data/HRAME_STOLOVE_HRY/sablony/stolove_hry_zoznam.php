@@ -151,6 +151,7 @@ $pilulky = \array_filter([
 <?php else: ?>
         <span aria-hidden="true"><?= S::e(\mb_strtoupper(\mb_substr((string)$r['nazov'], 0, 1))) ?></span>
 <?php endif; ?>
+<?php $typ = (int)$r['typ']; require __DIR__ . '/stolove_hry_znacka.php'; ?>
 <?php if ((int)$r['rozsireni'] > 0): ?>
         <span class="sh-plus">+<?= (int)$r['rozsireni'] ?></span>
 <?php endif; ?>

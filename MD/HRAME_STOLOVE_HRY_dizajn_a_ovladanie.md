@@ -87,3 +87,4 @@ Platia pre všetky terajšie aj budúce stránky a moduly. Pred návrhom alebo �
 - Filter typov hier (25. 12.): vždy stačí jeden zo zvolených typov, prepínač na to vo filtri nie je.
 - Popis hry (25. 12.): položky sekcií sa zobrazujú ako v pôvodnom webe (obrázok vedľa textu, voliteľne dva stĺpce). Rozloženie sa volí v editore pri sekcii.
 - Filter „Čo zobraziť“ (25. 12.): len základné hry, alebo hry aj rozšírenia; vtedy má každá hra so svojimi rozšíreniami samostatný blok. Voľba „len rozšírenia“ nie je.
+- Ikonky druhu (25. 12., variant 6): základná hra je krabica, rozšírenie a doplnok krabica s odznakom puzzle; sú v rohu obrázka v zozname aj pri rozšíreniach (sablony/stolove_hry_znacka.php).

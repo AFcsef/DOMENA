@@ -28,6 +28,19 @@
 .sh-tlacidla > .sh-volba { margin-right: auto; }
 .sh-mriezka { list-style: none; padding: 0; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(min(14rem, calc(50% - .5rem)), 1fr)); }
 .sh-mriezka li { margin: 0; }
+/* ikonka druhu (variant 6): krabica, rozšírenie má odznak puzzle */
+.sh-znacka { position: absolute; top: .4rem; left: .4rem; z-index: 1; width: 2.5rem; height: 2.5rem; border-radius: 50%; box-shadow: 0 1px 4px rgba(0, 0, 0, .25); --odznak: #0d9488; --odznak-znak: #fff; }
+.sh-znacka svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.sh-znacka g { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.sh-znacka .pozadie { fill: color-mix(in srgb, var(--akcent) 10%, var(--pozadie)); }
+.sh-znacka .krabica { stroke: var(--akcent-text); stroke-width: 2; }
+.sh-znacka .odznak { fill: var(--odznak); stroke: var(--pozadie); stroke-width: 2.5; }
+.sh-znacka .puzzle { stroke: var(--odznak-znak); stroke-width: 2.4; }
+html[data-rezim="tmavy"] .sh-znacka { --odznak: #5eead4; --odznak-znak: #111827; }
+@media (prefers-color-scheme: dark) { html[data-rezim="system"] .sh-znacka { --odznak: #5eead4; --odznak-znak: #111827; } }
+.sh-obalka { position: relative; display: block; width: 100%; }
+/* na obálke rozšírenia o kúsok menšia, odznak ostáva čitateľný */
+.sh-obalka .sh-znacka { top: .15rem; left: .15rem; width: 2.5rem; height: 2.5rem; }
 /* hry aj rozšírenia: hra vľavo, jej rozšírenia vedľa nej */
 .sh-skupina { display: grid; gap: 1rem; grid-template-columns: minmax(0, 1fr); align-items: start; }
 .sh-mriezka.sh-jedna { grid-template-columns: minmax(0, 16rem); justify-content: center; margin: 0; }

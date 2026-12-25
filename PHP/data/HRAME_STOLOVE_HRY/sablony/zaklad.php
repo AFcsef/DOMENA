@@ -5,7 +5,7 @@ use Hsh\Jadro\Texty as T;
 /** @var array<string,mixed> $d */
 /** @var string $obsah */
 $sprava = !empty($d['prihlaseny']) && empty($d['len_2fa'])
-    && \in_array($d['sablona'], ['zoznam', 'detail', 'pozvanky', 'role_zoznam', 'role_formular', 'matica', 'moduly', 'nastavenie', 'vzhlad', 'texty'], true);
+    && \in_array($d['sablona'], ['zoznam', 'detail', 'pozvanky', 'role_zoznam', 'role_formular', 'matica', 'moduly', 'nastavenie', 'vzhlad', 'texty', 'rozlozenie'], true);
 $profil = !empty($d['prihlaseny']) && empty($d['len_2fa']) && \in_array($d['sablona'], ['profil', 'vzhlad_moj'], true);
 // stránky odoberateľného modulu: bočný panel a vlastný štýl
 $modul = null;

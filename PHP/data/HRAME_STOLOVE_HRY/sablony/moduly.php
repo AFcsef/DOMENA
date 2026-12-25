@@ -86,6 +86,4 @@ $hodnota = static fn(array $r, int $h): string => $r['jednotka'] === 'áno/nie'
 </details>
 </div>
 <?php endforeach; ?>
-<?php if (!empty($d['rozlozenie'])): require __DIR__ . '/moduly_rozlozenie.php'; ?>
-<script src="/HRAME_STOLOVE_HRY/assets/js/moduly.js" defer></script>
-<?php endif; ?>
+

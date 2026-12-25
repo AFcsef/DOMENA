@@ -63,6 +63,7 @@ final class Ikona
         'nastavenia_hier' => '<rect x="3" y="3" width="13" height="13" rx="3.5"/><circle cx="7.5" cy="7.5" r="1" fill="currentColor" stroke="none"/><circle cx="11.5" cy="11.5" r="1" fill="currentColor" stroke="none"/><circle cx="18.5" cy="17.5" r="3"/><path d="M18.5 12.5v1M18.5 21.5v1M13.5 17.5h1M22.5 17.5h1"/>',
         'zbalit' => '<path d="m11 7-5 5 5 5M18 7l-5 5 5 5"/>',
         'rozbalit' => '<path d="m13 7 5 5-5 5M6 7l5 5-5 5"/>',
+        'rozlozenie' => '<rect x="3" y="3" width="7" height="18" rx="2"/><rect x="14" y="3" width="7" height="8" rx="2"/><rect x="14" y="15" width="7" height="6" rx="2"/>',
         'vzhlad' => '<rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18M9 9v11"/>',
         'vzhlad_moj' => '<path d="M12 3a9 9 0 1 0 0 18c1.300 0 2-.9 2-1.800 0-1.600-1.200-1.700-1.200-2.900 0-1 .8-1.600 1.800-1.600H17a4 4 0 0 0 4-4C21 6.500 17 3 12 3z"/><circle cx="7.500" cy="11.500" r="1" fill="currentColor"/><circle cx="10" cy="7.500" r="1" fill="currentColor"/><circle cx="14.500" cy="7.500" r="1" fill="currentColor"/>',
         'kos' => '<path d="M5 7h14M10 7V5h4v2M7 7l1 13h8l1-13M10 11v5M14 11v5"/>',

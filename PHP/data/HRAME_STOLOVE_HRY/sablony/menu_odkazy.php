@@ -16,6 +16,9 @@ if (!empty($d['moze_zobrazit'])) {
 if (!empty($d['moze_nastavenia'])) {
     $odkazy['moduly'] = ['moduly/index.php', 'jadro.menu.moduly'];
 }
+if (!empty($d['moze_rozlozenie'])) {
+    $odkazy['rozlozenie'] = ['moduly/rozlozenie.php', 'jadro.menu.rozlozenie'];
+}
 if (!empty($d['moze_texty'])) {
     $odkazy['texty'] = ['texty/index.php', 'jadro.menu.texty'];
 }
@@ -44,7 +47,7 @@ $aktivna = ['detail' => 'zoznam', 'role_formular' => 'role_zoznam', 'matica' => 
 <p class="skupina"><?= T::t('jadro.menu.sprava') ?></p>
 <ul>
 <?php foreach ($odkazy as $kod => [$cesta, $kluc]): ?>
-  <li><a href="/HRAME_STOLOVE_HRY/<?= $cesta ?>"<?= $kod === $aktivna ? ' aria-current="page"' : '' ?>><?php $ikona = $ikonyModulov[$kod] ?? ["zoznam" => "pouzivatelia", "role_zoznam" => "roly"][$kod] ?? $kod; require __DIR__ . '/ikona_lista.php'; ?><span class="lista-text"><?= T::t($kluc) ?></span></a></li>
+  <li><a href="/HRAME_STOLOVE_HRY/<?= $cesta ?>"<?= $kod === $aktivna ? ' aria-current="page"' : '' ?><?= $kod === 'rozlozenie' ? ' class="podpolozka" title="' . T::t($kluc) . '"' : '' ?>><?php $ikona = $ikonyModulov[$kod] ?? ["zoznam" => "pouzivatelia", "role_zoznam" => "roly"][$kod] ?? $kod; require __DIR__ . '/ikona_lista.php'; ?><span class="lista-text"><?= T::t($kluc) ?></span></a></li>
 <?php endforeach; ?>
 </ul>
 <?php endif; ?>

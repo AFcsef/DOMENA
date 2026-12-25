@@ -110,6 +110,9 @@ input[type=number] { padding: .5rem; border: 1px solid var(--pole-okraj); }
 .bok a[aria-current=page] { background: color-mix(in srgb, var(--akcent) 10%, var(--pozadie)); color: var(--akcent-text); font-weight: 600; }
 .bok a[aria-current=page] .li-ikona { color: inherit; }
 .bok .skupina { margin: .5rem 0 .25rem; padding: 0 1.25rem; }
+/* podpoložka v ponuke správy (pod Správou modulov) */
+.bok a.podpolozka { padding-left: 2rem; }
+.ponuka nav a.podpolozka { padding-left: 2.25rem; }
 /* zbalenie a rozbalenie: okrúhle tlačidlo len s ikonkou v strede výšky, na hrane lišty */
 .obal { --lista: 3.75rem; }
 .bok button.lista-prepinac { position: fixed; top: 50vh; left: calc(var(--lista) - 1rem); z-index: 26; width: 2rem; height: 2rem; min-height: 0; margin: -1rem 0 0; padding: 0; display: flex; align-items: center; justify-content: center; border: 1px solid var(--okraj); border-radius: 50%; background: var(--pozadie); color: var(--jemny); box-shadow: 0 2px 6px rgba(0, 0, 0, .15); cursor: pointer; }
@@ -129,7 +132,7 @@ input[type=number] { padding: .5rem; border: 1px solid var(--pole-okraj); }
   .obal.lista-otvorena .lista-prepinac .li-rozbalit, .obal.lista-otvorena .lista-prepinac .t-rozbalit { display: none; }
 }
 @container lista (max-width: 6rem) {
-  .bok a { justify-content: center; padding-inline: 0; }
+  .bok a, .bok a.podpolozka { justify-content: center; padding-inline: 0; }
   .bok .lista-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .bok .skupina { height: 0; overflow: hidden; margin: .5rem .9rem; padding: 0; border-top: 1px solid var(--okraj); font-size: 0; }
   .bok nav > .skupina:first-child { display: none; }

@@ -5,7 +5,7 @@ use Hsh\Jadro\Sablona as S;
 use Hsh\Jadro\Texty as T;
 /** @var array<string,mixed> $d */
 // rozloženie hlavnej stránky: stĺpec je záložka, moduly v ňom sú na jednej stránke; presúva sa ťahaním (moduly.js) alebo šípkami
-$moduly = \array_column($d['rozlozenie'], null, 'kod');
+$moduly = \array_column($d['moduly'], null, 'kod');
 $zalozky = \array_filter($moduly, static fn(array $m): bool => $m['zobrazenie'] === 'zalozka');
 $poradie = \array_keys($zalozky);
 $skryte = static function (array $m, string $zobrazenie, ?string $hostitel, int $posun) use ($d): string {
@@ -55,8 +55,11 @@ $karta = static function (array $m) use ($moduly, $poradie, $sipka): void {
 <?php
 };
 ?>
+<h1><?= T::t('jadro.menu.rozlozenie') ?></h1>
+<?php if (!empty($d['hlaska'])): ?>
+<p class="hlaska" role="status"><?= S::e($d['hlaska']) ?></p>
+<?php endif; ?>
 <section class="blok rozlozenie" data-rozlozenie>
-  <h2><?= T::t('moduly.rozlozenie') ?></h2>
   <p class="drobne"><?= T::t('moduly.rozlozenie_popis') ?> <?= T::t('moduly.rozlozenie_navod') ?></p>
   <div class="rm-stlpce">
 <?php foreach ($zalozky as $kod => $hlavny): ?>
@@ -81,3 +84,4 @@ $karta = static function (array $m) use ($moduly, $poradie, $sipka): void {
     <input type="hidden" name="modul"><input type="hidden" name="zobrazenie"><input type="hidden" name="hostitel"><input type="hidden" name="nazov"><input type="hidden" name="posun" value="0">
   </form>
 </section>
+<script src="/HRAME_STOLOVE_HRY/assets/js/moduly.js" defer></script>

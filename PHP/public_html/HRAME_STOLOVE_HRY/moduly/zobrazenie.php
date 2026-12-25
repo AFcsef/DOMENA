@@ -23,7 +23,7 @@ if (Csrf::over()) {
     try {
         Db::zmena('sp_komponenty_nastav_zobrazenie', [$id, $kod, $pole('zobrazenie'), $pole('hostitel'), $pole('nazov'), \max(-1, \min(1, (int)$pole('posun')))]);
         Hlaska::nastav('role.ulozene');
-        Sablona::presmeruj('/HRAME_STOLOVE_HRY/moduly/index.php?modul=-');
+        Sablona::presmeruj('/HRAME_STOLOVE_HRY/moduly/rozlozenie.php');
     } catch (DbChyba) {
         $chyba = 'jadro.chyba.bez_opravnenia_sprava';
     }

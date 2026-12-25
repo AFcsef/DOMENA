@@ -612,3 +612,16 @@ html[data-rezim="tmavy"] button.ikonove.zmazat { color: #f87171; }
   details.modul .karty td[data-label] { position: relative; grid-template-columns: 11rem minmax(0, 1fr); column-gap: 1.5rem; }
   details.modul .karty td[data-label]::after { content: ""; position: absolute; top: 0; bottom: 0; left: 11.75rem; border-left: 1px solid var(--okraj); }
 }
+
+/* zapnutie modulu: prepínač v hlavičke karty vpravo */
+.modul-obal { position: relative; }
+.modul-obal > details.modul > summary { padding-right: 3.75rem; }
+.modul-prepinac { position: absolute; top: calc(.85rem * var(--h, 1)); right: 1.15rem; margin: 0; }
+.modul-prepinac button { display: block; position: relative; width: 2.75rem; height: 1.5rem; min-height: 0; margin: 0; padding: 0; border: 0; border-radius: 1rem; background: var(--vypnute); cursor: pointer; }
+.modul-prepinac button::after { content: ""; position: absolute; top: .15rem; left: .15rem; width: 1.2rem; height: 1.2rem; border-radius: 50%; background: #fff; transition: left .15s; }
+.modul-prepinac button[aria-checked=true] { background: var(--zapnute); }
+.modul-prepinac button[aria-checked=true]::after { left: 1.4rem; }
+.modul-prepinac button:hover:not(:disabled) { background: var(--vypnute); transform: none; box-shadow: 0 0 0 4px color-mix(in srgb, var(--vypnute) 25%, transparent); }
+.modul-prepinac button[aria-checked=true]:hover:not(:disabled) { background: color-mix(in srgb, var(--zapnute) 82%, #000); box-shadow: 0 0 0 4px color-mix(in srgb, var(--zapnute) 25%, transparent); }
+.modul-prepinac button:disabled { opacity: .5; cursor: default; }
+@media (forced-colors: active) { .modul-prepinac button { border: 1px solid ButtonText; } .modul-prepinac button::after { background: ButtonText; } }

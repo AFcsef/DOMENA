@@ -19,7 +19,7 @@ $hodnota = static fn(array $r, int $h): string => $r['jednotka'] === 'áno/nie'
 <?php // každý modul je malá zbalená karta; po uložení nastavenia ostane otvorená ?>
 <?php if ($d['nastavenia'] !== null): ?>
 <details class="modul blok"<?= (empty($d['hlaska']) && empty($d['chyba'])) || ($d['otvoreny'] ?? '') !== '' ? '' : ' open' ?>>
-<summary><h2><?= \Hsh\Jadro\Ikona::svg('moduly') ?><?= T::t('moduly.hlavny') ?></h2> <span class="drobne"><?= T::t('moduly.hlavny_popis') ?></span> <span class="stitok"><?= \Hsh\Jadro\Ikona::svg('nastavenia') ?><?= T::t('moduly.ma_nastavenia') ?></span></summary>
+<summary><h2><?= \Hsh\Jadro\Ikona::svg('moduly') ?><?= T::t('moduly.hlavny') ?></h2> <span class="drobne"><?= T::t('moduly.hlavny_popis') ?></span></summary>
 <div class="tabulka karty">
 <table>
   <caption class="skryte"><?= T::t('nastavenia.popis_tabulky') ?></caption>
@@ -69,18 +69,20 @@ $hodnota = static fn(array $r, int $h): string => $r['jednotka'] === 'áno/nie'
 </details>
 <?php endif; ?>
 <?php foreach ($d['moduly'] ?? [] as $m): $zapnuty = (int)$m['aktivny'] === 1; $moze = (int)$m['moze'] === 1; ?>
-<details class="modul blok"<?= $d['otvoreny'] === $m['kod'] ? ' open' : '' ?>>
-<summary><h2><?= \Hsh\Jadro\Ikona::svg($m['kod'] === 'stolove_hry' ? 'hra' : 'moduly') ?><?= S::e($m['nazov']) ?></h2> <span class="drobne"><?= S::e($m['popis']) ?></span><?php if (isset($d['karty'][$m['kod']])): ?> <span class="stitok"><?= \Hsh\Jadro\Ikona::svg('nastavenia') ?><?= T::t('moduly.ma_nastavenia') ?></span><?php endif; ?><?php if (!$zapnuty): ?> <span class="stitok"><?= T::t('moduly.vypnuty') ?></span><?php endif; ?></summary>
-<form method="post" action="/HRAME_STOLOVE_HRY/moduly/index.php">
+<div class="modul-obal">
+<form class="modul-prepinac" method="post" action="/HRAME_STOLOVE_HRY/moduly/index.php">
   <?= $d['csrf_pole'] ?>
   <input type="hidden" name="modul" value="<?= S::e($m['kod']) ?>">
-  <p><label class="prepinac"><input type="checkbox" name="aktivny" value="1"<?= $zapnuty ? ' checked' : '' ?><?= $moze ? '' : ' disabled' ?>> <?= T::t('moduly.zapnuty') ?></label></p>
-  <p class="drobne"><?= T::t('moduly.vypnutie_popis') ?></p>
-  <p><button type="submit"<?= $moze ? '' : ' disabled' ?>><?= \Hsh\Jadro\Ikona::svg('ulozit') ?><?= T::t('jadro.tlacidlo.ulozit') ?></button></p>
+  <input type="hidden" name="aktivny" value="<?= $zapnuty ? '0' : '1' ?>">
+  <button type="submit" role="switch" aria-checked="<?= $zapnuty ? 'true' : 'false' ?>" aria-label="<?= S::e($m['nazov']) ?>: <?= T::t('moduly.zapnuty') ?>" title="<?= T::t($zapnuty ? 'moduly.zapnuty' : 'moduly.vypnuty') ?>"<?= $moze ? '' : ' disabled' ?>></button>
 </form>
+<details class="modul blok"<?= $d['otvoreny'] === $m['kod'] ? ' open' : '' ?>>
+<summary><h2><?= \Hsh\Jadro\Ikona::svg($m['kod'] === 'stolove_hry' ? 'hra' : 'moduly') ?><?= S::e($m['nazov']) ?></h2> <span class="drobne"><?= S::e($m['popis']) ?></span></summary>
+<p class="drobne"><?= T::t('moduly.vypnutie_popis') ?></p>
 <?php if (isset($d['karty'][$m['kod']])): $rozsahy = $d['karty'][$m['kod']]['riadky']; $zModulov = true; ?>
 <h3><?= T::t('stolove_hry.nastavenia') ?></h3>
 <?php require __DIR__ . '/' . $d['karty'][$m['kod']]['sablona'] . '.php'; ?>
 <?php endif; ?>
 </details>
+</div>
 <?php endforeach; ?>

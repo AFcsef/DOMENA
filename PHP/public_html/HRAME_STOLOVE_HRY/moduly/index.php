@@ -25,7 +25,8 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
         try {
             Db::zmena('sp_komponenty_nastav_aktivny', [$id, $kod, ($_POST['aktivny'] ?? '') === '1' ? 1 : 0]);
             Hlaska::nastav('role.ulozene');
-            Sablona::presmeruj('/HRAME_STOLOVE_HRY/moduly/index.php?modul=' . \rawurlencode($kod));
+            // po prepnutí ostanú všetky karty zbalené
+            Sablona::presmeruj('/HRAME_STOLOVE_HRY/moduly/index.php?modul=-');
         } catch (DbChyba) {
             $chyba = Texty::text('jadro.chyba.bez_opravnenia_sprava');
         }

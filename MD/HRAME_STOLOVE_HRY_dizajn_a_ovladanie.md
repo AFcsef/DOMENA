@@ -128,3 +128,7 @@ Platia pre všetky terajšie aj budúce stránky a moduly. Pred návrhom alebo �
 - Zbierka u ostatných: na stránke hry blok „Majú / Chcú“, v profile „Moju zbierku vidia ostatní“ (predvolene zapnuté), neprihlásený nič z toho nevidí.
 - Výber ľudí vo filtri: skupiny a „Obľúbení“ ako štítky nad poľom, vybraní ako štítky s krížikom, hviezdička pri mene, režim „majú všetci / má aspoň jeden“. Skupiny vidí len ich vlastník.
 - Sekcie na stránke hry majú vždy viditeľný nadpis (nielen ikonku).
+
+- Detail hry nemá nad obrázkami nadpis ani ceruzku; správa obrázkov patrí do editácie.
+- Mazanie hier, rozšírení a komponentov je len príznak: položka ide do Zmazaných, odtiaľ sa obnoví alebo s kódom 2FA zmaže natrvalo.
+- Pred zmazaním sa web spýta „naozaj?“.

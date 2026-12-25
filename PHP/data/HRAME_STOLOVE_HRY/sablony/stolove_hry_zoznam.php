@@ -145,7 +145,10 @@ $pocetFiltrov = \count($stitky) - ($d['hladaj'] !== '' ? 1 : 0);
 ?>
 <div class="sh-hlava">
   <h1><?= T::t('stolove_hry.menu') ?></h1>
-  <p class="drobne"><?= T::t('stolove_hry.pocty', ['hry' => (int)$d['pocty']['hry'], 'rozsirenia' => (int)$d['pocty']['rozsirenia']]) ?></p>
+  <p class="drobne sh-pocty">
+    <span title="<?= T::t('stolove_hry.menu') ?>"><?php $ikonka('krabica'); ?> <?= (int)$d['pocty']['hry'] ?></span>
+    <span title="<?= T::t('stolove_hry.rozsirenia') ?>"><?php $ikonka('puzzle'); ?> <?= (int)$d['pocty']['rozsirenia'] ?></span>
+  </p>
 </div>
 <?php if ($d['uvod'] !== null) { require __DIR__ . '/uvod_oznamy.php'; } ?>
 <?php if (!empty($d['hlaska'])): ?>
@@ -246,7 +249,7 @@ $pilulky = \array_filter([
 <?php endif; ?>
 <?php $typ = (int)$r['typ']; require __DIR__ . '/stolove_hry_znacka.php'; ?>
 <?php if ((int)$r['rozsireni'] > 0): ?>
-        <span class="sh-plus" title="<?= T::t('stolove_hry.rozsirenia') ?>">+<?= (int)$r['rozsireni'] ?></span>
+        <span class="sh-plus" title="<?= T::t('stolove_hry.rozsirenia') ?>"><?php $ikona = 'puzzle'; require __DIR__ . '/ikona.php'; ?> <?= (int)$r['rozsireni'] ?></span>
 <?php endif; ?>
       </span>
       <span class="sh-telo">

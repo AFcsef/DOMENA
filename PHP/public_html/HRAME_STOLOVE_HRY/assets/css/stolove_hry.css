@@ -265,3 +265,9 @@ html[data-animacie="nie"] main .sh-mriezka li.sh-hra:hover, html[data-animacie="
 .sh-kocky-volby input:focus-visible + span { outline: 3px solid var(--akcent); outline-offset: 2px; }
 @media (max-width: 40rem) { .sh-polia .sh-kocky { grid-column: 1 / -1; } }
 .sh-kocky-volby .ikona { width: 1.7rem; height: 1.7rem; stroke-width: 2.3; }
+/* počty: ikonka a číslo */
+.sh-pocty { display: flex; gap: .9rem; font-size: 1rem; }
+.sh-pocty span { white-space: nowrap; }
+.sh-pocty .ikona { color: var(--akcent-text); vertical-align: -.2rem; }
+.sh-plus { display: flex; align-items: center; gap: .25rem; }
+.sh-plus .ikona { width: 1rem; height: 1rem; }

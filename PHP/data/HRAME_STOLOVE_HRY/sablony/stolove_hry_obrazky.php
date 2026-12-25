@@ -11,7 +11,7 @@ $obrazky = \array_values(\array_filter($data['prilohy'], static fn(array $r): bo
 <div class="sh-obrazky">
 <?php foreach ($obrazky as $o): ?>
 <?php if (\str_starts_with((string)$o['cesta'], '/')): ?>
-  <img src="<?= S::e($o['cesta']) ?>" alt="<?= S::e($o['nazov']) ?>" loading="lazy">
+  <img src="<?= S::e(\Hsh\StoloveHry\Subory::nahladAdresa((string)$o['cesta'])) ?>" alt="<?= S::e($o['nazov']) ?>" loading="lazy">
 <?php else: ?>
   <p><?= S::externyOdkaz((string)$o['cesta'], S::e($o['nazov'])) ?></p>
 <?php endif; ?>

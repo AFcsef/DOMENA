@@ -11,7 +11,8 @@ final class Subory
 {
     public const ADRESA = '/HRAME_STOLOVE_HRY/stolove_hry/subor.php?s=';
     public const TYPY = ['jpg' => 'image/jpeg', 'png' => 'image/png', 'gif' => 'image/gif', 'webp' => 'image/webp', 'pdf' => 'application/pdf'];
-    private const NAHLAD = 480; // dlhšia strana náhľadu v bodoch
+    private const NAHLAD = 720; // dlhšia strana náhľadu v bodoch
+    private const BIELA = 238; // od tejto hodnoty sa bod na okraji považuje za biele pozadie
     private const NAZOV = '/^[0-9a-f]{64}\.(jpg|png|gif|webp|pdf)$/D';
 
     public static function priecinok(): string
@@ -55,12 +56,12 @@ final class Subory
     /** Adresa zmenšeného obrázka pre zoznamy; cudzie adresy a iné súbory vráti bez zmeny. */
     public static function nahladAdresa(string $adresa): string
     {
-        return \str_starts_with($adresa, self::ADRESA) ? $adresa . '&n=1' : $adresa;
+        return \str_starts_with($adresa, self::ADRESA) ? $adresa . '&n=2' : $adresa;
     }
 
     /**
-     * Cesta k náhľadu uloženého obrázka; ak ešte nie je, vytvorí ho. Originál ostáva nezmenený.
-     * Null = použiť originál (malý obrázok, GIF, PDF, chýba rozšírenie GD alebo sa obrázok nedá prečítať).
+     * Cesta k náhľadu uloženého obrázka (WebP s priehľadnosťou); ak ešte nie je, vytvorí ho. Originál ostáva nezmenený.
+     * Null = použiť originál (GIF, PDF, chýba rozšírenie GD alebo sa obrázok nedá prečítať).
      */
     public static function nahlad(string $nazov): ?string
     {
@@ -70,18 +71,17 @@ final class Subory
             return null;
         }
         $dir = self::priecinok() . '/nahlady';
-        $ciel = "$dir/$nazov";
+        $ciel = $dir . '/' . \pathinfo($nazov, PATHINFO_FILENAME) . '.webp';
         if (\is_file($ciel)) {
             return $ciel;
         }
-        $rozmer = \function_exists('imagecreatetruecolor') ? @\getimagesize($zdroj) : false;
+        $rozmer = \function_exists('imagewebp') ? @\getimagesize($zdroj) : false;
         // veľmi veľké obrázky sa nespracujú, aby nedošla pamäť
-        if ($rozmer === false || \max($rozmer[0], $rozmer[1]) <= self::NAHLAD || $rozmer[0] * $rozmer[1] > 40_000_000) {
+        if ($rozmer === false || $rozmer[0] * $rozmer[1] > 40_000_000) {
             return null;
         }
-        $limit = \ini_get('memory_limit');
-        if ($limit !== '-1') {
-            @\ini_set('memory_limit', '384M');
+        if (\ini_get('memory_limit') !== '-1') {
+            \ini_set('memory_limit', '384M');
         }
         $obraz = @\imagecreatefromstring((string)\file_get_contents($zdroj));
         if ($obraz === false) {
@@ -101,26 +101,112 @@ final class Subory
         }
         $sirka = \imagesx($obraz);
         $vyska = \imagesy($obraz);
-        $pomer = self::NAHLAD / \max($sirka, $vyska);
+        $pomer = \min(1, self::NAHLAD / \max($sirka, $vyska));
         $maly = \imagecreatetruecolor(\max(1, (int)\round($sirka * $pomer)), \max(1, (int)\round($vyska * $pomer)));
         \imagealphablending($maly, false);
         \imagesavealpha($maly, true);
         \imagecopyresampled($maly, $obraz, 0, 0, 0, 0, \imagesx($maly), \imagesy($maly), $sirka, $vyska);
+        self::priehladnePozadie($maly);
         if (!\is_dir($dir)) {
             \mkdir($dir, 0750, true);
         }
         // zápis cez dočasný súbor, aby sa nevydal rozpísaný náhľad
         $docasny = $ciel . '.' . \bin2hex(\random_bytes(4));
-        $ok = match ($typ) {
-            'jpg' => \imagejpeg($maly, $docasny, 82),
-            'png' => \imagepng($maly, $docasny, 9),
-            default => \imagewebp($maly, $docasny, 82),
-        };
-        if (!$ok || !@\rename($docasny, $ciel)) {
-            @\unlink($docasny);
+        if (!\imagewebp($maly, $docasny, 86) || !\rename($docasny, $ciel)) {
             return \is_file($ciel) ? $ciel : null;
         }
         return $ciel;
+    }
+
+    /**
+     * Biele pozadie spojené s okrajom obrázka spraví priehľadným. Biele miesta vnútri krabice ostávajú.
+     * Keď nie je biela aspoň polovica okraja (fotka, obálka na celú plochu), obrázok sa nemení.
+     */
+    private static function priehladnePozadie(\GdImage $o): void
+    {
+        $s = \imagesx($o);
+        $v = \imagesy($o);
+        // 2 = biele (pozadie), 1 = už priehľadné, 0 = obsah
+        $druh = static function (int $c): int {
+            if ((($c >> 24) & 127) > 100) {
+                return 1;
+            }
+            $r = ($c >> 16) & 255;
+            $g = ($c >> 8) & 255;
+            $m = $c & 255;
+            $min = \min($r, $g, $m);
+            return $min >= self::BIELA && \max($r, $g, $m) - $min <= 10 ? 2 : 0;
+        };
+        $okraj = [];
+        for ($x = 0; $x < $s; $x++) {
+            $okraj[] = $x;
+            $okraj[] = ($v - 1) * $s + $x;
+        }
+        for ($y = 1; $y < $v - 1; $y++) {
+            $okraj[] = $y * $s;
+            $okraj[] = $y * $s + $s - 1;
+        }
+        $biele = 0;
+        foreach ($okraj as $i) {
+            $biele += $druh(\imagecolorat($o, $i % $s, \intdiv($i, $s))) > 0 ? 1 : 0;
+        }
+        if ($biele < 0.5 * \count($okraj)) {
+            return;
+        }
+        $bol = \str_repeat('.', $s * $v);
+        $pozadie = [];
+        $hrana = [];
+        $rad = $okraj;
+        while ($rad !== []) {
+            $i = \array_pop($rad);
+            if ($bol[$i] !== '.') {
+                continue;
+            }
+            $x = $i % $s;
+            $y = \intdiv($i, $s);
+            if ($druh(\imagecolorat($o, $x, $y)) === 0) {
+                $bol[$i] = 'h';
+                $hrana[] = $i;
+                continue;
+            }
+            $bol[$i] = 'p';
+            $pozadie[] = $i;
+            if ($x > 0) {
+                $rad[] = $i - 1;
+            }
+            if ($x < $s - 1) {
+                $rad[] = $i + 1;
+            }
+            if ($y > 0) {
+                $rad[] = $i - $s;
+            }
+            if ($y < $v - 1) {
+                $rad[] = $i + $s;
+            }
+        }
+        // takmer prázdny výsledok znamená svetlý obsah, vtedy radšej nič nemeniť
+        if (\count($pozadie) > 0.97 * $s * $v) {
+            return;
+        }
+        foreach ($pozadie as $i) {
+            \imagesetpixel($o, $i % $s, \intdiv($i, $s), 0x7FFFFFFF);
+        }
+        // vyhladenie okraja: svetlé body na hrane sa čiastočne spriehľadnia a zbavia bieleho nádychu
+        foreach ($hrana as $i) {
+            $x = $i % $s;
+            $y = \intdiv($i, $s);
+            $c = \imagecolorat($o, $x, $y);
+            $r = ($c >> 16) & 255;
+            $g = ($c >> 8) & 255;
+            $m = $c & 255;
+            $min = \min($r, $g, $m);
+            if ($min <= 190) {
+                continue;
+            }
+            $kryje = \max(0.15, (255 - $min) / 65);
+            $f = static fn(int $z): int => \max(0, \min(255, (int)\round(255 - (255 - $z) / $kryje)));
+            \imagesetpixel($o, $x, $y, ((int)\round(127 * (1 - $kryje)) << 24) | ($f($r) << 16) | ($f($g) << 8) | $f($m));
+        }
     }
 
     public static function poslany(string $pole): bool

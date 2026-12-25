@@ -145,3 +145,4 @@ Hotové a lokálne overené: úprava priamo v riadku ceruzkou na celom webe (bez
 - 25. 12.: SQL 090 (rozbaľovací filter) spustené lokálne.
 - 25. 12.: SQL 091 (text Otvoriť) spustené lokálne.
 - 25. 12.: náhľady obrázkov 480 px (subory\stolove_hry\nahlady, vytvárajú sa samy); originály ostávajú. Lokálne PHP má zapnuté gd a exif.
+- 25. 12.: náhľady sú WebP 720 px s priehľadným pozadím (adresa subor.php?...&n=2), používa ich aj galéria na stránke hry.

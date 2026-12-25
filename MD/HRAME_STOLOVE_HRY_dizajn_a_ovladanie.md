@@ -95,3 +95,4 @@ Platia pre všetky terajšie aj budúce stránky a moduly. Pred návrhom alebo �
 - Každá ikonka má bublinu s popisom z tabuľky textov, aj každá budúca (atribút title; na telefóne podržaním prsta).
 - Karty hier a rozšírení pri nabehnutí myšou vystúpia do popredia (zdvihnutie a tieň), bez podčiarknutia a podfarbenia.
 - Ikonky sú jednofarebné čiarové (farba zvýraznenia), žiadne farebné emoji; platí aj pre nové.
+- Náhľady obrázkov majú priehľadné pozadie: pri pridaní sa automaticky odstráni biele pozadie spojené s okrajom; originály sa nemenia.

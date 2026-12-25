@@ -426,3 +426,4 @@ dl.sh-zaznam { gap: .35rem 0; }
 .so-js .so-pridat button { display: none; }
 .so-pridat label:focus-within { outline: 2px solid var(--akcent); }
 .so-nahrava { opacity: .5; pointer-events: none; }
+.gal-hlava [hidden] { display: none; }

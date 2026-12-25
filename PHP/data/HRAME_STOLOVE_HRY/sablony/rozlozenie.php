@@ -26,7 +26,7 @@ $karta = static function (array $m) use ($moduly, $poradie, $sipka): void {
     $zapnuty = (int)$m['aktivny'] === 1;
     $host = $m['zobrazenie'] === 'zalozka' ? null : (string)$m['hostitel'];
     ?>
-<li class="rm-karta<?= $zapnuty ? '' : ' vypnuty' ?>" data-modul="<?= S::e($m['kod']) ?>" data-nazov="<?= S::e($m['nazov']) ?>" data-zalozka="<?= S::e((string)$m['nazov_zalozky']) ?>"<?= $moze ? ' data-presun' : '' ?>>
+<li class="rm-karta<?= $zapnuty ? '' : ' vypnuty' ?>" data-modul="<?= S::e($m['kod']) ?>" data-nazov="<?= S::e($m['nazov']) ?>" data-zalozka="<?= S::e((string)$m['nazov_zalozky']) ?>" data-zobrazenie="<?= S::e($m['zobrazenie']) ?>" data-t-pred="<?= T::t('moduly.vlozit_pred', ['modul' => $m['nazov']]) ?>" data-t-za="<?= T::t('moduly.vlozit_za', ['modul' => $m['nazov']]) ?>" data-t-sucast="<?= T::t('moduly.sem_sucast', ['modul' => $m['nazov']]) ?>"<?= $moze ? ' data-presun' : '' ?>>
   <span class="rm-uchop" aria-hidden="true"><svg class="ikona" viewBox="0 0 24 24" focusable="false"><path d="M9 6h.01M9 12h.01M9 18h.01M15 6h.01M15 12h.01M15 18h.01"/></svg></span>
   <?= Ikona::svg($m['kod'] === 'stolove_hry' ? 'hra' : 'moduly', 'ikona') ?>
   <strong><?= S::e($m['nazov']) ?></strong>
@@ -64,24 +64,19 @@ $karta = static function (array $m) use ($moduly, $poradie, $sipka): void {
   <div class="rm-stlpce">
 <?php foreach ($zalozky as $kod => $hlavny): ?>
     <div class="rm-stlpec" data-host="<?= S::e($kod) ?>">
-      <h3><?= T::t('moduly.zalozka_nadpis', ['nazov' => (string)($hlavny['nazov_zalozky'] ?? '') ?: $hlavny['nazov']]) ?></h3>
-      <p class="rm-ciara" data-cil="pred"><?= T::t('moduly.vlozit_pred', ['modul' => $hlavny['nazov']]) ?></p>
+      <h3 data-cil="stlpec" data-t="<?= T::t('moduly.zalozka_pred', ['nazov' => (string)($hlavny['nazov_zalozky'] ?? '') ?: $hlavny['nazov']]) ?>"><?= T::t('moduly.zalozka_nadpis', ['nazov' => (string)($hlavny['nazov_zalozky'] ?? '') ?: $hlavny['nazov']]) ?></h3>
       <ul>
 <?php foreach ($moduly as $m) { if ($m['hostitel'] === $kod && $m['zobrazenie'] === 'pred') { $karta($m); } } ?>
-        <li class="rm-hlavny" data-cil="sucast">
-          <ul><?php $karta($hlavny); ?></ul>
-          <span class="rm-sucast"><?= T::t('moduly.sem_sucast', ['modul' => $hlavny['nazov']]) ?></span>
-        </li>
+<?php $karta($hlavny); ?>
 <?php foreach ($moduly as $m) { if ($m['hostitel'] === $kod && ($m['zobrazenie'] === 'sucast' || $m['zobrazenie'] === 'za')) { $karta($m); } } ?>
       </ul>
-      <p class="rm-ciara" data-cil="za"><?= T::t('moduly.vlozit_za', ['modul' => $hlavny['nazov']]) ?></p>
     </div>
 <?php endforeach; ?>
-    <div class="rm-nova" data-cil="zalozka"><span aria-hidden="true">+</span> <?= T::t('moduly.nova_zalozka') ?></div>
+    <div class="rm-nova" data-cil="zalozka" data-t="<?= T::t('moduly.nova_zalozka') ?>"><span aria-hidden="true">+</span> <?= T::t('moduly.nova_zalozka') ?></div>
   </div>
   <form method="post" action="/HRAME_STOLOVE_HRY/moduly/zobrazenie.php" data-presun-form hidden>
     <?= $d['csrf_pole'] ?>
-    <input type="hidden" name="modul"><input type="hidden" name="zobrazenie"><input type="hidden" name="hostitel"><input type="hidden" name="nazov"><input type="hidden" name="posun" value="0">
+    <input type="hidden" name="modul"><input type="hidden" name="zobrazenie"><input type="hidden" name="hostitel"><input type="hidden" name="nazov"><input type="hidden" name="posun" value="0"><input type="hidden" name="pred">
   </form>
 </section>
 <script src="/HRAME_STOLOVE_HRY/assets/js/moduly.js" defer></script>

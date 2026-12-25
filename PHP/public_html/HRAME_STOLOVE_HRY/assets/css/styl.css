@@ -653,14 +653,15 @@ html[data-rezim="tmavy"] button.ikonove.zmazat { color: #f87171; }
 .rm-sipky form { margin: 0; }
 .rm-sipky button:disabled { opacity: .35; cursor: default; }
 .rm-nova { display: flex; align-items: center; justify-content: center; gap: .4rem; border-style: dashed; color: var(--jemny); min-height: 4rem; }
-.rm-ciara, .rm-sucast { display: none; }
-.rm-taha .rm-ciara { display: block; margin: .25rem 0 .5rem; padding: .35rem; border-bottom: 3px solid var(--okraj); font-size: .85rem; text-align: right; color: var(--jemny); }
-.rm-taha .rm-sucast { display: block; font-size: .85rem; text-align: center; color: var(--jemny); padding: .2rem; }
-.rm-taha .rm-hlavny { border: 2px dashed var(--okraj); border-radius: calc(.75rem * var(--r, 1)); padding: .25rem; }
-.rm-taha { user-select: none; cursor: grabbing; }
-.rozlozenie .rm-nad { border-color: var(--akcent); color: var(--akcent-text); background: color-mix(in srgb, var(--akcent) 10%, var(--pozadie)); }
-.rozlozenie .rm-nad .rm-sucast { color: var(--akcent-text); font-weight: 600; }
+.rm-karta[data-presun] { cursor: grab; }
+.rm-stlpec h3[data-cil] { border: 2px dashed transparent; border-radius: calc(.5rem * var(--r, 1)); padding: .25rem; }
+.rm-taha .rm-stlpec h3[data-cil] { border-color: var(--okraj); }
+.rm-taha, .rm-taha .rm-karta { user-select: none; cursor: grabbing; }
+.rozlozenie li.rm-karta.rm-hore { box-shadow: 0 -.3rem 0 var(--akcent); }
+.rozlozenie li.rm-karta.rm-dole { box-shadow: 0 .3rem 0 var(--akcent); }
+.rozlozenie .rm-nova.rm-nad, .rozlozenie h3.rm-nad, .rozlozenie li.rm-karta.rm-nad { border: 2px dashed var(--akcent); color: var(--akcent-text); background: color-mix(in srgb, var(--akcent) 10%, var(--pozadie)); }
 .rm-tahana { opacity: .4; }
+.rm-duch span { display: block; font-weight: 400; font-size: .85rem; color: var(--akcent-text); }
 .rm-duch { position: fixed; z-index: 60; pointer-events: none; padding: .6rem 1rem; border: 1px solid var(--akcent); border-radius: calc(.6rem * var(--r, 1)); background: var(--pozadie); color: var(--text); font-weight: 600; box-shadow: 0 10px 24px rgba(0, 0, 0, .25); transform: rotate(-2deg); }
 /* záložky modulov */
 .zalozky { display: flex; gap: .25rem; overflow-x: auto; border-bottom: 1px solid var(--okraj); margin-bottom: 1rem; }

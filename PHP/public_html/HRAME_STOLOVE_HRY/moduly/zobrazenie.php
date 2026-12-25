@@ -21,7 +21,7 @@ $kod = $pole('modul');
 $chyba = 'jadro.chyba.csrf';
 if (Csrf::over()) {
     try {
-        Db::zmena('sp_komponenty_nastav_zobrazenie', [$id, $kod, $pole('zobrazenie'), $pole('hostitel'), $pole('nazov'), \max(-1, \min(1, (int)$pole('posun')))]);
+        Db::zmena('sp_komponenty_nastav_zobrazenie', [$id, $kod, $pole('zobrazenie'), $pole('hostitel'), $pole('nazov'), \max(-1, \min(1, (int)$pole('posun'))), $pole('pred') === '' ? null : $pole('pred')]);
         Hlaska::nastav('role.ulozene');
         Sablona::presmeruj('/HRAME_STOLOVE_HRY/moduly/rozlozenie.php');
     } catch (DbChyba) {

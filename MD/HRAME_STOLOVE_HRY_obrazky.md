@@ -23,5 +23,8 @@
 | e2cada | Carcassonne: Věž |
 | f8490f | Carcassonne: Cirkus |
 
+| 5d1158, a65d73, ed59d9, f7183b, 1dc4a4 | Duna: obsah hier, Nesmrtelnost obsah, Deluxe, žetóny |
+| 110485, e7bbc8 | Duna: krabice Nesmrtelnost a Rodové linie (orezané podľa obrysu) |
+
 ## Prázdny obrázok
 `6b7fa434…e2bbcd0.png` (1×1 bod, 70 B, z importu 2026-12-24) nepatrí k žiadnej hre – v databáze naň nie je odkaz. Nezmazaný.

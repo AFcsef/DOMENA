@@ -25,10 +25,29 @@ function text(string $html): string
     return \trim(\preg_replace('~\n{3,}~', "\n\n", $s));
 }
 
+/** Riadky obsahu balenia; „70+“ znamená viac než, riadok triedy „nad“ je medzinadpis. */
+function komponenty(string $html): array
+{
+    $vysledok = [];
+    $pod = false;
+    \preg_match_all('~<li([^>]*)>\s*(?:<span>\s*(\d+)\s*(<i>\+</i>)?\s*</span>)?(.*?)</li>~si', $html, $mm, PREG_SET_ORDER);
+    foreach ($mm as $m) {
+        if (\str_contains($m[1], 'nad')) {
+            $pod = true;
+            $vysledok[] = ['nazov' => \rtrim(text($m[4]), ':'), 'pocet' => null, 'druh' => 'nadpis'];
+            continue;
+        }
+        $vysledok[] = ['nazov' => text($m[4]), 'pocet' => $m[2] !== '' ? (int)$m[2] : null,
+            'viac' => $m[3] !== '' ? 1 : 0, 'uroven' => $pod ? 1 : 0];
+    }
+    return $vysledok;
+}
+
 /** Rozbor jednej starej stránky; $adresa je adresa jej priečinka na webe. */
 function rozbor(string $subor, string $adresa): array
 {
-    $t = \file_get_contents($subor);
+    // doplnky majú vlastné záznamy (import_duna.php), do hry samotnej nepatria
+    $t = \preg_replace('~<!-- Doplnky-->.*?(?=<!-- Odkazy)~s', '', \file_get_contents($subor));
     $h = ['nazov' => text(\preg_match('~<P ALIGN="CENTER"><B>(.*?)</B>~si', $t, $m) ? $m[1] : '')];
     $par = [];
     \preg_match_all('~<tr[^>]*><td[^>]*>([^<]{3,40}):</td>\s*<td[^>]*>(.*?)</td></tr>~si', $t, $mm, PREG_SET_ORDER);
@@ -46,7 +65,10 @@ function rozbor(string $subor, string $adresa): array
     $h['vek_od'] = $rozsah($par['Odporúčaný vek'] ?? '')[0];
     $h['rok_originalu'] = $rok($par['Rok vydania (originál)'] ?? '');
     $h['rok_czsk'] = $rok($par['Rok vydania (CZ/SK)'] ?? '');
-    $h['czsk_stav'] = $h['rok_czsk'] !== null ? 'vydane' : 'neoverene';
+    if (\preg_match('~^(\d{4})\s*[-–]\s*(\d{4})$~u', $par['Rok vydania (originál)'] ?? '', $m)) {
+        [$h['rok_originalu'], $h['rok_originalu_do']] = [(int)$m[1], (int)$m[2]];
+    }
+    $h['czsk_stav'] =  $h['rok_czsk'] !== null ? 'vydane' : 'neoverene';
     $h['autori'] = $zoznam($par['Autor'] ?? '');
     $h['vydavatelia'] = $zoznam($par['Výrobca'] ?? '');
     $h['druhy_mena'] = $zoznam($par['Typ hry'] ?? '');
@@ -91,12 +113,7 @@ function rozbor(string $subor, string $adresa): array
     }
     $h['sekcie'] = $sekcie;
 
-    $h['komponenty'] = [];
-    \preg_match_all('~<li>\s*(?:<span>(\d+)</span>)?(.*?)</li>~si', $t, $mm, PREG_SET_ORDER);
-    foreach ($mm as $m) {
-        $h['komponenty'][] = ['nazov' => text($m[2]), 'pocet' => $m[1] !== '' ? (int)$m[1] : null];
-    }
-
+    $h['komponenty'] = \preg_match('~<B>Obsah balenia:</B>(.*?)</table>~si', $t, $m) ? komponenty($m[1]) : [];
     $h['prilohy'] = [];
     foreach (['Odkazy' => 'odkaz', 'Na stiahnutie' => 'subor', 'Počítačové verzie' => 'pocitacova'] as $cast => $druh) {
         if (!\preg_match('~<B>' . $cast . ':</B>(.*?)</table>~si', $t, $m)) {
@@ -120,8 +137,8 @@ function zapis(int $kto, array $h, int $typ, ?int $zaklad, array $druhy): int
 {
     $data = ['nazov' => $h['nazov'], 'typ' => $typ, 'zakladna' => $zaklad, 'popis' => $h['popis'],
         'druhy' => \array_values(\array_intersect_key($druhy, \array_flip($h['druhy_mena'])))];
-    foreach (['rok_originalu', 'rok_czsk', 'czsk_stav', 'nahoda', 'hraci_od', 'hraci_do', 'minuty_od', 'minuty_do', 'vek_od', 'autori', 'vydavatelia'] as $k) {
-        $data[$k] = $h[$k];
+    foreach (['rok_originalu', 'rok_originalu_do', 'rok_czsk', 'czsk_stav', 'nahoda', 'hraci_od', 'hraci_do', 'minuty_od', 'minuty_do', 'vek_od', 'autori', 'vydavatelia'] as $k) {
+        $data[$k] = $h[$k] ?? null;
     }
     $id = (int)Db::volaOut('sp_stolove_hry_uloz', [$kto, null, \json_encode($data, JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR), 0])[0];
     if ($h['komponenty'] !== []) {
@@ -131,7 +148,7 @@ function zapis(int $kto, array $h, int $typ, ?int $zaklad, array $druhy): int
         Db::vola('sp_stolove_hry_priloha_uloz', [$kto, $id, null, $p['druh'], $p['nazov'], $p['cesta'], '', 0, '']);
     }
     foreach ($h['sekcie'] as $n => $s) {
-        Db::vola('sp_stolove_hry_sekcia_uloz', [$kto, $id, null, $s['nadpis'], $s['uvod'], $s['polozky'] !== [] ? 2 : 1]);
+        Db::vola('sp_stolove_hry_sekcia_uloz', [$kto, $id, null, $s['nadpis'], $s['uvod'], $s['polozky'] !== [] ? 2 : 1, 1]);
         $casti = Db::vola('sp_stolove_hry_casti', [$kto, $id, 'sekcie']);
         $idSekcie = (int)$casti[$n]['id'];
         foreach ($s['polozky'] as [$nazov, $popisPolozky]) {
@@ -140,6 +157,11 @@ function zapis(int $kto, array $h, int $typ, ?int $zaklad, array $druhy): int
     }
     Db::vola('sp_stolove_hry_stav', [$kto, $id, 2, null]);
     return $id;
+}
+
+// pri vložení z iného skriptu sa použijú len funkcie
+if (\realpath($argv[0]) !== __FILE__) {
+    return;
 }
 
 try {

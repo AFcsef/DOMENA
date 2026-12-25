@@ -72,6 +72,15 @@ final class Sablona
                 }
             }
             $d['moze_pozyvat'] =\array_intersect(['pouzivatelia.pozyvat', 'pouzivatelia.spravovat'], $prava) !== [];
+        } else {
+            // verejné stránky modulu potrebujú jeho štýl a skript
+            $d['moduly_menu'] = [];
+            foreach (\glob(HSH_DATA . '/src/*/menu.php') ?: [] as $subor) {
+                $m = require $subor;
+                if (!empty($m['verejne'])) {
+                    $d['moduly_menu'][] = $m;
+                }
+            }
         }
         try {
             $d['vzhlad'] = Vzhlad::platny($d['prihlaseny'] ? (int)Relacia::id() : null);

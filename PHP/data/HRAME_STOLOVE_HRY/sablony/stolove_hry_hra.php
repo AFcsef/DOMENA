@@ -22,6 +22,7 @@ $id = (int)$h['id'];
 <?php if ($d['zaklad'] !== null): ?>
 <p><span class="stitok zeleny"><?= T::t('stolove_hry.rozsirenie_hry', ['hra' => $d['zaklad']['nazov']]) ?></span></p>
 <?php endif; ?>
+<?php if ($d['prihlaseny']): ?>
 <div class="sh-akcie">
 <?php foreach (['mam' => 'stolove_hry.mam', 'chcem' => 'stolove_hry.chcem'] as $pole => $kluc): ?>
   <form method="post">
@@ -69,6 +70,7 @@ if ((int)$h['moja'] === 1 && $s !== 2 && (int)$h['moze_upravit'] === 1):
 <?php endif; ?>
 <?php endif; ?>
 </div>
+<?php endif; ?>
 <?php require __DIR__ . '/stolove_hry_obrazky.php'; $bezObrazkov = true; ?>
 <div class="sh-detail-obal">
 <div class="sh-detail<?= $d['zaklad'] !== null || $d['rozsirenia'] !== [] ? ' s-bokom' : '' ?>">

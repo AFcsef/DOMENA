@@ -53,7 +53,7 @@ $pocetFiltrov = \count(\array_filter([$d['hraci'], $d['hraci_max'], $d['minuty']
 ?>
 <div class="sh-hlava">
   <h1><?= T::t('stolove_hry.menu') ?></h1>
-  <p class="drobne"><?= T::t('stolove_hry.najdene_pocet', ['pocet' => (int)$d['str']['celkom']]) ?></p>
+  <p class="drobne"><?= T::t('stolove_hry.pocty', ['hry' => (int)$d['pocty']['hry'], 'rozsirenia' => (int)$d['pocty']['rozsirenia']]) ?><?php if ($d['filtrovane']): ?><br><?= T::t('stolove_hry.najdene_pocet', ['pocet' => (int)$d['str']['celkom']]) ?><?php endif; ?></p>
 </div>
 <?php if ($d['uvod'] !== null) { require __DIR__ . '/uvod_oznamy.php'; } ?>
 <?php if (!empty($d['hlaska'])): ?>
@@ -76,10 +76,12 @@ $vyber('minuty', T::t('stolove_hry.pole.minuty'), $minutyM, $d['minuty']);
 $vyber('vek', T::t('stolove_hry.filter_vek'), $vekM, $d['vek']);
 $vyber('nahoda', T::t('stolove_hry.pole.nahoda'), $nahodaM, $d['nahoda']);
 $vyber('polozky', T::t('stolove_hry.polozky'), [1 => T::text('stolove_hry.polozky_zakladne'), 2 => T::text('stolove_hry.rozsirenia'), 3 => T::text('stolove_hry.polozky_vsetko')], $d['polozky']);
-$vyber('vyber', T::t('zoznam.stav'), ['' => T::text('stolove_hry.vsetky'), 'mam' => T::text('stolove_hry.mam'), 'chcem' => T::text('stolove_hry.chcem'),
-    'navrhy' => T::text('stolove_hry.stav.navrhy'), 'koncepty' => T::text('stolove_hry.stav.koncepty')], $d['vyber']);
+if (!$d['verejnost']) {
+    $vyber('vyber', T::t('zoznam.stav'), ['' => T::text('stolove_hry.vsetky'), 'mam' => T::text('stolove_hry.mam'), 'chcem' => T::text('stolove_hry.chcem'),
+        'navrhy' => T::text('stolove_hry.stav.navrhy'), 'koncepty' => T::text('stolove_hry.stav.koncepty')], $d['vyber']);
+}
 ?>
-<?php if (!$d['smie_vlastnikov']): ?>
+<?php if (!$d['smie_vlastnikov'] && !$d['verejnost']): ?>
     <p class="sh-moje"><label class="sh-volba"><input type="checkbox" class="sh-vypinac" name="vlastnik[]" value="<?= (int)$d['ja'] ?>"<?= $d['vlastnici'] !== [] ? ' checked' : '' ?>><span><?= T::t('stolove_hry.len_moje') ?></span></label></p>
 <?php endif; ?>
 <?php if ($d['ponuka_vlastnikov'] !== []):

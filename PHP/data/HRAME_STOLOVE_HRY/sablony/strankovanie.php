@@ -59,6 +59,7 @@ $sipkaVpravo = '<svg class="ikona" viewBox="0 0 24 24" aria-hidden="true" focusa
 <?php endif; ?>
   </nav>
 <?php endif; ?>
+<?php if (empty($str['bez_volby'])): // počet na stranu je osobná voľba prihláseného ?>
   <div class="str-pocet">
     <span aria-hidden="true"><?= T::t('strankovanie.na_stranu') ?></span>
     <details class="str-volba">
@@ -84,4 +85,5 @@ $sipkaVpravo = '<svg class="ikona" viewBox="0 0 24 24" aria-hidden="true" focusa
       </div>
     </details>
   </div>
+<?php endif; ?>
 </div>

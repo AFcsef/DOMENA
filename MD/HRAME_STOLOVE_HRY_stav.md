@@ -139,3 +139,4 @@ Hotové a lokálne overené: úprava priamo v riadku ceruzkou na celom webe (bez
 - Na mne: pustiť webovú skúšku hier (web_stolove_hry), keď Martin netestuje (zakladá skúšobné hry), a upraviť ju na nové filtre.
 - Známa staršia chyba skúšky: test_011 (tabuľka tokenov po ROLLBACK).
 - Po zapnutí PC: spusti_lokalny_web.cmd.
+- 25. 12.: SQL 086 (verejné zobrazenie zverejnených hier) a 087 (počty hier a rozšírení) spustené lokálne.

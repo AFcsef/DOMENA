@@ -13,7 +13,7 @@ use Hsh\Jadro\Texty;
 use Hsh\Pouzivatelia\Prava;
 use Hsh\StoloveHry\Hra;
 
-$id = Hra::prihlaseny();
+$id = Hra::divak();
 $adresa = '/HRAME_STOLOVE_HRY/stolove_hry/index.php';
 $hladaj = \is_string($_GET['hladaj'] ?? null) ? \mb_substr(\trim($_GET['hladaj']), 0, 100) : '';
 // zoznam čísel z adresy (viac volieb naraz), najviac 100
@@ -46,11 +46,16 @@ $predvolene = \in_array($vyber, ['navrhy', 'koncepty'], true) ? 3 : 1;
 $polozky = Hra::idZAdresy('polozky');
 $polozky = \in_array($polozky, [1, 2, 3], true) ? $polozky : $predvolene;
 $vlastnici = $cisla('vlastnik');
-$prava = Prava::moje($id);
+$prava = $id === null ? [] : Prava::moje($id);
+// verejnosť nemá osobné voľby ani filter vlastníkov
+if ($id === null) {
+    $vyber = '';
+    $vlastnici = [];
+}
 // bez práva na filter vlastníkov ostane len voľba „Len moje hry“ (kontroluje to aj databáza)
 $smieVlastnikov = \in_array('stolove_hry.filter_vlastnikov', $prava, true);
 if (!$smieVlastnikov) {
-    $vlastnici = \in_array($id, $vlastnici, true) ? [$id] : [];
+    $vlastnici = $id !== null && \in_array($id, $vlastnici, true) ? [$id] : [];
 }
 $vsetci = $vlastnici !== [] && ($_GET['vsetci'] ?? '') === '1' ? 1 : 0;
 $strana = \max(1, \min(100000, (int)($_GET['strana'] ?? 1)));
@@ -64,8 +69,10 @@ if ($vlastnici !== []) {
     $filter['vlastnik'] = $vlastnici;
 }
 $spat = $adresa . ($filter !== [] ? '?' . \http_build_query($filter) : '');
-Strankovanie::spracuj($id, $spat);
-$naStranu = Strankovanie::naStranu($id);
+if ($id !== null) {
+    Strankovanie::spracuj($id, $spat);
+}
+$naStranu = $id === null ? Strankovanie::PREDVOLENE : Strankovanie::naStranu($id);
 $json = static fn(array $a): ?string => $a === [] ? null : (string)\json_encode($a);
 
 try {
@@ -76,7 +83,13 @@ try {
         $minuty ?: null, $vek ?: null, $nahoda ?: null, $polozky, $druhJeden, $hraciMax ?: null, $minutyNad ? 1 : 0]);
     $ponukaVlastnikov = $smieVlastnikov ? Db::vola('sp_stolove_hry_vlastnici', [$id]) : [];
     $druhy = Db::vola('sp_stolove_hry_druhy', [$id]);
+    $pocty = Db::vola('sp_stolove_hry_pocty', [$id])[0] ?? ['hry' => 0, 'rozsirenia' => 0];
 } catch (DbChyba) {
+    if ($id === null) {
+        // modul je vypnutý: verejnosť vidí čistý úvod
+        Sablona::vykresli('uvod', ['nadpis' => Texty::text('jadro.menu.uvod')]);
+        exit;
+    }
     Sablona::vykresli('chyba', ['nadpis' => Texty::text('jadro.chyba.bez_opravnenia_nadpis'), 'sprava' => Texty::text('jadro.chyba.bez_opravnenia_sprava')], 403);
     exit;
 }
@@ -86,12 +99,14 @@ if ($hry === [] && $strana > 1) {
 Sablona::vykresli('stolove_hry_zoznam', [
     'nadpis' => Texty::text('stolove_hry.menu'),
     'ponuky' => $ponuky,
+    'pocty' => $pocty,
     'hry' => $hry, 'druhy' => $druhy, 'hladaj' => $hladaj, 'druhy_vybrane' => $druhyVybrane, 'druh_jeden' => $druhJeden,
     'hraci' => $hraci, 'hraci_max' => $hraciMax, 'minuty' => $minuty, 'vek' => $vek, 'nahoda' => $nahoda, 'polozky' => $polozky, 'vyber' => $vyber, 'filtrovane' => $filter !== [],
+    'verejnost' => $id === null,
     'vlastnici' => $vlastnici, 'vsetci' => $vsetci, 'ponuka_vlastnikov' => $ponukaVlastnikov, 'smie_vlastnikov' => $smieVlastnikov, 'ja' => $id,
     'moze_pridat' => \array_intersect(['stolove_hry.navrhnut', 'stolove_hry.upravit'], $prava) !== [],
-    'str' => ['celkom' => $hry === [] ? 0 : (int)$hry[0]['celkom'], 'strana' => $strana, 'na_stranu' => $naStranu, 'adresa' => $adresa, 'filter' => $filter, 'param' => 'strana'],
-    'oznamenia' => Db::vola('sp_stolove_hry_oznamenia', [$id]),
+    'str' => ['celkom' => $hry === [] ? 0 : (int)$hry[0]['celkom'], 'strana' => $strana, 'na_stranu' => $naStranu, 'adresa' => $adresa, 'filter' => $filter, 'param' => 'strana', 'bez_volby' => $id === null],
+    'oznamenia' => $id === null ? [] : Db::vola('sp_stolove_hry_oznamenia', [$id]),
     'hlaska' => Hlaska::vezmi(),
     'uvod' => $uvod ?? null,
 ]);

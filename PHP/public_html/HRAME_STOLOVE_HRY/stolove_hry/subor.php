@@ -8,7 +8,7 @@ use Hsh\Jadro\DbChyba;
 use Hsh\StoloveHry\Hra;
 use Hsh\StoloveHry\Subory;
 
-$id = Hra::prihlaseny();
+$id = Hra::divak();
 $s = \is_string($_GET['s'] ?? null) ? $_GET['s'] : '';
 $cesta = Subory::cesta($s);
 try {

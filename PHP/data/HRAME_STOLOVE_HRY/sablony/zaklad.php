@@ -14,7 +14,7 @@ foreach ($d['moduly_menu'] ?? [] as $m) {
         $modul = $m;
     }
 }
-$sprava = $sprava || ($modul !== null && empty($d['len_2fa']));
+$sprava = $sprava || ($modul !== null && !empty($d['prihlaseny']) && empty($d['len_2fa']));
 $v = $d['vzhlad'];
 $logo = $v['ma_logo'] ? '/HRAME_STOLOVE_HRY/logo.php?v=' . (int)$v['verzia'] : null;
 ?><!DOCTYPE html>

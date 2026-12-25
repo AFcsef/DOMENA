@@ -9,6 +9,14 @@ use Hsh\Jadro\Texty;
 
 // hlavná stránka je verejná a čistá; prihlásený na nej vidí len upozornenia k svojmu účtu
 if (Relacia::id() === null) {
+    // verejnosti sa zobrazí modul, ktorý je hlavnou stránkou a má verejný pohľad
+    foreach (\glob(HSH_DATA . '/src/*/menu.php') ?: [] as $subor) {
+        $m = require $subor;
+        if (!empty($m['domov']) && !empty($m['verejne'])) {
+            require __DIR__ . '/' . $m['cesta'];
+            exit;
+        }
+    }
     Sablona::vykresli('uvod', ['nadpis' => Texty::text('jadro.menu.uvod')]);
     exit;
 }

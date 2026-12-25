@@ -39,3 +39,6 @@ DROP TABLE IF EXISTS stolove_hry_rozsahy, stolove_hry_sekcie_polozky, stolove_hr
   stolove_hry_hry_vydavatelia, stolove_hry_vydavatelia, stolove_hry_pouzivatelia, stolove_hry_vazby, stolove_hry;
 UPDATE komponenty SET aktivny = 0 WHERE kod = 'stolove_hry';
 -- texty a práva modulu ostávajú (komponent je vypnutý, práva neplatia)
+
+DROP PROCEDURE IF EXISTS sp_stolove_hry_pocty;
+DROP FUNCTION IF EXISTS fn_stolove_hry_verejne;

@@ -12,7 +12,11 @@ use Hsh\Jadro\Texty;
 use Hsh\Pouzivatelia\Cerstve2fa;
 use Hsh\StoloveHry\Hra;
 
-$id = Hra::prihlaseny();
+$id = Hra::divak();
+// zmeny len po prihlásení
+if ($id === null && ($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
+    Sablona::presmeruj('/HRAME_STOLOVE_HRY/prihlasenie.php');
+}
 $idHry = Hra::idZAdresy();
 if (Hra::nacitaj($id, $idHry) === null) {
     Hra::nenajdena();

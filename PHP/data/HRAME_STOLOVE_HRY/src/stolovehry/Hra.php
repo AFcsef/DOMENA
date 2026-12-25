@@ -27,7 +27,7 @@ final class Hra
     public const CISLA = ['rok_originalu', 'rok_originalu_do', 'rok_czsk', 'nahoda', 'hraci_od', 'hraci_do', 'minuty_od', 'minuty_do', 'vek_od'];
 
     /** Ponuky hodnôt pre filter a editor (menia sa v nastaveniach hier). @return array<string,list<int>|int> */
-    public static function ponuky(int $kto): array
+    public static function ponuky(?int $kto): array
     {
         $vysledok = [];
         foreach (Db::vola('sp_stolove_hry_rozsahy', [$kto]) as $r) {
@@ -44,7 +44,7 @@ final class Hra
     }
 
     /** Všetko, čo treba na zobrazenie jednej hry; null, ak neexistuje alebo ju prihlásený nesmie vidieť. */
-    public static function nacitaj(int $kto, int $idHry): ?array
+    public static function nacitaj(?int $kto, int $idHry): ?array
     {
         try {
             $hra = Db::vola('sp_stolove_hry_nacitaj', [$kto, $idHry])[0] ?? null;
@@ -200,6 +200,12 @@ final class Hra
             }
         }
         return $vystup;
+    }
+
+    /** Kto si hry pozerá: prihlásený, alebo null (verejnosť vidí len zverejnené; stráži databáza). */
+    public static function divak(): ?int
+    {
+        return Relacia::id() === null ? null : Relacia::vyzadujPrihlasenie();
     }
 
     public static function prihlaseny(): int

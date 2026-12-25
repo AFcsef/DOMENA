@@ -133,6 +133,9 @@ input[type=number] { padding: .5rem; border: 1px solid var(--pole-okraj); }
 :is(.matica, .prepinac) input[type=checkbox]:checked { background: var(--zapnute); }
 :is(.matica, .prepinac) input[type=checkbox]:checked::after { left: 1.4rem; }
 :is(.matica, .prepinac) input[type=checkbox]:disabled { opacity: .5; cursor: default; }
+/* popis prepínača sa zalamuje vedľa neho, nie popod */
+label.prepinac { display: flex; align-items: flex-start; gap: .6rem; }
+label.prepinac input[type=checkbox] { flex: none; margin: 0; }
 @media (forced-colors: active) { :is(.matica, .prepinac) input[type=checkbox] { appearance: auto; -webkit-appearance: auto; width: auto; height: auto; } :is(.matica, .prepinac) input[type=checkbox]::after { display: none; } }
 /* oddelené bloky: sivé pozadie, biele zaoblené karty, väčšie medzery (všetky stránky) */
 body { background: var(--plocha); }

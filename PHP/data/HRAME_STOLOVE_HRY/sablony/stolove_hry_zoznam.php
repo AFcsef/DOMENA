@@ -234,7 +234,8 @@ if ($d['ponuka_vlastnikov'] !== []) {
 <?php else: ?>
 <?php
 $zorad = $d['zorad'];
-$karta = static function (array $r) use ($ikonka, $zorad): void {
+$verejnost = (bool)$d['verejnost'];
+$karta = static function (array $r) use ($ikonka, $zorad, $verejnost): void {
 $typ = (int)$r['typ'];
 $nazov = (string)$r['nazov'];
 $zaklad = $typ === 1 ? '' : (string)$r['zaklad'];
@@ -258,8 +259,9 @@ $udaje = [
     ['hodiny', $minut, T::t('stolove_hry.min'), 'stolove_hry.pole.minuty'],
     ['vek', $r['vek_od'] === null ? '' : (int)$r['vek_od'] . '+', T::t('stolove_hry.filter_vek'), 'stolove_hry.pole.vek'],
     ['kocka' . ($nahoda ?: ''), $nahoda === 0 ? '' : $nahoda . '/5', T::t('stolove_hry.pole.nahoda'), 'stolove_hry.pole.nahoda'],
-    // šiesty stĺpec vedľa náhody: počet rozšírení
-    ['puzzle', (int)$r['rozsireni'] > 0 ? (string)(int)$r['rozsireni'] : '', T::t('stolove_hry.karta.rozsirenia'), 'stolove_hry.rozsirenia'],
+    // šiesty stĺpec vedľa náhody: rozšírenia zapísané na webe, prihlásenému tie z jeho zbierky
+    ['puzzle', (int)$r['rozsireni'] > 0 ? (string)(int)$r[$verejnost ? 'rozsireni' : 'moje_rozsireni'] : '', T::t($verejnost ? 'stolove_hry.karta.rozsirenia' : 'stolove_hry.karta.moje'),
+        $verejnost ? 'stolove_hry.karta.rozsirenia_na_webe' : 'stolove_hry.karta.rozsirenia_moje'],
 ];
 $kratke = \array_filter([$hraci === '' ? '' : $hraci . ' ' . T::text('stolove_hry.hraci'), $minut === '' ? '' : $minut . ' ' . T::text('stolove_hry.min')]);
 ?>

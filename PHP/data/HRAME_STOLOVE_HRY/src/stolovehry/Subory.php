@@ -56,7 +56,7 @@ final class Subory
     /** Adresa zmenšeného obrázka pre zoznamy; cudzie adresy a iné súbory vráti bez zmeny. */
     public static function nahladAdresa(string $adresa): string
     {
-        return \str_starts_with($adresa, self::ADRESA) ? $adresa . '&n=2' : $adresa;
+        return \str_starts_with($adresa, self::ADRESA) ? $adresa . '&n=3' : $adresa;
     }
 
     /**
@@ -74,6 +74,13 @@ final class Subory
         $ciel = $dir . '/' . \pathinfo($nazov, PATHINFO_FILENAME) . '.webp';
         if (\is_file($ciel)) {
             return $ciel;
+        }
+        // ručne opravená kópia (opravene\) má prednosť pred originálom a jej pozadie sa už neupravuje
+        $opraveny = self::priecinok() . '/opravene/' . \pathinfo($nazov, PATHINFO_FILENAME) . '.png';
+        $jeOpraveny = \is_file($opraveny);
+        if ($jeOpraveny) {
+            $zdroj = $opraveny;
+            $typ = 'png';
         }
         $rozmer = \function_exists('imagewebp') ? @\getimagesize($zdroj) : false;
         // veľmi veľké obrázky sa nespracujú, aby nedošla pamäť
@@ -106,7 +113,9 @@ final class Subory
         \imagealphablending($maly, false);
         \imagesavealpha($maly, true);
         \imagecopyresampled($maly, $obraz, 0, 0, 0, 0, \imagesx($maly), \imagesy($maly), $sirka, $vyska);
-        self::priehladnePozadie($maly);
+        if (!$jeOpraveny) {
+            self::priehladnePozadie($maly);
+        }
         if (!\is_dir($dir)) {
             \mkdir($dir, 0750, true);
         }

@@ -378,7 +378,8 @@ dl.sh-zaznam { gap: .35rem 0; }
 /* galéria obrázkov hry: tri bloky naraz */
 .gal { margin-bottom: 1rem; }
 .gal-hlava { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin-bottom: .75rem; }
-.gal-hlava h2 { margin: 0 auto 0 0; font-size: 1.1rem; }
+.gal-hlava { justify-content: flex-end; }
+.gal-hlava:not(:has(> :not([hidden]))) { display: none; }
 .gal-okno { overflow-x: auto; }
 .gal-js .gal-okno { overflow: hidden; }
 .gal-toci .gal-okno { touch-action: pan-y; cursor: grab; }
@@ -507,3 +508,10 @@ dl.sh-zaznam { gap: .35rem 0; }
 .sh-moja-zbierka h2 { margin: 0 .5rem 0 0; font-size: 1.05rem; }
 .sh-moja-zbierka form, .sh-moja-zbierka button { margin: 0; }
 @media (max-width: 40rem) { .sh-moja-zbierka h2 { flex: 1 0 100%; } }
+
+/* Zmazané hry a komponenty */
+.sh-kos { list-style: none; margin: 0; padding: 0; }
+.sh-kos > li { display: flex; flex-wrap: wrap; align-items: flex-start; gap: .5rem 1rem; padding: .75rem 0; border-top: 1px solid var(--ciara, rgba(128,128,128,.3)); }
+.sh-kos > li:first-child { border-top: 0; }
+.sh-kos .sh-kos-popis { margin-right: auto; min-width: 12rem; }
+.sh-kos .sh-kos-popis strong { display: block; overflow-wrap: anywhere; }

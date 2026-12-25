@@ -611,3 +611,12 @@ document.addEventListener('change', function (e) {
     });
   });
 }());
+// zmazanie komponentu a obrázka až po potvrdení (beží pred ostatnými obsluhami odoslania)
+window.addEventListener('submit', function (e) {
+  'use strict';
+  var text = e.target.getAttribute('data-naozaj');
+  if (text && !window.confirm(text)) {
+    e.preventDefault();
+    e.stopPropagation();
+  }
+}, true);

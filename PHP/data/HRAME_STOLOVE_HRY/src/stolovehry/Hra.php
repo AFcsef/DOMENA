@@ -79,6 +79,8 @@ final class Hra
             'CHYBA_ZAKLAD' => 'stolove_hry.chyba_zaklad',
             'CHYBA_ROZSAH' => 'stolove_hry.chyba_rozsah',
             'MA_ROZSIRENIA' => 'stolove_hry.chyba_ma_rozsirenia',
+            'ZMAZ_ROZSIRENIA' => 'stolove_hry.chyba_zmaz_rozsirenia',
+            'MA_PODRADENE' => 'stolove_hry.chyba_ma_podradene',
             'JE_ROZSIRENIE' => 'stolove_hry.chyba_je_rozsirenie',
             'CHYBA_VAZBA' => 'stolove_hry.chyba_vazba',
             'VAZBA_UZ_JE' => 'stolove_hry.chyba_vazba_uz',

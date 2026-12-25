@@ -90,6 +90,9 @@ if ((int)$h['moja'] === 1 && $s !== 2 && (int)$h['moze_upravit'] === 1):
 <?php if ((int)$h['moze_zmazat'] === 1): ?>
 <details class="blok">
   <summary><?= \Hsh\Jadro\Ikona::svg('kos') ?><?= T::t('stolove_hry.zmazat') ?></summary>
+<?php if ($d['zaklad'] === null && $d['rozsirenia'] !== []): ?>
+  <p class="upozornenie"><?= T::t('stolove_hry.chyba_zmaz_rozsirenia') ?></p>
+<?php else: ?>
   <p><?= T::t('stolove_hry.zmazat_popis') ?></p>
   <form method="post">
     <?= $d['csrf_pole'] ?>
@@ -98,5 +101,6 @@ if ((int)$h['moja'] === 1 && $s !== 2 && (int)$h['moze_upravit'] === 1):
       <input id="kod2fa" name="kod2fa" type="text" inputmode="numeric" maxlength="7" autocomplete="one-time-code" required></p>
     <p><button type="submit"><?= \Hsh\Jadro\Ikona::svg('kos') ?><?= T::t('jadro.akcia.zmazat') ?></button></p>
   </form>
+<?php endif; ?>
 </details>
 <?php endif; ?>

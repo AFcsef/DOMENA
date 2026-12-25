@@ -162,6 +162,7 @@ Sablona::vykresli('stolove_hry_zoznam', [
     'stlpce' => (int)($zobrazenie['stlpce'] ?? 0) ?: (int)$ponuky['nahlady_stlpce'],
     'spat' => $strana > 1 ? $adresa . '?' . \http_build_query($filter + ['strana' => $strana]) : $spat,
     'vlastnici' => $vlastnici, 'vsetci' => $vsetci, 'ponuka_vlastnikov' => $ponukaVlastnikov, 'smie_vlastnikov' => $smieVlastnikov, 'ja' => $id,
+    'moze_zmazat' => \in_array('stolove_hry.zmazat', $prava, true),
     'moze_pridat' => \array_intersect(['stolove_hry.navrhnut', 'stolove_hry.upravit'], $prava) !== [],
     'str' => ['celkom' => $hry === [] ? 0 : (int)$hry[0]['celkom'], 'strana' => $strana, 'na_stranu' => $naStranu, 'adresa' => $adresa, 'filter' => $filter, 'param' => 'strana', 'bez_volby' => $id === null],
     'moje_skupiny' => $smieVlastnikov ? Hra::skupinyLudi($id) : [],

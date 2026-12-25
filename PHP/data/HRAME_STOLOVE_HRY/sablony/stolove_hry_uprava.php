@@ -31,7 +31,7 @@ $sipky = static function (string $cast, int $riadok) use ($skryte, $adresa): voi
     }
 };
 $zmazat = static function (string $cast, int $riadok, bool $maDeti = false) use ($skryte, $adresa): void {
-    echo '<form method="post" action="' . S::e($adresa) . '" class="sh-zmazat">' . $skryte('zmazat_riadok', $cast, $riadok)
+    echo '<form method="post" action="' . S::e($adresa) . '" class="sh-zmazat"' . ($cast === 'komponenty' ? ' data-naozaj="' . T::t('stolove_hry.naozaj_komponent') . '"' : '') . '>' . $skryte('zmazat_riadok', $cast, $riadok)
         . ($maDeti ? '<label class="volba"><input type="checkbox" class="sh-vypinac" name="aj_podriadene" value="1"> ' . T::t('stolove_hry.aj_podriadene') . '</label> ' : '')
         . R::tlacidloIkona('zmazat', T::t('jadro.akcia.zmazat')) . '</form>';
 };
@@ -233,7 +233,7 @@ $formular = static function (?array $k, ?int $nad, bool $vyber = false) use ($sk
 </details>
 
 <?php $zmazatObrazok = static function (int $riadok) use ($skryte, $adresa): void {
-    echo '<form method="post" action="' . S::e($adresa) . '" class="sh-zmazat">' . $skryte('zmazat_riadok', 'prilohy', $riadok)
+    echo '<form method="post" action="' . S::e($adresa) . '" class="sh-zmazat" data-naozaj="' . T::t('stolove_hry.naozaj_obrazok') . '">' . $skryte('zmazat_riadok', 'prilohy', $riadok)
         . '<input type="hidden" name="spat" value="obrazky">' . R::tlacidloIkona('zmazat', T::t('jadro.akcia.zmazat')) . '</form>';
 };
 require __DIR__ . '/stolove_hry_sprava_obrazkov.php'; ?>

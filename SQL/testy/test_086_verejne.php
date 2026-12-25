@@ -16,7 +16,7 @@ function riadky(PDO $p, string $sql): array|string {
     catch (PDOException $e) { return $e->errorInfo[2] ?? 'chyba'; }
 }
 function zoznam(PDO $p, string $filter = 'NULL'): array|string {
-    return riadky($p, "CALL sp_stolove_hry_zoznam(NULL,'',NULL,NULL,$filter,1,200,NULL,0,NULL,NULL,NULL,3,0,NULL,0)");
+    return riadky($p, "CALL sp_stolove_hry_zoznam(NULL,'',NULL,NULL,$filter,1,200,NULL,0,NULL,NULL,NULL,3,0,NULL,0,NULL,0)");
 }
 
 $p->beginTransaction();

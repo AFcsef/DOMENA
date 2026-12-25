@@ -34,7 +34,9 @@ DROP PROCEDURE IF EXISTS sp_stolove_hry_over_citat;
 DROP PROCEDURE IF EXISTS sp_stolove_hry_zakaz;
 DROP FUNCTION IF EXISTS fn_stolove_hry_smie_upravit;
 DROP FUNCTION IF EXISTS fn_stolove_hry_vidi;
-DROP TABLE IF EXISTS stolove_hry_rozsahy, stolove_hry_sekcie_polozky, stolove_hry_sekcie, stolove_hry_komponenty, stolove_hry_prilohy,
+DROP PROCEDURE IF EXISTS sp_stolove_hry_zobrazenie;
+DROP PROCEDURE IF EXISTS sp_stolove_hry_zobrazenie_uloz;
+DROP TABLE IF EXISTS stolove_hry_zobrazenie, stolove_hry_rozsahy, stolove_hry_sekcie_polozky, stolove_hry_sekcie, stolove_hry_komponenty, stolove_hry_prilohy,
   stolove_hry_hry_druhy, stolove_hry_druhy, stolove_hry_hry_autori, stolove_hry_autori,
   stolove_hry_hry_vydavatelia, stolove_hry_vydavatelia, stolove_hry_pouzivatelia, stolove_hry_vazby, stolove_hry;
 UPDATE komponenty SET aktivny = 0 WHERE kod = 'stolove_hry';

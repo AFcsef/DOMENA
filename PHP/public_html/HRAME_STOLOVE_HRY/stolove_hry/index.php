@@ -78,6 +78,12 @@ if ($id !== null) {
     Strankovanie::spracuj($id, $spat);
 }
 $naStranu = $id === null ? Strankovanie::PREDVOLENE : Strankovanie::naStranu($id);
+// zoradenie: nepatrí medzi filtre (neráta sa do ich počtu), ale prenáša sa v adrese spolu s nimi
+$zorad = \in_array($_GET['zorad'] ?? '', ['rok', 'hraci', 'dlzka', 'vek', 'nahoda', 'vydavatel', 'pridane'], true) ? (string)$_GET['zorad'] : 'nazov';
+$opacne = ($_GET['smer'] ?? '') === 'z' ? 1 : 0;
+$filtrovane = $filter !== [];
+$filter += \array_filter(['zorad' => $zorad === 'nazov' ? '' : $zorad, 'smer' => $opacne === 1 ? 'z' : '']);
+$spat = $adresa . ($filter !== [] ? '?' . \http_build_query($filter) : '');
 $json = static fn(array $a): ?string => $a === [] ? null : (string)\json_encode($a);
 
 try {
@@ -87,14 +93,24 @@ try {
     // pri voľbe hry aj rozšírenia sa stránkuje po hrách a ku každej sa doplnia jej rozšírenia
     $vBlokoch = $polozky === 3 && $podmienka === '';
     $hry = Db::vola('sp_stolove_hry_zoznam', [$id, $hladaj, $json($druhyVybrane), $hraci ?: null, $podmienka, $strana, $naStranu, $json($vlastnici), $vsetci,
-        $minuty ?: null, $vek ?: null, $nahoda ?: null, $vBlokoch ? 1 : $polozky, 1, $hraciMax ?: null, $minutyNad ? 1 : 0]);
+        $minuty ?: null, $vek ?: null, $nahoda ?: null, $vBlokoch ? 1 : $polozky, 1, $hraciMax ?: null, $minutyNad ? 1 : 0, $zorad, $opacne]);
     $skupiny = null;
     if ($vBlokoch) {
         $skupiny = [];
         foreach ($hry as $r) {
             $vazby = Db::vola('sp_stolove_hry_casti', [$id, (int)$r['id'], 'vazby']);
-            $skupiny[(int)$r['id']] = \array_values(\array_filter($vazby, static fn(array $v): bool => (int)$v['smer'] === 1));
+            // rozšírenie sa zobrazí rovnakou kartou ako hra
+            $skupiny[(int)$r['id']] = \array_values(\array_map(
+                static fn(array $v): array => \array_merge($v, ['id' => (int)$v['id_hry'], 'zaklad' => (string)$r['nazov'], 'rozsireni' => 0, 's_rozsirenim' => '', 'najdene' => '', 'stav' => 2, 'mam' => 0, 'chcem' => 0]),
+                \array_filter($vazby, static fn(array $v): bool => (int)$v['smer'] === 1)
+            ));
         }
+    }
+    // veľkosť obrázkov: voľba používateľa (u neprihláseného z cookie), inak predvolená zo správy
+    if ($id === null) {
+        $zobrazenie = \preg_match('/^([1-3]?)\.([12]?)$/', (string)($_COOKIE['sh_zobrazenie'] ?? ''), $m) === 1 ? ['velkost' => $m[1], 'stlpce' => $m[2]] : [];
+    } else {
+        $zobrazenie = Db::vola('sp_stolove_hry_zobrazenie', [$id])[0] ?? [];
     }
     $ponukaVlastnikov = $smieVlastnikov ? Db::vola('sp_stolove_hry_vlastnici', [$id]) : [];
     $druhy = Db::vola('sp_stolove_hry_druhy', [$id]);
@@ -116,8 +132,11 @@ Sablona::vykresli('stolove_hry_zoznam', [
     'ponuky' => $ponuky,
     'pocty' => $pocty,
     'skupiny' => $skupiny, 'hry' => $hry, 'druhy' => $druhy, 'hladaj' => $hladaj, 'druhy_vybrane' => $druhyVybrane,
-    'hraci' => $hraci, 'hraci_max' => $hraciMax, 'minuty' => $minuty, 'vek' => $vek, 'nahoda' => $nahoda, 'polozky' => $polozky, 'vyber' => $vyber, 'mam' => $mam, 'chcem' => $chcem, 'smie_schvalit' => \in_array('stolove_hry.schvalit', $prava, true), 'filtrovane' => $filter !== [],
+    'hraci' => $hraci, 'hraci_max' => $hraciMax, 'minuty' => $minuty, 'vek' => $vek, 'nahoda' => $nahoda, 'polozky' => $polozky, 'vyber' => $vyber, 'mam' => $mam, 'chcem' => $chcem, 'smie_schvalit' => \in_array('stolove_hry.schvalit', $prava, true), 'filtrovane' => $filtrovane, 'zorad' => $zorad, 'opacne' => $opacne,
     'verejnost' => $id === null,
+    'velkost' => (int)($zobrazenie['velkost'] ?? 0) ?: (int)$ponuky['nahlady_velkost'],
+    'stlpce' => (int)($zobrazenie['stlpce'] ?? 0) ?: (int)$ponuky['nahlady_stlpce'],
+    'spat' => $strana > 1 ? $adresa . '?' . \http_build_query($filter + ['strana' => $strana]) : $spat,
     'vlastnici' => $vlastnici, 'vsetci' => $vsetci, 'ponuka_vlastnikov' => $ponukaVlastnikov, 'smie_vlastnikov' => $smieVlastnikov, 'ja' => $id,
     'moze_pridat' => \array_intersect(['stolove_hry.navrhnut', 'stolove_hry.upravit'], $prava) !== [],
     'str' => ['celkom' => $hry === [] ? 0 : (int)$hry[0]['celkom'], 'strana' => $strana, 'na_stranu' => $naStranu, 'adresa' => $adresa, 'filter' => $filter, 'param' => 'strana', 'bez_volby' => $id === null],

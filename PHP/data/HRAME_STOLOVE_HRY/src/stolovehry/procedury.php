@@ -8,7 +8,7 @@ return [
         'sp_stolove_hry_oznamenia', 'sp_stolove_hry_precitane', 'sp_stolove_hry_mam_chcem', 'sp_stolove_hry_stav', 'sp_stolove_hry_zmaz',
         'sp_stolove_hry_komponent_uloz', 'sp_stolove_hry_komponenty_vloz', 'sp_stolove_hry_sekcia_uloz',
         'sp_stolove_hry_polozka_uloz', 'sp_stolove_hry_priloha_uloz', 'sp_stolove_hry_cast_zmaz',
-        'sp_stolove_hry_posun', 'sp_stolove_hry_vazba_pridaj', 'sp_stolove_hry_nazvy', 'sp_stolove_hry_podla_nazvu', 'sp_stolove_hry_komponenty_ponuka', 'sp_stolove_hry_vlastnici', 'sp_stolove_hry_subor', 'sp_stolove_hry_rozsahy', 'sp_stolove_hry_rozsah_uloz',
+        'sp_stolove_hry_posun', 'sp_stolove_hry_vazba_pridaj', 'sp_stolove_hry_nazvy', 'sp_stolove_hry_podla_nazvu', 'sp_stolove_hry_komponenty_ponuka', 'sp_stolove_hry_vlastnici', 'sp_stolove_hry_subor', 'sp_stolove_hry_rozsahy', 'sp_stolove_hry_rozsah_uloz', 'sp_stolove_hry_zobrazenie', 'sp_stolove_hry_zobrazenie_uloz',
     ],
     'out' => ['sp_stolove_hry_uloz' => 1],
 ];

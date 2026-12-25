@@ -710,3 +710,14 @@ pozývame vás na web Hráme stolové hry. |  |
 | `stolove_hry.zobrazit_hry` | text | Zobraziť hry |
 | `stolove_hry.hladane` | text | Hľadané |
 | `jadro.tlacidlo.otvorit` | text | Otvoriť |
+| `stolove_hry.karta.rok` | text | rok |
+| `stolove_hry.velkost_nahladov` | text | Veľkosť náhľadov |
+| `stolove_hry.stlpce_jeden` | text | 1 stĺpec |
+| `stolove_hry.stlpce_dva` | text | 2 stĺpce |
+| `stolove_hry.rozsah.nahlady_velkost` | text | Predvolená veľkosť obrázkov na PC (1 malé, 2 stredné, 3 veľké) |
+| `stolove_hry.rozsah.nahlady_stlpce` | text | Predvolený počet stĺpcov na telefóne (1 alebo 2) |
+| `stolove_hry.zoradit` | text | Zoradiť |
+| `stolove_hry.zorad.rok` | text | Rok vydania |
+| `stolove_hry.zorad.vydavatel` | text | Vydavateľ |
+| `stolove_hry.zorad.pridane` | text | Naposledy pridané |
+| `stolove_hry.zorad.smer` | text | Opačné poradie |

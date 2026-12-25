@@ -51,14 +51,14 @@ t('autor ma oznamenie o zverejneni', count(rows("CALL sp_stolove_hry_oznamenia($
 t('vratenie s poznamkou', ch("CALL sp_stolove_hry_stav($a,$h2,0,'doplnit')") === '' && z("SELECT CONCAT(stav,oznamenie,schvalenie_poznamka) FROM stolove_hry WHERE id=$h2") === '02doplnit');
 t('cudzi koncept nevidi ani spravca', ch("CALL sp_stolove_hry_nacitaj($a,$h2)") === 'HRA_NEEXISTUJE');
 t('len pre mna: autor zverejni', ch("CALL sp_stolove_hry_stav($n,$h2,3,NULL)") === '' && ch("CALL sp_stolove_hry_nacitaj($n,$h2)") === '' && uloz($n, $h2, ['nazov' => 'T Navrh 2'], (int)z("SELECT verzia FROM stolove_hry WHERE id=$h2")) === '');
-t('len pre mna: nik iny nevidi', ch("CALL sp_stolove_hry_nacitaj($a,$h2)") === 'HRA_NEEXISTUJE' && ch("CALL sp_stolove_hry_nacitaj($b,$h2)") === 'HRA_NEEXISTUJE' && count(rows("CALL sp_stolove_hry_zoznam($a,'T Navrh',NULL,NULL,'',1,20,NULL,0,NULL,NULL,NULL,3,0,NULL,0)")) === 0);
+t('len pre mna: nik iny nevidi', ch("CALL sp_stolove_hry_nacitaj($a,$h2)") === 'HRA_NEEXISTUJE' && ch("CALL sp_stolove_hry_nacitaj($b,$h2)") === 'HRA_NEEXISTUJE' && count(rows("CALL sp_stolove_hry_zoznam($a,'T Navrh',NULL,NULL,'',1,20,NULL,0,NULL,NULL,NULL,3,0,NULL,0,NULL,0)")) === 0);
 t('len pre mna: odoslanie a schvalenie', ch("CALL sp_stolove_hry_stav($n,$h2,1,NULL)") === '' && ch("CALL sp_stolove_hry_stav($a,$h2,2,NULL)") === '');
 t('zverejnenu autor nestiahne', ch("CALL sp_stolove_hry_stav($n,$h2,3,NULL)") === 'PRISTUP_ZAMIETNUTY');
 t('zapamata kto a kedy schvalil', (int)z("SELECT id_pouzivatelia_schvalil FROM stolove_hry WHERE id=$h") === $a && z("SELECT schvalene FROM stolove_hry WHERE id=$h") !== null);
 t('meno schvalovatela vidi len opravneny', rows("CALL sp_stolove_hry_nacitaj($a,$h)")[0]['schvalil'] === 't_sh_admin' && rows("CALL sp_stolove_hry_nacitaj($b,$h)")[0]['schvalil'] === null);
 t('mam/chcem', ch("CALL sp_stolove_hry_mam_chcem($b,$h,1,0)") === '' && ch("CALL sp_stolove_hry_mam_chcem($b,$h,0,1)") === ''
     && z("SELECT CONCAT(mam,chcem) FROM stolove_hry_pouzivatelia WHERE id_stolove_hry=$h AND id_pouzivatelia=$b") === '01');
-$r = rows("CALL sp_stolove_hry_zoznam($b,'T ',NULL,3,'chcem',1,20,NULL,0,NULL,NULL,NULL,3,0,NULL,0)");
+$r = rows("CALL sp_stolove_hry_zoznam($b,'T ',NULL,3,'chcem',1,20,NULL,0,NULL,NULL,NULL,3,0,NULL,0,NULL,0)");
 t('zoznam s filtrom', count($r) === 1 && $r[0]['nazov'] === 'T Duna' && (int)$r[0]['celkom'] === 1);
 
 t('komponent', ch("CALL sp_stolove_hry_komponent_uloz($a,$h,NULL,NULL,'nadpis','Modul',NULL,0)") === '');
@@ -81,7 +81,7 @@ t('sekcia a polozka', ch("CALL sp_stolove_hry_sekcia_uloz($a,$h,NULL,'Priprava',
 $s = (int)z('SELECT MAX(id) FROM stolove_hry_sekcie');
 t('polozka s obrazkom', ch("CALL sp_stolove_hry_polozka_uloz($a,$h,NULL,$s,'Krok','text',$pr)") === '' && ch("CALL sp_stolove_hry_polozka_uloz($a,$h,NULL,$s,'','',NULL)") === 'NEPLATNA_HODNOTA');
 t('sekcia cudzej hry nie', ch("CALL sp_stolove_hry_polozka_uloz($a,$h2,NULL,$s,'x','',NULL)") === 'NEPLATNA_HODNOTA');
-t('moje koncepty', uloz($n, null, ['nazov' => 'T Koncept']) === '' && count(rows("CALL sp_stolove_hry_zoznam($n,'',NULL,NULL,'koncepty',1,20,NULL,0,NULL,NULL,NULL,3,0,NULL,0)")) === 1 && count(rows("CALL sp_stolove_hry_zoznam($b,'T Koncept',NULL,NULL,'',1,20,NULL,0,NULL,NULL,NULL,3,0,NULL,0)")) === 0);
+t('moje koncepty', uloz($n, null, ['nazov' => 'T Koncept']) === '' && count(rows("CALL sp_stolove_hry_zoznam($n,'',NULL,NULL,'koncepty',1,20,NULL,0,NULL,NULL,NULL,3,0,NULL,0,NULL,0)")) === 1 && count(rows("CALL sp_stolove_hry_zoznam($b,'T Koncept',NULL,NULL,'',1,20,NULL,0,NULL,NULL,NULL,3,0,NULL,0,NULL,0)")) === 0);
 // chybné volanie sa v aplikácii vracia celé späť (transakcia), tu to robí bod obnovy
 function vratene(string $sql): string { global $p; $p->exec('SAVEPOINT v'); $r = ch($sql); if ($r !== '') { $p->exec('ROLLBACK TO SAVEPOINT v'); } return $r; }
 t('rozsirenie bez zakladu sa neodosle', uloz($a, null, ['nazov' => 'T Roz', 'typ' => 2]) === '' && vratene("CALL sp_stolove_hry_stav($a," . ($r2 = (int)z('SELECT @id')) . ",1,NULL)") === 'CHYBA_ZAKLAD');
@@ -99,11 +99,11 @@ $po = rows("CALL sp_stolove_hry_komponenty_ponuka($a,$r2)");
 t('ponuka komponentov: rodina hry najprv', (int)$po[0]['z_rodiny'] === 1 && in_array('zz z rozsirenia', array_column($po, 'nazov'), true) && in_array('zraneni', array_column($po, 'nazov'), true));
 // filter podľa vlastníkov
 ch("CALL sp_stolove_hry_mam_chcem($b,$h,1,0)"); ch("CALL sp_stolove_hry_mam_chcem($n,$h,1,0)"); ch("CALL sp_stolove_hry_mam_chcem($n,$h2,1,0)");
-$vl = fn(string $ids, int $vsetci): array => array_column(rows("CALL sp_stolove_hry_zoznam($a,'T ',NULL,NULL,'',1,20,'$ids',$vsetci,NULL,NULL,NULL,3,0,NULL,0)"), 'nazov');
+$vl = fn(string $ids, int $vsetci): array => array_column(rows("CALL sp_stolove_hry_zoznam($a,'T ',NULL,NULL,'',1,20,'$ids',$vsetci,NULL,NULL,NULL,3,0,NULL,0,NULL,0)"), 'nazov');
 t('ponuka vlastnikov: len ti co hru maju', array_column(rows("CALL sp_stolove_hry_vlastnici($a)"), 'meno') === ['t_sh_bezny', 't_sh_navrh']);
 t('vlastnik: aspon jeden z vybranych', $vl("[$b,$n]", 0) === ['T Duna', 'T Navrh 2'] && $vl("[$b]", 0) === ['T Duna']);
 t('vlastnik: vsetci vybrani', $vl("[$b,$n]", 1) === ['T Duna']);
-$moj = fn(string $ids): string => ch("CALL sp_stolove_hry_zoznam($b,'',NULL,NULL,'',1,20,'$ids',0,NULL,NULL,NULL,3,0,NULL,0)");
+$moj = fn(string $ids): string => ch("CALL sp_stolove_hry_zoznam($b,'',NULL,NULL,'',1,20,'$ids',0,NULL,NULL,NULL,3,0,NULL,0,NULL,0)");
 t('bez prava: svoje hry ano, cudzie nie', $moj("[$b]") === '' && $moj("[$n]") === 'PRISTUP_ZAMIETNUTY' && $moj("[$b,$n]") === 'PRISTUP_ZAMIETNUTY');
 t('bez prava: mena vlastnikov nedostane', ch("CALL sp_stolove_hry_vlastnici($b)") === 'PRISTUP_ZAMIETNUTY');
 t('vlastnik: nikto taky', $vl("[$a]", 0) === []);

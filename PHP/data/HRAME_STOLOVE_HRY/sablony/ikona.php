@@ -26,6 +26,17 @@ $ikonyCesty = [
     'kluc' => 'M8 19a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM11 12l9-9M17 6l3 3',
     'kalendar' => 'M5 5h14a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zM4 10h16M8 3v4M16 3v4',
     'puzzle' => 'M9 6H5v4a2.2 2.2 0 1 1 0 4.4V20h5.2a2.2 2.2 0 1 1 4.4 0H19v-5a2.3 2.3 0 1 0 0-4.6V6h-5.2a2.4 2.4 0 1 0-4.8 0z',
+    'mriezka' => 'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z',
+    'riadky' => 'M4 4h16v6H4zM4 14h16v6H4z',
+    'stvorec' => 'M5 5h14v14H5z',
+    'stlpce' => 'M4 4h6v16H4zM14 4h6v16h-6z',
+    'pismeno' => 'M5 7V5h14v2M12 5v14M9.5 19h5',
+    'vydavatel' => 'M4 21V5l8-2v18M12 8l8 2v11M2 21h20M7 8h2M7 12h2M7 16h2M15 13h2M15 17h2',
+    'plus' => 'M12 5v14M5 12h14',
+    'zoradit' => 'M8 5v14M8 19l-3-3M8 19l3-3M16 19V5M16 5l-3 3M16 5l3 3',
+    'hore' => 'M12 19V5M6 11l6-6 6 6',
+    'dole' => 'M12 5v14M6 13l6 6 6-6',
+    'fajka' => 'M5 12l5 5 9-10',
     'zamok' => 'M6 11h12v10H6zM8 11V8a4 4 0 0 1 8 0v3',
 ];
 ?><svg class="ikona" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="<?= $ikonyCesty[$ikona] ?? '' ?>"/></svg>

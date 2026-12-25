@@ -12,6 +12,8 @@ $nazvy = [
     'editor_minuty' => 'stolove_hry.rozsah.editor_minuty',
     'editor_vek' => 'stolove_hry.rozsah.editor_vek',
     'rok_od' => 'stolove_hry.rozsah.rok_od',
+    'nahlady_velkost' => 'stolove_hry.rozsah.nahlady_velkost',
+    'nahlady_stlpce' => 'stolove_hry.rozsah.nahlady_stlpce',
 ];
 $adresa = '/HRAME_STOLOVE_HRY/stolove_hry/nastavenia.php';
 ?>

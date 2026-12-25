@@ -102,3 +102,9 @@ Platia pre všetky terajšie aj budúce stránky a moduly. Pred návrhom alebo �
 - Údaje pod obálkou (rok, hráči, dĺžka, vek, číslo rozšírenia) sú jednofarebné ikonka + hodnota s bublinou; názov ostáva textom.
 - Názov hry má v karte miesto na dva riadky, aby údaje boli v kartách v jednej výške.
 - Náhoda (1 až 5) sa vyberá a zobrazuje hracími kockami.
+
+## Karty hier, veľkosť a zoradenie (25. 12., schválené)
+- Karta: veľký obrázok, pod ním ikonka hry, názov (najviac 2 riadky) a počet rozšírení; typ a ďalšie údaje na celú šírku pod názvom (nie v úzkom stĺpci); dole 5 údajov s ikonkami (rok, hráči, dĺžka, vek, náhoda ako kocka). Nič neprekrýva obrázok.
+- Veľkosť náhľadov: PC malé / stredné (predvolené) / veľké, telefón 1 alebo 2 stĺpce; pamätá sa, predvolenú mení správa.
+- Zoradenie: výber s ikonkami a šípka smeru, na telefóne panel zospodu; hry bez údaja na konci.
+- Hry bez rozšírení sa radia vedľa seba zľava doprava a potom po riadkoch.

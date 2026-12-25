@@ -197,6 +197,9 @@ if ($d['ponuka_vlastnikov'] !== []) {
 <?php endforeach; ?>
 <?php endif; ?>
     </div>
+<?php foreach (['zorad', 'smer'] as $k): if (isset($filter[$k])): ?>
+    <input type="hidden" name="<?= $k ?>" value="<?= S::e($filter[$k]) ?>">
+<?php endif; endforeach; ?>
 <?php if (isset($filter['vyber'])): ?>
     <input type="hidden" name="vyber" value="<?= S::e($filter['vyber']) ?>">
 <?php endif; ?>
@@ -230,69 +233,158 @@ if ($d['ponuka_vlastnikov'] !== []) {
 <p><?= T::t('stolove_hry.ziadne') ?></p>
 <?php else: ?>
 <?php
-$karta = static function (array $r): void {
+$zorad = $d['zorad'];
+$karta = static function (array $r) use ($ikonka, $zorad): void {
+$typ = (int)$r['typ'];
+$nazov = (string)$r['nazov'];
+$zaklad = $typ === 1 ? '' : (string)$r['zaklad'];
+// pri rozšírení sa neopakuje názov základnej hry; poradie ide do druhého riadku
+$poradie = '';
+if ($zaklad !== '' && \str_starts_with($nazov, $zaklad)) {
+    $nazov = (string)\preg_replace('/^[\s:–—-]+/u', '', \substr($nazov, \strlen($zaklad))) ?: (string)$r['nazov'];
+}
+if ($zaklad !== '' && \preg_match('/^(\d+)\.\s*rozšírenie\s+(.+)$/u', $nazov, $m) === 1) {
+    [$poradie, $nazov] = [' ' . (int)$m[1], $m[2]];
+}
 $minut = Hra::rozsah($r['minuty_od'], $r['minuty_do']);
-$pilulky = \array_filter([
-    'kalendar' => [(string)($r['rok_originalu'] ?? $r['rok_czsk'] ?? ''), $r['rok_originalu'] !== null ? 'stolove_hry.pole.rok_originalu' : 'stolove_hry.pole.rok_czsk'],
-    'hraci' => [Hra::rozsah($r['hraci_od'], $r['hraci_do']), 'stolove_hry.pole.hraci'],
-    'hodiny' => [$minut === '' ? '' : $minut . ' ' . T::text('stolove_hry.min'), 'stolove_hry.pole.minuty'],
-    'vek' => [$r['vek_od'] === null ? '' : (int)$r['vek_od'] . '+', 'stolove_hry.pole.vek'],
-], static fn(array $p): bool => $p[0] !== '');
+$hraci = Hra::rozsah($r['hraci_od'], $r['hraci_do']);
+$rok = (string)($r['rok_originalu'] ?? $r['rok_czsk'] ?? '');
+$nahoda = (int)($r['nahoda'] ?? 0);
+$nahoda = $nahoda >= 1 && $nahoda <= 5 ? $nahoda : 0;
+// vždy päť údajov v rovnakom poradí, chýbajúci ako pomlčka
+$udaje = [
+    ['kalendar', $rok, T::t('stolove_hry.karta.rok'), $r['rok_originalu'] !== null || $rok === '' ? 'stolove_hry.pole.rok_originalu' : 'stolove_hry.pole.rok_czsk'],
+    ['hraci', $hraci, T::t('stolove_hry.hraci'), 'stolove_hry.pole.hraci'],
+    ['hodiny', $minut, T::t('stolove_hry.min'), 'stolove_hry.pole.minuty'],
+    ['vek', $r['vek_od'] === null ? '' : (int)$r['vek_od'] . '+', T::t('stolove_hry.filter_vek'), 'stolove_hry.pole.vek'],
+    ['kocka' . ($nahoda ?: ''), $nahoda === 0 ? '' : $nahoda . '/5', T::t('stolove_hry.pole.nahoda'), 'stolove_hry.pole.nahoda'],
+];
+$kratke = \array_filter([$hraci === '' ? '' : $hraci . ' ' . T::text('stolove_hry.hraci'), $minut === '' ? '' : $minut . ' ' . T::text('stolove_hry.min')]);
 ?>
-  <li class="blok sh-hra">
+  <li class="blok sh-hra<?= $typ === 1 ? '' : ' sh-roz' ?>">
     <a href="/HRAME_STOLOVE_HRY/stolove_hry/hra.php?id=<?= (int)$r['id'] ?>">
       <span class="sh-nahlad-obr sh-farba<?= (int)$r['id'] % 6 ?>">
 <?php if (\str_starts_with((string)$r['obrazok'], '/')): ?>
         <img src="<?= S::e(\Hsh\StoloveHry\Subory::nahladAdresa((string)$r['obrazok'])) ?>" alt="" loading="lazy">
 <?php else: ?>
-        <span aria-hidden="true"><?= S::e(\mb_strtoupper(\mb_substr((string)$r['nazov'], 0, 1))) ?></span>
-<?php endif; ?>
-<?php $typ = (int)$r['typ']; require __DIR__ . '/stolove_hry_znacka.php'; ?>
-<?php if ((int)$r['rozsireni'] > 0): ?>
-        <span class="sh-plus" title="<?= T::t('stolove_hry.rozsirenia') ?>"><?php $ikona = 'puzzle'; require __DIR__ . '/ikona.php'; ?> <?= (int)$r['rozsireni'] ?></span>
+        <span aria-hidden="true"><?= S::e(\mb_strtoupper(\mb_substr($nazov, 0, 1))) ?></span>
 <?php endif; ?>
       </span>
-      <span class="sh-telo">
-        <strong><?= S::e($r['nazov']) ?></strong>
-<?php if ((int)$r['typ'] !== 1 && (string)$r['zaklad'] !== ''): ?>
-        <span class="drobne"><?= T::t('stolove_hry.k_hre', ['hra' => $r['zaklad']]) ?></span>
-<?php endif; ?>
+      <span class="sh-hlavicka">
+        <?php require __DIR__ . '/stolove_hry_znacka.php'; ?>
+        <span class="sh-telo">
+          <strong title="<?= S::e($nazov) ?>"><?= S::e($nazov) ?></strong>
+          <span class="sh-typ"><?= T::t(Hra::TYPY[$typ] ?? Hra::TYPY[1]) ?><?= S::e($poradie) ?><?= $zaklad === '' ? '' : ' · ' . S::e($zaklad) ?></span>
 <?php if ((string)$r['s_rozsirenim'] !== ''): ?>
-        <span class="drobne"><?= T::t('stolove_hry.s_rozsirenim', ['nazvy' => \explode(', ', (string)$r['s_rozsirenim'])[0]]) ?><?= \substr_count((string)$r['s_rozsirenim'], ', ') > 0 ? ' +' . \substr_count((string)$r['s_rozsirenim'], ', ') : '' ?></span>
+          <span class="drobne"><?= T::t('stolove_hry.s_rozsirenim', ['nazvy' => \explode(', ', (string)$r['s_rozsirenim'])[0]]) ?><?= \substr_count((string)$r['s_rozsirenim'], ', ') > 0 ? ' +' . \substr_count((string)$r['s_rozsirenim'], ', ') : '' ?></span>
+<?php endif; ?>
+<?php if ($zorad === 'vydavatel' && (string)($r['vydavatel'] ?? '') !== ''): ?>
+          <span class="drobne sh-vydavatel" title="<?= T::t('stolove_hry.zorad.vydavatel') ?>: <?= S::e($r['vydavatel']) ?>"><?= S::e($r['vydavatel']) ?></span>
 <?php endif; ?>
 <?php if ((string)$r['najdene'] !== ''): ?>
-        <span class="drobne"><?= T::t('stolove_hry.najdene_rozsirenie', ['nazvy' => $r['najdene']]) ?></span>
+          <span class="drobne"><?= T::t('stolove_hry.najdene_rozsirenie', ['nazvy' => $r['najdene']]) ?></span>
 <?php endif; ?>
-        <span class="sh-stitky">
-<?php foreach ($pilulky as $znak => [$text, $popisPilulky]): ?>
-          <span class="sh-pilulka" title="<?= T::t($popisPilulky) ?>"><?php $ikona = $znak; require __DIR__ . '/ikona.php'; ?> <?= S::e($text) ?></span>
+        </span>
+<?php if ((int)$r['rozsireni'] > 0): ?>
+        <span class="sh-plus" title="<?= T::t('stolove_hry.rozsirenia') ?>"><?php $ikonka('puzzle'); ?> <?= (int)$r['rozsireni'] ?></span>
+<?php endif; ?>
+      </span>
+<?php if ($kratke !== []): ?>
+      <span class="sh-kratke"><?= S::e(\implode(' · ', $kratke)) ?></span>
+<?php endif; ?>
+      <span class="sh-patka">
+<?php foreach ($udaje as [$ikona, $hodnota, $popis, $bublina]): ?>
+        <span title="<?= T::t($bublina) ?>"><?php $ikonka($ikona); ?><b><?= $hodnota === '' ? '—' : S::e($hodnota) ?></b><small><?= $popis ?></small></span>
 <?php endforeach; ?>
+      </span>
+<?php if ((int)$r['stav'] !== 2 || (int)$r['mam'] === 1 || (int)$r['chcem'] === 1): ?>
+      <span class="sh-stitky">
 <?php if ((int)$r['stav'] !== 2): ?><span class="stitok caka"><?= T::t(Hra::STAVY[(int)$r['stav']]) ?></span><?php endif; ?>
 <?php if ((int)$r['mam'] === 1): ?><span class="stitok zeleny"><?= T::t('stolove_hry.mam') ?></span><?php endif; ?>
 <?php if ((int)$r['chcem'] === 1): ?><span class="stitok sedy"><?= T::t('stolove_hry.chcem') ?></span><?php endif; ?>
-        </span>
       </span>
+<?php endif; ?>
     </a>
   </li>
 <?php
 };
+$mriezka = '<ul class="sh-mriezka sh-karty" data-velkost="' . (int)$d['velkost'] . '" data-stlpce="' . (int)$d['stlpce'] . '">';
+// prepínač veľkosti: na PC tri veľkosti, na telefóne jeden alebo dva stĺpce
+$volby = [
+    'velkost' => [1 => ['mriezka', 'vzhlad.zaoblenie.male'], 2 => ['riadky', 'vzhlad.zaoblenie.stredne'], 3 => ['stvorec', 'vzhlad.zaoblenie.velke']],
+    'stlpce' => [1 => ['stvorec', 'stolove_hry.stlpce_jeden'], 2 => ['stlpce', 'stolove_hry.stlpce_dva']],
+];
+// zoradenie: výber a smer (šípka); predvolene názov od A po Z
+$zoradenia = ['nazov' => ['pismeno', 'role.nazov'], 'rok' => ['kalendar', 'stolove_hry.zorad.rok'], 'hraci' => ['hraci', 'stolove_hry.pole.hraci'],
+    'dlzka' => ['hodiny', 'stolove_hry.pole.minuty'], 'vek' => ['vek', 'stolove_hry.filter_vek'], 'nahoda' => ['kocka3', 'stolove_hry.pole.nahoda'],
+    'vydavatel' => ['vydavatel', 'stolove_hry.zorad.vydavatel'], 'pridane' => ['plus', 'stolove_hry.zorad.pridane']];
+$zoradAdresa = static function (string $zorad, int $opacne) use ($filter, $adresa): string {
+    unset($filter['zorad'], $filter['smer']);
+    $filter += \array_filter(['zorad' => $zorad === 'nazov' ? '' : $zorad, 'smer' => $opacne === 1 ? 'z' : '']);
+    return $adresa . ($filter !== [] ? '?' . \http_build_query($filter) : '');
+};
+// naposledy pridané sú predvolene zostupne
+$sipka = ($d['opacne'] === 1) !== ($d['zorad'] === 'pridane') ? 'dole' : 'hore';
+$smer = static function () use ($d, $zoradAdresa, $sipka, $ikonka): void {
+    echo '<a class="sh-smer" href="' . S::e($zoradAdresa($d['zorad'], 1 - $d['opacne'])) . '" title="' . T::t('stolove_hry.zorad.smer') . '" aria-label="' . T::t('stolove_hry.zorad.smer') . '">';
+    $ikonka($sipka);
+    echo '</a>';
+};
 ?>
+<div class="sh-lista">
+<div class="sh-zoradit">
+  <details data-viac>
+    <summary title="<?= T::t('stolove_hry.zoradit') ?>"><?php $ikonka('zoradit'); ?><span class="sh-slovo"><?= T::t('stolove_hry.zoradit') ?>:</span> <strong><?= T::t($zoradenia[$d['zorad']][1]) ?></strong><?php $ikonka('sipka'); ?></summary>
+    <div class="sh-ponuka-zorad">
+      <p class="sh-ponuka-hlava"><strong><?= T::t('stolove_hry.zoradit') ?></strong><?php $smer(); ?></p>
+      <ul>
+<?php foreach ($zoradenia as $kluc => [$ikona, $popis]): ?>
+        <li><a href="<?= S::e($zoradAdresa($kluc, 0)) ?>" title="<?= T::t($popis) ?>"<?= $d['zorad'] === $kluc ? ' aria-current="true"' : '' ?>><?php $ikonka($ikona); ?><span><?= T::t($popis) ?></span><?php if ($d['zorad'] === $kluc) { $ikonka('fajka'); } ?></a></li>
+<?php endforeach; ?>
+      </ul>
+    </div>
+  </details>
+  <?php $smer(); ?>
+
+</div>
+<form method="post" action="/HRAME_STOLOVE_HRY/stolove_hry/zobrazenie.php" class="sh-velkosti">
+  <?= $d['csrf_pole'] ?>
+  <input type="hidden" name="spat" value="<?= S::e($d['spat']) ?>">
+  <span class="drobne"><?= T::t('stolove_hry.velkost_nahladov') ?></span>
+<?php foreach ($volby as $pole => $moznosti): ?>
+  <span class="sh-prepinac-velkosti sh-pre-<?= $pole ?>" role="group" aria-label="<?= T::t('stolove_hry.velkost_nahladov') ?>">
+<?php foreach ($moznosti as $hodnota => [$ikona, $popis]): ?>
+    <button type="submit" name="<?= $pole ?>" value="<?= $hodnota ?>" title="<?= T::t($popis) ?>" aria-label="<?= T::t($popis) ?>" aria-pressed="<?= (int)$d[$pole] === $hodnota ? 'true' : 'false' ?>"><?php $ikonka($ikona); ?></button>
+<?php endforeach; ?>
+  </span>
+<?php endforeach; ?>
+</form>
+</div>
 <?php if ($d['skupiny'] === null): ?>
-<ul class="sh-mriezka">
+<?= $mriezka ?>
+
 <?php foreach ($d['hry'] as $r) { $karta($r); } ?>
 </ul>
-<?php else: // každá hra so svojimi rozšíreniami v samostatnom bloku ?>
-<?php foreach ($d['hry'] as $r): ?>
+<?php else: // hra so svojimi rozšíreniami má vlastný blok; hry bez rozšírení idú vedľa seba v spoločnom ?>
+<?php
+$bloky = [];
+$samostatne = false;
+foreach ($d['hry'] as $r) {
+    $roz = $d['skupiny'][(int)$r['id']];
+    if ($roz === [] && $samostatne) {
+        $bloky[\array_key_last($bloky)][] = $r;
+    } else {
+        $bloky[] = \array_merge([$r], $roz);
+    }
+    $samostatne = $roz === [];
+}
+?>
+<?php foreach ($bloky as $blok): ?>
 <section class="blok sh-skupina">
-  <ul class="sh-mriezka sh-jedna">
-<?php $karta($r); ?>
+  <?= $mriezka ?>
+
+<?php foreach ($blok as $r) { $karta($r); } ?>
   </ul>
-<?php if ($d['skupiny'][(int)$r['id']] !== []): ?>
-  <div>
-    <h2 class="sh-nadpis-roz" aria-label="<?= T::t('stolove_hry.rozsirenia') ?>"><?php $typ = 2; $popisZnacky = 'stolove_hry.rozsirenia'; require __DIR__ . '/stolove_hry_znacka.php'; ?> <span class="stitok zeleny"><?= \count($d['skupiny'][(int)$r['id']]) ?></span></h2>
-<?php $zoznam = $d['skupiny'][(int)$r['id']]; $nazovZakladu = (string)$r['nazov']; $teraz = 0; require __DIR__ . '/stolove_hry_rozsirenia.php'; ?>
-  </div>
-<?php endif; ?>
 </section>
 <?php endforeach; ?>
 <?php endif; ?>

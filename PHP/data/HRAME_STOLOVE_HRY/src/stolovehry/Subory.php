@@ -218,6 +218,23 @@ final class Subory
         }
     }
 
+    /** Zmaže nahratý súbor s náhľadom. Ručne opravené kópie v priečinku opravene\ ostávajú. */
+    public static function zmaz(string $nazov): void
+    {
+        $cesta = self::cesta($nazov);
+        if ($cesta === null) {
+            return;
+        }
+        $nahlad = self::priecinok() . '/nahlady/' . \pathinfo($nazov, PATHINFO_FILENAME) . '.webp';
+        if (!@\unlink($cesta)) {
+            \error_log('stolove_hry: subor sa nepodarilo zmazat: ' . $nazov);
+            return;
+        }
+        if (\is_file($nahlad)) {
+            @\unlink($nahlad);
+        }
+    }
+
     public static function poslany(string $pole): bool
     {
         return \is_array($_FILES[$pole] ?? null) && ($_FILES[$pole]['error'] ?? \UPLOAD_ERR_NO_FILE) !== \UPLOAD_ERR_NO_FILE;

@@ -550,3 +550,23 @@ dl.sh-zaznam { gap: .35rem 0; }
   .sh-lista-uprav .sh-odoslat { flex: 1 1 100%; }
   .sh-lista-uprav .sh-odoslat input { min-width: 0; flex: 1 1 100%; }
 }
+
+/* editor po blokoch: zatvorený blok ukazuje obsah a ceruzku, otvorený formulár a krížik */
+details.sh-uprav > summary { position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; min-height: 2.5rem; padding-right: 3rem; list-style: none; }
+details.sh-uprav > summary::-webkit-details-marker { display: none; }
+details.sh-uprav > summary h2 { margin: 0; }
+.sh-pero { display: inline-flex; align-items: center; justify-content: center; width: 2.5rem; height: 2.5rem; position: absolute; top: 0; right: 0; border: 1px solid var(--okraj); border-radius: 50%; color: var(--akcent); }
+summary:hover .sh-pero { border-color: var(--akcent); background: color-mix(in srgb, var(--akcent) 10%, var(--pozadie)); }
+.sh-pero .ikona { width: 1.15rem; height: 1.15rem; }
+.sh-pero .ikona:last-child, details[open] > summary .sh-pero .ikona:first-child { display: none; }
+details[open] > summary .sh-pero .ikona:last-child { display: inline; }
+details[open] > summary .sh-prehlad { display: none; }
+.sh-prehlad { display: flex; flex-wrap: wrap; flex-basis: calc(100% + 3rem); margin-right: -3rem; gap: .35rem 1.25rem; min-width: 0; overflow-wrap: anywhere; white-space: pre-line; }
+#popis-blok .sh-prehlad > span, #sekcie .sh-prehlad > span, #prilohy .sh-prehlad > span, #vazby .sh-prehlad > span { flex-basis: 100%; }
+.sh-udaj { display: flex; flex-direction: column; flex: 1 1 12rem; }
+.sh-udaj small { color: var(--jemny); }
+.sh-prehlad img { width: 7rem; height: 5rem; object-fit: contain; border: 1px solid var(--okraj); border-radius: calc(.5rem * var(--r, 1)); background: var(--plocha); }
+details.sh-uprav[open] { border-color: var(--akcent); }
+details.sh-zmeneny { border-left: 4px solid #16a34a; }
+span.sh-upravene { padding: .1rem .6rem; border-radius: 1rem; background: color-mix(in srgb, #16a34a 14%, var(--pozadie)); font-size: .85rem; font-weight: 600; }
+#popis-blok textarea { width: 100%; box-sizing: border-box; }

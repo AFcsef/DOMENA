@@ -146,3 +146,8 @@ Hotové a lokálne overené: úprava priamo v riadku ceruzkou na celom webe (bez
 - 25. 12.: SQL 091 (text Otvoriť) spustené lokálne.
 - 25. 12.: náhľady obrázkov 480 px (subory\stolove_hry\nahlady, vytvárajú sa samy); originály ostávajú. Lokálne PHP má zapnuté gd a exif.
 - 25. 12.: náhľady sú WebP 720 px s priehľadným pozadím (adresa subor.php?...&n=2), používa ich aj galéria na stránke hry.
+
+## 25. 12. večer: editácia so schvaľovaním
+- Hotové a skúšané lokálne (SQL 119): pracovná kópia, stránka žiadostí, história verzií, e-mail prepínačom.
+- Otvorené: ceruzka pri každom bloku podľa nákresu (teraz sú to rozbaľovacie bloky v editore).
+- Ceruzka pri každom bloku je hotová; pri trvalom zmazaní hry sa mažú aj nepoužité súbory (SQL 120, 121).

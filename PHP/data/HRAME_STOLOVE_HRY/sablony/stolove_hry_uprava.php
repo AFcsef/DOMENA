@@ -76,8 +76,6 @@ $otvorena = static fn(string $c): string => $d['cast'] === $c ? ' open' : '';
 <?php
 $rezim = $d['rezim'];
 $zmenene = $rezim === null ? [] : \array_keys($rezim['zmeny']);
-// značka bloku, ktorý sa líši od zverejnenej hry
-$znacka = static fn(string ...$bloky): string => \array_intersect($bloky, $zmenene) === [] ? '' : ' <span class="sh-upravene" title="' . T::t('stolove_hry.upravene_bloky', ['bloky' => '']) . '">' . \Hsh\Jadro\Ikona::svg('aktivna') . '</span>';
 ?>
 <?php if ($rezim !== null): ?>
 <section class="blok sh-uprav-hlava">
@@ -93,10 +91,39 @@ $znacka = static fn(string ...$bloky): string => \array_intersect($bloky, $zmene
 <?php endif; ?>
 </section>
 <?php endif; ?>
-<details class="blok"<?= $idHry === 0 || $d['cast'] === '' ? ' open' : '' ?>>
-<summary><h2><?= T::t('stolove_hry.zakladne') ?><?= $znacka('zaklad', 'popis', 'druhy') ?></h2></summary>
+<?php
+// hlavička bloku: názov, značka zmeny, ceruzka (po otvorení krížik) a to, čo v bloku teraz je
+$bloky = $data === null ? [] : Hra::bloky($data);
+$riadkyBloku = static function (string ...$kody) use ($bloky): array {
+    $r = [];
+    foreach ($kody as $k) {
+        $r = [...$r, ...($bloky[$k] ?? [])];
+    }
+    return $r;
+};
+$hlava = static function (string $nazov, array $kody, string $prehlad) use ($zmenene): void {
+    echo '<summary><h2>' . T::t($nazov) . '</h2>'
+        . (\array_intersect($kody, $zmenene) === [] ? '' : ' <span class="sh-upravene">' . T::t('stolove_hry.upravene') . '</span>')
+        . '<span class="sh-pero" title="' . T::t('jadro.akcia.upravit') . '">' . \Hsh\Jadro\Ikona::svg('upravit_hru') . \Hsh\Jadro\Ikona::svg('zavriet') . '</span>'
+        . '<span class="sh-prehlad">' . ($prehlad !== '' ? $prehlad : '<span class="drobne">' . T::t('stolove_hry.neuvedene') . '</span>') . '</span></summary>';
+};
+$riadkami = static fn(array $r): string => \implode('', \array_map(static fn(string $x): string => '<span>' . S::e($x) . '</span>', $r));
+$trieda = static fn(array $kody): string => 'blok sh-uprav' . (\array_intersect($kody, $zmenene) === [] ? '' : ' sh-zmeneny');
+?>
+<details class="<?= $trieda(['zaklad', 'druhy']) ?>" id="zaklad"<?= $idHry === 0 ? ' open' : '' ?>>
+<?php
+$udaje = '';
+foreach ($riadkyBloku('zaklad') as $x) {
+    [$k, $hodnota] = \array_pad(\explode(': ', $x, 2), 2, '');
+    $udaje .= '<span class="sh-udaj"><small>' . S::e($k) . '</small><strong>' . S::e($hodnota) . '</strong></span>';
+}
+if ($riadkyBloku('druhy') !== []) {
+    $udaje .= '<span class="sh-udaj"><small>' . T::t('stolove_hry.pole.druhy') . '</small><strong>' . S::e(\implode(', ', $riadkyBloku('druhy'))) . '</strong></span>';
+}
+$hlava('stolove_hry.zakladne', ['zaklad', 'druhy'], $udaje);
+?>
 <?php // automaticky sa ukladá len nová a rozpracovaná hra, aby sa nedokončená úprava zverejnenej hry nezobrazila ostatným ?>
-<form method="post" action="<?= S::e($adresa) ?>" class="sh-form" data-straz<?= $idHry === 0 || (int)($h['stav'] ?? 1) === 0 ? ' data-auto' : '' ?> data-ulozene="<?= T::t('stolove_hry.ulozene_auto') ?>" data-neulozene="<?= T::t('stolove_hry.neulozene_auto') ?>">
+<form id="sh-zaklad" method="post" action="<?= S::e($adresa) ?>" class="sh-form" data-straz<?= $idHry === 0 || (int)($h['stav'] ?? 1) === 0 ? ' data-auto' : '' ?> data-ulozene="<?= T::t('stolove_hry.ulozene_auto') ?>" data-neulozene="<?= T::t('stolove_hry.neulozene_auto') ?>">
   <?= $skryte('zaklad', '') ?>
   <input type="hidden" name="verzia" value="<?= (int)($h['verzia'] ?? 0) ?>">
   <p class="siroke"><label for="nazov"><?= T::t('stolove_hry.pole.nazov') ?></label>
@@ -140,8 +167,6 @@ $zoznam('vek_od', 'stolove_hry.pole.vek', $ponuky['editor_vek']); ?>
     <label class="sh-volba" title="<?= S::e($r['popis']) ?>"><input type="checkbox" class="sh-vypinac" name="druhy[]" value="<?= (int)$r['id'] ?>"<?= \in_array((int)$r['id'], $vybraneDruhy, true) ? ' checked' : '' ?>> <?= S::e($r['nazov']) ?></label>
 <?php endforeach; ?>
   </fieldset>
-  <p class="siroke"><label for="popis"><?= T::t('stolove_hry.pole.popis') ?></label>
-    <textarea id="popis" name="popis" rows="8" maxlength="10000" data-zrkadlo="popis"><?= S::e($v('popis')) ?></textarea></p>
   <p class="siroke sh-ulozit"><button type="submit"><?= \Hsh\Jadro\Ikona::svg('ulozit') ?><?= T::t('jadro.tlacidlo.ulozit') ?></button>
     <button type="button" class="druhe" data-vratit="<?= T::t('stolove_hry.vratit_potvrdenie') ?>" hidden><?= \Hsh\Jadro\Ikona::svg('predvolene') ?><?= T::t('stolove_hry.vratit_zmeny') ?></button>
     <span class="drobne" role="status" data-stav-ulozenia></span></p>
@@ -149,12 +174,25 @@ $zoznam('vek_od', 'stolove_hry.pole.vek', $ponuky['editor_vek']); ?>
 </form>
 </details>
 
+<?php if ($data !== null) {
+    $zmazatObrazok = static function (int $riadok) use ($skryte, $adresa): void {
+        echo '<form method="post" action="' . S::e($adresa) . '" class="sh-zmazat" data-naozaj="' . T::t('stolove_hry.naozaj_obrazok') . '">' . $skryte('zmazat_riadok', 'prilohy', $riadok)
+            . '<input type="hidden" name="spat" value="obrazky">' . R::tlacidloIkona('zmazat', T::t('jadro.akcia.zmazat')) . '</form>';
+    };
+    require __DIR__ . '/stolove_hry_sprava_obrazkov.php';
+} ?>
+<details class="<?= $trieda(['popis']) ?>" id="popis-blok"<?= $idHry === 0 ? ' open' : '' ?>>
+<?php $hlava('stolove_hry.pole.popis', ['popis'], $riadkami($riadkyBloku('popis'))); ?>
+  <p><textarea id="popis" name="popis" form="sh-zaklad" rows="8" maxlength="10000" data-zrkadlo="popis" aria-label="<?= T::t('stolove_hry.pole.popis') ?>"><?= S::e($v('popis')) ?></textarea></p>
+  <p class="sh-ulozit"><button type="submit" form="sh-zaklad"><?= \Hsh\Jadro\Ikona::svg('ulozit') ?><?= T::t('jadro.tlacidlo.ulozit') ?></button></p>
+</details>
+
 <?php if ($data === null): ?>
 <p class="drobne"><?= T::t('stolove_hry.najprv_ulozit') ?></p>
 <?php return; endif; ?>
 
-<details class="blok" id="komponenty"<?= $otvorena('komponenty') ?>>
-<summary><h2><?= T::t('stolove_hry.obsah') ?><?= $znacka('obsah') ?></h2></summary>
+<details class="<?= $trieda(['obsah']) ?>" id="komponenty"<?= $otvorena('komponenty') ?>>
+<?php $hlava('stolove_hry.obsah', ['obsah'], S::e(\implode(' · ', $riadkyBloku('obsah')))); ?>
 <?php $druhy = ['polozka' => 'stolove_hry.druh.polozka', 'nadpis' => 'stolove_hry.druh.nadpis'];
 $ponuka = [1 => [], 0 => []];
 foreach ($d['komponenty'] as $m) {
@@ -239,13 +277,8 @@ $formular = static function (?array $k, ?int $nad, bool $vyber = false) use ($sk
 </details>
 </details>
 
-<?php $zmazatObrazok = static function (int $riadok) use ($skryte, $adresa): void {
-    echo '<form method="post" action="' . S::e($adresa) . '" class="sh-zmazat" data-naozaj="' . T::t('stolove_hry.naozaj_obrazok') . '">' . $skryte('zmazat_riadok', 'prilohy', $riadok)
-        . '<input type="hidden" name="spat" value="obrazky">' . R::tlacidloIkona('zmazat', T::t('jadro.akcia.zmazat')) . '</form>';
-};
-require __DIR__ . '/stolove_hry_sprava_obrazkov.php'; ?>
-<details class="blok" id="prilohy"<?= $otvorena('prilohy') ?>>
-<summary><h2><?= T::t('stolove_hry.prilohy') ?><?= $znacka('prilohy') ?></h2></summary>
+<details class="<?= $trieda(['prilohy']) ?>" id="prilohy"<?= $otvorena('prilohy') ?>>
+<?php $hlava('stolove_hry.prilohy', ['prilohy'], $riadkami($riadkyBloku('prilohy'))); ?>
 <p class="drobne"><?= T::t('stolove_hry.prilohy_popis') ?> <?= T::t('stolove_hry.skupina_popis') ?> <?= T::t('stolove_hry.subor_popis', ['velkost' => \Hsh\StoloveHry\Subory::najviac()]) ?></p>
 <datalist id="sh-skupiny">
 <?php foreach (\array_unique(\array_filter(\array_column($data['prilohy'], 'skupina'))) as $skupina): ?>
@@ -289,8 +322,8 @@ require __DIR__ . '/stolove_hry_sprava_obrazkov.php'; ?>
 <?php $priloha(null); ?>
 </details>
 
-<details class="blok" id="sekcie"<?= $d['cast'] === 'sekcie' || $d['cast'] === 'polozky' ? ' open' : '' ?>>
-<summary><h2><?= T::t('stolove_hry.sekcie') ?><?= $znacka('sekcie') ?></h2></summary>
+<details class="<?= $trieda(['sekcie']) ?>" id="sekcie"<?= $d['cast'] === 'sekcie' || $d['cast'] === 'polozky' ? ' open' : '' ?>>
+<?php $hlava('stolove_hry.sekcie', ['sekcie'], $riadkami($riadkyBloku('sekcie'))); ?>
 <p class="drobne"><?= T::t('stolove_hry.sekcie_popis') ?></p>
 <?php $sekcia = static function (?array $s) use ($skryte, $adresa): void { ?>
   <form method="post" action="<?= S::e($adresa) ?>" class="sh-riadkovy">
@@ -352,8 +385,8 @@ $polozka = static function (int $idSekcie, ?array $i) use ($skryte, $adresa, $ob
 <?php $sekcia(null); ?>
 </details>
 
-<details class="blok" id="vazby"<?= $otvorena('vazby') ?>>
-<summary><h2><?= T::t('stolove_hry.rozsirenia') ?><?= $znacka('vazby') ?></h2></summary>
+<details class="<?= $trieda(['vazby']) ?>" id="vazby"<?= $otvorena('vazby') ?>>
+<?php $hlava('stolove_hry.rozsirenia', ['vazby'], $riadkami($riadkyBloku('vazby'))); ?>
 <ul class="sh-zoznam">
 <?php foreach ($data['vazby'] as $r): ?>
   <li><span class="text"><?= S::e($r['nazov']) ?><?php if ((int)$r['smer'] === 0): ?> <span class="drobne"><?= T::t('stolove_hry.patri_k') ?></span><?php endif; ?></span>

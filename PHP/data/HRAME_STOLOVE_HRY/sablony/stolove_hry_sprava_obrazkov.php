@@ -16,8 +16,17 @@ $vymena = static function (int $i, int $j) use ($ids): string {
     return \implode(',', $n);
 };
 ?>
-<details class="blok" id="obrazky"<?= $d['cast'] === 'obrazky' ? ' open' : '' ?>>
-<summary><h2><?= T::t('stolove_hry.obrazky_hry') ?></h2> <span class="drobne"><?= T::t('stolove_hry.obrazky_spolu', ['pocet' => \count($obr)]) ?></span></summary>
+<details class="<?= $trieda(['prilohy']) ?>" id="obrazky"<?= $d['cast'] === 'obrazky' ? ' open' : '' ?>>
+<?php
+$male = '';
+foreach ($obr as $r) {
+    if (\str_starts_with((string)$r['cesta'], '/')) {
+        $male .= '<img src="' . S::e(Subory::nahladAdresa((string)$r['cesta'])) . '" alt="' . S::e($r['nazov']) . '" loading="lazy">';
+    }
+}
+$hlava('stolove_hry.obrazky_hry', [], $male);
+?>
+<p class="drobne"><?= T::t('stolove_hry.obrazky_spolu', ['pocet' => \count($obr)]) ?></p>
 <p class="drobne"><?= T::t('stolove_hry.obrazky_popis') ?> <?= T::t('stolove_hry.obrazky_velkost', ['velkost' => Subory::najviac()]) ?></p>
 <ul class="so" data-poradie-obrazkov>
 <?php foreach ($obr as $i => $r): ?>

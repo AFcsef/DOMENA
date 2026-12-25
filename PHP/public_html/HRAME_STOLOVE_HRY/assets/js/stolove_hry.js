@@ -63,9 +63,13 @@
   var oznac = function (f) { if (neulozene.indexOf(f) < 0) { neulozene.push(f); } };
   var zrus = function (f) { neulozene = neulozene.filter(function (x) { return x !== f; }); };
   Array.prototype.forEach.call(formy, function (f) {
-    f.addEventListener('input', function () { oznac(f); });
-    f.addEventListener('change', function () { oznac(f); });
     f.addEventListener('reset', function () { zrus(f); });
+  });
+  // sleduje sa na dokumente, lebo pole môže patriť formuláru aj z iného bloku (popis hry)
+  ['input', 'change'].forEach(function (druh) {
+    document.addEventListener(druh, function (e) {
+      if (e.target.form && Array.prototype.indexOf.call(formy, e.target.form) >= 0) { oznac(e.target.form); }
+    });
   });
   document.addEventListener('submit', function () { odosiela = true; });
   window.addEventListener('beforeunload', function (e) {
@@ -108,8 +112,9 @@
       .then(function () { bezi = false; if (znova) { znova = false; ulozit(); } });
   };
   var naplanuj = function () { window.clearTimeout(casovac); casovac = window.setTimeout(ulozit, 2000); };
-  f.addEventListener('input', naplanuj);
-  f.addEventListener('change', naplanuj);
+  ['input', 'change'].forEach(function (druh) {
+    document.addEventListener(druh, function (e) { if (e.target.form === f) { naplanuj(); } });
+  });
 })();
 // výber existujúceho komponentu prepíše názov do poľa, kde sa dá ešte upraviť
 document.addEventListener('change', function (e) {
@@ -619,4 +624,17 @@ window.addEventListener('submit', function (e) {
     e.preventDefault();
     e.stopPropagation();
   }
+}, true);
+
+// krížik na bloku: neuložené zmeny v poliach sa vrátia (rozpracovaná hra sa ukladá priebežne, tam ostávajú)
+document.addEventListener('toggle', function (e) {
+  'use strict';
+  var blok = e.target;
+  if (!blok.classList || !blok.classList.contains('sh-uprav') || blok.open) { return; }
+  Array.prototype.forEach.call(blok.querySelectorAll('input:not([type=hidden]):not([type=file]), textarea, select'), function (p) {
+    if (p.form && p.form.hasAttribute('data-auto')) { return; }
+    if (p.type === 'checkbox' || p.type === 'radio') { p.checked = p.defaultChecked; }
+    else if (p.tagName === 'SELECT') { Array.prototype.forEach.call(p.options, function (o) { o.selected = o.defaultSelected; }); }
+    else { p.value = p.defaultValue; }
+  });
 }, true);

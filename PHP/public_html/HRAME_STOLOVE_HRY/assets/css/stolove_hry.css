@@ -354,3 +354,19 @@ html[data-rezim="tmavy"] .sh-roz .sh-typ { color: #5eead4; }
 .sh-rozsirenia .sh-obalka { display: flex; align-items: flex-end; justify-content: center; aspect-ratio: 5 / 7; margin-bottom: .25rem; }
 .sh-rozsirenia .sh-obalka img { width: auto; height: auto; max-width: 100%; max-height: 100%; aspect-ratio: auto; margin: 0; border-radius: calc(.5rem * var(--r, 1)); }
 .sh-rozsirenia .sh-obalka .sh-mini { margin: 0; }
+/* odkazy, videá, súbory a záznam o zmenách: riadky s jemným podkladom ako inde */
+.sh-odkazy { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: .35rem; }
+.sh-odkazy li { border-radius: calc(.6rem * var(--r, 1)); background-color: color-mix(in srgb, var(--text) 5%, var(--pozadie)); }
+.sh-odkazy a { display: flex; align-items: center; justify-content: space-between; gap: .75rem; min-height: 2.75rem; padding: .45rem .85rem; text-decoration: none; }
+.sh-odkazy a span { min-width: 0; overflow-wrap: anywhere; }
+.sh-odkazy a .ikona { flex: none; width: 1.15rem; height: 1.15rem; transform: rotate(-90deg); color: var(--jemny); }
+.sh-odkazy li:hover a .ikona { color: var(--akcent); }
+dl.sh-zaznam { gap: .35rem 0; }
+.sh-zaznam dt, .sh-zaznam dd { padding: .6rem .85rem; background: color-mix(in srgb, var(--text) 5%, var(--pozadie)); }
+.sh-zaznam dt { border-radius: calc(.6rem * var(--r, 1)) 0 0 calc(.6rem * var(--r, 1)); }
+.sh-zaznam dd { border-radius: 0 calc(.6rem * var(--r, 1)) calc(.6rem * var(--r, 1)) 0; }
+@media (max-width: 32rem) {
+  dl.sh-zaznam { gap: 0; }
+  .sh-zaznam dt { padding-bottom: 0; border-radius: calc(.6rem * var(--r, 1)) calc(.6rem * var(--r, 1)) 0 0; }
+  .sh-zaznam dd { padding-top: .1rem; margin-bottom: .35rem; border-radius: 0 0 calc(.6rem * var(--r, 1)) calc(.6rem * var(--r, 1)); }
+}

@@ -109,3 +109,4 @@ Platia pre všetky terajšie aj budúce stránky a moduly. Pred návrhom alebo �
 - Zoradenie: výber s ikonkami a šípka smeru, na telefóne panel zospodu; hry bez údaja na konci.
 - Hry bez rozšírení sa radia vedľa seba zľava doprava a potom po riadkoch.
 - Náhľady (obrázky) majú jemne zaoblené rohy ako polia, bez orezania.
+- Zoznamy odkazov, videí, súborov a záznamov nemajú holé odrážky: každá položka je riadok s jemným podkladom; odkaz je klikateľný celý riadok so šípkou.

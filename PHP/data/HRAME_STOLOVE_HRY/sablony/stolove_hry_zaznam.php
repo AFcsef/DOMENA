@@ -10,7 +10,7 @@ if (($h['vytvorene'] ?? null) === null) {
 ?>
 <section class="blok sh-zaznam">
   <h2><?= T::t('stolove_hry.zaznam.nadpis') ?></h2>
-  <dl class="udaje">
+  <dl class="udaje sh-zaznam">
 <?php foreach (['vytvoril' => 'vytvorene', 'upravil' => 'upravene', 'schvalil' => 'schvalene'] as $kto => $kedy): ?>
 <?php if ($h[$kedy] !== null && ($kto === 'vytvoril' || $h[$kto] !== null)): ?>
     <dt><?= T::t(\Hsh\StoloveHry\Hra::ZAZNAM[$kto]) ?></dt><dd><?= S::e($h[$kto] ?? '-') ?>, <?= S::e(\date('j. n. Y H:i', (int)\strtotime((string)$h[$kedy]))) ?></dd>

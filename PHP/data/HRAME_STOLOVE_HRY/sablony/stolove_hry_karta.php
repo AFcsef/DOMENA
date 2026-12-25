@@ -95,9 +95,16 @@ foreach (\array_keys(Hra::DRUHY_PRILOH) as $druh) {
 <?php foreach ($skupiny as $nadpis => $odkazy): ?>
   <section class="blok">
     <h2><?= S::e($nadpis) ?></h2>
-    <ul>
+    <ul class="sh-odkazy">
 <?php foreach ($odkazy as $o): ?>
-      <li><?php $popis = S::e($o['nazov']) . ((string)$o['jazyk'] !== '' ? ' (' . S::e($o['jazyk']) . ')' : ''); echo \str_starts_with((string)$o['cesta'], '/') ? '<a href="' . S::e($o['cesta']) . '">' . $popis . '</a>' : S::externyOdkaz((string)$o['cesta'], $popis); ?></li>
+      <li><?php
+// celý riadok je odkaz, šípka na konci to naznačuje
+$ikona = 'sipka';
+\ob_start();
+require __DIR__ . '/ikona.php';
+$popis = '<span>' . S::e($o['nazov']) . ((string)$o['jazyk'] !== '' ? ' (' . S::e($o['jazyk']) . ')' : '') . '</span>' . \ob_get_clean();
+echo \str_starts_with((string)$o['cesta'], '/') ? '<a href="' . S::e($o['cesta']) . '">' . $popis . '</a>' : S::externyOdkaz((string)$o['cesta'], $popis);
+?></li>
 <?php endforeach; ?>
     </ul>
   </section>

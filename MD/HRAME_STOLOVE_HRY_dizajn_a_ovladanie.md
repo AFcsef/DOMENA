@@ -125,3 +125,6 @@ Platia pre všetky terajšie aj budúce stránky a moduly. Pred návrhom alebo �
 - Rozloženie hlavnej stránky je jedno pre celý web a mení ho len ten, kto má oprávnenie „Meniť rozloženie hlavnej stránky“ (predvolene správca).
 - Obrázky hry sú galéria: tri bloky naraz (na telefóne necelé dva), nekonečné točenie (ťahanie myšou aj prstom, šípky, koliesko), klik otvorí celú obrazovku. Správa obrázkov v editore: poradie ťahaním, prvý je titulný, pridanie viacerých naraz, zmazanie.
 - Z volieb „Mám“ a „Chcem“ môže byť zapnutá najviac jedna.
+- Zbierka u ostatných: na stránke hry blok „Majú / Chcú“, v profile „Moju zbierku vidia ostatní“ (predvolene zapnuté), neprihlásený nič z toho nevidí.
+- Výber ľudí vo filtri: skupiny a „Obľúbení“ ako štítky nad poľom, vybraní ako štítky s krížikom, hviezdička pri mene, režim „majú všetci / má aspoň jeden“. Skupiny vidí len ich vlastník.
+- Sekcie na stránke hry majú vždy viditeľný nadpis (nielen ikonku).

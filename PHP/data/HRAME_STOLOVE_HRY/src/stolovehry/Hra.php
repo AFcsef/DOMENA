@@ -103,6 +103,26 @@ final class Hra
         }
     }
 
+    /** Skupiny prihláseného so zoznamom členov. */
+    public static function skupinyLudi(int $id): array
+    {
+        $skupiny = [];
+        foreach (\Hsh\Jadro\Db::vola('sp_stolove_hry_skupiny', [$id]) as $r) {
+            $s = (int)$r['id'];
+            $skupiny[$s] ??= ['id' => $s, 'nazov' => (string)$r['nazov'], 'clenovia' => []];
+            if ($r['id_pouzivatelia'] !== null) {
+                $skupiny[$s]['clenovia'][] = ['id' => (int)$r['id_pouzivatelia'], 'meno' => (string)$r['meno']];
+            }
+        }
+        return \array_values($skupiny);
+    }
+
+    /** Počet ľudí slovom: 1 človek, 3 ľudia, 5 ľudí. */
+    public static function ludi(int $n): string
+    {
+        return Texty::text($n === 1 ? 'stolove_hry.pocet_clovek' : ($n >= 2 && $n <= 4 ? 'stolove_hry.pocet_ludia' : 'stolove_hry.pocet_ludi'), ['n' => $n]);
+    }
+
     public static function post(string $k): string
     {
         return \is_string($_POST[$k] ?? null) ? \trim($_POST[$k]) : '';

@@ -69,6 +69,7 @@ if ($zaklad !== null) {
     }
 }
 Sablona::vykresli('stolove_hry_hra', [
+    'zbierky' => $id === null ? [] : Db::vola('sp_stolove_hry_zbierky', [$id, $idHry]),
     'zaklad' => $zaklad,
     'rozsirenia' => $rozsirenia,
     'nadpis' => (string)$data['hra']['nazov'],

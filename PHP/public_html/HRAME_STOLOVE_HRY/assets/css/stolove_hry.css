@@ -427,3 +427,79 @@ dl.sh-zaznam { gap: .35rem 0; }
 .so-pridat label:focus-within { outline: 2px solid var(--akcent); }
 .so-nahrava { opacity: .5; pointer-events: none; }
 .gal-hlava [hidden] { display: none; }
+.sh-ludia .sh-vlastnik-panel li { display: flex; align-items: center; gap: .25rem; }
+.sh-ludia .sh-vlastnik-panel li .sh-volba { flex: 1; min-width: 0; min-height: 2.75rem; padding: .25rem .5rem; border-radius: calc(.5rem * var(--r, 1)); }
+.sh-ludia .sh-volba:has(input:checked) { background: color-mix(in srgb, var(--akcent) 10%, var(--pozadie)); }
+.sh-ludia .sh-volba input { flex: none; width: 1.25rem; height: 1.25rem; margin: 0; accent-color: var(--akcent); }
+.sh-ludia [data-meno] { font-weight: 600; }
+.sh-pocet-hier { margin-left: auto; }
+.av { display: inline-flex; flex: none; align-items: center; justify-content: center; width: 1.9rem; height: 1.9rem; border-radius: 50%; color: #fff; font-size: .85rem; font-weight: 700; }
+.av0 { background: #6366f1; } .av1 { background: #0d9488; } .av2 { background: #d97706; } .av3 { background: #db2777; } .av4 { background: #2563eb; } .av5 { background: #7c3aed; }
+.sh-hviezda { display: inline-flex; flex: none; align-items: center; justify-content: center; width: 2.5rem; height: 2.5rem; min-height: 0; margin: 0; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--jemny); }
+.sh-hviezda[hidden] { display: none; }
+.sh-hviezda[aria-pressed="true"] { color: #d97706; }
+.sh-hviezda[aria-pressed="true"] svg { fill: currentColor; }
+.sh-oblubeni { width: 100%; margin: 0 0 .5rem; }
+.sh-rezim { display: grid; grid-template-columns: 1fr 1fr; margin: .5rem 0 0; padding: 0; border: 0; min-width: 0; }
+.sh-rezim legend { padding: 0 0 .25rem; font-size: .9rem; color: var(--jemny); }
+.sh-rezim label { position: relative; display: flex; margin: 0; cursor: pointer; }
+.sh-rezim input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.sh-rezim span { display: flex; flex: 1; align-items: center; justify-content: center; min-height: 2.5rem; padding: .25rem .5rem; border: 1px solid var(--pole-okraj); text-align: center; font-weight: 600; font-size: .9rem; }
+.sh-rezim label:first-of-type span { border-radius: calc(.5rem * var(--r, 1)) 0 0 calc(.5rem * var(--r, 1)); }
+.sh-rezim label:last-of-type span { border-radius: 0 calc(.5rem * var(--r, 1)) calc(.5rem * var(--r, 1)) 0; }
+.sh-rezim input:checked + span { border-color: var(--akcent); background: var(--akcent); color: #fff; }
+.sh-rezim input:focus-visible + span { outline: 3px solid var(--akcent); outline-offset: 2px; }
+.sh-zbierka h3 { margin: .75rem 0 .5rem; font-size: .9rem; color: var(--jemny); text-transform: uppercase; }
+.sh-zbierka ul { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0; padding: 0; list-style: none; }
+.sh-zbierka li { display: flex; align-items: center; gap: .5rem; padding: .25rem .9rem .25rem .3rem; border: 1px solid var(--okraj); border-radius: 2rem; font-weight: 600; }
+.sh-ludia summary [data-vybrane] { display: flex; flex-wrap: wrap; gap: .35rem; max-width: none; white-space: normal; }
+.sh-cip { padding: .1rem .6rem; border-radius: 1rem; background: color-mix(in srgb, var(--akcent) 12%, var(--pozadie)); color: var(--akcent-text); font-weight: 600; font-size: .85rem; }
+.sh-oddiel { padding: .35rem .5rem; font-size: .8rem; font-weight: 700; color: var(--jemny); text-transform: uppercase; }
+.sh-ludia .sh-vlastnik-panel li.sh-oddiel { display: block; }
+.sh-ludia .sh-vlastnik-panel li[hidden] { display: none; }
+.sh-skupiny { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin: 0 0 .5rem; }
+.sh-skupiny[hidden] { display: none; }
+.sh-skupina { display: inline-flex; align-items: center; gap: .35rem; min-height: 2.25rem; margin: 0; padding: .25rem .9rem; border: 1px solid var(--pole-okraj); border-radius: 2rem; background: var(--pozadie); color: var(--text); font-weight: 600; }
+.sh-skupina:hover:not(:disabled) { background: var(--pozadie); border-color: var(--akcent); }
+.sh-skupina[aria-pressed="true"], .sh-skupina[aria-pressed="true"]:hover:not(:disabled) { border-color: var(--akcent); background: color-mix(in srgb, var(--akcent) 12%, var(--pozadie)); color: var(--akcent-text); }
+.sh-skupina svg { width: 1.1rem; height: 1.1rem; color: #d97706; fill: currentColor; }
+.sh-spravovat { display: inline-flex; align-items: center; gap: .35rem; font-weight: 600; }
+.sh-spravovat svg { width: 1.1rem; height: 1.1rem; }
+.sh-ulozit-vyber { display: flex; flex-wrap: wrap; gap: .5rem; border-top: 1px solid var(--okraj); margin-top: .5rem; padding-top: .6rem; }
+.sh-ulozit-vyber[hidden] { display: none; }
+.sh-ulozit-vyber input { flex: 1 1 8rem; min-width: 0; margin: 0; }
+.sh-ulozit-vyber button { margin: 0; }
+.sh-ulozit-vyber .chyba { flex: 1 0 100%; margin: 0; }
+.sh-karta-skupiny { position: relative; margin: .75rem 0 0; padding: .75rem 1rem; border: 1px solid var(--okraj); border-radius: calc(.75rem * var(--r, 1)); }
+.sh-karta-skupiny:has(.sh-upravit[open]) { border-color: var(--akcent); background: color-mix(in srgb, var(--akcent) 6%, var(--pozadie)); }
+.sh-karta-skupiny.tahana { opacity: .6; border-style: dashed; }
+.sh-karta-skupiny h2 { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin: 0 0 .5rem; padding-right: 5.5rem; font-size: 1.05rem; }
+.sh-uchyt { cursor: grab; touch-action: none; color: var(--jemny); letter-spacing: -.25em; padding: 0 .35rem 0 0; }
+.sh-uchyt[hidden] { display: none; }
+.sh-hviezdicka { display: inline-flex; color: #d97706; }
+.sh-hviezdicka svg { width: 1.25rem; height: 1.25rem; fill: currentColor; }
+.sh-chipy { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0; padding: 0; list-style: none; }
+.sh-chipy li, .sh-clen { display: inline-flex; align-items: center; gap: .5rem; margin: 0; padding: .25rem .9rem .25rem .3rem; border: 1px solid var(--okraj); border-radius: 2rem; background: var(--pozadie); font-weight: 600; }
+.sh-skupina-akcie { display: contents; }
+.sh-upravit > summary, .sh-zmazat > summary { position: absolute; top: .5rem; display: flex; align-items: center; justify-content: center; width: 2.25rem; height: 2.25rem; border-radius: 50%; list-style: none; cursor: pointer; }
+.sh-upravit > summary { right: 3.25rem; color: var(--akcent-text); background: color-mix(in srgb, var(--akcent) 10%, var(--pozadie)); }
+.sh-zmazat > summary { right: .75rem; color: #dc2626; }
+.sh-upravit > summary::-webkit-details-marker, .sh-zmazat > summary::-webkit-details-marker { display: none; }
+.sh-upravit > summary svg, .sh-zmazat > summary svg { width: 1.2rem; height: 1.2rem; }
+.sh-upravit[open] ~ .sh-zmazat { display: none; }
+.sh-karta-skupiny:has(.sh-upravit[open]) > .sh-chipy { display: none; }
+.sh-skupina-formular { margin: .75rem 0 0; }
+.sh-skupina-formular input[type="text"] { width: 100%; }
+.sh-clenovia { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0 0 .75rem; padding: 0; border: 0; }
+.sh-clenovia legend { margin-bottom: .35rem; }
+.sh-clen { cursor: pointer; }
+.sh-clen input, .sh-pridat-clena input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.sh-clen:has(input:not(:checked)) { display: none; border-style: dashed; }
+.sh-clenovia:has([data-pridat-clena]:checked) .sh-clen:has(input:not(:checked)) { display: inline-flex; opacity: .65; }
+.sh-clen:has(input:not(:checked)) .sh-krizik { display: none; }
+.sh-clen:has(input:focus-visible), .sh-pridat-clena:has(input:focus-visible) { outline: 3px solid var(--akcent); outline-offset: 2px; }
+.sh-pridat-clena { display: inline-flex; align-items: center; margin: 0; padding: .25rem .9rem; min-height: 2.4rem; border: 2px dashed var(--akcent); border-radius: 2rem; color: var(--akcent-text); font-weight: 600; cursor: pointer; }
+.sh-nova > summary { display: inline-flex; list-style: none; cursor: pointer; }
+.sh-nova > summary::-webkit-details-marker { display: none; }
+.sh-polia .sh-ludia { grid-column: 1 / -1; }
+.sh-karta-skupiny h2 .drobne { font-weight: 400; }

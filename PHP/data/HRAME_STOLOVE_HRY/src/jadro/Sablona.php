@@ -63,12 +63,16 @@ final class Sablona
             // odkazy a štýly odoberateľných modulov (src/<modul>/menu.php), len to, na čo má prihlásený právo
             $d['moduly_menu'] = [];
             $d['moduly_sprava'] = [];
+            $d['moduly_profil'] = [];
             foreach (\glob(HSH_DATA . '/src/*/menu.php') ?: [] as $subor) {
                 $m = require $subor;
                 if (isset($m['sprava']) && \in_array($m['sprava']['pravo'], $prava, true)) {
                     $d['moduly_sprava'][] = $m['sprava'];
                     // nastavenia v karte modulu sa otvárajú cez správu modulov
                     $d['moze_nastavenia'] = $d['moze_nastavenia'] || isset($m['sprava']['karta']);
+                }
+                if (isset($m['profil']) && \in_array($m['profil']['pravo'], $prava, true)) {
+                    $d['moduly_profil'][] = $m['profil'];
                 }
                 if (\in_array($m['pravo'], $prava, true)) {
                     $d['moduly_menu'][] = $m;

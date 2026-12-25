@@ -153,6 +153,165 @@ Array.prototype.forEach.call(document.querySelectorAll('[data-viac]'), function 
   document.addEventListener('click', function (e) { if (blok.open && !blok.contains(e.target)) { blok.open = false; } });
   blok.addEventListener('keydown', function (e) { if (e.key === 'Escape' && blok.open) { blok.open = false; suhrn.focus(); } });
 });
+// filter vlastníkov: štítky vybraných, obľúbení (hviezdička), skupiny a uloženie výberu ako skupiny
+(function () {
+  'use strict';
+  var pole = document.querySelector('.sh-ludia');
+  var f = document.querySelector('[data-oblubeny-form]');
+  if (!pole || !f) { return; }
+  var blok = pole.querySelector('[data-viac]');
+  var zoznam = blok.querySelector('ul');
+  var vypis = blok.querySelector('[data-vybrane]');
+  var skupiny = pole.querySelector('[data-skupiny]');
+  var ulozit = blok.querySelector('[data-ulozit-vyber]');
+  var vsetky = function () { return Array.prototype.slice.call(zoznam.querySelectorAll('input[type="checkbox"]')); };
+  var vybrane = function () { return vsetky().filter(function (i) { return i.checked; }); };
+  var clenovia = function (tl) {
+    if (tl.hasAttribute('data-oblubeni')) { return vsetky().filter(function (i) { return i.hasAttribute('data-oblubeny'); }).map(function (i) { return i.value; }); }
+    var ids = tl.getAttribute('data-clenovia');
+    return ids ? ids.split(',') : [];
+  };
+  var posli = function (udaje) {
+    Object.keys(udaje).forEach(function (k) { f.elements[k].value = udaje[k]; });
+    return fetch(f.action, { method: 'POST', body: new URLSearchParams(new FormData(f)), credentials: 'same-origin' })
+      .then(function (r) { return r.json(); });
+  };
+  var kresli = function () {
+    var v = vybrane(), ids = v.map(function (i) { return i.value; }).sort().join(',');
+    blok.querySelector('[data-dalsie]').hidden = true;
+    vypis.textContent = v.length ? '' : blok.querySelector('summary').getAttribute('data-vsetko');
+    v.forEach(function (i) {
+      var cip = document.createElement('span');
+      cip.className = 'sh-cip';
+      cip.textContent = i.parentNode.querySelector('[data-meno]').textContent + ' \u00d7';
+      cip.addEventListener('click', function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        i.checked = false;
+        i.dispatchEvent(new Event('change', { bubbles: true }));
+      });
+      vypis.appendChild(cip);
+    });
+    skupiny.querySelectorAll('button').forEach(function (tl) {
+      var c = clenovia(tl);
+      tl.disabled = c.length === 0;
+      tl.setAttribute('aria-pressed', c.length > 0 && c.slice().sort().join(',') === ids ? 'true' : 'false');
+    });
+    skupiny.querySelector('[data-pocet-oblubenych]').textContent = clenovia(skupiny.querySelector('[data-oblubeni]')).length;
+    if (ulozit) { ulozit.hidden = v.length === 0; }
+  };
+  // obľúbení hore pod vlastným nadpisom, ostatní pod druhým
+  var usporiadaj = function () {
+    var hlavaO = zoznam.querySelector('[data-oddiel="oblubeni"]'), hlavaI = zoznam.querySelector('[data-oddiel="ostatni"]');
+    var ludia = vsetky().map(function (i) { return i.closest('li'); })
+      .sort(function (a, b) { return a.querySelector('[data-meno]').textContent.localeCompare(b.querySelector('[data-meno]').textContent, 'sk'); });
+    var obl = ludia.filter(function (li) { return li.querySelector('input').hasAttribute('data-oblubeny'); });
+    zoznam.appendChild(hlavaO);
+    obl.forEach(function (li) { zoznam.appendChild(li); });
+    zoznam.appendChild(hlavaI);
+    ludia.forEach(function (li) { if (obl.indexOf(li) === -1) { zoznam.appendChild(li); } });
+    hlavaO.hidden = hlavaI.hidden = obl.length === 0;
+  };
+  var pripoj = function (tl) {
+    tl.addEventListener('click', function () {
+      var c = clenovia(tl), zrusit = tl.getAttribute('aria-pressed') === 'true';
+      vsetky().forEach(function (i) { i.checked = !zrusit && c.indexOf(i.value) !== -1; });
+      blok.dispatchEvent(new Event('change', { bubbles: true }));
+    });
+  };
+  skupiny.querySelectorAll('button').forEach(pripoj);
+  skupiny.hidden = false;
+  blok.querySelectorAll('[data-hviezda]').forEach(function (h) {
+    h.hidden = false;
+    h.addEventListener('click', function () {
+      var zapnut = h.getAttribute('aria-pressed') !== 'true';
+      h.disabled = true;
+      posli({ akcia: 'oblubeny', id: h.getAttribute('data-hviezda'), zapnute: zapnut ? '1' : '0' }).then(function (r) {
+        h.disabled = false;
+        if (!r.ok) { return; }
+        h.setAttribute('aria-pressed', zapnut ? 'true' : 'false');
+        h.title = h.getAttribute(zapnut ? 'data-odobrat-text' : 'data-pridat-text');
+        h.closest('li').querySelector('input').toggleAttribute('data-oblubeny', zapnut);
+        usporiadaj();
+        kresli();
+      }, function () { h.disabled = false; });
+    });
+  });
+  if (ulozit) {
+    var nazov = ulozit.querySelector('input'), tlac = ulozit.querySelector('button'), chyba = ulozit.querySelector('.chyba');
+    var uloz = function () {
+      var ids = vybrane().map(function (i) { return i.value; }), meno = nazov.value.trim();
+      if (!meno) { nazov.focus(); return; }
+      tlac.disabled = true;
+      posli({ akcia: 'skupina', nazov: meno, clenovia: ids.join(',') }).then(function (r) {
+        tlac.disabled = false;
+        chyba.hidden = r.ok;
+        chyba.textContent = r.chyba || '';
+        if (!r.ok) { return; }
+        var nove = document.createElement('button');
+        nove.type = 'button';
+        nove.className = 'sh-skupina';
+        nove.setAttribute('data-clenovia', ids.join(','));
+        nove.textContent = meno + ' (' + ids.length + ')';
+        pripoj(nove);
+        skupiny.insertBefore(nove, skupiny.querySelector('a'));
+        nazov.value = '';
+        kresli();
+      }, function () { tlac.disabled = false; });
+    };
+    tlac.addEventListener('click', uloz);
+    nazov.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); uloz(); } });
+    // písanie názvu nemení filter
+    nazov.addEventListener('change', function (e) { e.stopPropagation(); });
+  }
+  blok.addEventListener('change', kresli);
+  usporiadaj();
+  kresli();
+})();
+// skupiny: poradie ťahaním za úchyt
+(function () {
+  'use strict';
+  var z = document.querySelector('[data-poradie-skupin]');
+  if (!z) { return; }
+  var f = document.querySelector('[data-poradie-skupin-form]');
+  Array.prototype.forEach.call(z.querySelectorAll('[data-uchyt]'), function (u) {
+    u.hidden = false;
+    u.addEventListener('pointerdown', function (e) {
+      e.preventDefault();
+      var karta = u.closest('[data-skupina]');
+      u.setPointerCapture(e.pointerId);
+      karta.classList.add('tahana');
+      var tahaj = function (ev) {
+        var iny = document.elementFromPoint(ev.clientX, ev.clientY);
+        iny = iny && iny.closest('[data-skupina]');
+        if (!iny || iny === karta || iny.parentNode !== z) { return; }
+        var r = iny.getBoundingClientRect();
+        z.insertBefore(karta, ev.clientY > r.top + r.height / 2 ? iny.nextSibling : iny);
+        // presun uzla ruší zachytenie ukazovateľa
+        u.setPointerCapture(ev.pointerId);
+      };
+      var pusti = function () {
+        u.removeEventListener('pointermove', tahaj);
+        u.removeEventListener('pointerup', pusti);
+        u.removeEventListener('pointercancel', pusti);
+        karta.classList.remove('tahana');
+        f.elements.poradie.value = Array.prototype.map.call(z.querySelectorAll('[data-skupina]'), function (k) { return k.getAttribute('data-skupina'); }).join(',');
+        fetch(f.action, { method: 'POST', body: new URLSearchParams(new FormData(f)), credentials: 'same-origin' });
+      };
+      u.addEventListener('pointermove', tahaj);
+      u.addEventListener('pointerup', pusti);
+      u.addEventListener('pointercancel', pusti);
+    });
+  });
+})();
+// Mám a Chcem vo filtri: zapnutá môže byť len jedna voľba
+document.addEventListener('change', function (e) {
+  'use strict';
+  var i = e.target;
+  if (!i.checked || (i.name !== 'mam' && i.name !== 'chcem') || !i.closest('[data-filter]')) { return; }
+  var druhy = i.form.elements[i.name === 'mam' ? 'chcem' : 'mam'];
+  if (druhy) { druhy.checked = false; }
+});
 // autori a výrobcovia: vybrané meno sa pridá do poľa (bez opakovania)
 document.addEventListener('change', function (e) {
   'use strict';

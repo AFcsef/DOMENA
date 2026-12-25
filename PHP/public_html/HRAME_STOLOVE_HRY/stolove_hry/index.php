@@ -15,6 +15,27 @@ use Hsh\StoloveHry\Hra;
 
 $id = Hra::divak();
 $adresa = '/HRAME_STOLOVE_HRY/stolove_hry/index.php';
+// hviezdička vo filtri vlastníkov (posiela ju skript); právo overuje databáza
+if ($id !== null && ($_SERVER['REQUEST_METHOD'] ?? '') === 'POST' && \in_array($_POST['akcia'] ?? '', ['oblubeny', 'skupina'], true)) {
+    $ok = false;
+    $chyba = '';
+    if (\Hsh\Jadro\Csrf::over()) {
+        try {
+            if (Hra::post('akcia') === 'oblubeny') {
+                Db::zmena('sp_stolove_hry_oblubeny_uloz', [$id, Hra::postId('id'), Hra::post('zapnute') === '1' ? 1 : 0]);
+            } else {
+                $clenovia = \array_slice(\array_values(\array_filter(\array_map('intval', \explode(',', Hra::post('clenovia'))))), 0, 200);
+                Db::zmena('sp_stolove_hry_skupina_uloz', [$id, null, \mb_substr(Hra::post('nazov'), 0, 100), (string)\json_encode($clenovia)]);
+            }
+            $ok = true;
+        } catch (DbChyba $e) {
+            $chyba = Hra::chyba($e);
+        }
+    }    \http_response_code($ok ? 200 : 400);
+    \header('Content-Type: application/json');
+    echo \json_encode(['ok' => $ok, 'chyba' => $chyba]);
+    exit;
+}
 $hladaj = \is_string($_GET['hladaj'] ?? null) ? \mb_substr(\trim($_GET['hladaj']), 0, 100) : '';
 // zoznam čísel z adresy (viac volieb naraz), najviac 100
 $cisla = static function (string $nazov): array {
@@ -43,6 +64,8 @@ $vyber = \in_array($_GET['vyber'] ?? '', ['navrhy', 'koncepty'], true) ? (string
 // prepínače Mám a Chcem (staršie adresy s vyber=mam/chcem platia ďalej)
 $mam = ($_GET['mam'] ?? '') === '1' || ($_GET['vyber'] ?? '') === 'mam';
 $chcem = ($_GET['chcem'] ?? '') === '1' || ($_GET['vyber'] ?? '') === 'chcem';
+// zapnutá môže byť len jedna voľba
+$chcem = $chcem && !$mam;
 // bez voľby len základné hry; pri rozpracovaných a návrhoch aj rozšírenia, aby sa nestratili
 $predvolene = \in_array($vyber, ['navrhy', 'koncepty'], true) ? 3 : 1;
 $polozky = Hra::idZAdresy('polozky');
@@ -60,11 +83,12 @@ $smieVlastnikov = \in_array('stolove_hry.filter_vlastnikov', $prava, true);
 if (!$smieVlastnikov) {
     $vlastnici = $id !== null && \in_array($id, $vlastnici, true) ? [$id] : [];
 }
-$vsetci = $vlastnici !== [] && ($_GET['vsetci'] ?? '') === '1' ? 1 : 0;
+// predvolene hry, ktoré majú všetci vybraní; vsetci=0 znamená „aspoň jeden“
+$vsetci = ($_GET['vsetci'] ?? '1') === '0' ? 0 : 1;
 $strana = \max(1, \min(100000, (int)($_GET['strana'] ?? 1)));
 // všetky zvolené podmienky sa prenášajú spolu (aj pri stránkovaní)
 $filter = \array_filter(['hladaj' => $hladaj, 'hraci' => $hraci ?: '', 'hraci_max' => $hraciMax ?: '', 'minuty' => $minuty ?: '', 'vek' => $vek ?: '', 'nahoda' => $nahoda ?: '',
-    'polozky' => $polozky === $predvolene ? '' : $polozky, 'vyber' => $vyber, 'mam' => $mam ? 1 : '', 'chcem' => $chcem ? 1 : '', 'vsetci' => $vsetci ?: ''], static fn($v): bool => (string)$v !== '');
+    'polozky' => $polozky === $predvolene ? '' : $polozky, 'vyber' => $vyber, 'mam' => $mam ? 1 : '', 'chcem' => $chcem ? 1 : '', 'vsetci' => $vlastnici !== [] && $vsetci === 0 ? '0' : ''], static fn($v): bool => (string)$v !== '');
 if ($druhyVybrane !== []) {
     $filter['druh'] = $druhyVybrane;
 }
@@ -140,6 +164,7 @@ Sablona::vykresli('stolove_hry_zoznam', [
     'vlastnici' => $vlastnici, 'vsetci' => $vsetci, 'ponuka_vlastnikov' => $ponukaVlastnikov, 'smie_vlastnikov' => $smieVlastnikov, 'ja' => $id,
     'moze_pridat' => \array_intersect(['stolove_hry.navrhnut', 'stolove_hry.upravit'], $prava) !== [],
     'str' => ['celkom' => $hry === [] ? 0 : (int)$hry[0]['celkom'], 'strana' => $strana, 'na_stranu' => $naStranu, 'adresa' => $adresa, 'filter' => $filter, 'param' => 'strana', 'bez_volby' => $id === null],
+    'moje_skupiny' => $smieVlastnikov ? Hra::skupinyLudi($id) : [],
     'oznamenia' => $id === null ? [] : Db::vola('sp_stolove_hry_oznamenia', [$id]),
     'hlaska' => Hlaska::vezmi(),
     'uvod' => $uvod ?? null,

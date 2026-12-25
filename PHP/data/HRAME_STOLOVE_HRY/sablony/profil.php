@@ -158,3 +158,16 @@ require __DIR__ . '/polia_hesla.php'; ?>
 <?php else: ?>
 <?php require __DIR__ . '/opravnenia.php'; ?>
 <?php endif; ?>
+<?php foreach ($d['sukromie'] ?? [] as $kod => $m): ?>
+<section class="blok">
+  <h2><?= T::t($m['nadpis']) ?></h2>
+  <form method="post" action="<?= $adresa ?>" class="sukromie">
+    <?= $d['csrf_pole'] ?>
+    <input type="hidden" name="akcia" value="sukromie">
+    <input type="hidden" name="modul" value="<?= S::e($kod) ?>">
+    <input type="hidden" name="zapnute" value="<?= 1 - $m['zapnute'] ?>">
+    <span class="modul-prepinac"><button type="submit" role="switch" aria-checked="<?= $m['zapnute'] === 1 ? 'true' : 'false' ?>" aria-label="<?= T::t($m['text']) ?>"></button></span>
+    <div><strong><?= T::t($m['text']) ?></strong><p class="drobne"><?= T::t($m['popis']) ?></p></div>
+  </form>
+</section>
+<?php endforeach; ?>

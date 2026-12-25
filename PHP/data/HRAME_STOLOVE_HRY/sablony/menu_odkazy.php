@@ -40,7 +40,7 @@ $aktivna = ['detail' => 'zoznam', 'role_formular' => 'role_zoznam', 'matica' => 
 <?php foreach ($d['moduly_menu'] ?? [] as $m): ?>
 <?php if (!empty($m['domov'])) { continue; } // hlavná stránka je cez názov webu ?>
 <ul>
-  <li><a href="/HRAME_STOLOVE_HRY/<?= $m['cesta'] ?>"<?= \str_starts_with((string)$d['sablona'], $m['kod'] . '_') && $d['sablona'] !== ($m['sprava']['sablona'] ?? '') ? ' aria-current="page"' : '' ?>><?php $ikona = $m['ikona'] ?? 'moduly'; require __DIR__ . '/ikona_lista.php'; ?><span class="lista-text"><?= T::t($m['text']) ?></span></a></li>
+  <li><a href="/HRAME_STOLOVE_HRY/<?= $m['cesta'] ?>"<?= \str_starts_with((string)$d['sablona'], $m['kod'] . '_') && !\in_array($d['sablona'], [$m['sprava']['sablona'] ?? '', $m['profil']['kod'] ?? ''], true) ? ' aria-current="page"' : '' ?>><?php $ikona = $m['ikona'] ?? 'moduly'; require __DIR__ . '/ikona_lista.php'; ?><span class="lista-text"><?= T::t($m['text']) ?></span></a></li>
 </ul>
 <?php endforeach; ?>
 <?php if ($odkazy !== []): ?>

@@ -15,12 +15,22 @@ use Hsh\Pouzivatelia\Profil;
 use Hsh\Pouzivatelia\StavOverenia;
 
 $id = Relacia::vyzadujPrihlasenie();
+$sukromie = \Hsh\Jadro\ModulySukromie::zoznam($id);
 $chyba = null;
 $stav = 200;
 $text = static fn(string $k): string => \is_string($_POST[$k] ?? null) ? $_POST[$k] : '';
 // časti profilu sú samostatné pohľady (ako položky správy), nie kotvy na jednej stránke
 $casti = ['udaje' => 'profil.menu_udaje', 'zabezpecenie' => 'profil.menu_zabezpecenie', 'opravnenia' => 'uvod.prava_nadpis'];
 $cast = \is_string($_GET['cast'] ?? null) && isset($casti[$_GET['cast']]) ? $_GET['cast'] : 'udaje';
+// prepínač súkromia modulu (napr. kto vidí moju zbierku)
+if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST' && $text('akcia') === 'sukromie') {
+    $m = $sukromie[$text('modul')] ?? null;
+    if ($m !== null && Csrf::over()) {
+        Db::zmena($m['uloz'], [$id, $text('zapnute') === '1' ? 1 : 0]);
+        Hlaska::nastav('role.ulozene');
+    }
+    Sablona::presmeruj('/HRAME_STOLOVE_HRY/profil.php');
+}
 if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
     $cast = \in_array($text('akcia'), ['heslo', 'vypni2fa', 'telefon'], true) ? 'zabezpecenie' : 'udaje';
 }
@@ -71,6 +81,7 @@ Sablona::vykresli('profil', [
     'nadpis' => Texty::text($casti[$cast]),
     'cast' => $cast,
     'profil' => $profil,
+    'sukromie' => $cast === 'udaje' ? \array_map(static fn(array $m): array => $m + ['zapnute' => (int)(Db::vola($m['citaj'], [$id])[0]['zapnute'] ?? 0)], $sukromie) : [],
     'otvorene' => $chyba !== null && \is_string($_POST['akcia'] ?? null) ? $_POST['akcia'] : '',
     'cakajuce_roly' => StavOverenia::cakajuceRoly($id),
     'prava_rady' => $pravaRady,

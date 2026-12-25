@@ -20,7 +20,7 @@ $doplnky = \array_values(\array_filter($d['rozsirenia'], $jeDoplnok));
 ?>
 <?php if ($rozsirenia !== []): ?>
   <section class="blok">
-    <h2 class="sh-nadpis-roz" aria-label="<?= T::t('stolove_hry.rozsirenia') ?>"><?php $typ = 2; $popisZnacky = 'stolove_hry.rozsirenia'; require __DIR__ . '/stolove_hry_znacka.php'; ?> <span class="stitok zeleny"><?= \count($rozsirenia) ?></span></h2>
+    <h2 class="sh-nadpis-roz"><?php $typ = 2; $popisZnacky = 'stolove_hry.rozsirenia'; require __DIR__ . '/stolove_hry_znacka.php'; ?> <?= T::t('stolove_hry.rozsirenia') ?> <span class="stitok zeleny"><?= \count($rozsirenia) ?></span></h2>
 <?php $zoznam = $rozsirenia; $teraz = $id; require __DIR__ . '/stolove_hry_rozsirenia.php'; ?>
   </section>
 <?php endif; ?>

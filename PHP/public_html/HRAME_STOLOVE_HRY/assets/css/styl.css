@@ -670,3 +670,6 @@ html[data-rezim="tmavy"] button.ikonove.zmazat { color: #f87171; }
 .zalozky { display: flex; gap: .25rem; overflow-x: auto; border-bottom: 1px solid var(--okraj); margin-bottom: 1rem; }
 .zalozky a { display: inline-flex; align-items: center; gap: .4rem; padding: .7rem 1rem; white-space: nowrap; color: var(--jemny); border-bottom: 3px solid transparent; }
 .zalozky a[aria-current=page] { color: var(--akcent-text); border-bottom-color: var(--akcent); font-weight: 600; }
+.sukromie { display: flex; align-items: flex-start; gap: .9rem; margin: 0; }
+.sukromie .modul-prepinac { position: static; flex: none; }
+.sukromie p { margin: .15rem 0 0; }

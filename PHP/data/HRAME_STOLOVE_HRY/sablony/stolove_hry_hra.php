@@ -80,6 +80,7 @@ if ((int)$h['moja'] === 1 && $s !== 2 && (int)$h['moze_upravit'] === 1):
 <?php if ($d['zaklad'] !== null || $d['rozsirenia'] !== []) { require __DIR__ . '/stolove_hry_bok.php'; } ?>
 </div>
 </div>
+<?php require __DIR__ . '/stolove_hry_zbierky.php'; ?>
 <?php require __DIR__ . '/stolove_hry_zaznam.php'; ?>
 <?php if ((int)$h['moze_zmazat'] === 1): ?>
 <details class="blok">

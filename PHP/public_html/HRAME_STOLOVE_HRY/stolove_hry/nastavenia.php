@@ -52,19 +52,19 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
 if ($zModulov && $chyba !== null) {
     try {
         $hlavne = Db::vola('sp_nastavenia_zoznam', [$id]);
-        Sablona::vykresli('moduly', ModulyKarty::data($id) + [
-            'nadpis' => Texty::text('jadro.menu.moduly'),
-            'nastavenia' => $hlavne,
-            'otvoreny' => 'stolove_hry',
-            'otvorene' => $otvorene,
-            'hlaska' => null,
-            'chyba' => $chyba,
-            'moze_menit' => \in_array('nastavenia.spravovat', Prava::moje($id), true),
-        ], $stav);
-        exit;
     } catch (DbChyba) {
-        // bez práva na správu modulov sa chyba ukáže na stránke nastavení hier
+        $hlavne = null;
     }
+    Sablona::vykresli('moduly', ModulyKarty::data($id) + [
+        'nadpis' => Texty::text('jadro.menu.moduly'),
+        'nastavenia' => $hlavne,
+        'otvoreny' => 'stolove_hry',
+        'otvorene' => $otvorene,
+        'hlaska' => null,
+        'chyba' => $chyba,
+        'moze_menit' => \in_array('nastavenia.spravovat', Prava::moje($id), true),
+    ], $stav);
+    exit;
 }
 Sablona::vykresli('stolove_hry_nastavenia', [
     'nadpis' => Texty::text('stolove_hry.nastavenia'),

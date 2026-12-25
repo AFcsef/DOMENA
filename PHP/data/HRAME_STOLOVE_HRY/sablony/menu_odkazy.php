@@ -25,6 +25,9 @@ if (!empty($d['moze_vzhlad'])) {
 // nastavenia odoberateľných modulov
 $ikonyModulov = [];
 foreach ($d['moduly_sprava'] ?? [] as $s) {
+    if (isset($s['karta'])) {
+        continue; // nastavenia sú priamo v karte modulu
+    }
     $ikonyModulov[$s['sablona']] = $s['ikona'] ?? 'moduly';
     $odkazy[$s['sablona']] = [$s['cesta'], $s['text']];
 }

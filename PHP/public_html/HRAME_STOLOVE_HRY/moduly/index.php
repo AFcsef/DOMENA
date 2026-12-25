@@ -33,13 +33,19 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
 } elseif (\is_string($_GET['modul'] ?? null)) {
     $otvoreny = $_GET['modul'];
 }
+$karty = ModulyKarty::data($id);
 try {
     $nastavenia = Db::vola('sp_nastavenia_zoznam', [$id]);
 } catch (DbChyba) {
-    Sablona::vykresli('chyba', ['nadpis' => Texty::text('jadro.chyba.bez_opravnenia_nadpis'), 'sprava' => Texty::text('jadro.chyba.bez_opravnenia_sprava')], 403);
-    exit;
+    // bez práva na hlavný modul sa ukážu len moduly, ku ktorých nastaveniam právo je
+    if ($karty['karty'] === []) {
+        Sablona::vykresli('chyba', ['nadpis' => Texty::text('jadro.chyba.bez_opravnenia_nadpis'), 'sprava' => Texty::text('jadro.chyba.bez_opravnenia_sprava')], 403);
+        exit;
+    }
+    $nastavenia = null;
+    $karty['moduly'] = \array_filter($karty['moduly'], static fn(array $m): bool => isset($karty['karty'][$m['kod']]));
 }
-Sablona::vykresli('moduly', ModulyKarty::data($id) + [
+Sablona::vykresli('moduly', $karty + [
     'nadpis' => Texty::text('jadro.menu.moduly'),
     'nastavenia' => $nastavenia,
     'otvoreny' => $otvoreny,

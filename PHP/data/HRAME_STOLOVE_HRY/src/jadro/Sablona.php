@@ -66,6 +66,8 @@ final class Sablona
                 $m = require $subor;
                 if (isset($m['sprava']) && \in_array($m['sprava']['pravo'], $prava, true)) {
                     $d['moduly_sprava'][] = $m['sprava'];
+                    // nastavenia v karte modulu sa otvárajú cez správu modulov
+                    $d['moze_nastavenia'] = $d['moze_nastavenia'] || isset($m['sprava']['karta']);
                 }
                 if (\in_array($m['pravo'], $prava, true)) {
                     $d['moduly_menu'][] = $m;

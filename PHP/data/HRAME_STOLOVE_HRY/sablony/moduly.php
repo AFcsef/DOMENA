@@ -17,8 +17,9 @@ $hodnota = static fn(array $r, int $h): string => $r['jednotka'] === 'áno/nie'
 <p class="chyba" role="alert"><?= S::e($d['chyba']) ?></p>
 <?php endif; ?>
 <?php // každý modul je malá zbalená karta; po uložení nastavenia ostane otvorená ?>
+<?php if ($d['nastavenia'] !== null): ?>
 <details class="modul blok"<?= (empty($d['hlaska']) && empty($d['chyba'])) || ($d['otvoreny'] ?? '') !== '' ? '' : ' open' ?>>
-<summary><h2><?= \Hsh\Jadro\Ikona::svg('moduly') ?><?= T::t('moduly.hlavny') ?></h2> <span class="drobne"><?= T::t('moduly.hlavny_popis') ?></span></summary>
+<summary><h2><?= \Hsh\Jadro\Ikona::svg('moduly') ?><?= T::t('moduly.hlavny') ?></h2> <span class="drobne"><?= T::t('moduly.hlavny_popis') ?></span> <span class="stitok"><?= \Hsh\Jadro\Ikona::svg('nastavenia') ?><?= T::t('moduly.ma_nastavenia') ?></span></summary>
 <div class="tabulka karty">
 <table>
   <caption class="skryte"><?= T::t('nastavenia.popis_tabulky') ?></caption>
@@ -66,9 +67,10 @@ $hodnota = static fn(array $r, int $h): string => $r['jednotka'] === 'áno/nie'
 </table>
 </div>
 </details>
+<?php endif; ?>
 <?php foreach ($d['moduly'] ?? [] as $m): $zapnuty = (int)$m['aktivny'] === 1; $moze = (int)$m['moze'] === 1; ?>
 <details class="modul blok"<?= $d['otvoreny'] === $m['kod'] ? ' open' : '' ?>>
-<summary><h2><?= \Hsh\Jadro\Ikona::svg($m['kod'] === 'stolove_hry' ? 'hra' : 'moduly') ?><?= S::e($m['nazov']) ?></h2> <span class="drobne"><?= S::e($m['popis']) ?></span><?php if (!$zapnuty): ?> <span class="stitok"><?= T::t('moduly.vypnuty') ?></span><?php endif; ?></summary>
+<summary><h2><?= \Hsh\Jadro\Ikona::svg($m['kod'] === 'stolove_hry' ? 'hra' : 'moduly') ?><?= S::e($m['nazov']) ?></h2> <span class="drobne"><?= S::e($m['popis']) ?></span><?php if (isset($d['karty'][$m['kod']])): ?> <span class="stitok"><?= \Hsh\Jadro\Ikona::svg('nastavenia') ?><?= T::t('moduly.ma_nastavenia') ?></span><?php endif; ?><?php if (!$zapnuty): ?> <span class="stitok"><?= T::t('moduly.vypnuty') ?></span><?php endif; ?></summary>
 <form method="post" action="/HRAME_STOLOVE_HRY/moduly/index.php">
   <?= $d['csrf_pole'] ?>
   <input type="hidden" name="modul" value="<?= S::e($m['kod']) ?>">

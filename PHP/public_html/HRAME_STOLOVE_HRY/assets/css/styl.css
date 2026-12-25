@@ -97,29 +97,39 @@ input[type=number] { padding: .5rem; border: 1px solid var(--pole-okraj); }
 /* stránky správy: na PC bočný panel, na telefóne stačí rozbaľovacie menu */
 .obal { min-height: calc(100vh - 8rem); }
 .bok { display: none; }
-@media (min-width: 60rem) {
-  .sprava .obal { display: grid; grid-template-columns: 15rem minmax(0, 1fr); }
-  .bok { display: block; background: var(--pozadie); border-right: 1px solid var(--okraj); padding: 1rem .75rem; }
-  .sprava main { width: 100%; }
-  .bok-prepinac, .bok-tlac { display: none; }
-}
-.bok a { display: block; padding: .6rem 1rem; border-radius: calc(.6rem * var(--r, 1)); color: var(--text); text-decoration: none; }
+/* ľavá lišta: rozbalená (ikonka a text) alebo zbalená (len ikonky); vzhľad položiek sa riadi šírkou lišty */
+.bok { display: block; background: var(--pozadie); border-right: 1px solid var(--okraj); }
+.sprava .obal { display: grid; grid-template-columns: 3.75rem minmax(0, 1fr); }
+.sprava main { width: 100%; }
+.bok nav { container: lista / inline-size; display: flex; flex-direction: column; position: sticky; top: 0; height: calc(100vh - 8rem); min-height: 18rem; overflow-y: auto; overscroll-behavior: contain; padding: .75rem 0; box-sizing: border-box; }
+.bok nav > * { flex: none; }
+.bok ul { padding: 0 .5rem; }
+.bok a, .bok .lista-prepinac { display: flex; align-items: center; gap: .75rem; min-height: 2.75rem; box-sizing: border-box; padding: .5rem .75rem; border-radius: calc(.6rem * var(--r, 1)); color: var(--text); text-decoration: none; }
+.li-ikona { flex: none; color: var(--jemny); }
+.ponuka .li-ikona { display: none; }
 .bok a:hover { background: var(--plocha); }
-.bok a[aria-current=page] { background: var(--akcent); color: #fff; font-weight: 600; }
-.bok .skupina { padding: 0 1rem; }
-/* úzke okno: z ľavej lišty ostane pásik s tlačidlom, rozvinutá lišta prekryje obsah (funguje aj bez JavaScriptu) */
-@media (max-width: 59.99rem) {
-  .sprava .obal { display: grid; grid-template-columns: 2.75rem minmax(0, 1fr); }
-  .bok { display: block; background: var(--pozadie); border-right: 1px solid var(--okraj); }
-  .bok-prepinac { position: absolute; width: 1px; height: 1px; margin: 0; opacity: 0; }
-  .bok-tlac { display: flex; position: sticky; top: .5rem; align-items: center; justify-content: center; height: 2.75rem; margin: .5rem 0 0; cursor: pointer; font-size: 1.25rem; z-index: 26; }
-  .bok-tlac .zavri, .bok-prepinac:checked ~ .bok-tlac .otvor { display: none; }
-  .bok-prepinac:checked ~ .bok-tlac .zavri { display: inline; }
-  .bok-prepinac:focus-visible ~ .bok-tlac { outline: 3px solid var(--akcent); outline-offset: -3px; }
-  .bok nav { display: none; position: fixed; top: 0; bottom: 0; left: 2.75rem; z-index: 25; box-sizing: border-box; width: 15rem; max-width: calc(100vw - 4rem); overflow-y: auto; padding: 1rem .75rem; background: var(--pozadie); border-right: 1px solid var(--okraj); box-shadow: 12px 0 32px rgba(0, 0, 0, .18); }
-  .bok-prepinac:checked ~ nav { display: block; }
+.bok a[aria-current=page] { background: color-mix(in srgb, var(--akcent) 10%, var(--pozadie)); color: var(--akcent-text); font-weight: 600; }
+.bok a[aria-current=page] .li-ikona { color: inherit; }
+.bok .skupina { margin: .5rem 0 .25rem; padding: 0 1.25rem; }
+.bok button.lista-prepinac { flex: none; margin: auto .5rem 0; border: 0; border-top: 1px solid var(--okraj); background: none; color: var(--jemny); font: inherit; cursor: pointer; }
+.bok button.lista-prepinac:hover { background: var(--plocha); color: var(--text); transform: none; box-shadow: none; }
+.li-rozbalit, .t-rozbalit { display: none; }
+@container lista (max-width: 6rem) {
+  .bok a, .bok button.lista-prepinac { justify-content: center; padding-inline: 0; }
+  .bok .lista-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .bok .skupina { height: 0; overflow: hidden; margin: .5rem .9rem; padding: 0; border-top: 1px solid var(--okraj); font-size: 0; }
+  .bok nav > .skupina:first-child { display: none; }
+  .li-zbalit, .t-zbalit { display: none; }
+  .li-rozbalit, .t-rozbalit { display: block; }
 }
-
+@media (min-width: 60rem) {
+  .sprava .obal { grid-template-columns: 15rem minmax(0, 1fr); }
+  .sprava .obal[data-lista=z] { grid-template-columns: 4rem minmax(0, 1fr); }
+}
+/* úzke okno: lišta je zbalená, rozbalená prekryje obsah */
+@media (max-width: 59.99rem) {
+  .obal.lista-otvorena .bok nav { position: fixed; top: 0; bottom: 0; left: 0; z-index: 25; width: 16rem; max-width: calc(100vw - 3rem); height: auto; background: var(--pozadie); border-right: 1px solid var(--okraj); box-shadow: 0 0 0 100vmax rgba(0, 0, 0, .4); }
+}
 /* čistá hlavná stránka */
 .uvitanie { text-align: center; padding: 4rem 0 3rem; }
 .uvitanie h1 { font-size: clamp(1.9rem, 5vw, 3.25rem); line-height: 1.15; margin-bottom: 1rem; }
@@ -208,7 +218,6 @@ input[type=text]:focus, input[type=password]:focus, input[type=email]:focus, inp
   button.druhe:hover, .tlacidlo.druhe:hover { background: color-mix(in srgb, var(--akcent) 10%, var(--pozadie)); transform: translateY(-1px); box-shadow: 0 6px 16px color-mix(in srgb, var(--akcent) 20%, transparent); }
   main a:not(.tlacidlo):hover, .pata a:hover, button.odkaz:hover { color: color-mix(in srgb, var(--akcent) 75%, var(--mix)); text-decoration: underline; }
   .ponuka nav a:hover, .ponuka .polozka:hover, .bok a:hover { background: var(--plocha); box-shadow: inset 3px 0 0 var(--akcent); }
-  .bok a[aria-current=page]:hover { background: color-mix(in srgb, var(--akcent) 85%, #000); }
   .ponuka summary:hover { background: var(--plocha); }
   .bublina summary:hover { background: color-mix(in srgb, var(--akcent) 12%, var(--pozadie)); }
   main tbody tr:hover { background: var(--plocha); }
@@ -454,8 +463,6 @@ tr.simulovana button.maska { background: #fde68a; color: #92400e; box-shadow: 0 
   .simulacia .nazov { display: none; }
   .simulacia button { gap: .25rem; padding: .25rem .5rem; }
 }
-/* ľavá lišta ostáva na mieste aj pri posúvaní dlhej stránky */
-@media (min-width: 60rem) { .bok nav { position: sticky; top: 1rem; max-height: calc(100vh - 2rem); overflow-y: auto; } }
 /* klikateľný riadok */
 main tbody tr.klik { cursor: pointer; }
 main tbody tr.klik:focus-within { background: var(--plocha); }

@@ -23,7 +23,9 @@ if (!empty($d['moze_vzhlad'])) {
     $odkazy['vzhlad'] = ['vzhlad/index.php', 'jadro.menu.vzhlad'];
 }
 // nastavenia odoberateľných modulov
+$ikonyModulov = [];
 foreach ($d['moduly_sprava'] ?? [] as $s) {
+    $ikonyModulov[$s['sablona']] = $s['ikona'] ?? 'moduly';
     $odkazy[$s['sablona']] = [$s['cesta'], $s['text']];
 }
 // podstránky zvýraznia svoju sekciu
@@ -32,14 +34,14 @@ $aktivna = ['detail' => 'zoznam', 'role_formular' => 'role_zoznam', 'matica' => 
 <?php foreach ($d['moduly_menu'] ?? [] as $m): ?>
 <?php if (!empty($m['domov'])) { continue; } // hlavná stránka je cez názov webu ?>
 <ul>
-  <li><a href="/HRAME_STOLOVE_HRY/<?= $m['cesta'] ?>"<?= \str_starts_with((string)$d['sablona'], $m['kod'] . '_') && $d['sablona'] !== ($m['sprava']['sablona'] ?? '') ? ' aria-current="page"' : '' ?>><?= T::t($m['text']) ?></a></li>
+  <li><a href="/HRAME_STOLOVE_HRY/<?= $m['cesta'] ?>"<?= \str_starts_with((string)$d['sablona'], $m['kod'] . '_') && $d['sablona'] !== ($m['sprava']['sablona'] ?? '') ? ' aria-current="page"' : '' ?>><?php $ikona = $m['ikona'] ?? 'moduly'; require __DIR__ . '/ikona_lista.php'; ?><span class="lista-text"><?= T::t($m['text']) ?></span></a></li>
 </ul>
 <?php endforeach; ?>
 <?php if ($odkazy !== []): ?>
 <p class="skupina"><?= T::t('jadro.menu.sprava') ?></p>
 <ul>
 <?php foreach ($odkazy as $kod => [$cesta, $kluc]): ?>
-  <li><a href="/HRAME_STOLOVE_HRY/<?= $cesta ?>"<?= $kod === $aktivna ? ' aria-current="page"' : '' ?>><?= T::t($kluc) ?></a></li>
+  <li><a href="/HRAME_STOLOVE_HRY/<?= $cesta ?>"<?= $kod === $aktivna ? ' aria-current="page"' : '' ?>><?php $ikona = $ikonyModulov[$kod] ?? ["zoznam" => "pouzivatelia", "role_zoznam" => "roly"][$kod] ?? $kod; require __DIR__ . '/ikona_lista.php'; ?><span class="lista-text"><?= T::t($kluc) ?></span></a></li>
 <?php endforeach; ?>
 </ul>
 <?php endif; ?>

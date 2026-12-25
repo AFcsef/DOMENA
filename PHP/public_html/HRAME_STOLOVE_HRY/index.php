@@ -10,9 +10,10 @@ use Hsh\Jadro\Texty;
 // hlavná stránka je verejná a čistá; prihlásený na nej vidí len upozornenia k svojmu účtu
 if (Relacia::id() === null) {
     // verejnosti sa zobrazí modul, ktorý je hlavnou stránkou a má verejný pohľad
+    $zapnute = \array_column(\Hsh\Jadro\Db::vola('sp_komponenty_aktivne'), 'kod');
     foreach (\glob(HSH_DATA . '/src/*/menu.php') ?: [] as $subor) {
         $m = require $subor;
-        if (!empty($m['domov']) && !empty($m['verejne'])) {
+        if (!empty($m['domov']) && !empty($m['verejne']) && \in_array($m['kod'], $zapnute, true)) {
             require __DIR__ . '/' . $m['cesta'];
             exit;
         }

@@ -111,3 +111,5 @@ Platia pre všetky terajšie aj budúce stránky a moduly. Pred návrhom alebo �
 - Náhľady (obrázky) majú jemne zaoblené rohy ako polia, bez orezania.
 - Zoznamy odkazov, videí, súborov a záznamov nemajú holé odrážky: každá položka je riadok s jemným podkladom; odkaz je klikateľný celý riadok so šípkou.
 - Prológ (odsek celý v úvodzovkách „...“) sa zobrazuje kurzívou.
+- Ľavá lišta (25. 12. 2026): ikonka + text; zbalená len ikonky s bublinou, skupiny oddelí čiara; tlačidlo Zbaliť/Rozbaliť dole; aktívna položka jemný podklad vo farbe zvýraznenia. Na úzkom okne je zbalená a rozbalí sa cez obsah; voľba na širokom sa pamätá (cookie `lista`). Ikonky: `sablony/ikona_lista.php`.
+- Nový odoberateľný modul: vlastné právo `<kod>.aktivovat` a karta v Správe modulov; ikonka jeho nastavení v `menu.php`.

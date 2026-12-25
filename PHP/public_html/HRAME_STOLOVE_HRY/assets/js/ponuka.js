@@ -7,11 +7,33 @@
   var koren = document.documentElement;
   var mena = ['data-rezim', 'data-pismo', 'data-velkost', 'data-zaoblenie', 'data-hustota', 'data-farba', 'data-animacie'];
   var povodne = mena.map(function (m) { return koren.getAttribute(m); });
-  // rozvinutú ľavú lištu v úzkom okne zavrie klik mimo nej alebo Esc
-  var bok = document.getElementById('bok-prepinac');
-  if (bok) {
-    document.addEventListener('click', function (e) { if (bok.checked && !e.target.closest('.bok')) { bok.checked = false; } });
-    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && bok.checked) { bok.checked = false; bok.focus(); } });
+  // ľavá lišta: na širokom okne sa voľba zbalená/rozbalená pamätá v cookie, na úzkom sa rozbalí cez obsah
+  var obal = document.querySelector('.obal[data-lista]');
+  var lista = obal && obal.querySelector('.bok nav');
+  if (lista) {
+    var popisy;
+    var siroke = window.matchMedia('(min-width: 60rem)');
+    var zavriet = function () { obal.classList.remove('lista-otvorena'); popisy(); };
+    lista.querySelector('.lista-prepinac').addEventListener('click', function () {
+      if (!siroke.matches) { obal.classList.toggle('lista-otvorena'); popisy(); return; }
+      var stav = obal.getAttribute('data-lista') === 'z' ? 'r' : 'z';
+      obal.setAttribute('data-lista', stav);
+      popisy();
+      document.cookie = 'lista=' + stav + '; path=/HRAME_STOLOVE_HRY/; max-age=31536000; SameSite=Lax' + (location.protocol === 'https:' ? '; Secure' : '');
+    });
+    document.addEventListener('click', function (e) { if (!e.target.closest('.bok')) { zavriet(); } });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { zavriet(); } });
+    siroke.addEventListener('change', zavriet);
+    // zbalená lišta ukáže názov položky v bubline
+    popisy = function () {
+      var uzka = lista.clientWidth < 96;
+      Array.prototype.forEach.call(lista.querySelectorAll('a, .lista-prepinac'), function (p) {
+        var texty = Array.prototype.filter.call(p.querySelectorAll('.lista-text'), function (s) { return getComputedStyle(s).display !== 'none'; });
+        if (uzka && texty.length) { p.setAttribute('data-popis', texty[0].textContent); } else { p.removeAttribute('data-popis'); p.removeAttribute('title'); }
+      });
+    };
+    if (window.ResizeObserver) { new ResizeObserver(popisy).observe(lista); }
+    popisy();
   }
   // matica oprávnení: počet zapnutých v hlavičke modulu
   document.addEventListener('change', function (e) {

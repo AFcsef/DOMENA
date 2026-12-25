@@ -71,14 +71,15 @@ $logo = $v['ma_logo'] ? '/HRAME_STOLOVE_HRY/logo.php?v=' . (int)$v['verzia'] : n
   </details>
 <?php endif; ?>
 </header>
-<div class="obal">
+<?php // voľba z cookie: „z“ zbalená, „r“ rozbalená; bez voľby rozhodne šírka okna
+$lista = \in_array($_COOKIE['lista'] ?? '', ['z', 'r'], true) ? $_COOKIE['lista'] : ''; ?>
+<div class="obal" data-lista="<?= $lista ?>">
 <?php if ($sprava || $profil): ?>
 <aside class="bok">
-<input type="checkbox" id="bok-prepinac" class="bok-prepinac" aria-label="<?= T::t('jadro.zaklad.menu_popis') ?>">
-<label for="bok-prepinac" class="bok-tlac" title="<?= T::t('jadro.zaklad.menu_popis') ?>"><span class="otvor" aria-hidden="true">&#9776;</span><span class="zavri" aria-hidden="true">&#10005;</span></label>
 <nav aria-label="<?= T::t('profil.nadpis') ?>">
 <?php require HSH_DATA . '/sablony/menu_profil.php'; ?>
 <?php require HSH_DATA . '/sablony/menu_odkazy.php'; ?>
+<button type="button" class="lista-prepinac"><?php foreach (['zbalit', 'rozbalit'] as $ikona) { require __DIR__ . '/ikona_lista.php'; } ?><span class="lista-text t-zbalit"><?= T::t('jadro.lista.zbalit') ?></span><span class="lista-text t-rozbalit"><?= T::t('jadro.lista.rozbalit') ?></span></button>
 </nav>
 </aside>
 <?php endif; ?>

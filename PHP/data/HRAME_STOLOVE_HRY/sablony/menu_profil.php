@@ -15,6 +15,6 @@ $polozky = [
 <p class="skupina"><?= T::t('profil.nadpis') ?></p>
 <ul>
 <?php foreach ($polozky as $kod => [$cesta, $kluc]): ?>
-  <li><a href="<?= $cesta ?>"<?= $kod === $tu ? ' aria-current="page"' : '' ?>><?= T::t($kluc) ?></a></li>
+  <li><a href="<?= $cesta ?>"<?= $kod === $tu ? ' aria-current="page"' : '' ?>><?php $ikona = $kod; require __DIR__ . '/ikona_lista.php'; ?><span class="lista-text"><?= T::t($kluc) ?></span></a></li>
 <?php endforeach; ?>
 </ul>

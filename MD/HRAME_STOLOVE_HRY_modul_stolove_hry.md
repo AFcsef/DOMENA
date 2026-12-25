@@ -1,5 +1,5 @@
 # HRAME_STOLOVE_HRY – metadáta modulu `stolove_hry`
-Aktualizované: 25. 12. 2026 12:20 (AFcsef-PC). Vytvorené automaticky z databázy (`SQL\metadata_modulov.php`), neupravovať ručne.
+Aktualizované: 25. 12. 2026 12:41 (AFcsef-PC). Vytvorené automaticky z databázy (`SQL\metadata_modulov.php`), neupravovať ručne.
 
 Odoberateľný modul, závisí od jadra.
 
@@ -11,6 +11,7 @@ Odoberateľný modul, závisí od jadra.
 ## Oprávnenia
 | kod | nazov | akcia | vyzaduje_2fa |
 |---|---|---|---|
+| stolove_hry.aktivovat | Zapnúť a vypnúť modul | osobitne | 0 |
 | stolove_hry.filter_vlastnikov | Filtrovať hry podľa vlastníka | vidi | 0 |
 | stolove_hry.navrhnut | Navrhnúť hru | prida | 0 |
 | stolove_hry.schvalit | Schváliť hru | osobitne | 0 |

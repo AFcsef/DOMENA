@@ -25,7 +25,7 @@ use Hsh\Jadro\Texty as T;
   <p>
     <label class="prepinac"><input type="checkbox" name="zostat" value="1"> <?= T::t('prihlasenie.zostat') ?></label>
   </p>
-  <p><button type="submit"><?= T::t('prihlasenie.tlacidlo') ?></button></p>
+  <p><button type="submit"><?= \Hsh\Jadro\Ikona::svg('prihlasit') ?><?= T::t('prihlasenie.tlacidlo') ?></button></p>
 </form>
 <p><a href="/HRAME_STOLOVE_HRY/zabudnute_heslo.php"><?= T::t('heslo.zabudnute') ?></a></p>
 </section>

@@ -39,10 +39,10 @@ $logo = $v['ma_logo'] ? '/HRAME_STOLOVE_HRY/logo.php?v=' . (int)$v['verzia'] : n
 <body class="<?= $sprava || $profil ? 'sprava' : (\in_array($d['sablona'], ['prihlasenie', 'dvojfaktor', 'registracia', 'zabudnute_heslo', 'overenie', 'nove_heslo', 'chyba', 'nastavenie_2fa', 'zalozne_kody'], true) ? 'uzke' : '') ?>">
 <a class="preskocit" href="#obsah"><?= T::t('jadro.zaklad.preskocit') ?></a>
 <header class="hlavicka<?= empty($d['simulacia']) ? '' : ' simuluje' ?>">
-  <p class="znacka"><a href="/HRAME_STOLOVE_HRY/index.php"><?php if ($logo !== null): ?><img class="logo" src="<?= S::e($logo) ?>" alt=""><?php else: ?><span title="<?= T::t('jadro.web.nazov') ?>" aria-hidden="true" class="znacka-ikona"><?php $ikona = 'kocka'; require __DIR__ . '/ikona.php'; ?></span><?php endif; ?> <?= T::t('jadro.web.nazov') ?></a></p>
+  <p class="znacka"><a href="/HRAME_STOLOVE_HRY/index.php"><?php if ($logo !== null): ?><img class="logo" src="<?= S::e($logo) ?>" alt=""><?php else: ?><span title="<?= T::t('jadro.web.nazov') ?>" aria-hidden="true" class="znacka-ikona"><?= \Hsh\Jadro\Ikona::svg('logo_webu', 'ikona') ?></span><?php endif; ?> <?= T::t('jadro.web.nazov') ?></a></p>
 <?php if (empty($d['prihlaseny'])): ?>
 <?php if ($d['sablona'] !== 'prihlasenie'): ?>
-  <a class="tlacidlo" href="/HRAME_STOLOVE_HRY/prihlasenie.php"><?= T::t('prihlasenie.tlacidlo') ?></a>
+  <a class="tlacidlo" href="/HRAME_STOLOVE_HRY/prihlasenie.php"><?= \Hsh\Jadro\Ikona::svg('prihlasit') ?><?= T::t('prihlasenie.tlacidlo') ?></a>
 <?php endif; ?>
 <?php else: ?>
 <?php if (!empty($d['simulacia'])): ?>
@@ -58,14 +58,14 @@ $logo = $v['ma_logo'] ? '/HRAME_STOLOVE_HRY/logo.php?v=' . (int)$v['verzia'] : n
       <p class="kto"><strong><?= S::e($d['meno']) ?></strong><?php if ($d['rola_text'] !== ''): ?><br><span><?= S::e($d['rola_text']) ?></span><?php endif; ?></p>
 <?php if (empty($d['len_2fa'])): ?>
       <ul>
-        <li><a href="/HRAME_STOLOVE_HRY/index.php"><?= T::t('jadro.menu.uvod') ?></a></li>
+        <li><a href="/HRAME_STOLOVE_HRY/index.php"><?= \Hsh\Jadro\Ikona::svg('domov') ?><?= T::t('jadro.menu.uvod') ?></a></li>
       </ul>
 <?php require HSH_DATA . '/sablony/menu_profil.php'; ?>
 <?php endif; ?>
 <?php require HSH_DATA . '/sablony/menu_odkazy.php'; ?>
       <form method="post" action="/HRAME_STOLOVE_HRY/odhlasenie.php" class="odhlasit">
         <?= $d['csrf_pole'] ?>
-        <button type="submit" class="polozka"><?= T::t('jadro.menu.odhlasit') ?></button>
+        <button type="submit" class="polozka"><?= \Hsh\Jadro\Ikona::svg('odhlasit') ?><?= T::t('jadro.menu.odhlasit') ?></button>
       </form>
     </nav>
   </details>
@@ -79,8 +79,8 @@ $lista = \in_array($_COOKIE['lista'] ?? '', ['z', 'r'], true) ? $_COOKIE['lista'
 <nav aria-label="<?= T::t('profil.nadpis') ?>">
 <?php require HSH_DATA . '/sablony/menu_profil.php'; ?>
 <?php require HSH_DATA . '/sablony/menu_odkazy.php'; ?>
-<button type="button" class="lista-prepinac"><?php foreach (['zbalit', 'rozbalit'] as $ikona) { require __DIR__ . '/ikona_lista.php'; } ?><span class="lista-text t-zbalit"><?= T::t('jadro.lista.zbalit') ?></span><span class="lista-text t-rozbalit"><?= T::t('jadro.lista.rozbalit') ?></span></button>
 </nav>
+<button type="button" class="lista-prepinac"><?php foreach (['zbalit', 'rozbalit'] as $ikona) { require __DIR__ . '/ikona_lista.php'; } ?><span class="lista-text t-zbalit"><?= T::t('jadro.lista.zbalit') ?></span><span class="lista-text t-rozbalit"><?= T::t('jadro.lista.rozbalit') ?></span></button>
 </aside>
 <?php endif; ?>
 <main id="obsah">

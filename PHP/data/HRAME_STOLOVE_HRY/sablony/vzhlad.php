@@ -25,7 +25,7 @@ $zaciatok = static fn(string $pole, string $dalsie = ''): string => '<form metho
 <p><?= T::t('vzhlad.popis') ?></p>
 <div class="riadky">
   <div class="riadok">
-    <div class="riadok-nazov"><?= T::t('vzhlad.pole_nazov') ?></div>
+    <div class="riadok-nazov"><?= \Hsh\Jadro\Ikona::svg('pismo') ?><?= T::t('vzhlad.pole_nazov') ?></div>
     <div class="riadok-hodnota"><?= S::e($d['nazov_webu']) ?></div>
     <?= R::ceruzka(T::t('vzhlad.pole_nazov'), true, $d['otvorene'] === 'nazov') ?>
       <?= $zaciatok('nazov') ?>
@@ -35,7 +35,7 @@ $zaciatok = static fn(string $pole, string $dalsie = ''): string => '<form metho
     <?= R::koniec() ?>
   </div>
   <div class="riadok">
-    <div class="riadok-nazov"><?= T::t('vzhlad.pole_logo') ?></div>
+    <div class="riadok-nazov"><?= \Hsh\Jadro\Ikona::svg('obrazok') ?><?= T::t('vzhlad.pole_logo') ?></div>
     <div class="riadok-hodnota"><?php if ($u['ma_logo']): ?><img class="logo-nahlad" src="<?= S::e($logo) ?>" alt=""><?php else: ?><?= T::t('vzhlad.logo_ziadne') ?><?php endif; ?></div>
     <?= R::ceruzka(T::t('vzhlad.pole_logo'), true, $d['otvorene'] === 'logo') ?>
       <?= $zaciatok('logo', ' enctype="multipart/form-data"') ?>
@@ -49,7 +49,7 @@ $zaciatok = static fn(string $pole, string $dalsie = ''): string => '<form metho
   </div>
 <?php foreach ($farby as $pole => $kluc): ?>
   <div class="riadok">
-    <div class="riadok-nazov"><?= T::t($kluc) ?></div>
+    <div class="riadok-nazov"><?= \Hsh\Jadro\Ikona::svg(['rezim' => 'rezim', 'pismo' => 'pismo', 'velkost' => 'velkost_pisma', 'zaoblenie' => 'zaoblenie', 'hustota' => 'hustota', 'farba' => 'moj_vzhlad', 'pozadie' => 'moj_vzhlad'][$pole]) ?><?= T::t($kluc) ?></div>
     <div class="riadok-hodnota"><input type="color" class="vzorka-pole" value="<?= S::e($u[$pole]) ?>" disabled aria-label="<?= T::t($kluc) ?>"> <code><?= S::e($u[$pole]) ?></code></div>
     <?= R::ceruzka(T::t($kluc), true, $d['otvorene'] === $pole) ?>
       <?= $zaciatok($pole) ?>
@@ -64,7 +64,7 @@ $zaciatok = static fn(string $pole, string $dalsie = ''): string => '<form metho
 <?php endforeach; ?>
 <?php foreach ($volby as $pole => $kluc): ?>
   <div class="riadok">
-    <div class="riadok-nazov"><?= T::t($kluc) ?></div>
+    <div class="riadok-nazov"><?= \Hsh\Jadro\Ikona::svg(['rezim' => 'rezim', 'pismo' => 'pismo', 'velkost' => 'velkost_pisma', 'zaoblenie' => 'zaoblenie', 'hustota' => 'hustota', 'farba' => 'moj_vzhlad', 'pozadie' => 'moj_vzhlad'][$pole]) ?><?= T::t($kluc) ?></div>
     <div class="riadok-hodnota"><?= T::t(Vzhlad::VOLBY[$pole][$u[$pole]]) ?></div>
     <?= R::ceruzka(T::t($kluc), true, $d['otvorene'] === $pole) ?>
       <?= $zaciatok($pole) ?>
@@ -79,7 +79,7 @@ $zaciatok = static fn(string $pole, string $dalsie = ''): string => '<form metho
   </div>
 <?php endforeach; ?>
   <div class="riadok">
-    <div class="riadok-nazov"><?= T::t('vzhlad.pole_povolene') ?></div>
+    <div class="riadok-nazov"><?= \Hsh\Jadro\Ikona::svg('moj_vzhlad') ?><?= T::t('vzhlad.pole_povolene') ?></div>
     <div class="riadok-hodnota"><?php foreach ($u['povolene_farby'] as $kod): ?><span class="vzorka vzorka-<?= $kod ?>"><?= T::t(Vzhlad::PALETA_TEXT[$kod]) ?></span><?php endforeach; ?></div>
     <?= R::ceruzka(T::t('vzhlad.pole_povolene'), true, $d['otvorene'] === 'povolene') ?>
       <?= $zaciatok('povolene') ?>
@@ -97,6 +97,6 @@ $zaciatok = static fn(string $pole, string $dalsie = ''): string => '<form metho
 <form method="post" action="<?= $adresa ?>">
   <?= $d['csrf_pole'] ?>
   <input type="hidden" name="verzia" value="<?= (int)$u['verzia'] ?>">
-  <p><button type="submit" name="povodne" value="1" class="druhe"><?= T::t('vzhlad.povodna') ?></button></p>
+  <p><button type="submit" name="povodne" value="1" class="druhe"><?= \Hsh\Jadro\Ikona::svg('predvolene') ?><?= T::t('vzhlad.povodna') ?></button></p>
 </form>
 </section>

@@ -56,7 +56,7 @@ $akcia = '/HRAME_STOLOVE_HRY/pouzivatelia/rola_prava.php?id=' . (int)$d['id_role
     <input id="kod2fa" name="kod2fa" type="text" inputmode="numeric" maxlength="7" autocomplete="one-time-code">
     <details class="bublina"><summary data-vysvetlenie="<?= T::t('jadro.bublina.napoveda') ?>" title="<?= T::t('jadro.napoveda') ?>" aria-label="<?= T::t('jadro.napoveda') ?>">?</summary><p><?= T::t('matica.2fa_napoveda') ?></p></details>
   </div>
-  <p><button type="submit"><?= T::t('jadro.tlacidlo.ulozit') ?></button> <a href="/HRAME_STOLOVE_HRY/pouzivatelia/role.php"><?= T::t('jadro.tlacidlo.zrusit') ?></a></p>
+  <p><button type="submit"><?= \Hsh\Jadro\Ikona::svg('ulozit') ?><?= T::t('jadro.tlacidlo.ulozit') ?></button> <a href="/HRAME_STOLOVE_HRY/pouzivatelia/role.php"><?= \Hsh\Jadro\Ikona::svg('zrusit') ?><?= T::t('jadro.tlacidlo.zrusit') ?></a></p>
 </section>
 <?php endif; ?>
 </form>

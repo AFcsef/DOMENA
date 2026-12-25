@@ -16,6 +16,6 @@ use Hsh\Jadro\Texty as T;
 </ul>
 <form method="get" action="/HRAME_STOLOVE_HRY/index.php">
   <p><label><input type="checkbox" required> <?= T::t('zalozne_kody.potvrdenie') ?></label></p>
-  <p><button type="submit"><?= T::t('zalozne_kody.pokracovat') ?></button></p>
+  <p><button type="submit"><?= \Hsh\Jadro\Ikona::svg('dalsia') ?><?= T::t('zalozne_kody.pokracovat') ?></button></p>
 </form>
 </section>

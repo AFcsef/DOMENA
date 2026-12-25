@@ -56,7 +56,7 @@ $odkaz = static function (string $klucAdresy, string $klucTextu): string {
     <label for="kod"><?= T::t('nastavenie_2fa.pole_kod') ?></label>
     <input id="kod" name="kod" type="text" inputmode="numeric" pattern="[0-9 ]{6,7}" maxlength="7" required autocomplete="one-time-code">
   </p>
-  <p><button type="submit"><?= T::t('nastavenie_2fa.tlacidlo') ?></button></p>
+  <p><button type="submit"><?= \Hsh\Jadro\Ikona::svg('dvojfaktor') ?><?= T::t('nastavenie_2fa.tlacidlo') ?></button></p>
 </form>
 <?php endif; ?>
 <p>

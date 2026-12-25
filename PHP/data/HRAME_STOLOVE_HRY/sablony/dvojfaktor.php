@@ -20,6 +20,6 @@ use Hsh\Jadro\Texty as T;
   <p>
     <label class="prepinac"><input type="checkbox" name="zapamataj" value="1"> <?= T::t('dvojfaktor.zapamataj') ?></label>
   </p>
-  <p><button type="submit"><?= T::t('dvojfaktor.tlacidlo') ?></button></p>
+  <p><button type="submit"><?= \Hsh\Jadro\Ikona::svg('prihlasit') ?><?= T::t('dvojfaktor.tlacidlo') ?></button></p>
 </form>
 </section>

@@ -167,7 +167,7 @@ $pocetFiltrov = \count($stitky) - ($d['hladaj'] !== '' ? 1 : 0);
   <div class="sh-panel">
     <div class="sh-panel-hlava">
       <strong><?= T::t('stolove_hry.filtre') ?></strong>
-      <a href="<?= $adresa ?>"><?= T::t('stolove_hry.zrusit_filter') ?></a>
+      <a href="<?= $adresa ?>"><?= \Hsh\Jadro\Ikona::svg('zrusit') ?><?= T::t('stolove_hry.zrusit_filter') ?></a>
     </div>
     <div class="sh-polia">
 <?php
@@ -192,7 +192,7 @@ if ($d['ponuka_vlastnikov'] !== []) {
 }
 ?>
 <?php if (!$d['verejnost']): ?>
-<?php foreach (['mam' => ['krabica', 'stolove_hry.mam'], 'chcem' => ['srdce', 'stolove_hry.chcem']] as $kluc => [$ikona, $popis]): ?>
+<?php foreach (['mam' => ['mam', 'stolove_hry.mam'], 'chcem' => ['srdce', 'stolove_hry.chcem']] as $kluc => [$ikona, $popis]): ?>
       <label class="sh-prepinac-pole"><span class="sh-ik" title="<?= T::t($popis) ?>"><?php $ikonka($ikona); ?></span><span><?= T::t($popis) ?></span><input type="checkbox" class="sh-vypinac" name="<?= $kluc ?>" value="1"<?= $d[$kluc] ? ' checked' : '' ?>></label>
 <?php endforeach; ?>
 <?php endif; ?>
@@ -205,7 +205,7 @@ if ($d['ponuka_vlastnikov'] !== []) {
 <?php endif; ?>
     <div class="sh-tlacidla">
 <?php if ($d['filtrovane']): ?>
-      <a class="tlacidlo druhe" href="<?= $adresa ?>"><?= T::t('stolove_hry.zrusit_filter') ?></a>
+      <a class="tlacidlo druhe" href="<?= $adresa ?>"><?= \Hsh\Jadro\Ikona::svg('zrusit') ?><?= T::t('stolove_hry.zrusit_filter') ?></a>
 <?php endif; ?>
       <button type="submit" title="<?= T::t('stolove_hry.zobrazit_hry') ?>"><?php $ikonka('lupa'); ?><span><?= T::t('stolove_hry.zobrazit_hry') ?></span> <span data-pocet>(<?= (int)$d['str']['celkom'] ?>)</span></button>
     </div>
@@ -223,10 +223,10 @@ if ($d['ponuka_vlastnikov'] !== []) {
 <?php endif; ?>
 </form>
 <?php if ($d['moze_pridat']): ?>
-<p class="sh-pridat"><a class="tlacidlo" href="/HRAME_STOLOVE_HRY/stolove_hry/uprava.php"><?= T::t('stolove_hry.pridat') ?></a>
-  <a href="<?= $adresa ?>?vyber=koncepty"><?= T::t('stolove_hry.stav.koncepty') ?></a>
+<p class="sh-pridat"><a class="tlacidlo" href="/HRAME_STOLOVE_HRY/stolove_hry/uprava.php"><?= \Hsh\Jadro\Ikona::svg('pridat') ?><?= T::t('stolove_hry.pridat') ?></a>
+  <a href="<?= $adresa ?>?vyber=koncepty"><?= \Hsh\Jadro\Ikona::svg('rozpracovane') ?><?= T::t('stolove_hry.stav.koncepty') ?></a>
 <?php if ($d['smie_schvalit']): ?>
-  <a href="<?= $adresa ?>?vyber=navrhy"><?= T::t('stolove_hry.stav.navrhy') ?></a>
+  <a href="<?= $adresa ?>?vyber=navrhy"><?= \Hsh\Jadro\Ikona::svg('na_schvalenie') ?><?= T::t('stolove_hry.stav.navrhy') ?></a>
 <?php endif; ?></p>
 <?php endif; ?>
 <?php if ($d['hry'] === []): ?>

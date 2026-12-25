@@ -43,8 +43,8 @@ $ano_nie = $r['jednotka'] === 'áno/nie';
   </div>
 <?php endif; ?>
   <p>
-    <button type="submit"><?= T::t('jadro.tlacidlo.ulozit') ?></button>
-    <a href="/HRAME_STOLOVE_HRY/moduly/index.php"><?= T::t('jadro.tlacidlo.zrusit') ?></a>
+    <button type="submit"><?= \Hsh\Jadro\Ikona::svg('ulozit') ?><?= T::t('jadro.tlacidlo.ulozit') ?></button>
+    <a href="/HRAME_STOLOVE_HRY/moduly/index.php"><?= \Hsh\Jadro\Ikona::svg('zrusit') ?><?= T::t('jadro.tlacidlo.zrusit') ?></a>
   </p>
 </form>
 </section>

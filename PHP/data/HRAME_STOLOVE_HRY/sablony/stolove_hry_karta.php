@@ -47,7 +47,7 @@ if (empty($bezObrazkov)) {
     </dl>
   </section>
   <section class="blok sh-popis"<?= (string)$h['popis'] === '' ? ' hidden' : '' ?>>
-    <h2><?= T::t('stolove_hry.pole.popis') ?></h2>
+    <h2><?= \Hsh\Jadro\Ikona::svg('popis_hry') ?><?= T::t('stolove_hry.pole.popis') ?></h2>
     <p data-nahlad="popis"><?= $prology((string)$h['popis']) ?></p>
   </section>
 <?php foreach ($data['sekcie'] as $s): ?>
@@ -75,7 +75,7 @@ if (empty($bezObrazkov)) {
 <?php endforeach; ?>
 <?php if ($data['komponenty'] !== []): ?>
   <section class="blok">
-    <h2><?= T::t('stolove_hry.obsah') ?></h2>
+    <h2><?= \Hsh\Jadro\Ikona::svg('obsah_balenia') ?><?= T::t('stolove_hry.obsah') ?></h2>
     <ul class="sh-obsah">
 <?php foreach (Hra::strom($data['komponenty']) as $k): ?>
       <li class="<?= $k['druh'] === 'nadpis' ? 'nadpis' : ((int)$k['uroven'] === 1 ? 'pod' : '') ?>"><span class="pocet"><?= $k['pocet'] === null ? '' : (int)$k['pocet'] . ((int)$k['viac_nez'] === 1 ? '+' : '') ?></span> <?= S::e($k['nazov']) ?></li>

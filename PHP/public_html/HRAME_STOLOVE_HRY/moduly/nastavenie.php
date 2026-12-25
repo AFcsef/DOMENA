@@ -7,6 +7,7 @@ use Hsh\Jadro\Csrf;
 use Hsh\Jadro\Db;
 use Hsh\Jadro\DbChyba;
 use Hsh\Jadro\Hlaska;
+use Hsh\Jadro\ModulyKarty;
 use Hsh\Jadro\Relacia;
 use Hsh\Jadro\Sablona;
 use Hsh\Jadro\Texty;
@@ -72,7 +73,8 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
 }
 // úprava priamo v riadku: chyba sa ukáže na zozname s otvoreným riadkom
 if ($chyba !== null && isset($_POST['vriadku'])) {
-    Sablona::vykresli('moduly', [
+    Sablona::vykresli('moduly', ModulyKarty::data($id) + [
+        'otvoreny' => '',
         'nadpis' => Texty::text('jadro.menu.moduly'),
         'nastavenia' => Db::vola('sp_nastavenia_zoznam', [$id]),
         'hlaska' => null,

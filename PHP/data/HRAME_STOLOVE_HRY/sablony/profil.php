@@ -46,11 +46,11 @@ $caka = static function (string $pole, string $ulozena) use ($d): void {
 <div class="riadky">
 <?php if ($cast === 'udaje'): ?>
   <div class="riadok">
-    <div class="riadok-nazov"><?= T::t('registracia.pole_meno') ?></div>
+    <div class="riadok-nazov"><?= \Hsh\Jadro\Ikona::svg('profil') ?><?= T::t('registracia.pole_meno') ?></div>
     <div class="riadok-hodnota"><?= S::e($p['prihlasovacie_meno']) ?></div>
   </div>
   <div class="riadok">
-    <div class="riadok-nazov"><?= T::t('zoznam.stlpec_zobrazene') ?></div>
+    <div class="riadok-nazov"><?= \Hsh\Jadro\Ikona::svg('zobrazene_meno') ?><?= T::t('zoznam.stlpec_zobrazene') ?></div>
     <div class="riadok-hodnota"><?= S::e($p['zobrazene_meno']) ?></div>
     <?= R::ceruzka(T::t('zoznam.stlpec_zobrazene'), true, $o === 'meno') ?>
       <?= $zaciatok('meno') ?>
@@ -61,7 +61,7 @@ $caka = static function (string $pole, string $ulozena) use ($d): void {
     <?= R::koniec() ?>
   </div>
   <div class="riadok">
-    <div class="riadok-nazov"><?= T::t('zoznam.stlpec_email') ?></div>
+    <div class="riadok-nazov"><?= \Hsh\Jadro\Ikona::svg('email') ?><?= T::t('zoznam.stlpec_email') ?></div>
     <div class="riadok-hodnota"><?= S::e($p['email']) ?><?php $caka('email', (string)$p['email']); ?></div>
     <?= R::ceruzka(T::t('zoznam.stlpec_email'), true, $o === 'email') ?>
       <?= $zaciatok('email') ?>
@@ -73,7 +73,7 @@ $caka = static function (string $pole, string $ulozena) use ($d): void {
   </div>
 <?php if (!empty($d['moze_zalozny']) || $d['zalozny'] !== ''): ?>
   <div class="riadok">
-    <div class="riadok-nazov"><?= T::t('profil.zalozny_nadpis') ?></div>
+    <div class="riadok-nazov"><?= \Hsh\Jadro\Ikona::svg('email') ?><?= T::t('profil.zalozny_nadpis') ?></div>
     <div class="riadok-hodnota"><?= S::e($d['zalozny']) ?><?php $caka('zalozny', (string)$d['zalozny']); ?></div>
     <?= R::ceruzka(T::t('profil.zalozny_nadpis'), true, $o === 'zalozny' || $o === 'zalozny_odstran') ?>
 <?php if (!empty($d['moze_zalozny'])): ?>
@@ -86,10 +86,10 @@ $caka = static function (string $pole, string $ulozena) use ($d): void {
 <?php endif; ?>
 <?php if ($d['zalozny'] !== ''): ?>
       <details<?= $o === 'zalozny_odstran' || empty($d['moze_zalozny']) ? ' open' : '' ?>>
-        <summary><?= T::t('profil.zalozny_odstranit') ?></summary>
+        <summary><?= \Hsh\Jadro\Ikona::svg('kos') ?><?= T::t('profil.zalozny_odstranit') ?></summary>
         <?= $zaciatok('zalozny_odstran') ?>
 <?php $overenie('zalozny_o', $ma2fa); ?>
-          <button type="submit" class="druhe"><?= T::t('profil.zalozny_odstranit') ?></button>
+          <button type="submit" class="druhe"><?= \Hsh\Jadro\Ikona::svg('kos') ?><?= T::t('profil.zalozny_odstranit') ?></button>
         </form>
       </details>
 <?php endif; ?>
@@ -98,7 +98,7 @@ $caka = static function (string $pole, string $ulozena) use ($d): void {
 <?php endif; ?>
 <?php else: ?>
   <div class="riadok">
-    <div class="riadok-nazov"><?= T::t('prihlasenie.pole_heslo') ?></div>
+    <div class="riadok-nazov"><?= \Hsh\Jadro\Ikona::svg('zabezpecenie') ?><?= T::t('prihlasenie.pole_heslo') ?></div>
     <div class="riadok-hodnota" aria-hidden="true">&#8226;&#8226;&#8226;&#8226;&#8226;&#8226;&#8226;&#8226;</div>
     <?= R::ceruzka(T::t('prihlasenie.pole_heslo'), true, $o === 'heslo') ?>
       <?= $zaciatok('heslo') ?>
@@ -110,7 +110,7 @@ require __DIR__ . '/polia_hesla.php'; ?>
     <?= R::koniec() ?>
   </div>
   <div class="riadok">
-    <div class="riadok-nazov"><?= T::t('nastavenie_2fa.nadpis_uz_zapnute') ?></div>
+    <div class="riadok-nazov"><?= \Hsh\Jadro\Ikona::svg('dvojfaktor') ?><?= T::t('nastavenie_2fa.nadpis_uz_zapnute') ?></div>
     <div class="riadok-hodnota"><?= T::t($ma2fa ? 'jadro.hodnota.ano' : 'jadro.hodnota.nie') ?><?php if ($ma2fa && $p['vyzadovane_overenie'] === 'aplikacia'): ?> <span class="drobne"><?= T::t('nastavenie_2fa.chyba_povinne') ?></span><?php endif; ?></div>
 <?php if (!$ma2fa): ?>
     <a class="ceruzka" href="/HRAME_STOLOVE_HRY/nastavenie_2fa.php" title="<?= T::t('nastavenie_2fa.tlacidlo') ?>" aria-label="<?= T::t('nastavenie_2fa.tlacidlo') ?>"><svg class="ikona" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 20h16M14.5 4.5l4 4L9 18l-5 1 1-5z"/></svg></a>
@@ -122,7 +122,7 @@ require __DIR__ . '/polia_hesla.php'; ?>
         <p class="upozornenie"><?= T::t('nastavenie_2fa.vypnut_upozornenie') ?></p>
 <?php $sucasne('heslo_2fa'); ?>
         <input id="kod_2fa" name="kod" type="text" maxlength="20" required autocomplete="one-time-code" placeholder="<?= T::t('dvojfaktor.pole_kod') ?>" aria-label="<?= T::t('dvojfaktor.pole_kod') ?>">
-        <button type="submit"><?= T::t('nastavenie_2fa.vypnut') ?></button>
+        <button type="submit"><?= \Hsh\Jadro\Ikona::svg('zrusit') ?><?= T::t('nastavenie_2fa.vypnut') ?></button>
         <?= R::tlacidla($adresaCasti) ?>
       </form>
     <?= R::koniec() ?>
@@ -130,14 +130,14 @@ require __DIR__ . '/polia_hesla.php'; ?>
   </div>
 <?php if ($ma2fa): ?>
   <div class="riadok">
-    <div class="riadok-nazov"><?= T::t('profil.telefon_nadpis') ?></div>
+    <div class="riadok-nazov"><?= \Hsh\Jadro\Ikona::svg('overenie_aplikacia') ?><?= T::t('profil.telefon_nadpis') ?></div>
     <div class="riadok-hodnota"></div>
     <?= R::ceruzka(T::t('profil.telefon_zmenit'), true, $o === 'telefon') ?>
       <?= $zaciatok('telefon') ?>
         <p class="drobne"><?= T::t('profil.telefon_popis') ?></p>
 <?php $sucasne('heslo_telefon'); ?>
         <input id="kod_telefon" name="kod" type="text" maxlength="20" required autocomplete="one-time-code" placeholder="<?= T::t('dvojfaktor.pole_kod') ?>" aria-label="<?= T::t('dvojfaktor.pole_kod') ?>">
-        <button type="submit"><?= T::t('profil.telefon_zmenit') ?></button>
+        <button type="submit"><?= \Hsh\Jadro\Ikona::svg('overenie_aplikacia') ?><?= T::t('profil.telefon_zmenit') ?></button>
         <?= R::tlacidla($adresaCasti) ?>
       </form>
     <?= R::koniec() ?>

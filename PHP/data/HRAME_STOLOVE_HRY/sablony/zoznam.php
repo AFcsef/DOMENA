@@ -23,7 +23,7 @@ $celkom = $d['celkom'];
       <option value="0"<?= $d['aktivny_text'] === '0' ? ' selected' : '' ?>><?= T::t('zoznam.stav_neaktivni') ?></option>
     </select>
   </p>
-  <p><button type="submit"><?= T::t('zoznam.filtrovat') ?></button></p>
+  <p><button type="submit"><?= \Hsh\Jadro\Ikona::svg('hladat') ?><?= T::t('zoznam.filtrovat') ?></button></p>
 </form>
 <p><?= T::t('zoznam.najdenych', ['pocet' => $celkom]) ?></p>
 <?php if ($riadky === []): ?>

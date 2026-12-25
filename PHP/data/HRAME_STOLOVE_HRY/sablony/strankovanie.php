@@ -78,7 +78,7 @@ $sipkaVpravo = '<svg class="ikona" viewBox="0 0 24 24" aria-hidden="true" focusa
           <input type="hidden" name="akcia" value="na_stranu">
           <label><?= T::t('strankovanie.vlastny') ?>
             <input type="number" name="pocet" min="1" max="<?= Strankovanie::NAJVIAC ?>" step="1" required inputmode="numeric" value="<?= $naStranu ?>"></label>
-          <button type="submit"><?= T::t('strankovanie.pouzit') ?></button>
+          <button type="submit"><?= \Hsh\Jadro\Ikona::svg('aktivna') ?><?= T::t('strankovanie.pouzit') ?></button>
           <p class="str-chyba" hidden><?= T::t('strankovanie.chyba_rozsah') ?></p>
         </form>
         <p class="drobne"><?= T::t('strankovanie.napoveda') ?></p>

@@ -135,8 +135,8 @@ $zoznam('vek_od', 'stolove_hry.pole.vek', $ponuky['editor_vek']); ?>
   </fieldset>
   <p class="siroke"><label for="popis"><?= T::t('stolove_hry.pole.popis') ?></label>
     <textarea id="popis" name="popis" rows="8" maxlength="10000" data-zrkadlo="popis"><?= S::e($v('popis')) ?></textarea></p>
-  <p class="siroke sh-ulozit"><button type="submit"><?= T::t('jadro.tlacidlo.ulozit') ?></button>
-    <button type="button" class="druhe" data-vratit="<?= T::t('stolove_hry.vratit_potvrdenie') ?>" hidden><?= T::t('stolove_hry.vratit_zmeny') ?></button>
+  <p class="siroke sh-ulozit"><button type="submit"><?= \Hsh\Jadro\Ikona::svg('ulozit') ?><?= T::t('jadro.tlacidlo.ulozit') ?></button>
+    <button type="button" class="druhe" data-vratit="<?= T::t('stolove_hry.vratit_potvrdenie') ?>" hidden><?= \Hsh\Jadro\Ikona::svg('predvolene') ?><?= T::t('stolove_hry.vratit_zmeny') ?></button>
     <span class="drobne" role="status" data-stav-ulozenia></span></p>
   <div class="siroke"><?= $idHry > 0 ? S::spat('/HRAME_STOLOVE_HRY/stolove_hry/hra.php?id=' . $idHry, 'stolove_hry.spat.hra') : S::spat('/HRAME_STOLOVE_HRY/stolove_hry/index.php', 'stolove_hry.spat.zoznam') ?></div>
 </form>
@@ -182,7 +182,7 @@ $formular = static function (?array $k, ?int $nad, bool $vyber = false) use ($sk
 <?php endforeach; ?>
     </select>
     <label class="volba"><input type="checkbox" class="sh-vypinac" name="viac" value="1"<?= (int)($k['viac_nez'] ?? 0) === 1 ? ' checked' : '' ?>> <?= T::t('stolove_hry.viac_nez') ?></label>
-    <button type="submit"><?= T::t($k === null ? 'jadro.akcia.pridat' : 'jadro.tlacidlo.ulozit') ?></button>
+    <button type="submit"><?= \Hsh\Jadro\Ikona::svg($k === null ? 'pridat' : 'ulozit') ?><?= T::t($k === null ? 'jadro.akcia.pridat' : 'jadro.tlacidlo.ulozit') ?></button>
   </form>
 <?php }; ?>
 <ul class="sh-zoznam">
@@ -225,7 +225,7 @@ $formular = static function (?array $k, ?int $nad, bool $vyber = false) use ($sk
     </ul>
     <p><button type="submit" name="akcia" value="nahlad_zoznam" class="druhe"><?= T::t('stolove_hry.upravit_riadky') ?></button>
 <?php if ($d['zoznam'] !== null && $d['zoznam'] !== ''): ?>
-      <button type="submit" name="akcia" value="vloz_zoznam"><?= T::t('stolove_hry.vlozit') ?></button>
+      <button type="submit" name="akcia" value="vloz_zoznam"><?= \Hsh\Jadro\Ikona::svg('pridat') ?><?= T::t('stolove_hry.vlozit') ?></button>
 <?php endif; ?>
     </p>
   </form>
@@ -259,7 +259,7 @@ $formular = static function (?array $k, ?int $nad, bool $vyber = false) use ($sk
     </select>
     <input name="skupina" type="text" maxlength="150" list="sh-skupiny" value="<?= S::e($r['skupina'] ?? '') ?>" placeholder="<?= T::t('stolove_hry.pole.skupina') ?>" aria-label="<?= T::t('stolove_hry.pole.skupina') ?>">
     <label class="volba"><input type="checkbox" class="sh-vypinac" name="hlavny" value="1"<?= (int)($r['hlavny'] ?? 0) === 1 ? ' checked' : '' ?>> <?= T::t('stolove_hry.hlavny_obrazok') ?></label>
-    <button type="submit"><?= T::t($r === null ? 'jadro.akcia.pridat' : 'jadro.tlacidlo.ulozit') ?></button>
+    <button type="submit"><?= \Hsh\Jadro\Ikona::svg($r === null ? 'pridat' : 'ulozit') ?><?= T::t($r === null ? 'jadro.akcia.pridat' : 'jadro.tlacidlo.ulozit') ?></button>
   </form>
 <?php }; ?>
 <ul class="sh-zoznam">
@@ -290,7 +290,7 @@ $formular = static function (?array $k, ?int $nad, bool $vyber = false) use ($sk
       <option value="2"<?= (int)($s['stlpce'] ?? 1) === 2 ? ' selected' : '' ?>><?= T::t('stolove_hry.stlpce_2') ?></option>
     </select>
     <label class="sh-volba"><input type="checkbox" class="sh-vypinac" name="obrazok_vedla" value="1"<?= (int)($s['obrazok_vedla'] ?? 1) === 1 ? ' checked' : '' ?>><span><?= T::t('stolove_hry.obrazok_vedla') ?></span></label>
-    <button type="submit"><?= T::t($s === null ? 'jadro.akcia.pridat' : 'jadro.tlacidlo.ulozit') ?></button>
+    <button type="submit"><?= \Hsh\Jadro\Ikona::svg($s === null ? 'pridat' : 'ulozit') ?><?= T::t($s === null ? 'jadro.akcia.pridat' : 'jadro.tlacidlo.ulozit') ?></button>
   </form>
 <?php };
 $obrazky = \array_filter($data['prilohy'], static fn(array $r): bool => $r['druh'] === 'obrazok');
@@ -306,7 +306,7 @@ $polozka = static function (int $idSekcie, ?array $i) use ($skryte, $adresa, $ob
       <option value="<?= (int)$o['id'] ?>"<?= (int)($i['id_prilohy'] ?? 0) === (int)$o['id'] ? ' selected' : '' ?>><?= S::e($o['nazov']) ?></option>
 <?php endforeach; ?>
     </select>
-    <button type="submit"><?= T::t($i === null ? 'jadro.akcia.pridat' : 'jadro.tlacidlo.ulozit') ?></button>
+    <button type="submit"><?= \Hsh\Jadro\Ikona::svg($i === null ? 'pridat' : 'ulozit') ?><?= T::t($i === null ? 'jadro.akcia.pridat' : 'jadro.tlacidlo.ulozit') ?></button>
   </form>
 <?php }; ?>
 <?php foreach ($data['sekcie'] as $s): ?>
@@ -333,7 +333,7 @@ $polozka = static function (int $idSekcie, ?array $i) use ($skryte, $adresa, $ob
 <?php endif; ?>
 <?php endforeach; ?>
   </ul>
-  <details><summary><?= T::t('stolove_hry.pridat_polozku') ?></summary><?php $polozka((int)$s['id'], null); ?></details>
+  <details><summary><?= \Hsh\Jadro\Ikona::svg('pridat') ?><?= T::t('stolove_hry.pridat_polozku') ?></summary><?php $polozka((int)$s['id'], null); ?></details>
 </div>
 <?php endforeach; ?>
 <p class="drobne"><?= T::t('stolove_hry.nova_sekcia') ?></p>
@@ -352,7 +352,7 @@ $polozka = static function (int $idSekcie, ?array $i) use ($skryte, $adresa, $ob
 <form method="post" action="<?= S::e($adresa) ?>" class="sh-riadkovy">
   <?= $skryte('vazba', 'vazby') ?>
   <input name="nazov" type="text" required maxlength="150" list="sh-rozsirenia" autocomplete="off" placeholder="<?= T::t('stolove_hry.pole.nazov_rozsirenia') ?>" aria-label="<?= T::t('stolove_hry.pole.nazov_rozsirenia') ?>">
-  <button type="submit"><?= T::t('jadro.akcia.pridat') ?></button>
+  <button type="submit"><?= \Hsh\Jadro\Ikona::svg('pridat') ?><?= T::t('jadro.akcia.pridat') ?></button>
 </form>
 <datalist id="sh-rozsirenia">
 <?php foreach ($d['rozsirenia'] as $z): ?>

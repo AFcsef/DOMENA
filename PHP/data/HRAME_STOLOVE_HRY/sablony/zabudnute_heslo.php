@@ -18,7 +18,7 @@ use Hsh\Jadro\Texty as T;
     <label for="email"><?= T::t('zoznam.stlpec_email') ?></label>
     <input id="email" name="email" type="email" data-bez-pocitadla maxlength="190" required autocomplete="email">
   </p>
-  <p><button type="submit"><?= T::t('heslo.zabudnute_poslat') ?></button></p>
+  <p><button type="submit"><?= \Hsh\Jadro\Ikona::svg('email') ?><?= T::t('heslo.zabudnute_poslat') ?></button></p>
 </form>
 <?= \Hsh\Jadro\Sablona::spat('/HRAME_STOLOVE_HRY/prihlasenie.php', 'jadro.spat.prihlasenie') ?>
 </section>

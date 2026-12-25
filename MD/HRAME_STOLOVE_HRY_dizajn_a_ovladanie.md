@@ -113,3 +113,6 @@ Platia pre všetky terajšie aj budúce stránky a moduly. Pred návrhom alebo �
 - Prológ (odsek celý v úvodzovkách „...“) sa zobrazuje kurzívou.
 - Ľavá lišta (25. 12. 2026): ikonka + text; zbalená len ikonky s bublinou, skupiny oddelí čiara; tlačidlo Zbaliť/Rozbaliť dole; aktívna položka jemný podklad vo farbe zvýraznenia. Na úzkom okne je zbalená a rozbalí sa cez obsah; voľba na širokom sa pamätá (cookie `lista`). Ikonky: `sablony/ikona_lista.php`.
 - Nový odoberateľný modul: vlastné právo `<kod>.aktivovat` a karta v Správe modulov; ikonka jeho nastavení v `menu.php`.
+- Jednotné ikonky (25. 12. 2026): jedna sada `src/jadro/Ikona.php` (mriežka 24, obrys 2, farba textu), jeden význam = jedna ikonka. Ikonka patrí k položke ponuky, tlačidlu s textom, štítku, nadpisu poľa a karte modulu. Tlačidlá „Späť“, parametre hry a okrúhle gombíky v Rolách ostávajú. Žiadne farebné emoji.
+- Zbalenie a rozbalenie lišty: okrúhle tlačidlo len s ikonkou (bublina) v strede výšky na hrane lišty, nie dole s textom.
+- Nastavenia modulu sú priamo v jeho karte v Správe modulov (rovnaká tabuľka ako pri hlavnom module).

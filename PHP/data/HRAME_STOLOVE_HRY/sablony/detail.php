@@ -18,7 +18,7 @@ $akcia = '/HRAME_STOLOVE_HRY/pouzivatelia/detail.php?id=' . (int)$p['id'];
 <section class="blok">
 <div class="riadky">
   <div class="riadok">
-    <div class="riadok-nazov"><?= T::t('zoznam.stlpec_email') ?></div>
+    <div class="riadok-nazov"><?= \Hsh\Jadro\Ikona::svg('email') ?><?= T::t('zoznam.stlpec_email') ?></div>
     <div class="riadok-hodnota"><?= S::e($p['email']) ?></div>
     <?= R::ceruzka(T::t('zoznam.stlpec_email'), !empty($d['moze_email']), $d['otvorene'] === 'email') ?>
 <?php if (!empty($d['moze_email'])): ?>
@@ -34,15 +34,15 @@ $akcia = '/HRAME_STOLOVE_HRY/pouzivatelia/detail.php?id=' . (int)$p['id'];
 <?php endif; ?>
   </div>
   <div class="riadok">
-    <div class="riadok-nazov"><?= T::t('zoznam.stlpec_zobrazene') ?></div>
+    <div class="riadok-nazov"><?= \Hsh\Jadro\Ikona::svg('zobrazene_meno') ?><?= T::t('zoznam.stlpec_zobrazene') ?></div>
     <div class="riadok-hodnota"><?= S::e($p['zobrazene_meno']) ?></div>
   </div>
   <div class="riadok">
-    <div class="riadok-nazov"><?= T::t('zoznam.stlpec_aktivny') ?></div>
+    <div class="riadok-nazov"><?= \Hsh\Jadro\Ikona::svg('aktivna') ?><?= T::t('zoznam.stlpec_aktivny') ?></div>
     <div class="riadok-hodnota"><?= T::t((int)$p['aktivny'] === 1 ? 'jadro.hodnota.ano' : 'jadro.hodnota.nie') ?></div>
   </div>
   <div class="riadok">
-    <div class="riadok-nazov"><?= T::t('zoznam.stlpec_2fa') ?></div>
+    <div class="riadok-nazov"><?= \Hsh\Jadro\Ikona::svg('dvojfaktor') ?><?= T::t('zoznam.stlpec_2fa') ?></div>
     <div class="riadok-hodnota"><?= T::t((int)$p['dvojfaktor_zapnuty'] === 1 ? 'jadro.hodnota.ano' : 'jadro.hodnota.nie') ?></div>
 <?php if (!empty($d['moze_2fa'])): ?>
     <?= R::ceruzka(T::t('zoznam.stlpec_2fa'), true, $d['otvorene'] === 'zrus2fa') ?>
@@ -51,14 +51,14 @@ $akcia = '/HRAME_STOLOVE_HRY/pouzivatelia/detail.php?id=' . (int)$p['id'];
         <input type="hidden" name="akcia" value="zrus2fa">
         <p class="upozornenie"><?= T::t('detail.dvojfaktor_popis') ?></p>
         <input id="kod_2fa_zrus" name="kod2fa" type="text" inputmode="numeric" maxlength="7" required autocomplete="one-time-code" placeholder="<?= T::t('nastavenie_2fa.pole_kod') ?>" aria-label="<?= T::t('nastavenie_2fa.pole_kod') ?>">
-        <button type="submit"><?= T::t('detail.dvojfaktor_zrusit') ?></button>
+        <button type="submit"><?= \Hsh\Jadro\Ikona::svg('zrusit') ?><?= T::t('detail.dvojfaktor_zrusit') ?></button>
         <?= R::tlacidla($akcia) ?>
       </form>
     <?= R::koniec() ?>
 <?php endif; ?>
   </div>
   <div class="riadok">
-    <div class="riadok-nazov"><?= T::t('zoznam.stlpec_posledne') ?></div>
+    <div class="riadok-nazov"><?= \Hsh\Jadro\Ikona::svg('prihlasenie_cas') ?><?= T::t('zoznam.stlpec_posledne') ?></div>
     <div class="riadok-hodnota"><?= S::e($p['posledne_prihlasenie']) ?></div>
   </div>
 </div>
@@ -68,7 +68,7 @@ $akcia = '/HRAME_STOLOVE_HRY/pouzivatelia/detail.php?id=' . (int)$p['id'];
 <?php $mozeRolu = !empty($d['moze_spravovat']) && !$d['vlastny'] && $d['potvrdenie'] === null; ?>
 <div class="riadky">
   <div class="riadok">
-    <div class="riadok-nazov"><?= T::t('detail.roly_nadpis') ?></div>
+    <div class="riadok-nazov"><?= \Hsh\Jadro\Ikona::svg('roly') ?><?= T::t('detail.roly_nadpis') ?></div>
     <div class="riadok-hodnota">
       <ul>
 <?php foreach ($d['role_pouzivatela'] as $r): ?>
@@ -118,7 +118,7 @@ $akcia = '/HRAME_STOLOVE_HRY/pouzivatelia/detail.php?id=' . (int)$p['id'];
   <p><strong><?= S::e($d['potvrdenie']['stara_nazov']) ?> &rarr; <?= S::e($d['potvrdenie']['nova_nazov']) ?></strong></p>
   <p><?= T::t('detail.oznamit_otazka') ?></p>
   <p>
-    <button type="submit" name="oznamit" value="ano"><?= T::t('detail.oznamit_ano') ?></button>
+    <button type="submit" name="oznamit" value="ano"><?= \Hsh\Jadro\Ikona::svg('email') ?><?= T::t('detail.oznamit_ano') ?></button>
     <button type="submit" name="oznamit" value="nie"><?= T::t('detail.oznamit_nie') ?></button>
   </p>
 </form>

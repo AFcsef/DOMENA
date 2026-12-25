@@ -32,7 +32,7 @@ $strana = $d['strana'];
     <textarea id="uvod" name="uvod" rows="6" maxlength="1000" aria-describedby="uvod-popis"><?= S::e($d['hodnoty']['uvod'] ?? T::text('email.pozvanka.uvod')) ?></textarea>
     <span id="uvod-popis" class="drobne"><?= T::t('pozvanky.text_popis') ?></span>
   </p>
-  <p><button type="submit"><?= T::t('pozvanky.odoslat') ?></button></p>
+  <p><button type="submit"><?= \Hsh\Jadro\Ikona::svg('email') ?><?= T::t('pozvanky.odoslat') ?></button></p>
 </form>
 </section>
 <?php endif; ?>
@@ -57,7 +57,7 @@ $strana = $d['strana'];
           <?= $d['csrf_pole'] ?>
           <input type="hidden" name="akcia" value="zrus">
           <input type="hidden" name="id" value="<?= (int)$r['id'] ?>">
-          <button type="submit"><?= T::t('pozvanky.zrusit') ?></button>
+          <button type="submit"><?= \Hsh\Jadro\Ikona::svg('zrusit') ?><?= T::t('pozvanky.zrusit') ?></button>
         </form>
 <?php endif; ?>
       </td>

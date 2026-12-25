@@ -18,7 +18,7 @@ $hodnota = static fn(array $r, int $h): string => $r['jednotka'] === 'áno/nie'
 <?php endif; ?>
 <?php // každý modul je malá zbalená karta; po uložení nastavenia ostane otvorená ?>
 <details class="modul blok"<?= (empty($d['hlaska']) && empty($d['chyba'])) || ($d['otvoreny'] ?? '') !== '' ? '' : ' open' ?>>
-<summary><h2><?= T::t('moduly.hlavny') ?></h2> <span class="drobne"><?= T::t('moduly.hlavny_popis') ?></span></summary>
+<summary><h2><?= \Hsh\Jadro\Ikona::svg('moduly') ?><?= T::t('moduly.hlavny') ?></h2> <span class="drobne"><?= T::t('moduly.hlavny_popis') ?></span></summary>
 <div class="tabulka karty">
 <table>
   <caption class="skryte"><?= T::t('nastavenia.popis_tabulky') ?></caption>
@@ -68,18 +68,17 @@ $hodnota = static fn(array $r, int $h): string => $r['jednotka'] === 'áno/nie'
 </details>
 <?php foreach ($d['moduly'] ?? [] as $m): $zapnuty = (int)$m['aktivny'] === 1; $moze = (int)$m['moze'] === 1; ?>
 <details class="modul blok"<?= $d['otvoreny'] === $m['kod'] ? ' open' : '' ?>>
-<summary><h2><?= S::e($m['nazov']) ?></h2> <span class="drobne"><?= S::e($m['popis']) ?></span><?php if (!$zapnuty): ?> <span class="stitok"><?= T::t('moduly.vypnuty') ?></span><?php endif; ?></summary>
+<summary><h2><?= \Hsh\Jadro\Ikona::svg($m['kod'] === 'stolove_hry' ? 'hra' : 'moduly') ?><?= S::e($m['nazov']) ?></h2> <span class="drobne"><?= S::e($m['popis']) ?></span><?php if (!$zapnuty): ?> <span class="stitok"><?= T::t('moduly.vypnuty') ?></span><?php endif; ?></summary>
 <form method="post" action="/HRAME_STOLOVE_HRY/moduly/index.php">
   <?= $d['csrf_pole'] ?>
   <input type="hidden" name="modul" value="<?= S::e($m['kod']) ?>">
   <p><label class="prepinac"><input type="checkbox" name="aktivny" value="1"<?= $zapnuty ? ' checked' : '' ?><?= $moze ? '' : ' disabled' ?>> <?= T::t('moduly.zapnuty') ?></label></p>
   <p class="drobne"><?= T::t('moduly.vypnutie_popis') ?></p>
-  <p><button type="submit"<?= $moze ? '' : ' disabled' ?>><?= T::t('jadro.tlacidlo.ulozit') ?></button></p>
+  <p><button type="submit"<?= $moze ? '' : ' disabled' ?>><?= \Hsh\Jadro\Ikona::svg('ulozit') ?><?= T::t('jadro.tlacidlo.ulozit') ?></button></p>
 </form>
-<?php foreach ($d['moduly_sprava'] ?? [] as $n): ?>
-<?php if (\str_starts_with((string)$n['sablona'], $m['kod'] . '_')): ?>
-<p><a href="/HRAME_STOLOVE_HRY/<?= S::e($n['cesta']) ?>"><?= T::t($n['text']) ?></a></p>
+<?php if (isset($d['karty'][$m['kod']])): $rozsahy = $d['karty'][$m['kod']]['riadky']; $zModulov = true; ?>
+<h3><?= T::t('stolove_hry.nastavenia') ?></h3>
+<?php require __DIR__ . '/' . $d['karty'][$m['kod']]['sablona'] . '.php'; ?>
 <?php endif; ?>
-<?php endforeach; ?>
 </details>
 <?php endforeach; ?>

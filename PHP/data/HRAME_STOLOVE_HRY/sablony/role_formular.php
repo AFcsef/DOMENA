@@ -35,8 +35,8 @@ $akcia = '/HRAME_STOLOVE_HRY/pouzivatelia/rola.php' . ($nova ? '' : '?id=' . (in
     <textarea id="popis" name="popis" rows="2" maxlength="255" data-jeden-riadok><?= S::e($d['hodnoty']['popis'] ?? '') ?></textarea>
   </p>
   <p>
-    <button type="submit"><?= T::t('jadro.tlacidlo.ulozit') ?></button>
-    <a href="/HRAME_STOLOVE_HRY/pouzivatelia/role.php"><?= T::t('jadro.tlacidlo.zrusit') ?></a>
+    <button type="submit"><?= \Hsh\Jadro\Ikona::svg('ulozit') ?><?= T::t('jadro.tlacidlo.ulozit') ?></button>
+    <a href="/HRAME_STOLOVE_HRY/pouzivatelia/role.php"><?= \Hsh\Jadro\Ikona::svg('zrusit') ?><?= T::t('jadro.tlacidlo.zrusit') ?></a>
   </p>
 </form>
 </section>
@@ -49,12 +49,12 @@ $akcia = '/HRAME_STOLOVE_HRY/pouzivatelia/rola.php' . ($nova ? '' : '?id=' . (in
 <section class="blok">
 <div class="riadky">
   <div class="riadok">
-    <div class="riadok-nazov"><?= T::t('role.kod') ?></div>
+    <div class="riadok-nazov"><?= \Hsh\Jadro\Ikona::svg('systemova') ?><?= T::t('role.kod') ?></div>
     <div class="riadok-hodnota"><code><?= S::e($r['kod']) ?></code></div>
   </div>
 <?php foreach (['nazov' => ['role.nazov', 'uloz', 80], 'popis' => ['role.popis', 'uloz_popis', 255]] as $pole => [$kluc, $otvor, $dlzka]): $iny = $pole === 'nazov' ? 'popis' : 'nazov'; ?>
   <div class="riadok">
-    <div class="riadok-nazov"><?= T::t($kluc) ?></div>
+    <div class="riadok-nazov"><?= \Hsh\Jadro\Ikona::svg($pole === 'nazov' ? 'pismo' : 'popis_hry') ?><?= T::t($kluc) ?></div>
     <div class="riadok-hodnota"><?= S::e($r[$pole]) ?></div>
     <?= R::ceruzka(T::t($kluc), $moze, $d['otvorene'] === $otvor) ?>
 <?php if ($moze): ?>
@@ -73,7 +73,7 @@ $akcia = '/HRAME_STOLOVE_HRY/pouzivatelia/rola.php' . ($nova ? '' : '?id=' . (in
   </div>
 <?php endforeach; ?>
   <div class="riadok">
-    <div class="riadok-nazov"><?= T::t('role.overenie') ?></div>
+    <div class="riadok-nazov"><?= \Hsh\Jadro\Ikona::svg('dvojfaktor') ?><?= T::t('role.overenie') ?></div>
     <div class="riadok-hodnota"><?= T::t($overenia[$r['overenie']] ?? 'role.overenie_ziadne') ?></div>
 <?php $mozeOverenie = $moze && $r['kod'] !== 'admin'; ?>
     <?= R::ceruzka(T::t('role.overenie'), $mozeOverenie, $d['otvorene'] === 'overenie') ?>
@@ -112,13 +112,13 @@ endif; ?>
     <details class="bublina"><summary data-vysvetlenie="<?= T::t('jadro.bublina.napoveda') ?>" title="<?= T::t('jadro.napoveda') ?>" aria-label="<?= T::t('jadro.napoveda') ?>">?</summary><p><?= T::t('matica.2fa_napoveda') ?></p></details>
   </div>
   <?php if ((int)$r['aktivna'] === 1): ?>
-  <p><button type="submit" name="akcia" value="deaktivuj"><?= T::t('role.deaktivovat') ?></button></p>
+  <p><button type="submit" name="akcia" value="deaktivuj"><?= \Hsh\Jadro\Ikona::svg('nevyzaduje') ?><?= T::t('role.deaktivovat') ?></button></p>
   <?php else: ?>
-  <p><button type="submit" name="akcia" value="aktivuj"><?= T::t('role.aktivovat') ?></button></p>
+  <p><button type="submit" name="akcia" value="aktivuj"><?= \Hsh\Jadro\Ikona::svg('aktivna') ?><?= T::t('role.aktivovat') ?></button></p>
   <?php endif; ?>
   <?php if ((int)$r['systemova'] !== 1 && (int)$r['pocet_pouzivatelov'] === 0): ?>
   <p><?= T::t('role.potvrdenie_zmazania', ['rola' => $r['nazov']]) ?></p>
-  <p><button type="submit" name="akcia" value="zmaz"><?= T::t('jadro.akcia.zmazat') ?></button></p>
+  <p><button type="submit" name="akcia" value="zmaz"><?= \Hsh\Jadro\Ikona::svg('kos') ?><?= T::t('jadro.akcia.zmazat') ?></button></p>
   <?php endif; ?>
 </form>
 </section>

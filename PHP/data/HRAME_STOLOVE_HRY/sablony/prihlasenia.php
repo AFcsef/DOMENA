@@ -21,8 +21,8 @@ use Hsh\Jadro\Texty as T;
   <?= $d['csrf_pole'] ?>
 <?php if ($sPonechat): ?>
   <input type="hidden" name="spat" value="<?= S::e($_SERVER['REQUEST_URI'] ?? '') ?>">
-  <button type="submit" name="akcia" value="ponechat" class="druhe"><?= T::t('prihlasenie.inde_ponechat') ?></button>
+  <button type="submit" name="akcia" value="ponechat" class="druhe"><?= \Hsh\Jadro\Ikona::svg('aktivna') ?><?= T::t('prihlasenie.inde_ponechat') ?></button>
 <?php endif; ?>
-  <button type="submit" name="akcia" value="odhlasit"><?= T::t('prihlasenie.inde_odhlasit') ?></button>
+  <button type="submit" name="akcia" value="odhlasit"><?= \Hsh\Jadro\Ikona::svg('odhlasit') ?><?= T::t('prihlasenie.inde_odhlasit') ?></button>
 </form>
 <?php endif; ?>

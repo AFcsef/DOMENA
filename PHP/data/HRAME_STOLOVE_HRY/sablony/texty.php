@@ -27,6 +27,8 @@ if ($d['moze_email']) {
     $prava[] = T::text('sprava_textov.pravo_email');
 }
 // názov modulu sa výslovne uvádza, až keď pribudne ďalší modul okrem základu
+$skupinaIkona = ['pouzivatelia' => 'pouzivatelia', 'nastavenia' => 'nastavenia', 'jadro' => 'spolocne', 'vzhlad' => 'vzhlad', 'texty' => 'bublina', 'stolove_hry' => 'hra'];
+$typIkona = ['text' => 'pismo', 'hlaska' => 'info', 'chyba' => 'chyba', 'bublina' => 'bublina', 'email' => 'email'];
 $viacModulov = \array_filter($d['pocty'], static fn(array $p): bool => (int)$p['systemovy'] === 0) !== [];
 ?>
 <h1><?= T::t('jadro.menu.texty') ?></h1>
@@ -49,16 +51,16 @@ $viacModulov = \array_filter($d['pocty'], static fn(array $p): bool => (int)$p['
 <?php endforeach; ?>
   </select>
   <label class="texty-zmenene"><input type="checkbox" name="z" value="1"<?= $filter['z'] === '1' ? ' checked' : '' ?>> <?= T::t('sprava_textov.len_zmenene') ?></label>
-  <button type="submit"><?= T::t('sprava_textov.tlacidlo_hladat') ?></button>
+  <button type="submit"><?= \Hsh\Jadro\Ikona::svg('hladat') ?><?= T::t('sprava_textov.tlacidlo_hladat') ?></button>
 </form>
 <div class="texty-obal">
   <nav class="texty-skupiny" aria-label="<?= T::t('sprava_textov.komponenty') ?>">
-    <a href="<?= $odkaz('', '') ?>"<?= $filter['k'] === '' && $filter['t'] !== 'email' ? ' aria-current="true"' : '' ?>><span><?= T::t('sprava_textov.vsetko') ?></span> <span class="pocet"><?= (int)$spolu ?></span></a>
+    <a href="<?= $odkaz('', '') ?>"<?= $filter['k'] === '' && $filter['t'] !== 'email' ? ' aria-current="true"' : '' ?>><span><?= \Hsh\Jadro\Ikona::svg('vsetko') ?><?= T::t('sprava_textov.vsetko') ?></span> <span class="pocet"><?= (int)$spolu ?></span></a>
 <?php foreach ($d['pocty'] as $p): ?>
-    <a href="<?= $odkaz((string)$p['komponent'], '') ?>"<?= $filter['k'] === $p['komponent'] ? ' aria-current="true"' : '' ?>><span><?= S::e($p['nazov']) ?></span> <span class="pocet"><?= (int)$p['pocet'] ?></span></a>
+    <a href="<?= $odkaz((string)$p['komponent'], '') ?>"<?= $filter['k'] === $p['komponent'] ? ' aria-current="true"' : '' ?>><span><?= \Hsh\Jadro\Ikona::svg($skupinaIkona[$p['komponent']] ?? 'moduly') ?><?= S::e($p['nazov']) ?></span> <span class="pocet"><?= (int)$p['pocet'] ?></span></a>
 <?php endforeach; ?>
 <?php if ($emaily > 0): ?>
-    <a href="<?= $odkaz('', 'email') ?>"<?= $filter['k'] === '' && $filter['t'] === 'email' ? ' aria-current="true"' : '' ?>><span><?= T::t('sprava_textov.emaily') ?></span> <span class="pocet"><?= $emaily ?></span></a>
+    <a href="<?= $odkaz('', 'email') ?>"<?= $filter['k'] === '' && $filter['t'] === 'email' ? ' aria-current="true"' : '' ?>><span><?= \Hsh\Jadro\Ikona::svg('email') ?><?= T::t('sprava_textov.emaily') ?></span> <span class="pocet"><?= $emaily ?></span></a>
 <?php endif; ?>
   </nav>
   <div class="texty-zoznam blok">
@@ -74,7 +76,7 @@ $viacModulov = \array_filter($d['pocty'], static fn(array $p): bool => (int)$p['
     $hodnota = $otvorene && $d['zadane'] !== null ? $d['zadane'] : (string)$r['text'];
 ?>
     <div class="riadok text-riadok<?= $email ? ' email' : '' ?>">
-      <div class="riadok-nazov"><span class="stitok typ-<?= S::e($typ) ?>"><?= T::t($typy[$typ] ?? 'sprava_textov.typ_text') ?></span> <span class="drobne"><?= $viacModulov ? T::t('sprava_textov.modul', ['nazov' => $r['komponent_nazov']]) : S::e($r['komponent_nazov']) ?></span><br><strong><?= S::e($nazov) ?></strong></div>
+      <div class="riadok-nazov"><span class="stitok typ-<?= S::e($typ) ?>"><?= \Hsh\Jadro\Ikona::svg($typIkona[$typ] ?? 'pismo') ?><?= T::t($typy[$typ] ?? 'sprava_textov.typ_text') ?></span> <span class="drobne"><?= $viacModulov ? T::t('sprava_textov.modul', ['nazov' => $r['komponent_nazov']]) : S::e($r['komponent_nazov']) ?></span><br><strong><?= S::e($nazov) ?></strong></div>
       <div class="riadok-hodnota"><?= S::e($r['text']) ?></div>
       <?= R::ceruzka(S::e($nazov), $moze, $otvorene) ?>
 <?php if ($moze): ?>
@@ -89,7 +91,7 @@ $viacModulov = \array_filter($d['pocty'], static fn(array $p): bool => (int)$p['
           <p class="drobne"><span data-limit><?= T::t('sprava_textov.znakov', ['pocet' => $r['max_dlzka']]) ?>.</span><?php if ((string)$r['povinne_parametre'] !== '' || (string)$r['parametre'] !== ''): ?> <?= T::t('sprava_textov.nechat_symboly', ['zatvorky' => '{' . \str_replace(',', '} {', (string)($r['parametre'] ?: $r['povinne_parametre'])) . '}']) ?><?php endif; ?></p>
 <?php if ((int)$r['zmeneny'] === 1): ?>
           <p class="drobne"><?= T::t('sprava_textov.povodny', ['text' => $r['predvoleny_text']]) ?></p>
-          <button type="submit" name="akcia" value="obnov" class="druhotne" formnovalidate><?= T::t('sprava_textov.obnovit') ?></button>
+          <button type="submit" name="akcia" value="obnov" class="druhotne" formnovalidate><?= \Hsh\Jadro\Ikona::svg('predvolene') ?><?= T::t('sprava_textov.obnovit') ?></button>
 <?php endif; ?>
 <?php if ($email): ?>
           <p class="upozornenie"><?= T::t('sprava_textov.zamok') ?></p>

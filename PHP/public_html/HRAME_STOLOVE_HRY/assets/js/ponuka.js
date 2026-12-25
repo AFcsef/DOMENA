@@ -14,7 +14,7 @@
     var popisy;
     var siroke = window.matchMedia('(min-width: 60rem)');
     var zavriet = function () { obal.classList.remove('lista-otvorena'); popisy(); };
-    lista.querySelector('.lista-prepinac').addEventListener('click', function () {
+    obal.querySelector('.lista-prepinac').addEventListener('click', function () {
       if (!siroke.matches) { obal.classList.toggle('lista-otvorena'); popisy(); return; }
       var stav = obal.getAttribute('data-lista') === 'z' ? 'r' : 'z';
       obal.setAttribute('data-lista', stav);
@@ -27,9 +27,9 @@
     // zbalená lišta ukáže názov položky v bubline
     popisy = function () {
       var uzka = lista.clientWidth < 96;
-      Array.prototype.forEach.call(lista.querySelectorAll('a, .lista-prepinac'), function (p) {
+      Array.prototype.forEach.call(obal.querySelectorAll('.bok a, .lista-prepinac'), function (p) {
         var texty = Array.prototype.filter.call(p.querySelectorAll('.lista-text'), function (s) { return getComputedStyle(s).display !== 'none'; });
-        if (uzka && texty.length) { p.setAttribute('data-popis', texty[0].textContent); } else { p.removeAttribute('data-popis'); p.removeAttribute('title'); }
+        if ((uzka || p.classList.contains('lista-prepinac')) && texty.length) { p.setAttribute('data-popis', texty[0].textContent); } else { p.removeAttribute('data-popis'); p.removeAttribute('title'); }
       });
     };
     if (window.ResizeObserver) { new ResizeObserver(popisy).observe(lista); }

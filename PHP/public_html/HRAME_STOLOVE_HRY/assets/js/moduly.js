@@ -4,7 +4,7 @@
     var blok = document.querySelector('[data-rozlozenie]');
     if (!blok) { return; }
     var forma = blok.querySelector('[data-presun-form]');
-    var karta = null, duch = null, popis = null, cil = null, start = null;
+    var karta = null, duch = null, popis = null, cil = null, start = null, uchop = null;
 
     function stlpecOd(prvok) { var s = prvok.closest('[data-host]'); return s ? s.getAttribute('data-host') : null; }
 
@@ -74,9 +74,16 @@
     function zacni() {
         duch = document.createElement('div');
         duch.className = 'rm-duch';
-        duch.appendChild(document.createElement('strong')).textContent = karta.getAttribute('data-nazov');
+        var riadok = duch.appendChild(document.createElement('div'));
+        var bodky = riadok.appendChild(karta.querySelector('.rm-uchop').cloneNode(true));
+        riadok.appendChild(karta.querySelector(':scope > .ikona').cloneNode(true));
+        riadok.appendChild(document.createElement('strong')).textContent = karta.getAttribute('data-nazov');
         popis = duch.appendChild(document.createElement('span'));
+        duch.style.width = karta.offsetWidth + 'px';
         document.body.appendChild(duch);
+        // kurzor ostane na úchyte (bodkách) ťahanej kópie
+        var d = duch.getBoundingClientRect(), u = bodky.getBoundingClientRect();
+        uchop = { x: u.left + u.width / 2 - d.left, y: u.top + u.height / 2 - d.top };
         karta.classList.add('rm-tahana');
         blok.classList.add('rm-taha');
     }
@@ -87,8 +94,8 @@
             if (Math.abs(e.clientX - start.x) < 5 && Math.abs(e.clientY - start.y) < 5) { return; }
             zacni();
         }
-        duch.style.left = (e.clientX + 12) + 'px';
-        duch.style.top = (e.clientY + 12) + 'px';
+        duch.style.left = (e.clientX - uchop.x) + 'px';
+        duch.style.top = (e.clientY - uchop.y) + 'px';
         oznac(navrh(e.clientX, e.clientY));
         if (e.clientY < 60) { window.scrollBy(0, -15); } else if (e.clientY > window.innerHeight - 60) { window.scrollBy(0, 15); }
     }

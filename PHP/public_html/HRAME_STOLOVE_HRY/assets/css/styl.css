@@ -660,9 +660,12 @@ html[data-rezim="tmavy"] button.ikonove.zmazat { color: #f87171; }
 .rozlozenie li.rm-karta.rm-hore { box-shadow: 0 -.3rem 0 var(--akcent); }
 .rozlozenie li.rm-karta.rm-dole { box-shadow: 0 .3rem 0 var(--akcent); }
 .rozlozenie .rm-nova.rm-nad, .rozlozenie h3.rm-nad, .rozlozenie li.rm-karta.rm-nad { border: 2px dashed var(--akcent); color: var(--akcent-text); background: color-mix(in srgb, var(--akcent) 10%, var(--pozadie)); }
-.rm-tahana { opacity: .4; }
-.rm-duch span { display: block; font-weight: 400; font-size: .85rem; color: var(--akcent-text); }
-.rm-duch { position: fixed; z-index: 60; pointer-events: none; padding: .6rem 1rem; border: 1px solid var(--akcent); border-radius: calc(.6rem * var(--r, 1)); background: var(--pozadie); color: var(--text); font-weight: 600; box-shadow: 0 10px 24px rgba(0, 0, 0, .25); transform: rotate(-2deg); }
+/* ťahaná karta na pôvodnom mieste zmizne (miesto ostane, aby sa ciele nehýbali) */
+.rozlozenie li.rm-karta.rm-tahana { visibility: hidden; }
+.rm-duch { position: fixed; z-index: 60; box-sizing: border-box; pointer-events: none; padding: .5rem .6rem; border: 1px solid var(--akcent); border-radius: calc(.6rem * var(--r, 1)); background: var(--pozadie); color: var(--text); box-shadow: 0 10px 24px rgba(0, 0, 0, .25); }
+.rm-duch div { display: flex; align-items: center; gap: .5rem; }
+.rm-duch .ikona { width: 1.25rem; height: 1.25rem; }
+.rm-duch > span { display: block; margin-top: .25rem; font-size: .85rem; color: var(--akcent-text); }
 /* záložky modulov */
 .zalozky { display: flex; gap: .25rem; overflow-x: auto; border-bottom: 1px solid var(--okraj); margin-bottom: 1rem; }
 .zalozky a { display: inline-flex; align-items: center; gap: .4rem; padding: .7rem 1rem; white-space: nowrap; color: var(--jemny); border-bottom: 3px solid transparent; }

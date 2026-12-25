@@ -271,7 +271,7 @@ $kratke = \array_filter([$hraci === '' ? '' : $hraci . ' ' . T::text('stolove_hr
 <?php endif; ?>
       </span>
       <span class="sh-hlavicka">
-        <?php require __DIR__ . '/stolove_hry_znacka.php'; ?>
+        <?php if ($typ !== 1) { require __DIR__ . '/stolove_hry_znacka.php'; } ?>
         <span class="sh-telo">
           <strong title="<?= S::e($nazov) ?>"><?= S::e($nazov) ?></strong>
           <span class="sh-typ"><?= T::t(Hra::TYPY[$typ] ?? Hra::TYPY[1]) ?><?= S::e($poradie) ?><?= $zaklad === '' ? '' : ' · ' . S::e($zaklad) ?></span>
@@ -285,9 +285,6 @@ $kratke = \array_filter([$hraci === '' ? '' : $hraci . ' ' . T::text('stolove_hr
           <span class="drobne"><?= T::t('stolove_hry.najdene_rozsirenie', ['nazvy' => $r['najdene']]) ?></span>
 <?php endif; ?>
         </span>
-<?php if ((int)$r['rozsireni'] > 0): ?>
-        <span class="sh-plus" title="<?= T::t('stolove_hry.rozsirenia') ?>"><?php $ikonka('puzzle'); ?> <?= (int)$r['rozsireni'] ?></span>
-<?php endif; ?>
       </span>
 <?php if ($kratke !== []): ?>
       <span class="sh-kratke"><?= S::e(\implode(' · ', $kratke)) ?></span>
@@ -297,13 +294,14 @@ $kratke = \array_filter([$hraci === '' ? '' : $hraci . ' ' . T::text('stolove_hr
         <span title="<?= T::t($bublina) ?>"><?php $ikonka($ikona); ?><b><?= $hodnota === '' ? '—' : S::e($hodnota) ?></b><small><?= $popis ?></small></span>
 <?php endforeach; ?>
       </span>
-<?php if ((int)$r['stav'] !== 2 || (int)$r['mam'] === 1 || (int)$r['chcem'] === 1): ?>
-      <span class="sh-stitky">
+      <span class="sh-dole">
 <?php if ((int)$r['stav'] !== 2): ?><span class="stitok caka"><?= T::t(Hra::STAVY[(int)$r['stav']]) ?></span><?php endif; ?>
 <?php if ((int)$r['mam'] === 1): ?><span class="stitok zeleny"><?= T::t('stolove_hry.mam') ?></span><?php endif; ?>
 <?php if ((int)$r['chcem'] === 1): ?><span class="stitok sedy"><?= T::t('stolove_hry.chcem') ?></span><?php endif; ?>
-      </span>
+<?php if ((int)$r['rozsireni'] > 0): ?>
+        <span class="sh-plus" title="<?= T::t('stolove_hry.rozsirenia') ?>"><?php $ikonka('puzzle'); ?> <?= (int)$r['rozsireni'] ?></span>
 <?php endif; ?>
+      </span>
     </a>
   </li>
 <?php

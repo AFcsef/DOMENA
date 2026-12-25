@@ -342,3 +342,8 @@ html[data-rezim="tmavy"] .sh-roz .sh-typ { color: #5eead4; }
   .sh-karty[data-stlpce="2"] .sh-hlavicka { grid-template-columns: minmax(0, 1fr); }
   .sh-karty[data-stlpce="2"] .sh-hlavicka .sh-telo > * { grid-column: 1; }
 }
+/* základná hra je bez ikonky (názov má celú šírku); počet rozšírení je dole vpravo pod údajmi */
+.sh-karty li.sh-hra:not(.sh-roz) .sh-hlavicka .sh-telo > * { grid-column: 1 / -1; }
+.sh-dole { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem; min-height: 2.4rem; padding: .3rem .7rem .5rem; border-top: 1px solid var(--okraj); }
+.sh-dole .sh-plus { position: static; display: flex; align-items: center; gap: .25rem; margin-left: auto; padding: .2rem .6rem; border-radius: 2rem; background: color-mix(in srgb, var(--akcent) 10%, var(--pozadie)); color: var(--akcent-text); font-size: .85rem; font-weight: 700; }
+@media (max-width: 40rem) { .sh-karty[data-stlpce="2"] .sh-dole { display: none; } }

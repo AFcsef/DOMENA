@@ -221,3 +221,35 @@ select[data-pridat] { display: block; width: 100%; margin-bottom: .35rem; }
 
 .sh-pridat { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; align-items: center; }
 .sh-pridat > * { margin: 0; }
+
+/* Druh hry: po rozbalení mriežka tlačidiel cez celú šírku filtra (stačí jeden zo zvolených) */
+.sh-polia { position: relative; }
+.sh-polia .sh-druh-vyber { position: static; }
+.sh-polia .sh-druh-vyber .sh-vlastnik-panel { position: absolute; z-index: 20; left: 0; right: 0; width: auto; box-shadow: 0 .5rem 1.5rem rgba(0, 0, 0, .18); }
+.sh-druh-vyber .sh-vlastnik-panel ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(11rem, 100%), 1fr)); gap: .5rem; max-height: min(22rem, 60vh); }
+.sh-druh-vyber .sh-volba { position: relative; justify-content: center; text-align: center; height: 100%; min-height: 2.75rem; box-sizing: border-box; padding: .4rem .5rem; border: 1px solid var(--pole-okraj); border-radius: calc(.5rem * var(--r, 1)); overflow-wrap: break-word; hyphens: auto; }
+.sh-druh-vyber .sh-volba input.sh-vypinac { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; }
+.sh-druh-vyber .sh-volba:has(input:checked) { border-color: var(--akcent); background: var(--akcent); color: #fff; font-weight: 600; }
+.sh-druh-vyber .sh-volba:has(input:focus-visible) { outline: 3px solid var(--akcent); outline-offset: 2px; }
+@media (max-width: 40rem) {
+  .sh-polia .sh-druh-vyber .sh-vlastnik-panel { position: static; padding: .5rem; box-shadow: none; }
+  .sh-druh-vyber .sh-vlastnik-panel ul { grid-template-columns: repeat(2, minmax(0, 1fr)); max-height: none; }
+}
+.sh-nadpis-roz { display: flex; align-items: center; gap: .5rem; }
+.sh-nadpis-roz .sh-znacka { position: static; display: block; flex: none; }
+.sh-ik { display: inline-flex; flex: none; }
+.sh-lupa-ik { position: absolute; left: .9rem; top: 50%; transform: translateY(-50%); display: flex; }
+.sh-lupa .sh-lupa-ik .ikona { position: static; transform: none; pointer-events: auto; }
+
+/* nabehnutie myšou: karta hry aj rozšírenia vystúpi do popredia (bez podčiarknutia, podkladu a pásika) */
+main .sh-mriezka li.sh-hra, main .sh-rozsirenia a { position: relative; transition: transform .15s ease, box-shadow .15s ease; }
+main .sh-mriezka a:hover, main .sh-rozsirenia a:hover { text-decoration: none; color: var(--text); }
+@media (hover: hover) {
+  main .sh-mriezka li.sh-hra:hover, main .sh-rozsirenia a:hover, main .sh-rozsirenia a:focus-visible { z-index: 2; transform: translateY(-4px) scale(1.03); background-image: none; background-color: var(--pozadie); box-shadow: 0 12px 28px rgba(0, 0, 0, .2); }
+  main .sh-rozsirenia li:hover { background: none; }
+}
+html[data-animacie="nie"] main .sh-mriezka li.sh-hra:hover, html[data-animacie="nie"] main .sh-rozsirenia a:hover { transform: none; }
+@media (prefers-reduced-motion: reduce) { main .sh-mriezka li.sh-hra:hover, main .sh-rozsirenia a:hover { transform: none; } }
+/* jednofarebné ikonky */
+.sh-znacka, html[data-rezim="tmavy"] .sh-znacka, html[data-rezim="system"] .sh-znacka { --odznak: var(--akcent-text); --odznak-znak: var(--pozadie); }
+.sh-pilulka .ikona { color: var(--akcent-text); width: .95rem; height: .95rem; vertical-align: -.15rem; }

@@ -59,7 +59,7 @@ if (empty($bezObrazkov)) {
 <?php if ((int)$i['id_sekcie'] === (int)$s['id']): ?>
       <div class="sh-polozka">
 <?php if (\str_starts_with((string)$i['obrazok'], '/')): ?>
-        <img src="<?= S::e($i['obrazok']) ?>" alt="" loading="lazy">
+        <img src="<?= S::e(\Hsh\StoloveHry\Subory::nahladAdresa((string)$i['obrazok'])) ?>" alt="" loading="lazy">
 <?php endif; ?>
 <?php if ((string)$i['nazov'] !== ''): ?>
         <h3><?= S::e($i['nazov']) ?></h3>

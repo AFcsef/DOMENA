@@ -33,8 +33,8 @@ use Hsh\Jadro\Texty as T;
     <tr class="klik<?= !empty($d['simulovana']) && $d['simulovana'] === (int)$r['id'] ? ' simulovana' : '' ?>">
       <td class="r-nazov"><a class="riadok-odkaz" href="/HRAME_STOLOVE_HRY/pouzivatelia/rola.php?id=<?= (int)$r['id'] ?>"><?= S::e($r['nazov']) ?></a></td>
       <td class="r-popis" title="<?= S::e($r['popis']) ?>"><span class="orez"><?= (string)$r['popis'] === '' ? '&mdash;' : S::e($r['popis']) ?></span></td>
-      <td class="r-pocet" aria-label="<?= T::t('role.stlpec_pocet_pouzivatelov') ?>: <?= S::e($r['pocet_pouzivatelov']) ?>"><?php $ikona = 'osoba'; require __DIR__ . '/ikona.php'; ?> <?= S::e($r['pocet_pouzivatelov']) ?></td>
-      <td class="r-pocet" aria-label="<?= T::t('role.stlpec_pocet_prav') ?>: <?= S::e($r['pocet_prav']) ?>"><?php $ikona = 'stit'; require __DIR__ . '/ikona.php'; ?> <?= S::e($r['pocet_prav']) ?></td>
+      <td class="r-pocet" title="<?= T::t('role.stlpec_pocet_pouzivatelov') ?>" aria-label="<?= T::t('role.stlpec_pocet_pouzivatelov') ?>: <?= S::e($r['pocet_pouzivatelov']) ?>"><?php $ikona = 'osoba'; require __DIR__ . '/ikona.php'; ?> <?= S::e($r['pocet_pouzivatelov']) ?></td>
+      <td class="r-pocet" title="<?= T::t('role.stlpec_pocet_prav') ?>" aria-label="<?= T::t('role.stlpec_pocet_prav') ?>: <?= S::e($r['pocet_prav']) ?>"><?php $ikona = 'stit'; require __DIR__ . '/ikona.php'; ?> <?= S::e($r['pocet_prav']) ?></td>
       <td class="r-overenie"><?php if ($r['overenie'] === 'aplikacia'): ?><span class="stitok caka"><?= T::t('role.stitok_aplikacia') ?></span><?php else: ?><span class="stitok sedy"><?= T::t('role.overenie_ziadne') ?></span><?php endif; ?></td>
       <td class="r-stav"><?php if ((int)$r['systemova'] === 1): ?><span class="stitok"><?= T::t('role.stlpec_systemova') ?></span> <?php endif; ?><?php if ((int)$r['aktivna'] === 1): ?><span class="stitok zeleny"><?= T::t('role.stlpec_aktivna') ?></span><?php else: ?><span class="stitok sedy"><?= T::t('role.stitok_neaktivna') ?></span><?php endif; ?></td>
       <td class="bez-popisu r-akcie">

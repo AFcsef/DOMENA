@@ -42,7 +42,7 @@ $akcia = '/HRAME_STOLOVE_HRY/pouzivatelia/rola_prava.php?id=' . (int)$d['id_role
 <?php foreach ($zoznam as $p): ?>
     <label class="pravo">
       <input type="checkbox" name="prava[]" value="<?= S::e($p['id_prava']) ?>"<?= (int)$p['povolene'] === 1 ? ' checked' : '' ?><?= (int)$p['zamknute'] === 1 ? ' disabled' : '' ?>>
-      <span class="pravo-text"><span><?= S::e($p['pravo_nazov']) ?><?php if ((int)$p['zamknute'] === 1): ?> <span aria-hidden="true">&#128274;</span><span class="skryte"><?= T::t('matica.zamknute_ikona') ?></span><?php endif; ?></span>
+      <span class="pravo-text"><span><?= S::e($p['pravo_nazov']) ?><?php if ((int)$p['zamknute'] === 1): ?> <span title="<?= T::t('matica.zamknute_ikona') ?>" aria-hidden="true"><?php $ikona = 'zamok'; require __DIR__ . '/ikona.php'; ?></span><span class="skryte"><?= T::t('matica.zamknute_ikona') ?></span><?php endif; ?></span>
         <span class="drobne"><?= T::t($p['akcia_kluc']) ?></span><?php if ((int)$p['vyzaduje_2fa'] === 1): ?> <span class="stitok caka"><?= T::t('matica.vyzaduje_2fa') ?></span><?php endif; ?></span>
     </label>
 <?php endforeach; ?>

@@ -11,6 +11,7 @@ final class Subory
 {
     public const ADRESA = '/HRAME_STOLOVE_HRY/stolove_hry/subor.php?s=';
     public const TYPY = ['jpg' => 'image/jpeg', 'png' => 'image/png', 'gif' => 'image/gif', 'webp' => 'image/webp', 'pdf' => 'application/pdf'];
+    private const NAHLAD = 480; // dlhšia strana náhľadu v bodoch
     private const NAZOV = '/^[0-9a-f]{64}\.(jpg|png|gif|webp|pdf)$/D';
 
     public static function priecinok(): string
@@ -47,7 +48,79 @@ final class Subory
         if (!\is_file("$dir/$nazov") && !\copy($zdroj, "$dir/$nazov")) {
             return null;
         }
+        self::nahlad($nazov);
         return self::ADRESA . $nazov;
+    }
+
+    /** Adresa zmenšeného obrázka pre zoznamy; cudzie adresy a iné súbory vráti bez zmeny. */
+    public static function nahladAdresa(string $adresa): string
+    {
+        return \str_starts_with($adresa, self::ADRESA) ? $adresa . '&n=1' : $adresa;
+    }
+
+    /**
+     * Cesta k náhľadu uloženého obrázka; ak ešte nie je, vytvorí ho. Originál ostáva nezmenený.
+     * Null = použiť originál (malý obrázok, GIF, PDF, chýba rozšírenie GD alebo sa obrázok nedá prečítať).
+     */
+    public static function nahlad(string $nazov): ?string
+    {
+        $zdroj = self::cesta($nazov);
+        $typ = \pathinfo($nazov, PATHINFO_EXTENSION);
+        if ($zdroj === null || !\in_array($typ, ['jpg', 'png', 'webp'], true)) {
+            return null;
+        }
+        $dir = self::priecinok() . '/nahlady';
+        $ciel = "$dir/$nazov";
+        if (\is_file($ciel)) {
+            return $ciel;
+        }
+        $rozmer = \function_exists('imagecreatetruecolor') ? @\getimagesize($zdroj) : false;
+        // veľmi veľké obrázky sa nespracujú, aby nedošla pamäť
+        if ($rozmer === false || \max($rozmer[0], $rozmer[1]) <= self::NAHLAD || $rozmer[0] * $rozmer[1] > 40_000_000) {
+            return null;
+        }
+        $limit = \ini_get('memory_limit');
+        if ($limit !== '-1') {
+            @\ini_set('memory_limit', '384M');
+        }
+        $obraz = @\imagecreatefromstring((string)\file_get_contents($zdroj));
+        if ($obraz === false) {
+            return null;
+        }
+        // fotky z telefónu majú otočenie zapísané len v údajoch súboru
+        if ($typ === 'jpg' && \function_exists('exif_read_data')) {
+            try {
+                $smer = (int)(\exif_read_data($zdroj)['Orientation'] ?? 1);
+            } catch (\Throwable) {
+                $smer = 1; // poškodené údaje o fotke náhľadu neprekážajú
+            }
+            $uhol = [3 => 180, 6 => 270, 8 => 90][$smer] ?? 0;
+            if ($uhol !== 0) {
+                $obraz = \imagerotate($obraz, $uhol, 0);
+            }
+        }
+        $sirka = \imagesx($obraz);
+        $vyska = \imagesy($obraz);
+        $pomer = self::NAHLAD / \max($sirka, $vyska);
+        $maly = \imagecreatetruecolor(\max(1, (int)\round($sirka * $pomer)), \max(1, (int)\round($vyska * $pomer)));
+        \imagealphablending($maly, false);
+        \imagesavealpha($maly, true);
+        \imagecopyresampled($maly, $obraz, 0, 0, 0, 0, \imagesx($maly), \imagesy($maly), $sirka, $vyska);
+        if (!\is_dir($dir)) {
+            \mkdir($dir, 0750, true);
+        }
+        // zápis cez dočasný súbor, aby sa nevydal rozpísaný náhľad
+        $docasny = $ciel . '.' . \bin2hex(\random_bytes(4));
+        $ok = match ($typ) {
+            'jpg' => \imagejpeg($maly, $docasny, 82),
+            'png' => \imagepng($maly, $docasny, 9),
+            default => \imagewebp($maly, $docasny, 82),
+        };
+        if (!$ok || !@\rename($docasny, $ciel)) {
+            @\unlink($docasny);
+            return \is_file($ciel) ? $ciel : null;
+        }
+        return $ciel;
     }
 
     public static function poslany(string $pole): bool

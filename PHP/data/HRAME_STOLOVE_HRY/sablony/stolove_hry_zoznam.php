@@ -17,11 +17,13 @@ $ikonaVeku = static function (int $vek) use ($ikonka): void {
 };
 $popisPola = static function (string $ikona, string $popis, string $pre = '', int $vek = 0) use ($ikonka, $ikonaVeku): void {
     echo '<' . ($pre === '' ? 'span' : 'label for="' . $pre . '"') . ' class="sh-popis-pola">';
+    echo '<span class="sh-ik" title="' . $popis . '">';
     if ($ikona === 'vek') {
         $ikonaVeku($vek);
     } else {
         $ikonka($ikona);
     }
+    echo '</span>';
     echo '<span>' . $popis . '</span></' . ($pre === '' ? 'span' : 'label') . '>';
 };
 // rozbaľovací výber jednej hodnoty vo filtri
@@ -66,7 +68,7 @@ $viac = static function (string $ikona, string $popis, string $pole, array $mozn
         }
     }
 ?>
-      <div class="sh-vlastnik">
+      <div class="sh-vlastnik<?= $pole === 'druh' ? ' sh-druh-vyber' : '' ?>">
         <?php $popisPola($ikona, $popis); ?>
         <details data-viac>
           <summary data-vsetko="<?= T::t('stolove_hry.vsetky') ?>"><span data-vybrane><?= $mena === [] ? T::t('stolove_hry.vsetky') : S::e(\implode(', ', \array_slice($mena, 0, 2))) ?></span> <span class="stitok zeleny" data-dalsie<?= \count($mena) > 2 ? '' : ' hidden' ?>>+<?= \max(0, \count($mena) - 2) ?></span></summary>
@@ -155,8 +157,8 @@ $pocetFiltrov = \count($stitky) - ($d['hladaj'] !== '' ? 1 : 0);
 <form method="get" action="<?= $adresa ?>" class="blok sh-filter" data-filter>
   <input type="checkbox" id="sh-filtre" class="sh-filtre-prepinac">
   <div class="sh-hladanie">
-    <span class="sh-lupa"><?php $ikonka('lupa'); ?><input id="hladaj" name="hladaj" type="search" maxlength="100" value="<?= S::e($d['hladaj']) ?>" placeholder="<?= T::t('stolove_hry.hladat_hru') ?>" aria-label="<?= T::t('stolove_hry.hladat_hru') ?>"></span>
-    <label for="sh-filtre" class="sh-filtre-tlac"><?php $ikonka('filter'); ?><span class="sh-slovo"><?= T::t('stolove_hry.filtre') ?></span><?php if ($pocetFiltrov > 0): ?> <span class="sh-pocet"><?= $pocetFiltrov ?></span><?php endif; ?><span class="sh-sipka"><?php $ikonka('sipka'); ?></span></label>
+    <span class="sh-lupa"><span class="sh-lupa-ik" title="<?= T::t('stolove_hry.hladat_hru') ?>"><?php $ikonka('lupa'); ?></span><input id="hladaj" name="hladaj" type="search" maxlength="100" value="<?= S::e($d['hladaj']) ?>" placeholder="<?= T::t('stolove_hry.hladat_hru') ?>" aria-label="<?= T::t('stolove_hry.hladat_hru') ?>"></span>
+    <label for="sh-filtre" class="sh-filtre-tlac" title="<?= T::t('stolove_hry.filtre') ?>"><?php $ikonka('filter'); ?><span class="sh-slovo"><?= T::t('stolove_hry.filtre') ?></span><?php if ($pocetFiltrov > 0): ?> <span class="sh-pocet"><?= $pocetFiltrov ?></span><?php endif; ?><span class="sh-sipka"><?php $ikonka('sipka'); ?></span></label>
   </div>
   <label for="sh-filtre" class="sh-zaves" aria-hidden="true"></label>
   <div class="sh-panel">
@@ -179,7 +181,7 @@ if ($d['ponuka_vlastnikov'] !== []) {
 ?>
 <?php if (!$d['verejnost']): ?>
 <?php foreach (['mam' => ['krabica', 'stolove_hry.mam'], 'chcem' => ['srdce', 'stolove_hry.chcem']] as $kluc => [$ikona, $popis]): ?>
-      <label class="sh-prepinac-pole"><?php $ikonka($ikona); ?><span><?= T::t($popis) ?></span><input type="checkbox" class="sh-vypinac" name="<?= $kluc ?>" value="1"<?= $d[$kluc] ? ' checked' : '' ?>></label>
+      <label class="sh-prepinac-pole"><span class="sh-ik" title="<?= T::t($popis) ?>"><?php $ikonka($ikona); ?></span><span><?= T::t($popis) ?></span><input type="checkbox" class="sh-vypinac" name="<?= $kluc ?>" value="1"<?= $d[$kluc] ? ' checked' : '' ?>></label>
 <?php endforeach; ?>
 <?php endif; ?>
     </div>
@@ -190,7 +192,7 @@ if ($d['ponuka_vlastnikov'] !== []) {
 <?php if ($d['filtrovane']): ?>
       <a class="tlacidlo druhe" href="<?= $adresa ?>"><?= T::t('stolove_hry.zrusit_filter') ?></a>
 <?php endif; ?>
-      <button type="submit"><?php $ikonka('lupa'); ?><span><?= T::t('stolove_hry.zobrazit_hry') ?></span> <span data-pocet>(<?= (int)$d['str']['celkom'] ?>)</span></button>
+      <button type="submit" title="<?= T::t('stolove_hry.zobrazit_hry') ?>"><?php $ikonka('lupa'); ?><span><?= T::t('stolove_hry.zobrazit_hry') ?></span> <span data-pocet>(<?= (int)$d['str']['celkom'] ?>)</span></button>
     </div>
   </div>
 <?php if ($d['filtrovane']): ?>
@@ -219,22 +221,22 @@ if ($d['ponuka_vlastnikov'] !== []) {
 $karta = static function (array $r): void {
 $minut = Hra::rozsah($r['minuty_od'], $r['minuty_do']);
 $pilulky = \array_filter([
-    '&#128101;' => Hra::rozsah($r['hraci_od'], $r['hraci_do']),
-    '&#9201;' => $minut === '' ? '' : $minut . ' ' . T::text('stolove_hry.min'),
-    '' => $r['vek_od'] === null ? '' : (int)$r['vek_od'] . '+',
-]);
+    'hraci' => [Hra::rozsah($r['hraci_od'], $r['hraci_do']), 'stolove_hry.pole.hraci'],
+    'hodiny' => [$minut === '' ? '' : $minut . ' ' . T::text('stolove_hry.min'), 'stolove_hry.pole.minuty'],
+    '' => [$r['vek_od'] === null ? '' : (int)$r['vek_od'] . '+', 'stolove_hry.pole.vek'],
+], static fn(array $p): bool => $p[0] !== '');
 ?>
   <li class="blok sh-hra">
     <a href="/HRAME_STOLOVE_HRY/stolove_hry/hra.php?id=<?= (int)$r['id'] ?>">
       <span class="sh-nahlad-obr sh-farba<?= (int)$r['id'] % 6 ?>">
 <?php if (\str_starts_with((string)$r['obrazok'], '/')): ?>
-        <img src="<?= S::e($r['obrazok']) ?>" alt="" loading="lazy">
+        <img src="<?= S::e(\Hsh\StoloveHry\Subory::nahladAdresa((string)$r['obrazok'])) ?>" alt="" loading="lazy">
 <?php else: ?>
         <span aria-hidden="true"><?= S::e(\mb_strtoupper(\mb_substr((string)$r['nazov'], 0, 1))) ?></span>
 <?php endif; ?>
 <?php $typ = (int)$r['typ']; require __DIR__ . '/stolove_hry_znacka.php'; ?>
 <?php if ((int)$r['rozsireni'] > 0): ?>
-        <span class="sh-plus">+<?= (int)$r['rozsireni'] ?></span>
+        <span class="sh-plus" title="<?= T::t('stolove_hry.rozsirenia') ?>">+<?= (int)$r['rozsireni'] ?></span>
 <?php endif; ?>
       </span>
       <span class="sh-telo">
@@ -250,8 +252,8 @@ $pilulky = \array_filter([
 <?php endif; ?>
         <span class="drobne sh-rok"><?= S::e((string)($r['rok_originalu'] ?? $r['rok_czsk'] ?? '')) ?></span>
         <span class="sh-stitky">
-<?php foreach ($pilulky as $znak => $text): ?>
-          <span class="sh-pilulka"><?php if ($znak !== ''): ?><span aria-hidden="true"><?= $znak ?></span> <?php endif; ?><?= S::e($text) ?></span>
+<?php foreach ($pilulky as $znak => [$text, $popisPilulky]): ?>
+          <span class="sh-pilulka" title="<?= T::t($popisPilulky) ?>"><?php if ($znak !== ''): $ikona = $znak; require __DIR__ . '/ikona.php'; ?> <?php endif; ?><?= S::e($text) ?></span>
 <?php endforeach; ?>
 <?php if ((int)$r['stav'] !== 2): ?><span class="stitok caka"><?= T::t(Hra::STAVY[(int)$r['stav']]) ?></span><?php endif; ?>
 <?php if ((int)$r['mam'] === 1): ?><span class="stitok zeleny"><?= T::t('stolove_hry.mam') ?></span><?php endif; ?>
@@ -275,7 +277,7 @@ $pilulky = \array_filter([
   </ul>
 <?php if ($d['skupiny'][(int)$r['id']] !== []): ?>
   <div>
-    <h2><?= T::t('stolove_hry.rozsirenia') ?> <span class="stitok zeleny"><?= \count($d['skupiny'][(int)$r['id']]) ?></span></h2>
+    <h2 class="sh-nadpis-roz" aria-label="<?= T::t('stolove_hry.rozsirenia') ?>"><?php $typ = 2; $popisZnacky = 'stolove_hry.rozsirenia'; require __DIR__ . '/stolove_hry_znacka.php'; ?> <span class="stitok zeleny"><?= \count($d['skupiny'][(int)$r['id']]) ?></span></h2>
 <?php $zoznam = $d['skupiny'][(int)$r['id']]; $nazovZakladu = (string)$r['nazov']; $teraz = 0; require __DIR__ . '/stolove_hry_rozsirenia.php'; ?>
   </div>
 <?php endif; ?>

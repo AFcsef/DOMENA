@@ -571,3 +571,6 @@ html[data-rezim="tmavy"] button.ikonove.zmazat { color: #f87171; }
 .zariadenia { list-style: none; margin: 0; padding: 0; }
 .zariadenia li { margin: 0; padding: .5rem 0; border-top: 1px solid var(--okraj); overflow-wrap: anywhere; }
 .zariadenia-akcie { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .5rem; }
+/* jednofarebné ikonky */
+.karta-ikona, .znacka-ikona { color: var(--akcent-text); }
+.znacka-ikona .ikona { width: 1.4rem; height: 1.4rem; vertical-align: -.25rem; }

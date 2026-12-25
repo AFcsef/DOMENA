@@ -38,7 +38,7 @@ $sipkaVpravo = '<svg class="ikona" viewBox="0 0 24 24" aria-hidden="true" focusa
 <?php if ($posledna > 1): ?>
   <nav aria-label="<?= T::t('zoznam.strankovanie') ?>" class="str-strany">
 <?php if ($strana > 1): ?>
-    <a class="str-krok" rel="prev" href="<?= $odkaz(\min($strana - 1, $posledna)) ?>"><?= $sipkaVlavo ?><span><?= T::t('zoznam.predchadzajuca') ?></span></a>
+    <a class="str-krok" rel="prev" title="<?= T::t('zoznam.predchadzajuca') ?>" href="<?= $odkaz(\min($strana - 1, $posledna)) ?>"><?= $sipkaVlavo ?><span><?= T::t('zoznam.predchadzajuca') ?></span></a>
 <?php else: ?>
     <span class="str-krok neaktivna" aria-disabled="true"><?= $sipkaVlavo ?><span><?= T::t('zoznam.predchadzajuca') ?></span></span>
 <?php endif; ?>
@@ -53,7 +53,7 @@ $sipkaVpravo = '<svg class="ikona" viewBox="0 0 24 24" aria-hidden="true" focusa
     </span>
     <span class="str-z"><?= T::t('zoznam.strana', ['strana' => $strana, 'spolu' => $posledna]) ?></span>
 <?php if ($strana < $posledna): ?>
-    <a class="str-krok" rel="next" href="<?= $odkaz($strana + 1) ?>"><span><?= T::t('zoznam.dalsia') ?></span><?= $sipkaVpravo ?></a>
+    <a class="str-krok" rel="next" title="<?= T::t('zoznam.dalsia') ?>" href="<?= $odkaz($strana + 1) ?>"><span><?= T::t('zoznam.dalsia') ?></span><?= $sipkaVpravo ?></a>
 <?php else: ?>
     <span class="str-krok neaktivna" aria-disabled="true"><span><?= T::t('zoznam.dalsia') ?></span><?= $sipkaVpravo ?></span>
 <?php endif; ?>

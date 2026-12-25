@@ -14,5 +14,10 @@ $ikonyCesty = [
     'kocka' => 'M7 3h10a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V7a4 4 0 0 1 4-4zM8.5 8.5h0M12 12h0M15.5 15.5h0',
     'krabica' => 'M3 7.5L12 3l9 4.5v9L12 21l-9-4.5zM3 7.5L12 12l9-4.5M12 12v9',
     'srdce' => 'M12 20s-8-5-8-11a4.5 4.5 0 0 1 8-2.5A4.5 4.5 0 0 1 20 9c0 6-8 11-8 11z',
+    'nastavenia' => 'M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9L7 7M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1',
+    'paleta' => 'M12 3a9 9 0 1 0 0 18c1.5 0 2-1 2-2s-1-2 0-3 6 1 7-3c0-5.5-4-10-9-10zM7.5 11h0M10 7.5h0M15 7.5h0',
+    'ceruzka' => 'M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4',
+    'kluc' => 'M8 19a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM11 12l9-9M17 6l3 3',
+    'zamok' => 'M6 11h12v10H6zM8 11V8a4 4 0 0 1 8 0v3',
 ];
 ?><svg class="ikona" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="<?= $ikonyCesty[$ikona] ?? '' ?>"/></svg>

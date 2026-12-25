@@ -90,3 +90,8 @@ Platia pre všetky terajšie aj budúce stránky a moduly. Pred návrhom alebo �
 - Ikonky druhu (25. 12., variant 6): základná hra je krabica, rozšírenie a doplnok krabica s odznakom puzzle; sú v rohu obrázka v zozname aj pri rozšíreniach (sablony/stolove_hry_znacka.php).
 - Filter hier (25. 12.): hľadanie a tlačidlo Filter s počtom; panel je zbalený, na telefóne sa vysúva zospodu. Použité filtre sú štítky s krížikom. Filter sa použije tlačidlom Zobraziť, nie hneď po zmene voľby.
 - Ikonky filtra podľa návrhu dizajnu; ikonka Vek bez výberu je dospelý s dieťaťom, po výbere krúžok so zvoleným vekom.
+- Druh hry vo filtri (25. 12.): pole s ikonkou, po rozbalení mriežka tlačidiel, dá sa vybrať viac (stačí jeden). Názov poľa je „Druh hry“.
+- Ikonky nesmú zakrývať obrázky (25. 12.): obálky rozšírení sú bez ikonky, namiesto nadpisu „Rozšírenia“ je jedna ikonka rozšírenia a počet.
+- Každá ikonka má bublinu s popisom z tabuľky textov, aj každá budúca (atribút title; na telefóne podržaním prsta).
+- Karty hier a rozšírení pri nabehnutí myšou vystúpia do popredia (zdvihnutie a tieň), bez podčiarknutia a podfarbenia.
+- Ikonky sú jednofarebné čiarové (farba zvýraznenia), žiadne farebné emoji; platí aj pre nové.

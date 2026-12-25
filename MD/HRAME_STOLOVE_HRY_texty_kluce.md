@@ -709,3 +709,4 @@ pozývame vás na web Hráme stolové hry. |  |
 | `stolove_hry.pouzite` | text | Použité: |
 | `stolove_hry.zobrazit_hry` | text | Zobraziť hry |
 | `stolove_hry.hladane` | text | Hľadané |
+| `jadro.tlacidlo.otvorit` | text | Otvoriť |

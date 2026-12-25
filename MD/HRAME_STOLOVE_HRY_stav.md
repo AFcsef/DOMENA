@@ -143,3 +143,5 @@ Hotové a lokálne overené: úprava priamo v riadku ceruzkou na celom webe (bez
 - 25. 12.: SQL 088 (filter typov: vždy stačí jeden) spustené lokálne.
 - 25. 12.: SQL 089 (rozloženie sekcií popisu) spustené lokálne.
 - 25. 12.: SQL 090 (rozbaľovací filter) spustené lokálne.
+- 25. 12.: SQL 091 (text Otvoriť) spustené lokálne.
+- 25. 12.: náhľady obrázkov 480 px (subory\stolove_hry\nahlady, vytvárajú sa samy); originály ostávajú. Lokálne PHP má zapnuté gd a exif.

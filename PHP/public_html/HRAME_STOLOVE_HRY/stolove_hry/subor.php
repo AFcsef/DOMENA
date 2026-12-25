@@ -20,6 +20,10 @@ if ($r === null) {
     Hra::nenajdena();
 }
 $typ = \pathinfo($s, PATHINFO_EXTENSION);
+// n=1: zmenšený náhľad pre zoznamy (prístup sa overil vyššie rovnako ako pri origináli)
+if (($_GET['n'] ?? '') === '1') {
+    $cesta = Subory::nahlad($s) ?? $cesta;
+}
 \session_write_close();
 if ($typ === 'pdf') {
     // prehliadač PDF sa pod prísnou politikou stránky nezobrazí; typ je pevný a nosniff ostáva

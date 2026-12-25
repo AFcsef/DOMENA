@@ -39,7 +39,7 @@ $logo = $v['ma_logo'] ? '/HRAME_STOLOVE_HRY/logo.php?v=' . (int)$v['verzia'] : n
 <body class="<?= $sprava || $profil ? 'sprava' : (\in_array($d['sablona'], ['prihlasenie', 'dvojfaktor', 'registracia', 'zabudnute_heslo', 'overenie', 'nove_heslo', 'chyba', 'nastavenie_2fa', 'zalozne_kody'], true) ? 'uzke' : '') ?>">
 <a class="preskocit" href="#obsah"><?= T::t('jadro.zaklad.preskocit') ?></a>
 <header class="hlavicka<?= empty($d['simulacia']) ? '' : ' simuluje' ?>">
-  <p class="znacka"><a href="/HRAME_STOLOVE_HRY/index.php"><?php if ($logo !== null): ?><img class="logo" src="<?= S::e($logo) ?>" alt=""><?php else: ?><span aria-hidden="true">&#127922;</span><?php endif; ?> <?= T::t('jadro.web.nazov') ?></a></p>
+  <p class="znacka"><a href="/HRAME_STOLOVE_HRY/index.php"><?php if ($logo !== null): ?><img class="logo" src="<?= S::e($logo) ?>" alt=""><?php else: ?><span title="<?= T::t('jadro.web.nazov') ?>" aria-hidden="true" class="znacka-ikona"><?php $ikona = 'kocka'; require __DIR__ . '/ikona.php'; ?></span><?php endif; ?> <?= T::t('jadro.web.nazov') ?></a></p>
 <?php if (empty($d['prihlaseny'])): ?>
 <?php if ($d['sablona'] !== 'prihlasenie'): ?>
   <a class="tlacidlo" href="/HRAME_STOLOVE_HRY/prihlasenie.php"><?= T::t('prihlasenie.tlacidlo') ?></a>

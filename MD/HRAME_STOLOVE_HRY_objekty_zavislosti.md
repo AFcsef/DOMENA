@@ -1,4 +1,4 @@
-<!-- Aktualizované: 24. 12. 2026, 11:33 · PC: AFCSEF-PC -->
+<!-- Aktualizované: 25. 12. 2026 22:42 · PC: AFCSEF-PC -->
 # HRAME_STOLOVE_HRY – prehľad objektov a závislostí
 
 Zdroj: súbory `SQL\001–012`, `PHP\…` a MD súbory v `HRAME_STOLOVE_HRY\MD` (stav k hlavičke). Nič nebolo overované priamo v databáze ani na serveri; „spustené" znamená podľa záznamu v `HRAME_STOLOVE_HRY_testy.md`. Heslá a kľúče sa tu neuvádzajú (konfigurácia sa nečítala, použitý bol len `konfiguracia.priklad.php`).
@@ -237,3 +237,16 @@ Koreň: `PHP\` → na serveri `/public_html/HRAME_STOLOVE_HRY/` (verejné), `/da
 - Tabuľky a rutiny s predponou `stolove_hry`; zoznam v `HRAME_STOLOVE_HRY_modul_stolove_hry.md`.
 - Závisí od jadra: `pouzivatelia`, `komponenty`, `prava`, `role_prava`, `texty`, `fn_ma_pravo`, `sp_audit_zapis`. Jadro od modulu nezávisí.
 - Do jadra pribudlo (všeobecne pre moduly): `Db` číta `src/*/procedury.php`, `Sablona` číta `src/*/menu.php`, `zaklad.php` pripája štýl a skript modulu, `Hlavicky::posli(true)` povolí volania na tento web (len editor).
+
+## Modul Hry: mazanie, upozornenia, schvaľovanie (SQL 115–122)
+| Objekt | Volá ho | Závisí od |
+|---|---|---|
+| `stolove_hry.zmazane*`, `id_pouzivatelia_zmazal`, `stav_pred`, `id_stolove_hry_povodna`, `povodna_verzia` | procedúry modulu | `pouzivatelia` |
+| `stolove_hry_priebeh`, `stolove_hry_verzie` | `sp_stolove_hry_priebeh`, `_verzie`, `_rozhodni`, `_verzia_uloz` | `stolove_hry`, `pouzivatelia`, nastavenie `stolove_hry.historia_verzii` |
+| `sp_stolove_hry_kos`, `_obnov`, `_zmaz_natrvalo` | `stolove_hry\zmazane.php` | `sp_totp_krok_over` |
+| `sp_stolove_hry_subory_hry`, `_subor_volny` | `Subory::zmazVolne` (`zmazane.php`, `uprava.php`, `ziadosti.php`) | `stolove_hry_prilohy`, `stolove_hry_verzie` |
+| `sp_stolove_hry_kopia` | `hra.php` | komponenty, prílohy, sekcie, väzby |
+| `sp_stolove_hry_kopia_zrus`, `_upravuju` | `uprava.php` | `stolove_hry` |
+| `sp_stolove_hry_rozhodni`, `_ziadosti` | `ziadosti.php` | `sp_stolove_hry_stav`, `Hra::zmeny` |
+| `sp_stolove_hry_upozornenia`, `_vratene`, `_schvalene` | `menu.php` → `Sablona`, `sablony\menu_upozornenia.php` | `stolove_hry_priebeh` |
+| `stolove_hry\ziadosti.php`, `sablony\stolove_hry_ziadosti.php` | ľavá lišta, upozornenia | `Hra`, `Subory` |

@@ -369,3 +369,12 @@ Všetky testy PHP a SQL bez chýb; web: dizajn 54/54, e-mail 24/24 (nové: zmena
 - Po 066–068: `test_059` 69/69, web modulu 34/34, `test_015` 22/22 (588 textov), `test_texty` 28/28, vzhľad 240 meraní bez nálezu.
 - Po 069 a 070: test_059 73/73, web modulu 37/37, test_015 22/22 (592 textov), test_texty 28/28, vzhľad 288 meraní bez nálezu.
 - Po 071: test_059 75/75, web modulu 40/40, test_015 22/22 (593 textov), test_texty 28/28, vzhľad 312 meraní bez nálezu.
+
+## 25. 12. noc: mazanie, schvaľovanie, súbory
+| Skúška (PHP\testy\web) | Výsledok |
+|---|---|
+| test_editacia.ps1 | 29/29 |
+| test_mazanie.ps1 | 18/18 |
+| test_galeria.ps1 | 12/12 |
+| test_zbierka.ps1 | 22/22 |
+Jedno prerušenie spôsobilo krátke zlyhanie pripojenia na databázu (chyba 500), po opakovaní prešlo.

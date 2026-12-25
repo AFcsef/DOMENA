@@ -1,5 +1,19 @@
 # HRAME_STOLOVE_HRY – stav a pokračovanie
-Aktualizované: 25. 12. 2026 00:51 (AFCSEF-PC)
+Aktualizované: 25. 12. 2026 22:42 (AFCSEF-PC)
+
+## Kde pokračovať (stav pred vypnutím PC)
+**Hotové (lokálne, na hosting sa nenahralo nič; databáza beží na hostingu, SQL po 122):**
+- Mazanie príznakom, stránka Zmazané, podmienky mazania; blok modulu v ľavej lište a upozornenie pri mene.
+- Editácia so schvaľovaním: pracovná kópia, stránka žiadostí (schváliť, vrátiť s dôvodom, stiahnuť), e-mail autorovi prepínačom, história verzií, upozornenie pri súbežnej úprave.
+- Ceruzka pri každom bloku editora.
+- Nepoužité súbory sa mažú pri trvalom zmazaní, zmazaní či nahradení prílohy, zrušení kópie a schválení úpravy.
+- Skúšky: editácia 29/29, mazanie 18/18, galéria 12/12, zbierka 22/22 (kópie v PHP\testy\web; bežia z pracovného priečinka relácie, kde sú aj údaje skúšobného účtu).
+
+**Ostáva:**
+- Martin vyskúša úpravy a schvaľovanie v prehliadači.
+- Skúšobné moduly t_skusobny_1/2 sú ešte v databáze; po vyskúšaní ťahania spustiť SQL\testy\skusobne_moduly_zmazat.sql.
+- Pred nasadením: DKIM/SPF/DMARC, zmazať spravca.env, limit nahrávania. Na konci projektu zmazať účet t_test_2fa.
+- Nezodpovedaná otázka: ukazovať všetky základné hry na stránke spoločného rozšírenia.
 
 ## Kde sme
 - Lokálny web (správa používateľov, prihlásenie, roly, pozvánky, 2FA, profil). Na hosting sa nič nenahralo, len databáza beží na hostingu.
@@ -149,5 +163,4 @@ Hotové a lokálne overené: úprava priamo v riadku ceruzkou na celom webe (bez
 
 ## 25. 12. večer: editácia so schvaľovaním
 - Hotové a skúšané lokálne (SQL 119): pracovná kópia, stránka žiadostí, história verzií, e-mail prepínačom.
-- Otvorené: ceruzka pri každom bloku podľa nákresu (teraz sú to rozbaľovacie bloky v editore).
 - Ceruzka pri každom bloku je hotová; pri trvalom zmazaní hry sa mažú aj nepoužité súbory (SQL 120, 121).

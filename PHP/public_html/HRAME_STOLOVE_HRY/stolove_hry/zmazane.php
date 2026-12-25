@@ -39,12 +39,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
                 // zoznam súborov treba zistiť pred zmazaním, potom už záznamy neexistujú
                 $subory = $druh === 'hra' ? \array_column(Db::vola('sp_stolove_hry_subory_hry', [$id, $polozka]), 'cesta') : [];
                 Db::zmena('sp_stolove_hry_zmaz_natrvalo', [$id, $druh, $polozka, Cerstve2fa::krok($id, Hra::post('kod2fa'))]);
-                foreach ($subory as $cesta) {
-                    $nazov = \substr((string)$cesta, \strlen(Subory::ADRESA));
-                    if ((int)(Db::vola('sp_stolove_hry_subor_volny', [$id, $cesta, $nazov])[0]['volny'] ?? 0) === 1) {
-                        Subory::zmaz($nazov);
-                    }
-                }
+                Subory::zmazVolne($id, $subory);
                 Hlaska::nastav('role.ulozene');
             }
             Sablona::presmeruj($adresa);

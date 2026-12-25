@@ -65,6 +65,8 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
         $over = isset($casti[$akcia]) && Hra::postId('id_riadku') !== null
             ? ['sp_stolove_hry_riadok_over', [$id, $idHry, $casti[$akcia], Hra::postId('id_riadku'), Hra::post('otlacok')]] : null;
         $b = static fn(string $k): ?int => \preg_match('/^[0-9]{1,6}$/', Hra::post($k)) === 1 ? (int)Hra::post($k) : null;
+        // súbory pred zmenou; tie, ktoré po nej už nič nepoužíva, sa zmažú
+        $stareSubory = \in_array($akcia, ['zmazat_riadok', 'priloha', 'zrusit_zmeny'], true) ? \array_column($data['prilohy'] ?? [], 'cesta') : [];
         try {
             // práva, rozsahy a príslušnosť riadkov k hre overuje databáza
             switch ($idHry === 0 && $akcia !== 'zaklad' ? '' : $akcia) {
@@ -93,6 +95,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
                 case 'zrusit_zmeny':
                     $povodna = (int)($data['hra']['povodna'] ?? 0);
                     Db::zmena('sp_stolove_hry_kopia_zrus', [$id, $idHry]);
+                    Subory::zmazVolne($id, $stareSubory);
                     Hlaska::nastav('role.ulozene');
                     Sablona::presmeruj('/HRAME_STOLOVE_HRY/stolove_hry/hra.php?id=' . $povodna);
                     // no break
@@ -149,6 +152,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
                 default:
                     Sablona::presmeruj('/HRAME_STOLOVE_HRY/stolove_hry/index.php');
             }
+            Subory::zmazVolne($id, $stareSubory);
             if (Hra::post('raz') !== '') {
                 $_SESSION['raz'] = \array_slice([...($_SESSION['raz'] ?? []), Hra::post('raz')], -200);
             }

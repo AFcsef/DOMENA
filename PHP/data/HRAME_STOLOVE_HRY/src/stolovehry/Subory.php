@@ -235,6 +235,25 @@ final class Subory
         }
     }
 
+    /** Po zmazaní alebo nahradení príloh zmaže tie súbory zo zoznamu, ktoré už nemá žiadna hra. */
+    public static function zmazVolne(int $id, array $cesty): void
+    {
+        foreach (\array_unique($cesty) as $cesta) {
+            if (!\str_starts_with((string)$cesta, self::ADRESA)) {
+                continue;
+            }
+            $nazov = \substr((string)$cesta, \strlen(self::ADRESA));
+            try {
+                if ((int)(\Hsh\Jadro\Db::vola('sp_stolove_hry_subor_volny', [$id, $cesta, $nazov])[0]['volny'] ?? 0) === 1) {
+                    self::zmaz($nazov);
+                }
+            } catch (\Hsh\Jadro\DbChyba $e) {
+                // upratanie nesmie zhodiť už vykonanú úpravu
+                \error_log('stolove_hry: kontrola suboru zlyhala: ' . $e->kod());
+            }
+        }
+    }
+
     public static function poslany(string $pole): bool
     {
         return \is_array($_FILES[$pole] ?? null) && ($_FILES[$pole]['error'] ?? \UPLOAD_ERR_NO_FILE) !== \UPLOAD_ERR_NO_FILE;

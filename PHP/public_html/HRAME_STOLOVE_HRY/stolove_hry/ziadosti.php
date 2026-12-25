@@ -47,6 +47,9 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
                 $zmeny = $povodna === null ? null : Hra::zmenyNaZapis(Hra::zmeny($povodna, $nova));
                 $mail = Db::zmena('sp_stolove_hry_rozhodni', [$id, $idHry, (int)Hra::post('verzia'), $akcia === 'schvalit' ? 2 : 0,
                     \mb_substr(Hra::post('poznamka'), 0, 500), Hra::post('aj_subeh') === '1' ? 1 : 0, $zmeny])[0] ?? null;
+                if ($akcia === 'schvalit' && $povodna !== null) {
+                    \Hsh\StoloveHry\Subory::zmazVolne($id, \array_column($povodna['prilohy'], 'cesta'));
+                }
                 if (Hra::post('email') === '1') {
                     Hra::oznamAutorovi($mail);
                 }

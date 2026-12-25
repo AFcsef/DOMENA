@@ -173,7 +173,16 @@ $vyber('hraci_max', 'hraci', T::t('stolove_hry.filter_hraci_max'), [0 => T::text
 $vyber('minuty', 'hodiny', T::t('stolove_hry.pole.minuty'), $minutyM, $d['minuty']);
 $vyber('vek', 'vek', T::t('stolove_hry.filter_vek'), $vekM, $d['vek']);
 $viac('stitok', T::t('stolove_hry.pole.druhy'), 'druh', $druhyM, $d['druhy_vybrane'], false, null);
-$vyber('nahoda', 'kocka', T::t('stolove_hry.pole.nahoda'), $nahodaM, $d['nahoda']);
+?>
+      <div class="sh-pole sh-kocky">
+        <?php $popisPola('kocka', T::t('stolove_hry.pole.nahoda')); ?>
+        <span class="sh-kocky-volby" role="radiogroup" aria-label="<?= T::t('stolove_hry.pole.nahoda') ?>">
+<?php foreach ($nahodaM as $hodnota => $text): ?>
+          <label title="<?= $hodnota === 0 ? S::e($text) : T::t('stolove_hry.pole.nahoda') . ' ' . S::e($text) ?>"><input type="radio" name="nahoda" value="<?= $hodnota ?>" aria-label="<?= S::e($text) ?>"<?= (int)$d['nahoda'] === $hodnota ? ' checked' : '' ?>><span><?php if ($hodnota === 0): ?><?= S::e($text) ?><?php else: $ikonka('kocka' . $hodnota); endif; ?></span></label>
+<?php endforeach; ?>
+        </span>
+      </div>
+<?php
 $vyber('polozky', 'krabica', T::t('stolove_hry.polozky'), $polozkyM, $d['polozky']);
 if ($d['ponuka_vlastnikov'] !== []) {
     $viac('osoba', T::t('stolove_hry.vlastnici'), 'vlastnik', $d['ponuka_vlastnikov'], $d['vlastnici'], true, $d['vsetci']);
@@ -221,9 +230,10 @@ if ($d['ponuka_vlastnikov'] !== []) {
 $karta = static function (array $r): void {
 $minut = Hra::rozsah($r['minuty_od'], $r['minuty_do']);
 $pilulky = \array_filter([
+    'kalendar' => [(string)($r['rok_originalu'] ?? $r['rok_czsk'] ?? ''), $r['rok_originalu'] !== null ? 'stolove_hry.pole.rok_originalu' : 'stolove_hry.pole.rok_czsk'],
     'hraci' => [Hra::rozsah($r['hraci_od'], $r['hraci_do']), 'stolove_hry.pole.hraci'],
     'hodiny' => [$minut === '' ? '' : $minut . ' ' . T::text('stolove_hry.min'), 'stolove_hry.pole.minuty'],
-    '' => [$r['vek_od'] === null ? '' : (int)$r['vek_od'] . '+', 'stolove_hry.pole.vek'],
+    'vek' => [$r['vek_od'] === null ? '' : (int)$r['vek_od'] . '+', 'stolove_hry.pole.vek'],
 ], static fn(array $p): bool => $p[0] !== '');
 ?>
   <li class="blok sh-hra">
@@ -250,10 +260,9 @@ $pilulky = \array_filter([
 <?php if ((string)$r['najdene'] !== ''): ?>
         <span class="drobne"><?= T::t('stolove_hry.najdene_rozsirenie', ['nazvy' => $r['najdene']]) ?></span>
 <?php endif; ?>
-        <span class="drobne sh-rok"><?= S::e((string)($r['rok_originalu'] ?? $r['rok_czsk'] ?? '')) ?></span>
         <span class="sh-stitky">
 <?php foreach ($pilulky as $znak => [$text, $popisPilulky]): ?>
-          <span class="sh-pilulka" title="<?= T::t($popisPilulky) ?>"><?php if ($znak !== ''): $ikona = $znak; require __DIR__ . '/ikona.php'; ?> <?php endif; ?><?= S::e($text) ?></span>
+          <span class="sh-pilulka" title="<?= T::t($popisPilulky) ?>"><?php $ikona = $znak; require __DIR__ . '/ikona.php'; ?> <?= S::e($text) ?></span>
 <?php endforeach; ?>
 <?php if ((int)$r['stav'] !== 2): ?><span class="stitok caka"><?= T::t(Hra::STAVY[(int)$r['stav']]) ?></span><?php endif; ?>
 <?php if ((int)$r['mam'] === 1): ?><span class="stitok zeleny"><?= T::t('stolove_hry.mam') ?></span><?php endif; ?>

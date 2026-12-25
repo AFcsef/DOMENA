@@ -1,6 +1,7 @@
 <?php
 declare(strict_types=1);
 use Hsh\Jadro\Sablona as S;
+use Hsh\Jadro\Texty as T;
 /**
  * Mriežka obálok rozšírení. Pred vložením sa nastaví $zoznam (riadky s id_hry, nazov, rok, obrazok),
  * $nazovZakladu (z názvov sa vypúšťa) a $teraz (id zvýraznenej hry alebo 0).
@@ -17,7 +18,7 @@ if (\str_starts_with($nazov, $nazovZakladu)) {
 }
 $poradie = '';
 if (\preg_match('/^(\d+\.\s*rozšírenie)\s+(.+)$/u', $nazov, $m) === 1) {
-    [$poradie, $nazov] = [$m[1], $m[2]];
+    [$poradie, $nazov] = [(string)(int)$m[1], $m[2]];
 }
 ?>
       <li>
@@ -29,12 +30,16 @@ if (\preg_match('/^(\d+\.\s*rozšírenie)\s+(.+)$/u', $nazov, $m) === 1) {
           <span class="sh-mini sh-farba<?= (int)$r['id_hry'] % 6 ?>" aria-hidden="true"><?= S::e(\mb_strtoupper(\mb_substr($nazov, 0, 1))) ?></span>
 <?php endif; ?>
           </span>
-<?php if ($poradie !== ''): ?>
-          <span><?= S::e($poradie) ?></span>
-<?php endif; ?>
           <strong><?= S::e($nazov) ?></strong>
+<?php if ($poradie !== '' || $r['rok'] !== null): ?>
+          <span class="sh-udaje drobne">
+<?php if ($poradie !== ''): ?>
+            <span title="<?= T::t('stolove_hry.rozsirenia') ?>"><?php $ikona = 'puzzle'; require __DIR__ . '/ikona.php'; ?> <?= S::e($poradie) ?></span>
+<?php endif; ?>
 <?php if ($r['rok'] !== null): ?>
-          <span class="drobne">(<?= (int)$r['rok'] ?>)</span>
+            <span title="<?= T::t('stolove_hry.pole.rok_originalu') ?>"><?php $ikona = 'kalendar'; require __DIR__ . '/ikona.php'; ?> <?= (int)$r['rok'] ?></span>
+<?php endif; ?>
+          </span>
 <?php endif; ?>
         </a>
       </li>

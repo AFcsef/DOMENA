@@ -77,18 +77,18 @@ html[data-rezim="tmavy"] .sh-znacka { --odznak: #5eead4; --odznak-znak: #111827;
 .sh-mriezka li.sh-hra { overflow: hidden; margin: 0; padding: 0; }
 .sh-mriezka li.sh-hra:hover { border-color: var(--akcent); }
 .sh-mriezka a { display: flex; flex-direction: column; color: var(--text); text-decoration: none; height: 100%; }
-.sh-nahlad-obr { position: relative; display: flex; align-items: center; justify-content: center; aspect-ratio: 4 / 3; font-size: 3rem; font-weight: 700; color: rgba(17, 24, 39, .4); }
+.sh-nahlad-obr { position: relative; display: flex; align-items: center; justify-content: center; aspect-ratio: 4 / 3; font-size: 3rem; font-weight: 700; color: var(--jemny); }
 .sh-nahlad-obr img { position: absolute; inset: .5rem; width: calc(100% - 1rem); height: calc(100% - 1rem); object-fit: contain; }
-.sh-farba0 { background: linear-gradient(135deg, #c7d2fe, #eef2ff); }
-.sh-farba1 { background: linear-gradient(135deg, #fde68a, #fefce8); }
-.sh-farba2 { background: linear-gradient(135deg, #fbcfe8, #fdf2f8); }
-.sh-farba3 { background: linear-gradient(135deg, #bbf7d0, #f0fdf4); }
-.sh-farba4 { background: linear-gradient(135deg, #fed7aa, #fff7ed); }
-.sh-farba5 { background: linear-gradient(135deg, #bae6fd, #f0f9ff); }
+/* pozadie za obálkou podľa témy (tmavé aj svetlé) */
+.sh-farba0, .sh-farba1, .sh-farba2, .sh-farba3, .sh-farba4, .sh-farba5 { background: color-mix(in srgb, var(--text) 5%, var(--pozadie)); }
 .sh-plus { position: absolute; top: .5rem; right: .5rem; padding: .1rem .55rem; border-radius: 2rem; background: #15803d; color: #fff; font-size: .85rem; }
 .sh-telo { display: flex; flex-direction: column; gap: .25rem; padding: .75rem; flex: 1; min-width: 0; }
-.sh-telo strong { overflow-wrap: anywhere; line-height: 1.3; }
-.sh-rok { margin-top: auto; }
+.sh-telo strong { overflow-wrap: anywhere; line-height: 1.3; min-height: 2.6em; }
+/* údaje pod obálkou rozšírenia: ikonka a hodnota (názov má v karte hry dva riadky, aby štítky boli v jednej výške) */
+.sh-udaje { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 .5rem; }
+.sh-udaje span { white-space: nowrap; }
+.sh-udaje .ikona { color: var(--akcent-text); width: .95rem; height: .95rem; vertical-align: -.15rem; }
+.sh-telo .sh-stitky { margin-top: auto; }
 .sh-pilulka { display: inline-block; padding: .05rem .55rem; border-radius: 2rem; background: var(--plocha); color: var(--jemny); font-size: .8rem; white-space: nowrap; }
 @media (max-width: 40rem) {
 }
@@ -217,7 +217,7 @@ select[data-pridat] { display: block; width: 100%; margin-bottom: .35rem; }
 .sh-rozsirenia a:hover { background: color-mix(in srgb, var(--akcent) 8%, var(--pozadie)); }
 .sh-rozsirenia a[aria-current] { background: color-mix(in srgb, var(--akcent) 12%, var(--pozadie)); box-shadow: inset 0 0 0 2px var(--akcent); }
 .sh-rozsirenia img, .sh-rozsirenia .sh-mini { display: flex; width: 100%; aspect-ratio: 5 / 7; object-fit: contain; object-position: bottom; margin-bottom: .25rem; }
-.sh-mini { align-items: center; justify-content: center; border-radius: calc(.4rem * var(--r, 1)); font-size: 2rem; font-weight: 700; color: rgba(17, 24, 39, .4); }
+.sh-mini { align-items: center; justify-content: center; border-radius: calc(.4rem * var(--r, 1)); font-size: 2rem; font-weight: 700; color: var(--jemny); }
 
 .sh-pridat { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; align-items: center; }
 .sh-pridat > * { margin: 0; }
@@ -253,3 +253,15 @@ html[data-animacie="nie"] main .sh-mriezka li.sh-hra:hover, html[data-animacie="
 /* jednofarebné ikonky */
 .sh-znacka, html[data-rezim="tmavy"] .sh-znacka, html[data-rezim="system"] .sh-znacka { --odznak: var(--akcent-text); --odznak-znak: var(--pozadie); }
 .sh-pilulka .ikona { color: var(--akcent-text); width: .95rem; height: .95rem; vertical-align: -.15rem; }
+/* náhoda vo filtri: hodnoty ako hracie kocky */
+.sh-polia .sh-kocky { grid-column: span 2; margin: 0; min-width: 0; }
+.sh-kocky-volby { display: flex; gap: .25rem; min-height: 2.75rem; }
+.sh-kocky-volby label { position: relative; display: flex; flex: 1 1 0; margin: 0; min-width: 0; cursor: pointer; }
+.sh-kocky-volby input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; }
+.sh-kocky-volby label > span { display: flex; align-items: center; justify-content: center; width: 100%; border: 1px solid var(--pole-okraj); border-radius: calc(.5rem * var(--r, 1)); color: var(--akcent-text); font-size: .85rem; white-space: nowrap; }
+.sh-kocky-volby label:first-child { flex: 1.6 1 0; }
+.sh-kocky-volby .ikona { width: 1.5rem; height: 1.5rem; }
+.sh-kocky-volby input:checked + span { border-color: var(--akcent); background: var(--akcent); color: #fff; font-weight: 600; }
+.sh-kocky-volby input:focus-visible + span { outline: 3px solid var(--akcent); outline-offset: 2px; }
+@media (max-width: 40rem) { .sh-polia .sh-kocky { grid-column: 1 / -1; } }
+.sh-kocky-volby .ikona { width: 1.7rem; height: 1.7rem; stroke-width: 2.3; }

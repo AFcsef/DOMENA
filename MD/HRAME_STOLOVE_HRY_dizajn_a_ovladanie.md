@@ -96,3 +96,9 @@ Platia pre všetky terajšie aj budúce stránky a moduly. Pred návrhom alebo �
 - Karty hier a rozšírení pri nabehnutí myšou vystúpia do popredia (zdvihnutie a tieň), bez podčiarknutia a podfarbenia.
 - Ikonky sú jednofarebné čiarové (farba zvýraznenia), žiadne farebné emoji; platí aj pre nové.
 - Náhľady obrázkov majú priehľadné pozadie: pri pridaní sa automaticky odstráni biele pozadie spojené s okrajom; originály sa nemenia.
+
+## Karty hier (2026-12-25)
+- Pozadie za obálkou sa riadi témou (tmavé v tmavom, jemné neutrálne vo svetlom), bez farebných prechodov.
+- Údaje pod obálkou (rok, hráči, dĺžka, vek, číslo rozšírenia) sú jednofarebné ikonka + hodnota s bublinou; názov ostáva textom.
+- Názov hry má v karte miesto na dva riadky, aby údaje boli v kartách v jednej výške.
+- Náhoda (1 až 5) sa vyberá a zobrazuje hracími kockami.

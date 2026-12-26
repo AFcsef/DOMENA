@@ -19,5 +19,6 @@ if (!\in_array('nastavenia.rozlozenie', Prava::moje($id), true)) {
 Sablona::vykresli('rozlozenie', [
     'nadpis' => Texty::text('jadro.menu.rozlozenie'),
     'moduly' => Db::vola('sp_komponenty_moduly', [$id]),
+    'prazdne' => Db::vola('sp_prazdne_zalozky_zoznam', [$id]),
     'hlaska' => Hlaska::vezmi(),
 ]);

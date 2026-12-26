@@ -667,6 +667,13 @@ html[data-rezim="tmavy"] button.ikonove.zmazat { color: #f87171; }
 .rm-hlavicka h3 { margin: 0; flex: 1 1 0; min-width: 0; overflow-wrap: anywhere; }
 .rm-hlavicka .uprava[open] { flex: 1 0 100%; }
 .rm-nova p { margin: 0; }
+.rm-nova .rm-pridat { margin: 0; }
+.rm-nova-tlacidlo, .rm-nova-tlacidlo:hover { background: transparent; border: 0; box-shadow: none; color: var(--akcent-text); font-weight: 600; }
+.rm-nova-tlacidlo:hover { text-decoration: underline; }
+.rm-hlavicka .rm-odobrat { flex: 0 0 auto; margin-left: auto; }
+.rm-stlpec .rm-hlavicka { flex-wrap: wrap; }
+.rm-stlpec .rm-hlavicka h3 { flex: 1 1 7rem; }
+.rm-odobrat[aria-disabled=true], .rm-odobrat[aria-disabled=true]:hover { opacity: .4; cursor: not-allowed; transform: none; box-shadow: none; }
 .rm-stlpec.rm-duch { padding: .75rem; overflow: hidden; }
 .rm-stlpec.rm-duch .rm-karta, .rm-stlpec.rm-duch ul { pointer-events: none; }
 /* neuložené zmeny rozloženia */

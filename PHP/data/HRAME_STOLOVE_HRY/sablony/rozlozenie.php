@@ -61,7 +61,7 @@ $karta = static function (array $m) use ($moduly, $presun): void {
 <?php if (!empty($d['hlaska'])): ?>
 <p class="hlaska" role="status"><?= S::e($d['hlaska']) ?></p>
 <?php endif; ?>
-<section class="blok rozlozenie" data-rozlozenie data-t-sucast="<?= T::t('moduly.stitok_sucast', ['modul' => '{modul}']) ?>" data-t-pred="<?= T::t('moduly.stitok_pred', ['modul' => '{modul}']) ?>" data-t-za="<?= T::t('moduly.stitok_za', ['modul' => '{modul}']) ?>" data-t-vlastna="<?= T::t('moduly.nova_zalozka') ?>">
+<section class="blok rozlozenie" data-rozlozenie data-t-sucast="<?= T::t('moduly.stitok_sucast', ['modul' => '{modul}']) ?>" data-t-pred="<?= T::t('moduly.stitok_pred', ['modul' => '{modul}']) ?>" data-t-za="<?= T::t('moduly.stitok_za', ['modul' => '{modul}']) ?>" data-t-vlastna="<?= T::t('moduly.nova_zalozka') ?>" data-t-potvrdit="<?= T::t('moduly.odobrat_potvrdenie', ['nazov' => '{nazov}', 'ciel' => '{ciel}']) ?>" data-t-nemozno="<?= T::t('moduly.zalozku_nemozno_odobrat') ?>" data-prazdne="<?= S::e((string)\json_encode($d['prazdne'], JSON_UNESCAPED_UNICODE)) ?>">
   <p class="drobne"><?= T::t('moduly.rozlozenie_popis') ?> <?= T::t('moduly.rozlozenie_navod') ?></p>
   <div class="rm-stlpce">
 <?php foreach ($zalozky as $kod => $hlavny): ?>
@@ -98,7 +98,7 @@ $karta = static function (array $m) use ($moduly, $presun): void {
   </div>
   <form method="post" action="/HRAME_STOLOVE_HRY/moduly/zobrazenie.php" data-presun-form hidden>
     <?= $d['csrf_pole'] ?>
-    <input type="hidden" name="rozlozenie">
+    <input type="hidden" name="rozlozenie"><input type="hidden" name="prazdne">
     <p class="rm-neulozene" role="status"><?= T::t('moduly.neulozene') ?></p>
     <button type="button" class="druhe" data-zrusit><?= T::t('jadro.tlacidlo.zrusit') ?></button>
     <button type="submit"><?= T::t('jadro.tlacidlo.ulozit') ?></button>
@@ -116,6 +116,7 @@ $karta = static function (array $m) use ($moduly, $presun): void {
             <?= R::tlacidla('/HRAME_STOLOVE_HRY/moduly/rozlozenie.php') ?>
           </form>
         <?= R::koniec() ?>
+        <button type="button" class="ikonove rm-odobrat" data-odobrat title="<?= T::t('moduly.odobrat_zalozku') ?>" aria-label="<?= T::t('moduly.odobrat_zalozku') ?>: {nazov}">&#10005;</button>
       </div>
       <ul></ul>
     </div>

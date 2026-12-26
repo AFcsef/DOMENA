@@ -156,3 +156,5 @@ Platia pre všetky terajšie aj budúce stránky a moduly. Pred návrhom alebo �
 - Záložky sú v jednom rade s vodorovným posúvaním.
 - Celá záložka sa presúva ťahaním za nadpis (na telefóne za bodky) doľava a doprava; poradie platí aj na hlavnej stránke.
 - Presuny sa robia hneď na obrazovke bez obnovenia; uložia sa naraz tlačidlom Uložiť a pri odchode s neuloženými zmenami web upozorní.
+- Záložky môžu byť prázdne (návštevníci ich nevidia), každá sa dá odobrať; ak obsahuje moduly, web sa najprv opýta na potvrdenie a moduly presunie do susednej.
+- Pri ťahaní záložky ide pod kurzorom celá záložka aj s obsahom.

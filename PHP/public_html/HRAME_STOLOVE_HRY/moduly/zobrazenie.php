@@ -33,8 +33,9 @@ if (Csrf::over() && \is_string($_POST['rozlozenie'] ?? null)) {
         if (\count($polozky) !== \count($sucasne)) {
             throw new DbChyba('NEPLATNA_HODNOTA');
         }
+        $prazdne = \is_string($_POST['prazdne'] ?? null) && \strlen($_POST['prazdne']) <= 5000 ? $_POST['prazdne'] : null;
         $odmietnute = null;
-        Db::transakcia(static function () use ($id, $polozky, $sucasne, &$odmietnute): void {
+        Db::transakcia(static function () use ($id, $polozky, $sucasne, $prazdne, &$odmietnute): void {
             $uloz = static fn(string $m, string $z, string $h, string $n, ?string $pred) => Db::vola('sp_komponenty_nastav_zobrazenie', [$id, $m, $z, $h, $n, 0, $pred]);
             try {
                 // najprv sa rozpoja vnorené moduly, potom sa všetky uložia v novom poradí
@@ -46,6 +47,7 @@ if (Csrf::over() && \is_string($_POST['rozlozenie'] ?? null)) {
                 foreach ($polozky as $m => [$z, $h, $n]) {
                     $uloz((string)$m, $z, $h, $n, '*');
                 }
+                Db::vola('sp_prazdne_zalozky_nastav', [$id, $prazdne]);
             } catch (DbChyba $e) {
                 if ($e->kod() !== 'PRISTUP_ZAMIETNUTY') {
                     throw $e;

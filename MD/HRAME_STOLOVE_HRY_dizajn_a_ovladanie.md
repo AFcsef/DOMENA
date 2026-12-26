@@ -155,3 +155,4 @@ Platia pre všetky terajšie aj budúce stránky a moduly. Pred návrhom alebo �
 - „Pridať modul“ presunie modul bez ťahania; názov záložky sa mení okrúhlou ceruzkou.
 - Záložky sú v jednom rade s vodorovným posúvaním.
 - Celá záložka sa presúva ťahaním za nadpis (na telefóne za bodky) doľava a doprava; poradie platí aj na hlavnej stránke.
+- Presuny sa robia hneď na obrazovke bez obnovenia; uložia sa naraz tlačidlom Uložiť a pri odchode s neuloženými zmenami web upozorní.

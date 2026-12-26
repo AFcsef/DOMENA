@@ -40,12 +40,12 @@ $karta = static function (array $m) use ($moduly, $presun): void {
     $zapnuty = (int)$m['aktivny'] === 1;
     $host = $m['zobrazenie'] === 'zalozka' ? null : (string)$m['hostitel'];
     ?>
-<li class="rm-karta<?= $zapnuty ? '' : ' vypnuty' ?>" data-modul="<?= S::e($m['kod']) ?>" data-nazov="<?= S::e($m['nazov']) ?>" data-zalozka="<?= S::e((string)$m['nazov_zalozky']) ?>" data-zobrazenie="<?= S::e($m['zobrazenie']) ?>" data-t-pred="<?= T::t('moduly.vlozit_pred', ['modul' => $m['nazov']]) ?>" data-t-za="<?= T::t('moduly.vlozit_za', ['modul' => $m['nazov']]) ?>" data-t-sucast="<?= T::t('moduly.sem_sucast', ['modul' => $m['nazov']]) ?>"<?= $moze ? ' data-presun' : '' ?>>
+<li class="rm-karta<?= $zapnuty ? '' : ' vypnuty' ?>" data-hostitel="<?= S::e((string)$host) ?>" data-modul="<?= S::e($m['kod']) ?>" data-nazov="<?= S::e($m['nazov']) ?>" data-zalozka="<?= S::e((string)$m['nazov_zalozky']) ?>" data-zobrazenie="<?= S::e($m['zobrazenie']) ?>" data-t-pred="<?= T::t('moduly.vlozit_pred', ['modul' => $m['nazov']]) ?>" data-t-za="<?= T::t('moduly.vlozit_za', ['modul' => $m['nazov']]) ?>" data-t-sucast="<?= T::t('moduly.sem_sucast', ['modul' => $m['nazov']]) ?>"<?= $moze ? ' data-presun' : '' ?>>
   <span class="rm-uchop" aria-hidden="true"><svg class="ikona" viewBox="0 0 24 24" focusable="false"><path d="M9 6h.01M9 12h.01M9 18h.01M15 6h.01M15 12h.01M15 18h.01"/></svg></span>
   <?= Ikona::svg($m['kod'] === 'stolove_hry' ? 'hra' : 'moduly', 'ikona') ?>
   <strong><?= S::e($m['nazov']) ?></strong>
 <?php if ($host !== null): ?>
-  <span class="stitok"><?= T::t('moduly.stitok_' . $m['zobrazenie'], ['modul' => $moduly[$host]['nazov'] ?? '']) ?></span>
+  <span class="stitok rm-host"><?= T::t('moduly.stitok_' . $m['zobrazenie'], ['modul' => $moduly[$host]['nazov'] ?? '']) ?></span>
 <?php endif; ?>
 <?php if (!$zapnuty): ?>
   <span class="stitok"><?= T::t('moduly.vypnuty') ?></span>
@@ -61,7 +61,7 @@ $karta = static function (array $m) use ($moduly, $presun): void {
 <?php if (!empty($d['hlaska'])): ?>
 <p class="hlaska" role="status"><?= S::e($d['hlaska']) ?></p>
 <?php endif; ?>
-<section class="blok rozlozenie" data-rozlozenie>
+<section class="blok rozlozenie" data-rozlozenie data-t-sucast="<?= T::t('moduly.stitok_sucast', ['modul' => '{modul}']) ?>" data-t-pred="<?= T::t('moduly.stitok_pred', ['modul' => '{modul}']) ?>" data-t-za="<?= T::t('moduly.stitok_za', ['modul' => '{modul}']) ?>" data-t-vlastna="<?= T::t('moduly.nova_zalozka') ?>">
   <p class="drobne"><?= T::t('moduly.rozlozenie_popis') ?> <?= T::t('moduly.rozlozenie_navod') ?></p>
   <div class="rm-stlpce">
 <?php foreach ($zalozky as $kod => $hlavny): ?>
@@ -98,7 +98,30 @@ $karta = static function (array $m) use ($moduly, $presun): void {
   </div>
   <form method="post" action="/HRAME_STOLOVE_HRY/moduly/zobrazenie.php" data-presun-form hidden>
     <?= $d['csrf_pole'] ?>
-    <input type="hidden" name="modul"><input type="hidden" name="zobrazenie"><input type="hidden" name="hostitel"><input type="hidden" name="nazov"><input type="hidden" name="posun" value="0"><input type="hidden" name="pred">
+    <input type="hidden" name="rozlozenie">
+    <p class="rm-neulozene" role="status"><?= T::t('moduly.neulozene') ?></p>
+    <button type="button" class="druhe" data-zrusit><?= T::t('jadro.tlacidlo.zrusit') ?></button>
+    <button type="submit"><?= T::t('jadro.tlacidlo.ulozit') ?></button>
   </form>
+  <?php // vzor stĺpca záložky: moduly.js z neho skladá rozloženie bez obnovenia stránky ?>
+  <template data-vzor-stlpca>
+    <div class="rm-stlpec">
+      <div class="rm-hlavicka">
+        <span class="rm-uchop" aria-hidden="true"><svg class="ikona" viewBox="0 0 24 24" focusable="false"><path d="M9 6h.01M9 12h.01M9 18h.01M15 6h.01M15 12h.01M15 18h.01"/></svg></span>
+        <h3 data-cil="stlpec" data-t="<?= T::t('moduly.zalozka_pred', ['nazov' => '{nazov}']) ?>"><?= T::t('moduly.zalozka_nadpis', ['nazov' => '{nazov}']) ?></h3>
+        <?= R::ceruzka('{nazov}') ?>
+          <form data-premenovat autocomplete="off">
+            <input type="text" name="nazov" maxlength="40" aria-label="<?= T::t('moduly.nazov_zalozky') ?>">
+            <span class="drobne pocitadlo"></span>
+            <?= R::tlacidla('/HRAME_STOLOVE_HRY/moduly/rozlozenie.php') ?>
+          </form>
+        <?= R::koniec() ?>
+      </div>
+      <ul></ul>
+    </div>
+  </template>
+  <template data-vzor-pridat>
+    <details class="rm-pridat"><summary><span aria-hidden="true">+</span> <?= T::t('moduly.pridat_modul') ?></summary></details>
+  </template>
 </section>
 <script src="/HRAME_STOLOVE_HRY/assets/js/moduly.js" defer></script>

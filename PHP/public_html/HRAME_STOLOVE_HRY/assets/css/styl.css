@@ -667,6 +667,11 @@ html[data-rezim="tmavy"] button.ikonove.zmazat { color: #f87171; }
 .rm-hlavicka h3 { margin: 0; flex: 1 1 0; min-width: 0; overflow-wrap: anywhere; }
 .rm-hlavicka .uprava[open] { flex: 1 0 100%; }
 .rm-nova p { margin: 0; }
+/* neuložené zmeny rozloženia */
+.rozlozenie form[data-presun-form] { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: .5rem 1rem; margin-top: .75rem; }
+.rozlozenie form[data-presun-form][hidden] { display: none; }
+.rm-neulozene { margin: 0 auto 0 0; font-weight: 600; color: var(--akcent-text); }
+.rm-pridat p { margin: .35rem 0 0; }
 /* presúvanie celej záložky: za nadpis, medzera šírky stĺpca na mieste vloženia */
 .rm-hlavicka[data-presun-zalozky] h3, .rm-hlavicka[data-presun-zalozky] .rm-uchop { cursor: grab; }
 .rm-stlpec.rm-tahana { display: none; }

@@ -1,5 +1,6 @@
 // Presúvanie modulov: myšou za celú kartu, prstom za bodky. Na mieste vloženia sa vopred uvoľní medzera.
-// Bez JavaScriptu sa moduly presúvajú cez 
+// Presuny sa robia hneď na obrazovke a uložia sa naraz tlačidlom Uložiť.
+// Bez JavaScriptu sa moduly presúvajú cez „Pridať modul“ a ✕ (tie ukladajú hneď).
 (function () {
     'use strict';
     var blok = document.querySelector('[data-rozlozenie]');
@@ -7,6 +8,133 @@
     var forma = blok.querySelector('[data-presun-form]');
     var karta = null, duch = null, popis = null, cil = null, start = null, uchop = null, medzera = null;
     var pas = blok.querySelector('.rm-stlpce');
+    var poleNovej = blok.querySelector('.rm-nova');
+
+    // stav rozloženia: moduly v poradí, pri každom zobrazenie (z), hostiteľ (h) a vlastný názov záložky (n)
+    var karty = {}, stav = [];
+    [].forEach.call(blok.querySelectorAll('[data-modul]'), function (li) {
+        var kod = li.getAttribute('data-modul');
+        karty[kod] = li;
+        stav.push({ m: kod, z: li.getAttribute('data-zobrazenie'), h: li.getAttribute('data-hostitel'), n: li.getAttribute('data-zalozka') });
+    });
+    var povodny = JSON.stringify(stav);
+    var moze = Object.keys(karty).some(function (k) { return karty[k].hasAttribute('data-presun'); });
+
+    function polozka(kod) { return stav.filter(function (r) { return r.m === kod; })[0]; }
+    function meno(kod) { return karty[kod].getAttribute('data-nazov'); }
+    function zmenene() { return JSON.stringify(stav) !== povodny; }
+
+    // rovnaký význam ako ukladacia procedúra: pred = kód modulu, '*' na koniec, prázdne = poradie sa nemení
+    function pouzi(kod, zobrazenie, hostitel, pred) {
+        var r = polozka(kod);
+        r.z = zobrazenie;
+        r.h = zobrazenie === 'zalozka' ? '' : hostitel;
+        if (pred && pred !== kod) {
+            stav.splice(stav.indexOf(r), 1);
+            stav.splice(pred === '*' ? stav.length : stav.indexOf(polozka(pred)), 0, r);
+        }
+        vykresli();
+    }
+
+    function prvok(znacka, trieda, text) {
+        var p = document.createElement(znacka);
+        if (trieda) { p.className = trieda; }
+        if (text) { p.textContent = text; }
+        return p;
+    }
+
+    // doplní názov záložky do vzoru zo servera
+    function dopln(uzol, nazov) {
+        [uzol].concat([].slice.call(uzol.querySelectorAll('*'))).forEach(function (p) {
+            [].forEach.call(p.attributes, function (a) { if (a.value.indexOf('{nazov}') >= 0) { a.value = a.value.split('{nazov}').join(nazov); } });
+            [].forEach.call(p.childNodes, function (n) { if (n.nodeType === 3 && n.nodeValue.indexOf('{nazov}') >= 0) { n.nodeValue = n.nodeValue.split('{nazov}').join(nazov); } });
+        });
+    }
+
+    function upravKartu(r) {
+        var li = karty[r.m];
+        li.setAttribute('data-zobrazenie', r.z);
+        li.setAttribute('data-hostitel', r.h);
+        li.setAttribute('data-zalozka', r.n);
+        [].forEach.call(li.querySelectorAll('.rm-host, .rm-sipky'), function (p) { p.remove(); });
+        if (r.z !== 'zalozka') {
+            li.insertBefore(prvok('span', 'stitok rm-host', blok.getAttribute('data-t-' + r.z).split('{modul}').join(meno(r.h))), li.querySelector('strong').nextSibling);
+            if (li.hasAttribute('data-presun')) {
+                var x = li.appendChild(prvok('span', 'rm-sipky')).appendChild(prvok('button', 'ikonove', '✕'));
+                x.type = 'button';
+                x.title = blok.getAttribute('data-t-vlastna');
+                x.setAttribute('aria-label', x.title + ': ' + meno(r.m));
+                x.addEventListener('click', function () { pouzi(r.m, 'zalozka', '', ''); });
+            }
+        }
+        return li;
+    }
+
+    function ponukaPridat(moduly, zobrazenie, hostitel) {
+        if (!moze || !moduly.length) { return null; }
+        var d = blok.querySelector('[data-vzor-pridat]').content.firstElementChild.cloneNode(true);
+        moduly.forEach(function (r) {
+            var t = d.appendChild(prvok('p')).appendChild(prvok('button', 'druhe'));
+            t.type = 'button';
+            t.appendChild(karty[r.m].querySelector(':scope > .ikona').cloneNode(true));
+            t.appendChild(document.createTextNode(' ' + meno(r.m)));
+            t.addEventListener('click', function () { pouzi(r.m, zobrazenie, hostitel, '*'); });
+        });
+        return d;
+    }
+
+    function stlpecZalozky(hlavny, pocetZaloziek, sDalsimi) {
+        var s = blok.querySelector('[data-vzor-stlpca]').content.firstElementChild.cloneNode(true);
+        var nazov = hlavny.n || meno(hlavny.m);
+        s.setAttribute('data-host', hlavny.m);
+        s.setAttribute('data-zalozka', hlavny.n);
+        dopln(s, nazov);
+        var hlavicka = s.querySelector('.rm-hlavicka');
+        if (moze && pocetZaloziek > 1) { hlavicka.setAttribute('data-presun-zalozky', ''); } else { hlavicka.querySelector('.rm-uchop').remove(); }
+        var pole = s.querySelector('input[name=nazov]'), pocet = s.querySelector('.pocitadlo');
+        function prepocitaj() { pocet.textContent = pole.value.length + ' / ' + pole.getAttribute('maxlength'); }
+        pole.defaultValue = nazov;
+        pole.addEventListener('input', prepocitaj);
+        prepocitaj();
+        s.querySelector('form').addEventListener('submit', function (e) {
+            e.preventDefault();
+            e.stopPropagation();
+            var novy = pole.value.trim();
+            hlavny.n = novy === meno(hlavny.m) ? '' : novy;
+            vykresli();
+        });
+        if (!moze) { s.querySelector('.uprava').remove(); }
+        var ul = s.querySelector('ul');
+        stav.filter(function (r) { return r.h === hlavny.m && r.z === 'pred'; }).concat([hlavny])
+            .concat(stav.filter(function (r) { return r.h === hlavny.m && r.z !== 'pred'; }))
+            .forEach(function (r) { ul.appendChild(upravKartu(r)); });
+        var pridat = ponukaPridat(stav.filter(function (r) { return r.m !== hlavny.m && r.h !== hlavny.m && sDalsimi.indexOf(r.m) < 0; }), 'sucast', hlavny.m);
+        if (pridat) { s.appendChild(pridat); }
+        return s;
+    }
+
+    function vykresli() {
+        var vodorovne = pas.scrollLeft;
+        var zalozky = stav.filter(function (r) { return r.z === 'zalozka'; });
+        var sDalsimi = stav.map(function (r) { return r.h; });
+        var stlpce = zalozky.map(function (hlavny) { return stlpecZalozky(hlavny, zalozky.length, sDalsimi); });
+        [].forEach.call(pas.querySelectorAll('.rm-stlpec'), function (s) { s.remove(); });
+        stlpce.forEach(function (s) { pas.insertBefore(s, poleNovej); });
+        var stare = poleNovej.querySelector('.rm-pridat');
+        if (stare) { stare.remove(); }
+        var vlastne = ponukaPridat(stav.filter(function (r) { return r.z !== 'zalozka'; }), 'zalozka', '');
+        if (vlastne) { poleNovej.appendChild(vlastne); }
+        pas.scrollLeft = vodorovne;
+        forma.hidden = !zmenene();
+    }
+
+    var odosiela = false;
+    forma.addEventListener('submit', function () { forma.elements.rozlozenie.value = JSON.stringify(stav); odosiela = true; });
+    forma.querySelector('[data-zrusit]').addEventListener('click', function () { stav = JSON.parse(povodny); vykresli(); });
+    window.addEventListener('beforeunload', function (e) {
+        if (!odosiela && zmenene()) { e.preventDefault(); e.returnValue = ''; }
+    });
+    vykresli();
 
     function stlpecOd(prvok) { var s = prvok.closest('[data-host]'); return s ? s.getAttribute('data-host') : null; }
 
@@ -132,15 +260,9 @@
     }
 
     function pustenie() {
-        if (karta && cil) {
-            forma.elements.modul.value = karta.getAttribute('data-modul');
-            forma.elements.zobrazenie.value = cil.zobrazenie;
-            forma.elements.hostitel.value = cil.hostitel;
-            forma.elements.nazov.value = karta.getAttribute('data-zalozka');
-            forma.elements.pred.value = cil.pred;
-            forma.submit();
-        }
+        var kod = karta && karta.getAttribute('data-modul'), c = cil;
         koniec();
+        if (kod && c) { pouzi(kod, c.zobrazenie, c.hostitel, c.pred); }
     }
 
     function klaves(e) { if (e.key === 'Escape') { koniec(); } }
@@ -194,16 +316,9 @@
             kopia = null;
         }
         function pustit() {
-            if (kopia && zaMiestom() !== povodneZa) {
-                var za = zaMiestom();
-                forma.elements.modul.value = stlpec.getAttribute('data-host');
-                forma.elements.zobrazenie.value = 'zalozka';
-                forma.elements.hostitel.value = '';
-                forma.elements.nazov.value = stlpec.getAttribute('data-zalozka');
-                forma.elements.pred.value = za && za.hasAttribute('data-host') ? za.getAttribute('data-host') : '*';
-                forma.submit();
-            }
+            var presun = kopia && zaMiestom() !== povodneZa, za = presun ? zaMiestom() : null;
             uprac();
+            if (presun) { pouzi(stlpec.getAttribute('data-host'), 'zalozka', '', za && za.hasAttribute('data-host') ? za.getAttribute('data-host') : '*'); }
         }
         function zrus(ev) { if (ev.key === 'Escape') { uprac(); } }
         document.addEventListener('pointermove', hybaj);

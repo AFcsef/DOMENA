@@ -672,8 +672,8 @@ html[data-rezim="tmavy"] button.ikonove.zmazat { color: #f87171; }
 .sukromie p { margin: .15rem 0 0; }
 
 /* blok modulu (editačné položky) v ľavej lište a v ponuke */
-.modul-blok { margin: .75rem .5rem 0; padding: .25rem 0; border: 1px solid color-mix(in srgb, var(--akcent) 25%, var(--okraj)); border-radius: calc(.75rem * var(--r, 1)); background: color-mix(in srgb, var(--akcent) 6%, var(--pozadie)); }
-.modul-blok .skupina, .bok .modul-blok .skupina { margin: .25rem 0; padding: 0 .75rem; color: var(--akcent-text); font-weight: 700; }
+.modul-blok { margin: .75rem .5rem 0; padding: .25rem 0; border: 1px solid var(--okraj); border-radius: calc(.75rem * var(--r, 1)); }
+.modul-blok .skupina, .bok .modul-blok .skupina { margin: .25rem 0; padding: 0 .75rem; color: var(--jemny); font-weight: 700; }
 .bok .modul-blok ul { padding: 0 .25rem; }
 .ponuka .modul-blok a { padding-inline: .75rem; }
 @container lista (max-width: 6rem) {

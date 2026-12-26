@@ -65,9 +65,12 @@ $karta = static function (array $m) use ($moduly, $presun): void {
   <p class="drobne"><?= T::t('moduly.rozlozenie_popis') ?> <?= T::t('moduly.rozlozenie_navod') ?></p>
   <div class="rm-stlpce">
 <?php foreach ($zalozky as $kod => $hlavny): ?>
-    <div class="rm-stlpec" data-host="<?= S::e($kod) ?>">
+    <div class="rm-stlpec" data-host="<?= S::e($kod) ?>" data-zalozka="<?= S::e((string)$hlavny['nazov_zalozky']) ?>">
 <?php $nazov = (string)($hlavny['nazov_zalozky'] ?? '') ?: $hlavny['nazov']; $moze = (int)$hlavny['moze_rozlozenie'] === 1; ?>
-      <div class="rm-hlavicka">
+      <div class="rm-hlavicka"<?= $moze && \count($zalozky) > 1 ? ' data-presun-zalozky' : '' ?>>
+<?php if ($moze && \count($zalozky) > 1): // za bodky alebo nadpis sa presúva celá záložka ?>
+        <span class="rm-uchop" aria-hidden="true"><svg class="ikona" viewBox="0 0 24 24" focusable="false"><path d="M9 6h.01M9 12h.01M9 18h.01M15 6h.01M15 12h.01M15 18h.01"/></svg></span>
+<?php endif; ?>
         <h3 data-cil="stlpec" data-t="<?= T::t('moduly.zalozka_pred', ['nazov' => $nazov]) ?>"><?= T::t('moduly.zalozka_nadpis', ['nazov' => $nazov]) ?></h3>
 <?php if ($moze): ?>
         <?= R::ceruzka(S::e($nazov)) ?>

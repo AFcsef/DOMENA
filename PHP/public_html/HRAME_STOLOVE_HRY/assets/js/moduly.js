@@ -145,7 +145,80 @@
 
     function klaves(e) { if (e.key === 'Escape') { koniec(); } }
 
+    // presúvanie celých záložiek doľava a doprava: myšou za nadpis, prstom za bodky; poradie platí aj na hlavnej stránke
+    function tahajZalozku(e, hlavicka) {
+        var stlpec = hlavicka.closest('[data-host]');
+        var x0 = e.clientX, y0 = e.clientY, kopia = null, miesto = null, posun = 0, posunY = 0;
+        var povodneZa = stlpec.nextElementSibling;
+        function zaMiestom() {
+            var n = miesto.nextElementSibling;
+            while (n && n === stlpec) { n = n.nextElementSibling; }
+            return n;
+        }
+        function hybaj(ev) {
+            if (!kopia) {
+                if (Math.abs(ev.clientX - x0) < 5 && Math.abs(ev.clientY - y0) < 5) { return; }
+                var r = stlpec.getBoundingClientRect();
+                posun = x0 - r.left; posunY = y0 - r.top;
+                kopia = document.createElement('div');
+                kopia.className = 'rm-duch';
+                kopia.appendChild(document.createElement('strong')).textContent = hlavicka.querySelector('h3').textContent;
+                kopia.style.width = r.width + 'px';
+                document.body.appendChild(kopia);
+                miesto = document.createElement('div');
+                miesto.className = 'rm-medzera-zalozky';
+                miesto.setAttribute('aria-hidden', 'true');
+                miesto.style.flex = '0 0 ' + r.width + 'px';
+                pas.insertBefore(miesto, stlpec);
+                stlpec.classList.add('rm-tahana');
+                blok.classList.add('rm-taha');
+            }
+            kopia.style.left = (ev.clientX - posun) + 'px';
+            kopia.style.top = (ev.clientY - posunY) + 'px';
+            var okraje = pas.getBoundingClientRect();
+            if (ev.clientX < okraje.left + 40) { pas.scrollLeft -= 15; } else if (ev.clientX > okraje.right - 40) { pas.scrollLeft += 15; }
+            var pod = document.elementFromPoint(ev.clientX, ev.clientY);
+            if (!pod || !pas.contains(pod)) { return; }
+            if (pod.closest('.rm-nova')) { pas.insertBefore(miesto, pas.querySelector('.rm-nova')); return; }
+            var cielovy = pod.closest('[data-host]');
+            if (!cielovy) { return; }
+            var c = cielovy.getBoundingClientRect();
+            pas.insertBefore(miesto, ev.clientX < c.left + c.width / 2 ? cielovy : cielovy.nextElementSibling);
+        }
+        function uprac() {
+            if (kopia) { kopia.remove(); miesto.remove(); stlpec.classList.remove('rm-tahana'); blok.classList.remove('rm-taha'); }
+            document.removeEventListener('pointermove', hybaj);
+            document.removeEventListener('pointerup', pustit);
+            document.removeEventListener('pointercancel', uprac);
+            document.removeEventListener('keydown', zrus);
+            kopia = null;
+        }
+        function pustit() {
+            if (kopia && zaMiestom() !== povodneZa) {
+                var za = zaMiestom();
+                forma.elements.modul.value = stlpec.getAttribute('data-host');
+                forma.elements.zobrazenie.value = 'zalozka';
+                forma.elements.hostitel.value = '';
+                forma.elements.nazov.value = stlpec.getAttribute('data-zalozka');
+                forma.elements.pred.value = za && za.hasAttribute('data-host') ? za.getAttribute('data-host') : '*';
+                forma.submit();
+            }
+            uprac();
+        }
+        function zrus(ev) { if (ev.key === 'Escape') { uprac(); } }
+        document.addEventListener('pointermove', hybaj);
+        document.addEventListener('pointerup', pustit);
+        document.addEventListener('pointercancel', uprac);
+        document.addEventListener('keydown', zrus);
+    }
+
     blok.addEventListener('pointerdown', function (e) {
+        var hlavicka = e.target.closest('[data-presun-zalozky]');
+        if (hlavicka && e.button === 0 && !e.target.closest('details, button, a, input') && (e.pointerType === 'mouse' || e.target.closest('.rm-uchop'))) {
+            e.preventDefault();
+            tahajZalozku(e, hlavicka);
+            return;
+        }
         if (e.button !== 0 || e.target.closest('button, a, input, summary')) { return; }
         var k = e.target.closest('[data-presun]');
         if (!k || (e.pointerType !== 'mouse' && !e.target.closest('.rm-uchop'))) { return; }

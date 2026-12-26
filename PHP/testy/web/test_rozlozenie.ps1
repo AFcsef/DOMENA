@@ -14,4 +14,12 @@ try { Start-Str | Out-Null; & $php "$s\uklid018.php" spravca | Out-Null; Enter-S
   $null=Send-Str $jA $z @{csrf=(Get-Csrf $pg);modul='t_skusobny_1';zobrazenie='zalozka';nazov=''}
   $po=& $stav; $po
   Test-Str 'povodny stav po teste' ($po -eq $pred)
+  $hlavne={ Sql "foreach(`$p->query('SELECT kod FROM komponenty WHERE systemovy=0 AND zobrazenie=\'zalozka\' ORDER BY poradie,nazov') as `$x){echo `$x['kod'],';';}" }
+  $h0=& $hlavne
+  $pg=Get-Str $jA $r
+  $null=Send-Str $jA $z @{csrf=(Get-Csrf $pg);modul='stolove_hry';zobrazenie='zalozka';nazov='';pred='t_skusobny_1'}
+  Test-Str 'presun zalozky dolava' ((& $hlavne) -eq 'stolove_hry;t_skusobny_1;')
+  $pg=Get-Str $jA $r
+  $null=Send-Str $jA $z @{csrf=(Get-Csrf $pg);modul='stolove_hry';zobrazenie='zalozka';nazov='';pred='*'}
+  Test-Str 'presun zalozky doprava spat' ((& $hlavne) -eq $h0)
 } finally { Stop-Str }

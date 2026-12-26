@@ -667,6 +667,10 @@ html[data-rezim="tmavy"] button.ikonove.zmazat { color: #f87171; }
 .rm-hlavicka h3 { margin: 0; flex: 1 1 0; min-width: 0; overflow-wrap: anywhere; }
 .rm-hlavicka .uprava[open] { flex: 1 0 100%; }
 .rm-nova p { margin: 0; }
+/* presúvanie celej záložky: za nadpis, medzera šírky stĺpca na mieste vloženia */
+.rm-hlavicka[data-presun-zalozky] h3, .rm-hlavicka[data-presun-zalozky] .rm-uchop { cursor: grab; }
+.rm-stlpec.rm-tahana { display: none; }
+.rm-medzera-zalozky { box-sizing: border-box; border: 2px dashed var(--akcent); border-radius: calc(.75rem * var(--r, 1)); background: color-mix(in srgb, var(--akcent) 10%, var(--pozadie)); }
 .rm-pridat { margin-top: .5rem; text-align: center; }
 .rm-pridat summary { cursor: pointer; list-style: none; padding: .5rem; border-radius: calc(.5rem * var(--r, 1)); color: var(--akcent-text); font-weight: 600; }
 .rm-pridat summary::-webkit-details-marker { display: none; }

@@ -154,3 +154,4 @@ Platia pre všetky terajšie aj budúce stránky a moduly. Pred návrhom alebo �
 - Bez šípok; presúva sa ťahaním, na mieste vloženia sa vopred uvoľní medzera veľká ako ťahaný modul.
 - „Pridať modul“ presunie modul bez ťahania; názov záložky sa mení okrúhlou ceruzkou.
 - Záložky sú v jednom rade s vodorovným posúvaním.
+- Celá záložka sa presúva ťahaním za nadpis (na telefóne za bodky) doľava a doprava; poradie platí aj na hlavnej stránke.

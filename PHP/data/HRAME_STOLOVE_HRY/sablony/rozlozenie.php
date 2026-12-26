@@ -1,13 +1,13 @@
 <?php
 declare(strict_types=1);
 use Hsh\Jadro\Ikona;
+use Hsh\Jadro\Riadok as R;
 use Hsh\Jadro\Sablona as S;
 use Hsh\Jadro\Texty as T;
 /** @var array<string,mixed> $d */
-// rozloženie hlavnej stránky: stĺpec je záložka, moduly v ňom sú na jednej stránke; presúva sa ťahaním (moduly.js) alebo šípkami
+// rozloženie hlavnej stránky: stĺpec je záložka, moduly v ňom sú na jednej stránke; presúva sa ťahaním (moduly.js); ceruzka premenuje záložku, „Pridať modul“ presunie modul bez ťahania
 $moduly = \array_column($d['moduly'], null, 'kod');
 $zalozky = \array_filter($moduly, static fn(array $m): bool => $m['zobrazenie'] === 'zalozka');
-$poradie = \array_keys($zalozky);
 $skryte = static function (array $m, string $zobrazenie, ?string $hostitel, int $posun) use ($d): string {
     $pole = ['modul' => $m['kod'], 'zobrazenie' => $zobrazenie, 'hostitel' => (string)$hostitel, 'nazov' => (string)$m['nazov_zalozky'], 'posun' => (string)$posun];
     $html = $d['csrf_pole'];
@@ -16,12 +16,26 @@ $skryte = static function (array $m, string $zobrazenie, ?string $hostitel, int 
     }
     return $html;
 };
-$sipka = static function (array $m, string $zobrazenie, ?string $hostitel, int $posun, string $znak, string $kluc, bool $mozne) use ($skryte): void {
+// tlačidlo alebo ceruzka, ktorá rovno presunie modul (hodnoty stráži procedúra)
+$presun = static function (array $m, string $zobrazenie, ?string $hostitel, string $trieda, string $obsah, string $popis = '') use ($skryte): void {
     ?>
-<form method="post" action="/HRAME_STOLOVE_HRY/moduly/zobrazenie.php"><?= $skryte($m, $zobrazenie, $hostitel, $posun) ?><button type="submit" class="ikonove" title="<?= T::t($kluc) ?>" aria-label="<?= T::t($kluc) ?>: <?= S::e($m['nazov']) ?>"<?= $mozne ? '' : ' disabled' ?>><?= $znak ?></button></form>
+<form method="post" action="/HRAME_STOLOVE_HRY/moduly/zobrazenie.php"><?= $skryte($m, $zobrazenie, $hostitel, 0) ?><input type="hidden" name="pred" value="*"><button type="submit" class="<?= $trieda ?>"<?= $popis !== '' ? ' title="' . $popis . '" aria-label="' . $popis . ': ' . S::e($m['nazov']) . '"' : '' ?>><?= $obsah ?></button></form>
 <?php
 };
-$karta = static function (array $m) use ($moduly, $poradie, $sipka): void {
+// „Pridať modul“: ponuka modulov, ktoré sa dajú presunúť sem (modul, na ktorom sú iné moduly, sa nevnára)
+$pridat = static function (array $zoznam, string $zobrazenie, ?string $hostitel) use ($presun): void {
+    if ($zoznam === []) {
+        return;
+    }
+    ?>
+<details class="rm-pridat">
+  <summary><span aria-hidden="true">+</span> <?= T::t('moduly.pridat_modul') ?></summary>
+<?php foreach ($zoznam as $m) { $presun($m, $zobrazenie, $hostitel, 'druhe', Ikona::svg($m['kod'] === 'stolove_hry' ? 'hra' : 'moduly', 'ikona') . ' ' . S::e($m['nazov'])); } ?>
+</details>
+<?php
+};
+$maDalsie = \array_filter(\array_column($d['moduly'], 'hostitel'));
+$karta = static function (array $m) use ($moduly, $presun): void {
     $moze = (int)$m['moze_rozlozenie'] === 1;
     $zapnuty = (int)$m['aktivny'] === 1;
     $host = $m['zobrazenie'] === 'zalozka' ? null : (string)$m['hostitel'];
@@ -36,21 +50,9 @@ $karta = static function (array $m) use ($moduly, $poradie, $sipka): void {
 <?php if (!$zapnuty): ?>
   <span class="stitok"><?= T::t('moduly.vypnuty') ?></span>
 <?php endif; ?>
-  <span class="rm-sipky">
-<?php
-    if ($host === null) {
-        // záložka: šípky menia poradie záložiek
-        $i = (int)\array_search($m['kod'], $poradie, true);
-        $sipka($m, 'zalozka', null, -1, '&#8593;', 'moduly.hore', $moze && $i > 0);
-        $sipka($m, 'zalozka', null, 1, '&#8595;', 'moduly.dole', $moze && $i < \count($poradie) - 1);
-    } else {
-        // modul na cudzej stránke: šípky ho dajú pred alebo za, ✕ z neho urobí vlastnú záložku
-        $sipka($m, 'pred', $host, 0, '&#8593;', 'moduly.hore', $moze && $m['zobrazenie'] !== 'pred');
-        $sipka($m, 'za', $host, 0, '&#8595;', 'moduly.dole', $moze && $m['zobrazenie'] !== 'za');
-        $sipka($m, 'zalozka', null, 0, '&#10005;', 'moduly.nova_zalozka', $moze);
-    }
-?>
-  </span>
+<?php if ($host !== null && $moze): // ✕ z modulu na cudzej stránke urobí vlastnú záložku ?>
+  <span class="rm-sipky"><?php $presun($m, 'zalozka', null, 'ikonove', '&#10005;', T::t('moduly.nova_zalozka')); ?></span>
+<?php endif; ?>
 </li>
 <?php
 };
@@ -64,15 +66,32 @@ $karta = static function (array $m) use ($moduly, $poradie, $sipka): void {
   <div class="rm-stlpce">
 <?php foreach ($zalozky as $kod => $hlavny): ?>
     <div class="rm-stlpec" data-host="<?= S::e($kod) ?>">
-      <h3 data-cil="stlpec" data-t="<?= T::t('moduly.zalozka_pred', ['nazov' => (string)($hlavny['nazov_zalozky'] ?? '') ?: $hlavny['nazov']]) ?>"><?= T::t('moduly.zalozka_nadpis', ['nazov' => (string)($hlavny['nazov_zalozky'] ?? '') ?: $hlavny['nazov']]) ?></h3>
+<?php $nazov = (string)($hlavny['nazov_zalozky'] ?? '') ?: $hlavny['nazov']; $moze = (int)$hlavny['moze_rozlozenie'] === 1; ?>
+      <div class="rm-hlavicka">
+        <h3 data-cil="stlpec" data-t="<?= T::t('moduly.zalozka_pred', ['nazov' => $nazov]) ?>"><?= T::t('moduly.zalozka_nadpis', ['nazov' => $nazov]) ?></h3>
+<?php if ($moze): ?>
+        <?= R::ceruzka(S::e($nazov)) ?>
+          <form method="post" action="/HRAME_STOLOVE_HRY/moduly/zobrazenie.php" autocomplete="off">
+            <?= $d['csrf_pole'] ?>
+            <input type="hidden" name="modul" value="<?= S::e($kod) ?>"><input type="hidden" name="zobrazenie" value="zalozka">
+            <input type="text" name="nazov" maxlength="40" value="<?= S::e($nazov) ?>" aria-label="<?= T::t('moduly.nazov_zalozky') ?>">
+            <?= R::tlacidla('/HRAME_STOLOVE_HRY/moduly/rozlozenie.php') ?>
+          </form>
+        <?= R::koniec() ?>
+<?php endif; ?>
+      </div>
       <ul>
 <?php foreach ($moduly as $m) { if ($m['hostitel'] === $kod && $m['zobrazenie'] === 'pred') { $karta($m); } } ?>
 <?php $karta($hlavny); ?>
 <?php foreach ($moduly as $m) { if ($m['hostitel'] === $kod && ($m['zobrazenie'] === 'sucast' || $m['zobrazenie'] === 'za')) { $karta($m); } } ?>
       </ul>
+<?php if ($moze) { $pridat(\array_filter($moduly, static fn(array $m): bool => $m['kod'] !== $kod && $m['hostitel'] !== $kod && !\in_array($m['kod'], $maDalsie, true)), 'sucast', $kod); } ?>
     </div>
 <?php endforeach; ?>
-    <div class="rm-nova" data-cil="zalozka" data-t="<?= T::t('moduly.nova_zalozka') ?>"><span aria-hidden="true">+</span> <?= T::t('moduly.nova_zalozka') ?></div>
+    <div class="rm-nova" data-cil="zalozka" data-t="<?= T::t('moduly.nova_zalozka') ?>">
+      <p><span aria-hidden="true">+</span> <?= T::t('moduly.nova_zalozka') ?></p>
+<?php $pridat(\array_filter($moduly, static fn(array $m): bool => $m['zobrazenie'] !== 'zalozka' && (int)$m['moze_rozlozenie'] === 1), 'zalozka', null); ?>
+    </div>
   </div>
   <form method="post" action="/HRAME_STOLOVE_HRY/moduly/zobrazenie.php" data-presun-form hidden>
     <?= $d['csrf_pole'] ?>

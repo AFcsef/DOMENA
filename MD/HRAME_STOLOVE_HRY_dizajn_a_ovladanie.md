@@ -149,3 +149,8 @@ Platia pre všetky terajšie aj budúce stránky a moduly. Pred návrhom alebo �
 - Platí aj pre „Môj profil“ a každú ďalšiu skupinu v lište aj v hornom menu.
 - Bloky a nadpisy skupín sú neutrálne; farbou sa zvýrazňuje len aktívna položka.
 - Zvýraznenie (variant A): aktívna položka je vyplnená farbou témy s bielym písmom a tieňom, blok s ňou má farebný rám, nadpisy sú neutrálne. Nábeh myšou ostáva: svetlé pozadie a farebný pásik.
+
+## Rozloženie hlavnej stránky (26. 12.)
+- Bez šípok; presúva sa ťahaním, na mieste vloženia sa vopred uvoľní medzera veľká ako ťahaný modul.
+- „Pridať modul“ presunie modul bez ťahania; názov záložky sa mení okrúhlou ceruzkou.
+- Záložky sú v jednom rade s vodorovným posúvaním.

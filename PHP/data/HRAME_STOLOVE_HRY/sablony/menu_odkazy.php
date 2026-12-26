@@ -43,13 +43,15 @@ $aktivna = ['detail' => 'zoznam', 'role_formular' => 'role_zoznam', 'matica' => 
   <li><a href="/HRAME_STOLOVE_HRY/<?= $m['cesta'] ?>"<?= \str_starts_with((string)$d['sablona'], $m['kod'] . '_') && !\in_array($d['sablona'], [$m['sprava']['sablona'] ?? '', $m['profil']['kod'] ?? ''], true) ? ' aria-current="page"' : '' ?>><?php $ikona = $m['ikona'] ?? 'moduly'; require __DIR__ . '/ikona_lista.php'; ?><span class="lista-text"><?= T::t($m['text']) ?></span></a></li>
 </ul>
 <?php endforeach; ?>
-<?php if ($odkazy !== []): ?>
+<?php if ($odkazy !== []): // rovnaky blok ako maju editacne polozky modulov ?>
+<div class="modul-blok">
 <p class="skupina"><?= T::t('jadro.menu.sprava') ?></p>
 <ul>
 <?php foreach ($odkazy as $kod => [$cesta, $kluc]): ?>
-  <li><a href="/HRAME_STOLOVE_HRY/<?= $cesta ?>"<?= $kod === $aktivna ? ' aria-current="page"' : '' ?><?= $kod === 'rozlozenie' ? ' class="podpolozka" title="' . T::t($kluc) . '"' : '' ?>><?php $ikona = $ikonyModulov[$kod] ?? ["zoznam" => "pouzivatelia", "role_zoznam" => "roly"][$kod] ?? $kod; require __DIR__ . '/ikona_lista.php'; ?><span class="lista-text"><?= T::t($kluc) ?></span></a></li>
+  <li><a href="/HRAME_STOLOVE_HRY/<?= $cesta ?>"<?= $kod === $aktivna ? ' aria-current="page"' : '' ?>><?php $ikona = $ikonyModulov[$kod] ?? ["zoznam" => "pouzivatelia", "role_zoznam" => "roly"][$kod] ?? $kod; require __DIR__ . '/ikona_lista.php'; ?><span class="lista-text"><?= T::t($kluc) ?></span></a></li>
 <?php endforeach; ?>
 </ul>
+</div>
 <?php endif; ?><?php // editačné položky modulov (kľúč 'blok' v menu.php): vlastný jemne oddelený blok ?>
 <?php foreach ($d['moduly_bloky'] ?? [] as $blok): ?>
 <div class="modul-blok">

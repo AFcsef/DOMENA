@@ -142,3 +142,7 @@ Platia pre všetky terajšie aj budúce stránky a moduly. Pred návrhom alebo �
 - Editor: hore pás „Režim úprav“ so stavom, zmenený blok má zelenú značku, dole prilepená lišta (Náhľad, Zrušiť moje zmeny, Poslať na schválenie); na telefóne sú prvé dve len ikony.
 - Žiadosti: vľavo zoznam, vpravo Pôvodne/Navrhované po blokoch, história žiadosti, dôvod pri vrátení je povinný, prepínač e-mailu autorovi.
 - Každý blok editora ukazuje obsah a ceruzku vpravo hore; po otvorení je krížik (zahodí neuložené zmeny) a tlačidlo Uložiť. Zmenený blok má štítok „Upravené“ a zelený pruh.
+
+## Ľavá lišta (26. 12.)
+- Lišta si pamätá polohu posunu medzi stránkami; aktuálna položka ostáva viditeľná.
+- Každá skupina správy a modulu je v rovnakom bloku s nadpisom; položky sa neodsadzujú.

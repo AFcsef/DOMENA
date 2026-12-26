@@ -34,6 +34,17 @@
     };
     if (window.ResizeObserver) { new ResizeObserver(popisy).observe(lista); }
     popisy();
+    // poloha posunu lišty sa pamätá medzi stránkami; zvýraznená položka ostane vždy viditeľná
+    try { lista.scrollTop = Number(sessionStorage.getItem('lista-poloha')) || 0; } catch (x) { /* súkromný režim */ }
+    var aktualna = lista.querySelector('a[aria-current=page]');
+    if (aktualna) {
+      var a = aktualna.getBoundingClientRect();
+      var n = lista.getBoundingClientRect();
+      if (a.top < n.top) { lista.scrollTop -= n.top - a.top; } else if (a.bottom > n.bottom) { lista.scrollTop += a.bottom - n.bottom; }
+    }
+    lista.addEventListener('scroll', function () {
+      try { sessionStorage.setItem('lista-poloha', String(lista.scrollTop)); } catch (x) { /* súkromný režim */ }
+    }, { passive: true });
   }
   // matica oprávnení: počet zapnutých v hlavičke modulu
   document.addEventListener('change', function (e) {

@@ -282,15 +282,19 @@
                 if (Math.abs(ev.clientX - x0) < 5 && Math.abs(ev.clientY - y0) < 5) { return; }
                 var r = stlpec.getBoundingClientRect();
                 posun = x0 - r.left; posunY = y0 - r.top;
-                kopia = document.createElement('div');
-                kopia.className = 'rm-duch';
-                kopia.appendChild(document.createElement('strong')).textContent = hlavicka.querySelector('h3').textContent;
+                // pod kurzorom ide celá záložka aj s modulmi
+                kopia = stlpec.cloneNode(true);
+                kopia.className = 'rm-stlpec rm-duch';
+                kopia.removeAttribute('data-host');
+                kopia.setAttribute('aria-hidden', 'true');
                 kopia.style.width = r.width + 'px';
-                document.body.appendChild(kopia);
+                kopia.style.height = r.height + 'px';
+                blok.appendChild(kopia);
                 miesto = document.createElement('div');
                 miesto.className = 'rm-medzera-zalozky';
                 miesto.setAttribute('aria-hidden', 'true');
                 miesto.style.flex = '0 0 ' + r.width + 'px';
+                miesto.style.minHeight = r.height + 'px';
                 pas.insertBefore(miesto, stlpec);
                 stlpec.classList.add('rm-tahana');
                 blok.classList.add('rm-taha');

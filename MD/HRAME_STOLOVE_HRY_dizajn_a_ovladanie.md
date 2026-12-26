@@ -146,3 +146,4 @@ Platia pre všetky terajšie aj budúce stránky a moduly. Pred návrhom alebo �
 ## Ľavá lišta (26. 12.)
 - Lišta si pamätá polohu posunu medzi stránkami; aktuálna položka ostáva viditeľná.
 - Každá skupina správy a modulu je v rovnakom bloku s nadpisom; položky sa neodsadzujú.
+- Platí aj pre „Môj profil“ a každú ďalšiu skupinu v lište aj v hornom menu.

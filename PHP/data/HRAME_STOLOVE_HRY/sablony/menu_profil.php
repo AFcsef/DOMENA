@@ -18,9 +18,11 @@ foreach ($d['moduly_profil'] ?? [] as $m) {
     $ikony[$m['kod']] = $m['ikona'];
 }
 ?>
+<div class="modul-blok">
 <p class="skupina"><?= T::t('profil.nadpis') ?></p>
 <ul>
 <?php foreach ($polozky as $kod => [$cesta, $kluc]): ?>
   <li><a href="<?= $cesta ?>"<?= $kod === $tu ? ' aria-current="page"' : '' ?>><?php $ikona = $ikony[$kod] ?? $kod; require __DIR__ . '/ikona_lista.php'; ?><span class="lista-text"><?= T::t($kluc) ?></span></a></li>
 <?php endforeach; ?>
 </ul>
+</div>

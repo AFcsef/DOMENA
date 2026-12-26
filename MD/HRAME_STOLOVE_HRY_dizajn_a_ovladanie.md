@@ -148,3 +148,4 @@ Platia pre všetky terajšie aj budúce stránky a moduly. Pred návrhom alebo �
 - Každá skupina správy a modulu je v rovnakom bloku s nadpisom; položky sa neodsadzujú.
 - Platí aj pre „Môj profil“ a každú ďalšiu skupinu v lište aj v hornom menu.
 - Bloky a nadpisy skupín sú neutrálne; farbou sa zvýrazňuje len aktívna položka.
+- Blok s aktívnou položkou má jemne farebný rám a nadpis; aktívna položka má farebný pásik vľavo aj v zbalenej lište.
